@@ -1,0 +1,309 @@
+/**
+ * TO Animated Button 02 — scoped styles.
+ *
+ * Recreation of the Uiverse.io "massive-mayfly-74" button (by cssbuttons-io):
+ *   - a small circle sits at one edge of the button holding an arrow
+ *   - on hover the circle expands to fill the entire button width
+ *   - the arrow grows a shaft and slides forward
+ *   - the text color inverts as the circle passes under it
+ *
+ * Single-layer button: the reference has one text layer, so there is no
+ * second-text swap here.
+ *
+ * Fully namespaced (.toaew-btn-two / --toaew-btn2-*) so it can never
+ * collide with Button 01 (.toaew-btn-one / --toaew-btn-*), other TechOven
+ * widgets, or Elementor/theme buttons on the same page.
+ *
+ * NO editable value is hardcoded: every tunable value is read from a CSS
+ * variable set inline by render(), with fallbacks matching the reference.
+ */
+
+.toaew-btn-two__wrap {
+	display: block;
+}
+
+.toaew-btn-two__wrap--left {
+	text-align: left;
+}
+
+.toaew-btn-two__wrap--center {
+	text-align: center;
+}
+
+.toaew-btn-two__wrap--right {
+	text-align: right;
+}
+
+/* -------------------------------------------------------------------------
+ * Button element
+ * ---------------------------------------------------------------------- */
+.toaew-btn-two {
+	position: relative;
+	display: inline-block;
+	box-sizing: border-box;
+	width: var(--toaew-btn2-width, 12rem);
+	min-width: var(--toaew-btn2-min-width, 0);
+	max-width: var(--toaew-btn2-max-width, 100%);
+	height: var(--toaew-btn2-height, auto);
+	margin: var(--toaew-btn2-margin, 0);
+	padding: 0;
+	border-width: var(--toaew-btn2-border-width, 0);
+	border-style: var(--toaew-btn2-border-style, none);
+	border-color: var(--toaew-btn2-border-color, transparent);
+	border-radius: var(--toaew-btn2-radius, 1.625rem);
+	background: var(--toaew-btn2-bg, transparent);
+	font-size: inherit;
+	font-family: inherit;
+	text-decoration: none;
+	vertical-align: middle;
+	cursor: pointer;
+	outline: none;
+	appearance: none;
+	-webkit-appearance: none;
+	transition:
+		background var(--toaew-btn2-duration, 450ms) var(--toaew-btn2-easing, cubic-bezier(0.65, 0, 0.076, 1)),
+		border-color var(--toaew-btn2-duration, 450ms) var(--toaew-btn2-easing, cubic-bezier(0.65, 0, 0.076, 1)),
+		box-shadow var(--toaew-btn2-duration, 450ms) var(--toaew-btn2-easing, cubic-bezier(0.65, 0, 0.076, 1)),
+		transform var(--toaew-btn2-duration, 450ms) var(--toaew-btn2-easing, cubic-bezier(0.65, 0, 0.076, 1));
+}
+
+.toaew-btn-two--full {
+	display: block;
+	width: 100%;
+}
+
+/* -------------------------------------------------------------------------
+ * Expanding circle
+ * ---------------------------------------------------------------------- */
+.toaew-btn-two__circle {
+	position: relative;
+	display: block;
+	margin: 0;
+	width: var(--toaew-btn2-circle-size, 3rem);
+	height: var(--toaew-btn2-circle-size, 3rem);
+	background: var(--toaew-btn2-circle-bg, #282936);
+	border-radius: var(--toaew-btn2-radius, 1.625rem);
+	transition:
+		width var(--toaew-btn2-duration, 450ms) var(--toaew-btn2-easing, cubic-bezier(0.65, 0, 0.076, 1)),
+		background var(--toaew-btn2-duration, 450ms) var(--toaew-btn2-easing, cubic-bezier(0.65, 0, 0.076, 1));
+}
+
+/* Circle anchored to the right edge instead. */
+.toaew-btn-two--icon-right .toaew-btn-two__circle {
+	margin-left: auto;
+}
+
+/* -------------------------------------------------------------------------
+ * Icon inside the circle: either the reference CSS arrow or a custom icon.
+ * ---------------------------------------------------------------------- */
+.toaew-btn-two__icon {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	display: flex;
+	align-items: center;
+	margin: auto;
+	color: var(--toaew-btn2-icon-color, #ffffff);
+	font-size: var(--toaew-btn2-icon-size, 16px);
+	line-height: 1;
+	transition:
+		color var(--toaew-btn2-duration, 450ms) var(--toaew-btn2-easing, cubic-bezier(0.65, 0, 0.076, 1)),
+		transform var(--toaew-btn2-duration, 450ms) var(--toaew-btn2-easing, cubic-bezier(0.65, 0, 0.076, 1));
+}
+
+.toaew-btn-two--icon-left .toaew-btn-two__icon {
+	left: 0.625rem;
+}
+
+.toaew-btn-two--icon-right .toaew-btn-two__icon {
+	right: 0.625rem;
+	transform: scaleX(-1);
+}
+
+.toaew-btn-two__icon svg {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
+
+.toaew-btn-two__icon i {
+	font-size: inherit;
+	color: inherit;
+}
+
+/* The reference CSS arrow: a shaft (this element) + a chevron (::before).
+ * The shaft is invisible until hover, exactly like the original. */
+.toaew-btn-two__arrow {
+	position: relative;
+	display: block;
+	width: 1.125em;
+	height: 0.125em;
+	background: none;
+	transition: background var(--toaew-btn2-duration, 450ms) var(--toaew-btn2-easing, cubic-bezier(0.65, 0, 0.076, 1));
+}
+
+.toaew-btn-two__arrow::before {
+	content: "";
+	position: absolute;
+	top: -0.29em;
+	right: 0.0625em;
+	width: 0.625em;
+	height: 0.625em;
+	border-top: 0.125em solid currentColor;
+	border-right: 0.125em solid currentColor;
+	transform: rotate(45deg);
+}
+
+/* -------------------------------------------------------------------------
+ * Text layer — absolutely positioned across the whole button (reference).
+ * ---------------------------------------------------------------------- */
+.toaew-btn-two__text {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 1;
+	display: block;
+	padding: var(--toaew-btn2-text-padding, 0.75rem 0);
+	margin: 0 0 0 calc(var(--toaew-btn2-circle-size, 3rem) * 0.6);
+	color: var(--toaew-btn2-color, #282936);
+	font-weight: 700;
+	line-height: 1.6;
+	text-align: center;
+	text-transform: uppercase;
+	transition: color var(--toaew-btn2-duration, 450ms) var(--toaew-btn2-easing, cubic-bezier(0.65, 0, 0.076, 1));
+}
+
+.toaew-btn-two--icon-right .toaew-btn-two__text {
+	margin: 0 calc(var(--toaew-btn2-circle-size, 3rem) * 0.6) 0 0;
+}
+
+.toaew-btn-two--icon-none .toaew-btn-two__text {
+	position: static;
+	margin: 0;
+}
+
+/* -------------------------------------------------------------------------
+ * Hover state
+ * ---------------------------------------------------------------------- */
+.toaew-btn-two:hover {
+	background: var(--toaew-btn2-bg-hover, var(--toaew-btn2-bg, transparent));
+	border-color: var(--toaew-btn2-border-color-hover, var(--toaew-btn2-border-color, transparent));
+	transform:
+		perspective(var(--toaew-btn2-hover-persp, 1000px))
+		translate(var(--toaew-btn2-hover-x, 0px), var(--toaew-btn2-hover-y, 0px))
+		scale(var(--toaew-btn2-hover-scale, 1))
+		rotate(var(--toaew-btn2-hover-rotate, 0deg))
+		rotateX(var(--toaew-btn2-hover-tilt, 0deg))
+		skew(var(--toaew-btn2-hover-skew-x, 0deg), var(--toaew-btn2-hover-skew-y, 0deg));
+}
+
+.toaew-btn-two:hover .toaew-btn-two__circle {
+	width: 100%;
+	background: var(--toaew-btn2-circle-bg-hover, var(--toaew-btn2-circle-bg, #282936));
+}
+
+.toaew-btn-two:hover .toaew-btn-two__icon {
+	color: var(--toaew-btn2-icon-color-hover, var(--toaew-btn2-icon-color, #ffffff));
+}
+
+.toaew-btn-two--icon-left:hover .toaew-btn-two__icon {
+	transform: translate(var(--toaew-btn2-icon-hover-x, 1rem), 0);
+}
+
+.toaew-btn-two--icon-right:hover .toaew-btn-two__icon {
+	transform: scaleX(-1) translate(var(--toaew-btn2-icon-hover-x, 1rem), 0);
+}
+
+.toaew-btn-two:hover .toaew-btn-two__arrow {
+	background: currentColor;
+}
+
+.toaew-btn-two:hover .toaew-btn-two__text {
+	color: var(--toaew-btn2-color-hover, #ffffff);
+}
+
+/* -------------------------------------------------------------------------
+ * Keyboard focus (focus-visible ring)
+ * ---------------------------------------------------------------------- */
+.toaew-btn-two:focus-visible {
+	outline: 3px solid var(--toaew-btn2-outline-color, currentColor);
+	outline-offset: 4px;
+}
+
+/* -------------------------------------------------------------------------
+ * "Disable animation" switch — kills transitions and hover transforms.
+ * ---------------------------------------------------------------------- */
+.toaew-btn-two--no-anim,
+.toaew-btn-two--no-anim .toaew-btn-two__circle,
+.toaew-btn-two--no-anim .toaew-btn-two__icon,
+.toaew-btn-two--no-anim .toaew-btn-two__arrow,
+.toaew-btn-two--no-anim .toaew-btn-two__text {
+	transition: none !important;
+}
+
+.toaew-btn-two--no-anim:hover {
+	transform: none !important;
+}
+
+.toaew-btn-two--no-anim:hover .toaew-btn-two__circle {
+	width: var(--toaew-btn2-circle-size, 3rem) !important;
+}
+
+.toaew-btn-two--no-anim.toaew-btn-two--icon-left:hover .toaew-btn-two__icon {
+	transform: none !important;
+}
+
+.toaew-btn-two--no-anim.toaew-btn-two--icon-right:hover .toaew-btn-two__icon {
+	transform: scaleX(-1) !important;
+}
+
+.toaew-btn-two--no-anim:hover .toaew-btn-two__text {
+	color: var(--toaew-btn2-color, #282936) !important;
+}
+
+/* -------------------------------------------------------------------------
+ * "Disable heavy animation on mobile" switch (below 768px).
+ * ---------------------------------------------------------------------- */
+@media (max-width: 767px) {
+
+	.toaew-btn-two--lite-mobile,
+	.toaew-btn-two--lite-mobile .toaew-btn-two__circle,
+	.toaew-btn-two--lite-mobile .toaew-btn-two__icon,
+	.toaew-btn-two--lite-mobile .toaew-btn-two__arrow,
+	.toaew-btn-two--lite-mobile .toaew-btn-two__text {
+		transition: none !important;
+	}
+
+	.toaew-btn-two--lite-mobile:hover {
+		transform: none !important;
+	}
+}
+
+/* -------------------------------------------------------------------------
+ * Respect user OS "reduce motion" preference. Color/width end-states are
+ * kept (still reachable instantly) but nothing animates or moves.
+ * ---------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+
+	.toaew-btn-two,
+	.toaew-btn-two .toaew-btn-two__circle,
+	.toaew-btn-two .toaew-btn-two__icon,
+	.toaew-btn-two .toaew-btn-two__arrow,
+	.toaew-btn-two .toaew-btn-two__text {
+		transition: none !important;
+	}
+
+	.toaew-btn-two:hover {
+		transform: none !important;
+	}
+
+	.toaew-btn-two--icon-left:hover .toaew-btn-two__icon {
+		transform: none !important;
+	}
+
+	.toaew-btn-two--icon-right:hover .toaew-btn-two__icon {
+		transform: scaleX(-1) !important;
+	}
+}

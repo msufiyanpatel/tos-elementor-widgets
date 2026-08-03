@@ -1,0 +1,53 @@
+/**
+ * TO Scrollable Tabs — editor preview styles.
+ * One tab pane visible at a time; switch via tab buttons or repeater rows.
+ */
+
+body.elementor-editor-preview .elementor-widget-toaew-scrollable-tabs .toaew-stabs__panes,
+.elementor-editor-active .elementor-widget-toaew-scrollable-tabs .toaew-stabs__panes,
+.toaew-stabs--edit .toaew-stabs__panes {
+	min-height: 80px;
+}
+
+body.elementor-editor-preview .elementor-widget-toaew-scrollable-tabs .toaew-stabs--edit .toaew-stabs__panes > .e-con,
+body.elementor-editor-preview .elementor-widget-toaew-scrollable-tabs .toaew-stabs--edit .toaew-stabs__panes > .toaew-stabs__pane,
+.elementor-editor-active .elementor-widget-toaew-scrollable-tabs .toaew-stabs--edit .toaew-stabs__panes > .e-con,
+.elementor-editor-active .elementor-widget-toaew-scrollable-tabs .toaew-stabs--edit .toaew-stabs__panes > .toaew-stabs__pane,
+.toaew-stabs--edit .toaew-stabs__panes > .e-con,
+.toaew-stabs--edit .toaew-stabs__panes > .toaew-stabs__pane {
+	min-height: 120px !important;
+	position: relative;
+}
+
+body.elementor-editor-preview .elementor-widget-toaew-scrollable-tabs .toaew-stabs--edit .toaew-stabs__panes > .e-con.is-active,
+body.elementor-editor-preview .elementor-widget-toaew-scrollable-tabs .toaew-stabs--edit .toaew-stabs__panes > .toaew-stabs__pane.is-active,
+.elementor-editor-active .elementor-widget-toaew-scrollable-tabs .toaew-stabs--edit .toaew-stabs__panes > .e-con.is-active,
+.elementor-editor-active .elementor-widget-toaew-scrollable-tabs .toaew-stabs--edit .toaew-stabs__panes > .toaew-stabs__pane.is-active,
+.toaew-stabs--edit .toaew-stabs__panes > .e-con.is-active,
+.toaew-stabs--edit .toaew-stabs__panes > .toaew-stabs__pane.is-active {
+	display: block !important;
+	visibility: visible !important;
+}
+
+body.elementor-editor-preview .elementor-widget-toaew-scrollable-tabs .toaew-stabs--edit .toaew-stabs__panes > .e-con.is-active::before,
+body.elementor-editor-preview .elementor-widget-toaew-scrollable-tabs .toaew-stabs--edit .toaew-stabs__panes > .toaew-stabs__pane.is-active::before,
+.toaew-stabs--edit .toaew-stabs__panes > .e-con.is-active::before,
+.toaew-stabs--edit .toaew-stabs__panes > .toaew-stabs__pane.is-active::before {
+	content: attr( data-tab-label );
+	display: block;
+	margin-bottom: 8px;
+	padding: 4px 10px;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: #646464;
+	background: #f3f4f6;
+	border-radius: 4px;
+	width: fit-content;
+}
+
+body.elementor-editor-preview .elementor-widget-toaew-scrollable-tabs .toaew-stabs--edit .toaew-stabs__panes > .e-con.is-active > .e-con-inner,
+.toaew-stabs--edit .toaew-stabs__panes > .e-con.is-active > .e-con-inner {
+	min-height: 80px;
+}

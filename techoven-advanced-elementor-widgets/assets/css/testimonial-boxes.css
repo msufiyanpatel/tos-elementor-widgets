@@ -1,0 +1,155 @@
+/**
+ * TO Testimonial Boxes — 3×2 quote cards.
+ * Scoped: .toaew-tboxes / --toaew-tboxes-*
+ */
+
+.toaew-tboxes {
+	--toaew-tboxes-gap: 20px;
+	--toaew-tboxes-radius: 36px;
+	--toaew-tboxes-avatar: 48px;
+	--toaew-tboxes-bg: transparent;
+	--toaew-tboxes-glow: #a855f7;
+	--toaew-tboxes-card-bg: #ece8e4;
+	--toaew-tboxes-quote: #3f3f46;
+	--toaew-tboxes-name: #111111;
+	--toaew-tboxes-role: #ff6b00;
+	--toaew-tboxes-fit: cover;
+	--toaew-tboxes-stagger: 28px;
+
+	position: relative;
+	width: 100%;
+	padding: 0;
+	background: var( --toaew-tboxes-bg );
+	overflow: visible;
+}
+
+.toaew-tboxes__glow {
+	display: none;
+}
+
+.toaew-tboxes.has-glow .toaew-tboxes__glow {
+	display: block;
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: min( 70%, 640px );
+	height: min( 70%, 420px );
+	transform: translate( -50%, -50% );
+	border-radius: 50%;
+	background: radial-gradient(
+		circle,
+		var( --toaew-tboxes-glow ) 0%,
+		transparent 68%
+	);
+	opacity: 0.55;
+	filter: blur( 48px );
+	pointer-events: none;
+	z-index: 0;
+}
+
+.toaew-tboxes__grid {
+	position: relative;
+	z-index: 1;
+	display: grid;
+	grid-template-columns: repeat( 3, minmax( 0, 1fr ) );
+	gap: var( --toaew-tboxes-gap );
+	align-items: start;
+}
+
+.toaew-tboxes.has-stagger .toaew-tboxes__grid {
+	/* Room for middle cards shifting up */
+	padding-top: var( --toaew-tboxes-stagger );
+}
+
+.toaew-tboxes__card {
+	display: flex;
+	flex-direction: column;
+	min-height: 100%;
+	padding: 28px;
+	border-radius: var( --toaew-tboxes-radius );
+	background: var( --toaew-tboxes-card-bg );
+	box-sizing: border-box;
+	transform: none;
+	transition: transform 0.25s ease;
+}
+
+/*
+ * 3-column stagger — every row: [1] [2↑] [3]
+ * Middle column (2, 5, 8, …) always shifts up.
+ */
+.toaew-tboxes.has-stagger .toaew-tboxes__card:nth-child( 3n + 2 ) {
+	transform: translateY( calc( -1 * var( --toaew-tboxes-stagger ) ) ) !important;
+}
+
+.toaew-tboxes__avatar {
+	flex-shrink: 0;
+	width: var( --toaew-tboxes-avatar );
+	height: var( --toaew-tboxes-avatar );
+	margin-bottom: 18px;
+	border-radius: 50%;
+	overflow: hidden;
+	background: #d4d4d8;
+}
+
+.toaew-tboxes__avatar-img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	max-height: none;
+	object-fit: cover !important;
+	object-position: center;
+}
+
+.toaew-tboxes--fit-contain .toaew-tboxes__avatar-img {
+	object-fit: contain !important;
+}
+
+.toaew-tboxes--fit-fill .toaew-tboxes__avatar-img {
+	object-fit: fill !important;
+}
+
+.toaew-tboxes__quote {
+	flex: 1 1 auto;
+	margin: 0 0 24px;
+	color: var( --toaew-tboxes-quote );
+	font-size: 0.95rem;
+	font-weight: 400;
+	line-height: 1.55;
+}
+
+.toaew-tboxes__meta {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin-top: auto;
+}
+
+.toaew-tboxes__name {
+	color: var( --toaew-tboxes-name );
+	font-size: 0.8rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	line-height: 1.3;
+	text-transform: uppercase;
+}
+
+.toaew-tboxes__role {
+	color: var( --toaew-tboxes-role );
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	line-height: 1.3;
+	text-transform: uppercase;
+}
+
+@media ( max-width: 1024px ) {
+	/* Stagger only for true 3-col desktop; Elementor columns control the grid */
+	.toaew-tboxes.has-stagger .toaew-tboxes__grid {
+		padding-top: 0;
+	}
+
+	.toaew-tboxes.has-stagger .toaew-tboxes__card:nth-child( 3n + 2 ) {
+		transform: none !important;
+	}
+}

@@ -1,0 +1,313 @@
+== Changelog ==
+
+= 1.15.0 (2026-08-03) =
+
+* New widget: **TO Testimonial Boxes** (`toaew-testimonial-boxes`). 3×2 quote
+  card grid with avatar (cover by default), quote, uppercase name, optional
+  orange role label, and soft center glow stage. Scoped under `.toaew-tboxes`.
+
+= 1.14.0 (2026-08-03) =
+
+* New widget: **TO Process Zigzag** (`toaew-process-zigzag`). Alternating
+  how-it-works steps with numbered text, media card + gradient blob, optional
+  CTA, and wavy connector line. Per-step media side (auto/left/right), blob
+  colors, image fit. Scoped under `.toaew-pz` / `--toaew-pz-*`.
+
+= 1.13.0 (2026-08-03) =
+
+* New widget: **TO Feature Glow Icon** (`toaew-feature-glow-icon`). Icon on a
+  soft blurred color glow, plus heading and paragraph. Independent alignment,
+  color, size/typography for icon, glow (primary/secondary colors, blur, size),
+  heading, and description. Scoped under `.toaew-fgi` / `--toaew-fgi-*`.
+
+= 1.12.0 (2026-08-03) =
+
+* New widget: **TO Horizontal Scroll Gallery** (`toaew-horizontal-scroll-gallery`).
+  Portrait image row pinned while scrolling — vertical scroll drives horizontal
+  motion (down = right→left, up = left→right). Alternate/equal sizes, scroll
+  distance & direction controls. Scoped under `.toaew-hsg` / `--toaew-hsg-*`.
+
+= 1.11.1 (2026-07-31) =
+
+* Scroll Gallery: smoother batch transitions — absolute slot layout (no flex
+  reflow), staggered crossfade, direction-aware enter/leave (scroll up/down),
+  and queued page changes so mid-animation scrolls don't chop the effect.
+
+= 1.11.0 (2026-07-31) =
+
+* New widget: **TO Scroll Gallery** (`toaew-scroll-gallery`). Portrait image
+  gallery pinned while scrolling — shows 6 images at a time; remaining images
+  appear in later batches (e.g. 15 → 6 + 6 + 3). Two size modes: alternate
+  large/small or equal. Scroll up reverses. Demo Unsplash portraits included.
+  Scoped under `.toaew-sg` / `--toaew-sg-*`.
+
+= 1.10.0 (2026-07-31) =
+
+* New widget: **TO Vertical Image Tabs** (`toaew-vertical-image-tabs`). Left
+  vertical tabs with avatar icons, heading + subtitle; right large rounded
+  image panel. Active tab white pill + soft shadow (reference design).
+  Keyboard nav, left/right tab position, per-tab images. Scoped under
+  `.toaew-vit` / `--toaew-vit-*`.
+
+= 1.9.0 (2026-07-31) =
+
+* New widget: **TO Scroll Text Fill** (`toaew-scroll-text-fill`). Word-by-word
+  color fill driven by scroll — fills on scroll down, clears on scroll up.
+  Fill Start / Fill Complete viewport controls so all words finish before the
+  section leaves. Dynamic text, fill/base colors (global-aware), typography,
+  alignment. Scoped under `.toaew-stf` / `--toaew-stf-*`.
+
+= 1.8.1 (2026-07-10) =
+
+* Pie Chart: global colors now resolve correctly for title, legend, slice
+  colors, and repeater rows. Kit color lookup fallback added for all widgets
+  using `toaew_resolve_color()`. CanvasJS also resolves any remaining CSS
+  `var()` values at render time.
+
+= 1.8.0 (2026-07-10) =
+
+* New widget: **TO Pie Chart** (`toaew-pie-chart`). CanvasJS-powered pie /
+  doughnut chart with repeater data points, legend, tooltips, themes, inner
+  radius (doughnut), slice labels, explode-on-click, and responsive sizing.
+  Scoped under `.toaew-pie` / `--toaew-pie-*`. Gaming-console demo defaults.
+
+= 1.7.6 (2026-07-09) =
+
+* Case Study Showcase: slide names are hidden by default again (thin dots /
+  thin loader only). Names appear centered only on loader hover.
+* Case Study Showcase: section heading is off by default (Show Heading
+  switcher). Widget now renders just the card + load indicator like the
+  reference. Reduced default wrapper padding.
+
+= 1.7.5 (2026-07-09) =
+
+* Case Study Showcase: fixed auto-advance after the load bar fills. Progress
+  now uses a reliable timer plus explicit animation restart (the CSS animation
+  could finish before JS attached its listener).
+
+= 1.7.4 (2026-07-09) =
+
+* Case Study Showcase: slide names are now centered inside each pill on hover
+  (flex layout + relative label positioning so text sits in the middle).
+
+= 1.7.3 (2026-07-09) =
+
+* Case Study Showcase: load indicator redesigned — each slide has its own dot;
+  on its turn the dot becomes a thin loading bar, then collapses back to a
+  dot when done. Hover thickens every dot/bar so slide names are visible while
+  progress keeps running.
+
+= 1.7.2 (2026-07-09) =
+
+* Case Study Showcase: bottom control is now a **load indicator**, not a tab
+  slider. Grey dots for inactive slides + white progress fill; when full, the
+  next slide loads. Hover expands the bar and reveals slide names while
+  progress keeps running. New **Auto Advance** and **Load Duration** controls.
+
+= 1.7.1 (2026-07-09) =
+
+* Case Study Showcase: fixed tab slider indicator width/position (now uses
+  offset metrics instead of bounding rects). Added hover preview — indicator
+  slides to hovered tab and returns to active on mouse leave. Inactive tabs
+  show grey pill backgrounds; text inverts when indicator is over a tab.
+
+= 1.7.0 (2026-07-09) =
+
+* New widget: **TO Case Study Showcase** (`toaew-case-study-showcase`).
+  Tabbed case-study cards with logo, description, stats, CTA, feature image,
+  and a sliding pill tab switcher (Ditto / Fae / Flip demo defaults).
+  Scoped under `.toaew-cstudy` / `--toaew-cstudy-*`.
+
+= 1.6.2 (2026-07-09) =
+
+* Testimonial Marquee: fixed avatar shape (circle/square) not applying.
+  Theme overrides were winning over the inline CSS variable; shape now uses
+  Elementor selectors plus scoped modifier classes with `!important`.
+
+= 1.6.1 (2026-07-09) =
+
+* Testimonial Marquee: added **Avatar Shape** control (circle or square).
+* Testimonial Marquee: pause-on-hover now stops only the hovered row;
+  the other row keeps scrolling.
+
+= 1.6.0 (2026-07-09) =
+
+* New widget: **TO Testimonial Marquee** (`toaew-testimonial-marquee`).
+  Dual-row horizontal card marquee with avatar, name, handle, and quote
+  cards. Row 2 scrolls in reverse by default. Edge fades, pause-on-hover,
+  separate repeaters per row, and scoped CSS under `.toaew-tmarquee` /
+  `--toaew-tmarquee-*`.
+
+= 1.5.0 (2026-07-09) =
+
+* New widget: **TO Text Ticker** (`toaew-text-ticker`). Horizontal marquee
+  with seamless loop, edge fade masks, pause-on-hover, repeater items
+  (icon/emoji + text), direction and speed controls, and scoped CSS under
+  `.toaew-ticker` / `--toaew-ticker-*`.
+
+= 1.4.0 (2026-07-08) =
+
+* Pricing Comparison Table: section heading rows are white (no grey), with
+  larger/bolder titles. Grey plan columns use a darker continuous strip
+  (`#eef0f3`) with no seams/borders between stacked cells, matching the
+  reference.
+* Pricing Comparison Table: plan cards are clickable. New Content controls
+  under **Plan Card Switcher**: enable/disable, default active plan, and
+  switch mode (highlight card / emphasize column / filter to active plan
+  values). Clicking a card updates the active plan so inclusion, exclusion,
+  and custom text focus moves with the selection. CTA links still work
+  normally. Keyboard: arrows / Enter / Space on cards.
+* Style controls: Plan Column Background, Plan Card Background, Active Card
+  Border, Section Heading Row Background.
+
+= 1.3.1 (2026-07-08) =
+
+* Pricing Comparison Table: section headings are now larger (1.25rem), bold
+  (700), and more prominent so they clearly group features beneath them.
+* Pricing Comparison Table: fixed missing "Included" checkmarks. A CSS rule
+  was forcing `fill: none` on every SVG, which made Font Awesome solid icons
+  invisible. Icons now use `fill: currentColor`, with stroke-based SVG
+  fallbacks for check and dash when no icon is set.
+* TO Animated Button 01: wider default footprint — min-width 200px and
+  padding 12px 40px — so label and twin arrows have enough room.
+
+= 1.3.0 (2026-07-08) =
+
+* Pricing Comparison Table: added a dedicated **Section Heading** row type in
+  the feature repeater (e.g. General, Financial data, Additional features).
+  Feature rows now sit under their headings without sharing the same repeater
+  item. Legacy inline group labels on feature rows still work.
+* Pricing Comparison Table: "View all features" now switches to a circular **X
+  close button** when expanded (matching the Preline reference) instead of
+  "Show less" text. Collapse is enabled by default with Preline-style demo
+  content (4 plans, grouped sections, fade gradient).
+* Pricing Comparison Table: section heading rows render with proper grid
+  alignment (title in column 1, empty plan columns on desktop).
+* TO Animated Button 01: thinner default border (2px) and ring (1px), reduced
+  padding (10px 24px) for a slimmer footprint.
+
+= 1.2.0 (2026-07-08) =
+
+* Hardened both widgets against theme CSS conflicts. Many WP themes ship
+  broad content resets (e.g. ".entry-content a", "article div") that can
+  outrank a single custom class in specificity and silently strip
+  `border`/`box-shadow` from links/buttons, or `display` from divs. Marked
+  the layout-critical declarations `!important` on both widgets so their
+  look is guaranteed regardless of the active theme's global styles:
+  - Pricing Comparison Table: `display: grid` and `grid-template-columns`
+    on the plan-header row, feature rows, and section titles (fixes the
+    table collapsing into a single stacked column on themes that reset
+    `display` on generic divs); plan-card layout and value-cell background.
+  - TO Animated Button 01: border and box-shadow ring in normal, hover, and
+    active states (fixes the border/ring disappearing on themes that reset
+    borders/shadows on links and buttons).
+* TO Animated Button 01: default Border Color changed from transparent to
+  the ring color (greenyellow) so the button has a real, always-visible
+  border out of the box, independent of the box-shadow ring.
+
+= 1.1.0 (2026-07-08) =
+
+* Pricing Comparison Table rebuilt to the Preline-style responsive CSS grid:
+  plan header cards with in-card CTAs, grouped feature sections, grey value
+  cells, blue check / grey dash icons, a fade overlay, and a "View all
+  features" collapse. Mobile now stacks into one column per plan with the
+  plan name shown inline on each value.
+* TO Animated Button 01: added the signature twin-arrow swap (trailing arrow
+  slides out, second arrow slides in from the left, label shifts across) with
+  Arrow Inset / Label Shift controls; resting fill now transparent so the ring
+  and label show until the hover fill expands.
+* Version bumped to 1.1.0 to cache-bust stylesheets (fixes stale CSS showing a
+  broken/stacked pricing table after updating the plugin).
+
+= 1.0.0 — Phase One (2026-07-08) =
+
+Initial release. Plugin foundation plus three widgets under the "TechOven
+Advanced Widgets" Elementor category (slug: techoven-advanced-widgets).
+
+--- Plugin foundation ---
+
+* Main plugin file with standard WP header, Text Domain `techoven-aew`.
+* Elementor dependency check on `elementor/loaded`; admin notice + no-op
+  when Elementor is missing or inactive.
+* `TOAEW_Plugin` singleton: registers the custom category and hooks into
+  `elementor/widgets/register`.
+* `TOAEW_Widget_Loader`: requires and registers each widget file from
+  `widgets/` by naming convention (class-foo-bar.php -> TOAEW_Widget_Foo_Bar).
+* No CSS/JS enqueued globally; every widget registers its own assets and
+  loads them only via get_style_depends() / get_script_depends().
+
+--- Widget 1: TO Animated Button 01 (toaew-animated-button-one) ---
+
+Acceptance criteria met:
+* Recreates the Uiverse.io "loud-chicken-53" hover/transform/shadow effect
+  (border-radius morph, expanding fill circle, glow ring, icon transform).
+* Content controls: text, link (new tab + nofollow), HTML tag (a/button),
+  icon + position (left/right/top/bottom/none), icon spacing, alignment,
+  custom aria-label, custom CSS class.
+* Style controls: typography, size & spacing, background, border, shadow,
+  icon, and animation (duration, easing incl. custom cubic-bezier, hover
+  translate/scale/rotate, active/press scale, disable-animation switch).
+* All editable values driven by inline --toaew-btn-* CSS variables; no
+  hardcoded values in button-one.css.
+* Semantic <a>/<button> output, aria-label fallback to visible text,
+  :focus-visible ring, prefers-reduced-motion support.
+* Scoped stylesheet only (pure CSS effect, no JS dependency).
+
+--- Widget 2: TO Animated Button 02 (toaew-animated-button-two) ---
+
+Acceptance criteria met:
+* Recreates the Uiverse.io "massive-mayfly-74" button (circle-expand
+  "Learn More" style, single text layer — no second-layer swap needed).
+* Content controls: text, link (new tab + nofollow), HTML tag (a/button),
+  optional custom icon (falls back to the reference's CSS arrow), circle
+  position (left/right/none), alignment, aria-label, custom CSS class.
+* Style controls: typography, size & spacing (incl. full-width toggle),
+  background (button + expanding circle, normal/hover), border, shadow &
+  glow, icon, and animation (duration, easing, hover translate X/Y/scale/
+  rotate/skew X/Y/perspective/3D tilt, disable-animation switch, disable
+  heavy animation on mobile switch).
+* Fully separate class namespace (.toaew-btn-two) and CSS variable
+  namespace (--toaew-btn2-*) — verified no collision with Button 01.
+* Semantic output, aria-label fallback, :focus-visible ring,
+  prefers-reduced-motion support.
+
+--- Widget 3: TO Pricing Comparison Table (toaew-pricing-comparison-table) ---
+
+Acceptance criteria met:
+* Preline.co-style feature comparison table rendered as a semantic
+  <table> (<th scope="col"> for plans, <th scope="row"> for features).
+* Content: header block (eyebrow/heading/description/alignment/show-hide),
+  plan count select (2-4, default 3) with a plans repeater (name,
+  subtitle, price, currency, period, description, badge, highlighted
+  switch, CTA text/URL/icon), a features repeater with group/category
+  labels, tooltip text, and per-plan value fields (plan_1_value..
+  plan_4_value: Included/Excluded/Custom Text/Custom Icon with
+  conditional sub-fields), default check/cross icons, and an optional
+  footer CTA row reusing each plan's CTA fields.
+* Style: 9 sections — Wrapper, Header Area, Table, Feature Column, Plan
+  Columns, Rows, Icons, CTA Buttons, Responsive Layout — covering
+  typography, colors, spacing, radii, shadows, badge style, icon
+  circle-style, and CTA hover transform (consistent with the button
+  widgets' hover-transform vocabulary).
+* Responsive layout: Tablet Behavior (Horizontal Scroll / Reduced
+  Spacing at 1024px/768px) and Mobile Behavior (Horizontal Scroll /
+  Stacked Cards at 430px) controls; long feature names wrap without
+  breaking row alignment; optional sticky header row and sticky feature
+  column via CSS position: sticky scoped to {{WRAPPER}}.
+* Keyboard-accessible tooltip (disclosure pattern: Tab to reveal, Enter/
+  Space/click to toggle, Escape to dismiss and restore focus) implemented
+  in vanilla JS (pricing-table.js), not hover-only.
+* All editable non-responsive values driven by inline --toaew-pct-* CSS
+  variables; responsive values driven by Elementor `selectors` into the
+  same variable namespace so breakpoints stay consistent.
+* Escaping audit: esc_html() for text, esc_attr() for attributes/classes,
+  wp_kses_post() for the two rich-text-capable fields (header and plan
+  descriptions), links via Elementor's add_link_attributes() (esc_url()
+  internally).
+
+--- Known limitations (see readme.txt for details) ---
+
+* No WooCommerce integration.
+* No dynamic/remote pricing API.
+* Pricing table supports a maximum of 4 plan columns.
+* No automated test suite in this phase.

@@ -1,0 +1,354 @@
+/**
+ * TO Animated Button 01 — scoped styles.
+ *
+ * Recreation of the Uiverse.io "loud-chicken-53" button (by gharsh11032000):
+ *   - border-radius morph on hover
+ *   - expanding circle that fills the button
+ *   - color inversion
+ *   - animated glow ring (box-shadow that fades outward)
+ *   - icon slide, hover transform, active press scale
+ *
+ * NO editable value is hardcoded here. Every tunable value is read from a
+ * CSS variable set inline by the widget's render() method, with a sensible
+ * fallback that reproduces the original reference look.
+ */
+
+.toaew-btn-one__wrap {
+	display: block;
+}
+
+.toaew-btn-one__wrap--left {
+	text-align: left;
+}
+
+.toaew-btn-one__wrap--center {
+	text-align: center;
+}
+
+.toaew-btn-one__wrap--right {
+	text-align: right;
+}
+
+.toaew-btn-one__wrap--justify {
+	text-align: center;
+}
+
+/* -------------------------------------------------------------------------
+ * Button element
+ * ---------------------------------------------------------------------- */
+/*
+ * Border + box-shadow are marked !important. Many WP themes ship broad
+ * resets (e.g. ".entry-content a", "button" normalize rules) that outrank a
+ * single custom class in specificity and strip border/box-shadow from links
+ * and buttons. Since this is a fully self-contained, namespaced widget, it
+ * is safe — and necessary — to guarantee its signature look survives those
+ * theme resets.
+ */
+.toaew-btn-one {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	padding: var(--toaew-btn-padding, 12px 40px);
+	margin: var(--toaew-btn-margin, 0);
+	min-width: var(--toaew-btn-min-width, 200px);
+	max-width: var(--toaew-btn-max-width, none);
+	height: var(--toaew-btn-height, auto);
+	border-width: var(--toaew-btn-border-width, 2px) !important;
+	border-style: var(--toaew-btn-border-style, solid) !important;
+	border-color: var(--toaew-btn-border-color, greenyellow) !important;
+	border-radius: var(--toaew-btn-radius, 100px);
+	background-color: transparent;
+	color: var(--toaew-btn-color, greenyellow);
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	cursor: pointer;
+	appearance: none;
+	-webkit-appearance: none;
+	box-shadow: 0 0 0 var(--toaew-btn-ring-width, 1px) var(--toaew-btn-ring-color, greenyellow) !important;
+	transition:
+		color var(--toaew-btn-duration, 600ms) var(--toaew-btn-easing, cubic-bezier(0.23, 1, 0.32, 1)),
+		border-color var(--toaew-btn-duration, 600ms) var(--toaew-btn-easing, cubic-bezier(0.23, 1, 0.32, 1)),
+		border-radius var(--toaew-btn-duration, 600ms) var(--toaew-btn-easing, cubic-bezier(0.23, 1, 0.32, 1)),
+		box-shadow var(--toaew-btn-duration, 600ms) var(--toaew-btn-easing, cubic-bezier(0.23, 1, 0.32, 1)),
+		transform var(--toaew-btn-duration, 600ms) var(--toaew-btn-easing, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+.toaew-btn-one--justify {
+	display: flex;
+	width: 100%;
+}
+
+/* -------------------------------------------------------------------------
+ * Surface (holds the fill; clips the expanding circle). Kept separate from
+ * the button so the glow ring on the button is not clipped, and so the user
+ * Box Shadow control has its own layer.
+ * ---------------------------------------------------------------------- */
+.toaew-btn-one__surface {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	border-radius: inherit;
+	background-color: var(--toaew-btn-bg, #212121);
+	overflow: hidden;
+	transition:
+		background-color var(--toaew-btn-duration, 600ms) var(--toaew-btn-easing, cubic-bezier(0.23, 1, 0.32, 1)),
+		border-radius var(--toaew-btn-duration, 600ms) var(--toaew-btn-easing, cubic-bezier(0.23, 1, 0.32, 1)),
+		box-shadow var(--toaew-btn-duration, 600ms) var(--toaew-btn-easing, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+.toaew-btn-one__circle {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background-color: var(--toaew-btn-bg-hover, greenyellow);
+	opacity: 0;
+	transform: translate(-50%, -50%);
+	pointer-events: none;
+	transition:
+		width var(--toaew-btn-duration, 600ms) var(--toaew-btn-easing, cubic-bezier(0.23, 1, 0.32, 1)),
+		height var(--toaew-btn-duration, 600ms) var(--toaew-btn-easing, cubic-bezier(0.23, 1, 0.32, 1)),
+		opacity var(--toaew-btn-duration, 600ms) var(--toaew-btn-easing, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+/* -------------------------------------------------------------------------
+ * Content (icon + text) sits above the fill.
+ * ---------------------------------------------------------------------- */
+.toaew-btn-one__content {
+	position: relative;
+	z-index: 2;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--toaew-btn-icon-gap, 8px);
+}
+
+.toaew-btn-one--icon-left .toaew-btn-one__content {
+	flex-direction: row;
+}
+
+.toaew-btn-one--icon-right .toaew-btn-one__content {
+	flex-direction: row-reverse;
+}
+
+.toaew-btn-one--icon-top .toaew-btn-one__content {
+	flex-direction: column;
+}
+
+.toaew-btn-one--icon-bottom .toaew-btn-one__content {
+	flex-direction: column-reverse;
+}
+
+.toaew-btn-one--icon-none .toaew-btn-one__icon {
+	display: none;
+}
+
+.toaew-btn-one__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: var(--toaew-btn-icon-size, 20px);
+	line-height: 1;
+	color: var(--toaew-btn-icon-color, inherit);
+	transition:
+		color var(--toaew-btn-duration, 600ms) var(--toaew-btn-easing, cubic-bezier(0.23, 1, 0.32, 1)),
+		transform var(--toaew-btn-duration, 600ms) var(--toaew-btn-easing, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+.toaew-btn-one__icon svg {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
+
+.toaew-btn-one__icon i {
+	font-size: inherit;
+	color: inherit;
+}
+
+.toaew-btn-one__text {
+	position: relative;
+	z-index: 2;
+	transition: transform var(--toaew-btn-duration, 600ms) var(--toaew-btn-easing, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+/* -------------------------------------------------------------------------
+ * Twin-arrow swap (the reference "loud-chicken-53" signature): a trailing
+ * arrow sits at the right and slides out on hover, while a leading arrow
+ * slides in from the left. The label shifts across to meet it. Arrows are
+ * absolutely positioned, so the button clips them as they leave.
+ * ---------------------------------------------------------------------- */
+.toaew-btn-one--swap {
+	overflow: hidden;
+}
+
+.toaew-btn-one__arrow {
+	position: absolute;
+	top: 50%;
+	z-index: 2;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--toaew-btn-icon-size, 24px);
+	height: var(--toaew-btn-icon-size, 24px);
+	color: var(--toaew-btn-icon-color, currentColor);
+	transform: translateY(-50%);
+	pointer-events: none;
+	transition:
+		left var(--toaew-btn-duration, 800ms) var(--toaew-btn-easing, cubic-bezier(0.23, 1, 0.32, 1)),
+		right var(--toaew-btn-duration, 800ms) var(--toaew-btn-easing, cubic-bezier(0.23, 1, 0.32, 1)),
+		color var(--toaew-btn-duration, 800ms) var(--toaew-btn-easing, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+.toaew-btn-one__arrow svg {
+	width: 100%;
+	height: 100%;
+	fill: currentColor;
+}
+
+.toaew-btn-one__arrow i {
+	font-size: var(--toaew-btn-icon-size, 24px);
+	color: inherit;
+}
+
+/* Resting positions: trailing arrow visible on the right, leading arrow
+   parked off the left edge. */
+.toaew-btn-one__arrow--trail {
+	right: var(--toaew-btn-arrow-inset, 16px);
+}
+
+.toaew-btn-one__arrow--lead {
+	left: -25%;
+}
+
+.toaew-btn-one--swap .toaew-btn-one__text {
+	transform: translateX(calc(var(--toaew-btn-text-shift, 12px) * -1));
+}
+
+/* Hover: they swap. */
+.toaew-btn-one--swap:hover .toaew-btn-one__arrow--trail {
+	right: -25%;
+}
+
+.toaew-btn-one--swap:hover .toaew-btn-one__arrow--lead {
+	left: var(--toaew-btn-arrow-inset, 16px);
+}
+
+.toaew-btn-one--swap:hover .toaew-btn-one__text {
+	transform: translateX(var(--toaew-btn-text-shift, 12px));
+}
+
+.toaew-btn-one--swap:hover .toaew-btn-one__arrow {
+	color: var(--toaew-btn-icon-color-hover, var(--toaew-btn-color-hover, #212121));
+}
+
+/* -------------------------------------------------------------------------
+ * Hover state
+ * ---------------------------------------------------------------------- */
+.toaew-btn-one:hover {
+	color: var(--toaew-btn-color-hover, #212121);
+	border-radius: var(--toaew-btn-radius-hover, 12px);
+	border-color: var(--toaew-btn-border-color-hover, var(--toaew-btn-border-color, greenyellow)) !important;
+	box-shadow: 0 0 0 calc(var(--toaew-btn-ring-width, 1px) + 12px) transparent !important;
+	transform:
+		translate(var(--toaew-btn-hover-x, 0px), var(--toaew-btn-hover-y, -2px))
+		scale(var(--toaew-btn-hover-scale, 1))
+		rotate(var(--toaew-btn-hover-rotate, 0deg));
+}
+
+.toaew-btn-one:hover .toaew-btn-one__surface {
+	border-radius: var(--toaew-btn-radius-hover, 12px);
+}
+
+.toaew-btn-one:hover .toaew-btn-one__circle {
+	width: var(--toaew-btn-fill-size, 340px);
+	height: var(--toaew-btn-fill-size, 340px);
+	opacity: 1;
+}
+
+.toaew-btn-one:hover .toaew-btn-one__icon {
+	color: var(--toaew-btn-icon-color-hover, inherit);
+	transform:
+		translate(var(--toaew-btn-icon-hover-x, 6px), var(--toaew-btn-icon-hover-y, 0px))
+		scale(var(--toaew-btn-icon-hover-scale, 1))
+		rotate(var(--toaew-btn-icon-hover-rotate, 0deg));
+}
+
+/* -------------------------------------------------------------------------
+ * Active / pressed
+ * ---------------------------------------------------------------------- */
+.toaew-btn-one:active {
+	scale: var(--toaew-btn-active-scale, 0.95);
+	box-shadow: 0 0 0 var(--toaew-btn-ring-width, 1px) var(--toaew-btn-ring-color, greenyellow) !important;
+}
+
+/* -------------------------------------------------------------------------
+ * Keyboard focus (focus-visible ring)
+ * ---------------------------------------------------------------------- */
+.toaew-btn-one:focus-visible {
+	outline: 3px solid var(--toaew-btn-outline-color, currentColor);
+	outline-offset: 4px;
+}
+
+/* -------------------------------------------------------------------------
+ * "Disable animation" switch — kills transitions and hover transforms,
+ * but keeps the color/fill end-state usable.
+ * ---------------------------------------------------------------------- */
+.toaew-btn-one--no-anim,
+.toaew-btn-one--no-anim .toaew-btn-one__surface,
+.toaew-btn-one--no-anim .toaew-btn-one__circle,
+.toaew-btn-one--no-anim .toaew-btn-one__icon,
+.toaew-btn-one--no-anim .toaew-btn-one__arrow,
+.toaew-btn-one--no-anim .toaew-btn-one__text {
+	transition: none !important;
+}
+
+.toaew-btn-one--no-anim:hover,
+.toaew-btn-one--no-anim:hover .toaew-btn-one__icon,
+.toaew-btn-one--no-anim.toaew-btn-one--swap:hover .toaew-btn-one__text {
+	transform: none !important;
+}
+
+.toaew-btn-one--no-anim.toaew-btn-one--swap .toaew-btn-one__text {
+	transform: none !important;
+}
+
+.toaew-btn-one--no-anim:active {
+	scale: 1 !important;
+}
+
+/* -------------------------------------------------------------------------
+ * Respect user OS "reduce motion" preference.
+ * ---------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+
+	.toaew-btn-one,
+	.toaew-btn-one .toaew-btn-one__surface,
+	.toaew-btn-one .toaew-btn-one__circle,
+	.toaew-btn-one .toaew-btn-one__icon,
+	.toaew-btn-one .toaew-btn-one__arrow,
+	.toaew-btn-one .toaew-btn-one__text {
+		transition: none !important;
+	}
+
+	.toaew-btn-one:hover,
+	.toaew-btn-one:hover .toaew-btn-one__icon {
+		transform: none !important;
+	}
+
+	.toaew-btn-one:active {
+		scale: 1 !important;
+	}
+}
+
+@media ( max-width: 767px ) {
+	.toaew-btn-one {
+		max-width: 100%;
+	}
+}

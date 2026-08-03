@@ -1,0 +1,784 @@
+/**
+ * TO Pricing Comparison Table — scoped styles (Preline-style grid layout).
+ *
+ * Responsive CSS grid: on desktop each row is
+ *   [feature name] [plan 1] [plan 2] ... [plan N]
+ * and a sticky header row of plan cards sits on top. On mobile each row
+ * stacks and every value cell shows its plan name inline.
+ *
+ * Var-driven: every Elementor-editable value is read from a --toaew-pct-*
+ * custom property (set inline on the wrapper for non-responsive controls,
+ * or via Elementor-generated {{WRAPPER}} rules for responsive controls),
+ * with fallbacks that reproduce the reference look.
+ *
+ * Namespaced under .toaew-pct; never touches other widgets or theme tables.
+ */
+
+/* -------------------------------------------------------------------------
+ * Wrapper
+ * ---------------------------------------------------------------------- */
+.toaew-pct {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: var(--toaew-pct-wrap-maxw, 1360px);
+	margin: var(--toaew-pct-wrap-margin, 0);
+	margin-inline: var(--toaew-pct-wrap-mi, auto);
+	padding: var(--toaew-pct-wrap-pad, 0);
+	background: var(--toaew-pct-wrap-bg, transparent);
+	border-radius: var(--toaew-pct-wrap-radius, 0);
+	overflow: var(--toaew-pct-wrap-overflow, visible);
+	color: #374151;
+}
+
+.toaew-pct *,
+.toaew-pct *::before,
+.toaew-pct *::after {
+	box-sizing: border-box;
+}
+
+/* Screen-reader-only helper. */
+.toaew-pct__sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* -------------------------------------------------------------------------
+ * Header block
+ * ---------------------------------------------------------------------- */
+.toaew-pct__header {
+	max-width: 42rem;
+	margin-bottom: var(--toaew-pct-header-gap, 3rem);
+}
+
+.toaew-pct__header--left {
+	margin-inline: 0 auto;
+	text-align: left;
+}
+
+.toaew-pct__header--center {
+	margin-inline: auto;
+	text-align: center;
+}
+
+.toaew-pct__header--right {
+	margin-inline: auto 0;
+	text-align: right;
+}
+
+.toaew-pct__eyebrow {
+	margin: 0 0 0.5rem;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--toaew-pct-eyebrow-color, #2563eb);
+}
+
+.toaew-pct__heading {
+	margin: 0 0 0.5rem;
+	font-size: 1.875rem;
+	font-weight: 700;
+	line-height: 1.2;
+	color: var(--toaew-pct-heading-color, #111827);
+}
+
+.toaew-pct__description {
+	margin: 0;
+	font-size: 1rem;
+	line-height: 1.6;
+	color: var(--toaew-pct-desc-color, #6b7280);
+}
+
+/* -------------------------------------------------------------------------
+ * Table shell
+ * ---------------------------------------------------------------------- */
+.toaew-pct__scroll {
+	position: relative;
+	width: 100%;
+}
+
+.toaew-pct--collapsible.toaew-pct--collapse-fade:not(.is-expanded) .toaew-pct__scroll::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 2;
+	height: 12rem;
+	pointer-events: none;
+	background: linear-gradient(
+		to top,
+		var(--toaew-pct-fade-color, var(--toaew-pct-wrap-bg, #ffffff)) 0%,
+		rgba(255, 255, 255, 0.7) 40%,
+		rgba(255, 255, 255, 0) 100%
+	);
+}
+
+.toaew-pct__table {
+	width: 100%;
+	background: var(--toaew-pct-table-bg, transparent);
+	border-radius: var(--toaew-pct-table-radius, 0);
+}
+
+/*
+ * display + grid-template-columns are marked !important. Many WP themes
+ * apply broad content resets (e.g. ".entry-content div", "article *") with
+ * specificity or !important that can silently strip "display: grid" and
+ * collapse this into one implicit column per row (which is exactly the
+ * "everything stacked" bug this guards against). This widget's markup is
+ * fully self-contained/namespaced, so it is safe to force these two
+ * layout-critical properties to win the cascade unconditionally.
+ */
+.toaew-pct__plans-head,
+.toaew-pct__row,
+.toaew-pct__section-title {
+	display: grid !important;
+	gap: var(--toaew-pct-col-gap, 1.5rem);
+	align-items: stretch;
+}
+
+.toaew-pct--plans-2 .toaew-pct__plans-head,
+.toaew-pct--plans-2 .toaew-pct__row,
+.toaew-pct--plans-2 .toaew-pct__section-title {
+	grid-template-columns: var(--toaew-pct-feature-col-w, 2fr) repeat(2, minmax(0, 1fr)) !important;
+}
+
+.toaew-pct--plans-3 .toaew-pct__plans-head,
+.toaew-pct--plans-3 .toaew-pct__row,
+.toaew-pct--plans-3 .toaew-pct__section-title {
+	grid-template-columns: var(--toaew-pct-feature-col-w, 2fr) repeat(3, minmax(0, 1fr)) !important;
+}
+
+.toaew-pct--plans-4 .toaew-pct__plans-head,
+.toaew-pct--plans-4 .toaew-pct__row,
+.toaew-pct--plans-4 .toaew-pct__section-title {
+	grid-template-columns: var(--toaew-pct-feature-col-w, 2fr) repeat(4, minmax(0, 1fr)) !important;
+}
+
+/* -------------------------------------------------------------------------
+ * Plan header cards (sticky row)
+ * ---------------------------------------------------------------------- */
+.toaew-pct__plans-head {
+	align-items: stretch;
+	padding-bottom: 0.5rem;
+}
+
+.toaew-pct--sticky-head .toaew-pct__plans-head {
+	position: sticky;
+	top: 0;
+	z-index: 5;
+	padding: 0.5rem 0;
+	background: var(--toaew-pct-table-bg, #ffffff);
+}
+
+.toaew-pct__head-spacer {
+	/* empty top-left cell */
+}
+
+.toaew-pct__plan-card {
+	display: flex !important;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 1rem;
+	height: 100%;
+	padding: 1.25rem;
+	background: var(--toaew-pct-card-bg, #ffffff);
+	border: 1px solid var(--toaew-pct-border-color, #e5e7eb);
+	border-radius: 0.75rem;
+	transition:
+		border-color 0.2s ease,
+		box-shadow 0.2s ease,
+		background-color 0.2s ease,
+		transform 0.2s ease;
+}
+
+.toaew-pct__plan-card--switchable {
+	cursor: pointer;
+}
+
+.toaew-pct__plan-card--switchable:hover {
+	border-color: #d1d5db;
+	box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+.toaew-pct__plan-card--switchable:focus-visible {
+	outline: 3px solid #93c5fd;
+	outline-offset: 2px;
+}
+
+.toaew-pct__plan-card.is-active,
+.toaew-pct__plan-card--highlighted.is-active {
+	border-color: var(--toaew-pct-hl-border, #2563eb);
+	background: var(--toaew-pct-hl-bg, #ffffff);
+	box-shadow: 0 0 0 1px var(--toaew-pct-hl-border, #2563eb);
+}
+
+.toaew-pct__plan-card.is-active .toaew-pct__cta {
+	background: var(--toaew-pct-cta-bg-hover, #2563eb);
+	border-color: var(--toaew-pct-cta-bg-hover, #2563eb);
+	color: var(--toaew-pct-cta-color-hover, #ffffff);
+}
+
+.toaew-pct__plan-card:not(.is-active) .toaew-pct__cta {
+	background: var(--toaew-pct-cta-bg, #ffffff);
+	border-color: var(--toaew-pct-cta-border, #e5e7eb);
+	color: var(--toaew-pct-cta-color, #374151);
+}
+
+.toaew-pct__badge {
+	display: inline-block;
+	margin-bottom: 0.5rem;
+	padding: var(--toaew-pct-badge-pad, 0.2rem 0.75rem);
+	border-radius: var(--toaew-pct-badge-radius, 9999px);
+	background: var(--toaew-pct-badge-bg, #dbeafe);
+	color: var(--toaew-pct-badge-color, #1d4ed8);
+	font-size: 0.75rem;
+	font-weight: 600;
+}
+
+.toaew-pct__plan-name {
+	display: block;
+	font-size: 1.125rem;
+	font-weight: 700;
+	color: var(--toaew-pct-plan-name-color, #111827);
+}
+
+.toaew-pct__plan-subtitle {
+	display: block;
+	margin: 0.15rem 0 0;
+	font-size: 0.75rem;
+	color: var(--toaew-pct-period-color, #6b7280);
+}
+
+.toaew-pct__price {
+	display: block;
+	margin-top: 0.5rem;
+	color: var(--toaew-pct-price-color, #111827);
+}
+
+.toaew-pct__currency {
+	font-size: 1.125rem;
+	font-weight: 600;
+	vertical-align: top;
+}
+
+.toaew-pct__amount {
+	font-size: 1.875rem;
+	font-weight: 800;
+	line-height: 1;
+}
+
+.toaew-pct__period {
+	font-size: 0.8125rem;
+	color: var(--toaew-pct-period-color, #6b7280);
+}
+
+.toaew-pct__plan-description {
+	display: block;
+	margin-top: 0.5rem;
+	font-size: 0.8125rem;
+	line-height: 1.5;
+	color: var(--toaew-pct-plan-desc-color, #6b7280);
+}
+
+.toaew-pct__plan-cta {
+	margin-top: auto;
+}
+
+.toaew-pct__plan-cta .toaew-pct__cta {
+	width: 100%;
+	margin-top: 0;
+}
+
+/* -------------------------------------------------------------------------
+ * Section titles (feature group headers) — white row that breaks the grey
+ * columns so no grey strip crosses a section heading (matches reference).
+ * ---------------------------------------------------------------------- */
+.toaew-pct__section-title {
+	margin-top: 1.5rem;
+	align-items: center;
+	background: var(--toaew-pct-group-bg, #ffffff) !important;
+}
+
+.toaew-pct__section-title:first-child {
+	margin-top: 0.75rem;
+}
+
+.toaew-pct__feature--section {
+	font-size: var(--toaew-pct-group-size, 1.375rem);
+	font-weight: 700;
+	line-height: 1.3;
+	padding: 1.1rem 0 0.65rem;
+	color: var(--toaew-pct-group-color, #111827);
+	background: transparent;
+}
+
+.toaew-pct__group {
+	display: block;
+	font-size: inherit;
+	font-weight: inherit;
+	line-height: inherit;
+	color: inherit;
+	letter-spacing: -0.015em;
+}
+
+.toaew-pct__cell--section-spacer {
+	background: transparent !important;
+	padding: 1.1rem 0 0.65rem;
+	min-height: 0;
+	box-shadow: none !important;
+	border: 0 !important;
+}
+
+/* -------------------------------------------------------------------------
+ * Feature rows + value cells
+ * ---------------------------------------------------------------------- */
+.toaew-pct__row {
+	align-items: center;
+}
+
+.toaew-pct__feature {
+	display: flex !important;
+	align-items: center;
+	padding: 0.375rem 0;
+	font-size: 0.875rem;
+	font-weight: 400;
+	color: var(--toaew-pct-feature-color, #374151);
+}
+
+.toaew-pct__feature-name {
+	overflow-wrap: break-word;
+}
+
+.toaew-pct__cell {
+	display: flex !important;
+	align-items: center;
+	justify-content: var(--toaew-pct-cell-justify, center);
+	padding: var(--toaew-pct-cell-pad, 0.5rem 1rem);
+	text-align: var(--toaew-pct-cell-align, center);
+	/*
+	 * Continuous column strip: slightly darker grey, no per-cell border so
+	 * adjacent rows in the same plan column read as one unbroken band.
+	 */
+	background: var(--toaew-pct-surface, #eef0f3) !important;
+	font-size: 0.875rem;
+	color: #374151;
+	border: 0 !important;
+	border-radius: 0;
+	box-shadow: none;
+}
+
+/* Soft round ends only on the first / last feature row of a contiguous block
+   would require JS markers; keep square strips so neighbours glue seamlessly. */
+.toaew-pct__row + .toaew-pct__row .toaew-pct__cell {
+	border-top: 0;
+}
+
+.toaew-pct__cell-label {
+	display: none;
+}
+
+.toaew-pct__value {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	line-height: 1;
+}
+
+/*
+ * Font Awesome (and most Elementor Icons Manager glyphs) are fill-based
+ * solid icons. Forcing fill:none made every "Included" checkmark invisible.
+ * Prefer fill from currentColor; stroke SVGs (Preline-style) still work
+ * because they set stroke="currentColor" on the markup itself.
+ */
+.toaew-pct__value svg {
+	width: 1.25em;
+	height: 1.25em;
+	display: block;
+	fill: currentColor;
+	stroke: currentColor;
+}
+
+.toaew-pct__value i {
+	font-size: 1em;
+	line-height: 1;
+	color: inherit;
+}
+
+.toaew-pct__value--included {
+	color: var(--toaew-pct-check-color, #2563eb);
+	font-size: var(--toaew-pct-check-size, 1.25rem);
+}
+
+.toaew-pct__value--excluded {
+	color: var(--toaew-pct-cross-color, #9ca3af);
+	font-size: var(--toaew-pct-cross-size, 1.25rem);
+}
+
+.toaew-pct__value--text {
+	color: #374151;
+	font-size: 0.875rem;
+	line-height: 1.4;
+	overflow-wrap: break-word;
+}
+
+.toaew-pct__value--icon {
+	color: var(--toaew-pct-check-color, #2563eb);
+	font-size: var(--toaew-pct-check-size, 1.25em);
+}
+
+/* Optional circle style behind the check / cross icons. */
+.toaew-pct--check-circle .toaew-pct__value--included {
+	width: calc(var(--toaew-pct-check-size, 1.25em) * 2);
+	height: calc(var(--toaew-pct-check-size, 1.25em) * 2);
+	border-radius: 50%;
+	background: var(--toaew-pct-check-bg, #dbeafe);
+}
+
+.toaew-pct--cross-circle .toaew-pct__value--excluded {
+	width: calc(var(--toaew-pct-cross-size, 1.25em) * 2);
+	height: calc(var(--toaew-pct-cross-size, 1.25em) * 2);
+	border-radius: 50%;
+	background: var(--toaew-pct-cross-bg, #f3f4f6);
+}
+
+/* -------------------------------------------------------------------------
+ * CTA button
+ * ---------------------------------------------------------------------- */
+.toaew-pct__cta {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.4rem;
+	padding: var(--toaew-pct-cta-pad, 0.5rem 0.85rem);
+	border: var(--toaew-pct-cta-border-w, 1px) solid var(--toaew-pct-cta-border, #e5e7eb);
+	border-radius: var(--toaew-pct-cta-radius, 0.5rem);
+	background: var(--toaew-pct-cta-bg, #ffffff);
+	color: var(--toaew-pct-cta-color, #374151);
+	font-size: 0.875rem;
+	font-weight: 500;
+	text-decoration: none;
+	transition:
+		background-color var(--toaew-pct-cta-duration, 200ms) var(--toaew-pct-cta-easing, ease),
+		color var(--toaew-pct-cta-duration, 200ms) var(--toaew-pct-cta-easing, ease),
+		border-color var(--toaew-pct-cta-duration, 200ms) var(--toaew-pct-cta-easing, ease),
+		transform var(--toaew-pct-cta-duration, 200ms) var(--toaew-pct-cta-easing, ease);
+}
+
+.toaew-pct__cta:hover {
+	background: var(--toaew-pct-cta-bg-hover, #f9fafb);
+	color: var(--toaew-pct-cta-color-hover, #111827);
+	border-color: var(--toaew-pct-cta-border-hover, var(--toaew-pct-cta-border, #d1d5db));
+	transform: translateY(var(--toaew-pct-cta-hover-y, 0px)) scale(var(--toaew-pct-cta-hover-scale, 1));
+}
+
+.toaew-pct__cta:focus-visible {
+	outline: 3px solid var(--toaew-pct-cta-border, #93c5fd);
+	outline-offset: 2px;
+}
+
+/* Highlighted plan CTA is driven by .is-active on the card (see plan card rules). */
+.toaew-pct__cta-icon svg {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
+
+/* -------------------------------------------------------------------------
+ * Plan card switcher — focus / filter modes
+ * ---------------------------------------------------------------------- */
+.toaew-pct--switch-focus .toaew-pct__cell.is-active-col {
+	box-shadow: inset 0 0 0 2px var(--toaew-pct-hl-border, #2563eb);
+}
+
+.toaew-pct--switch-filter .toaew-pct__row .toaew-pct__cell:not(.is-active-col) {
+	display: none !important;
+}
+
+.toaew-pct--switch-filter .toaew-pct__section-title .toaew-pct__cell--section-spacer {
+	display: none !important;
+}
+
+.toaew-pct--switch-filter.toaew-pct--plans-2 .toaew-pct__row,
+.toaew-pct--switch-filter.toaew-pct--plans-3 .toaew-pct__row,
+.toaew-pct--switch-filter.toaew-pct--plans-4 .toaew-pct__row {
+	grid-template-columns: var(--toaew-pct-feature-col-w, 2fr) minmax(0, 1fr) !important;
+}
+
+.toaew-pct--switch-filter .toaew-pct__section-title {
+	grid-template-columns: 1fr !important;
+}
+
+.toaew-pct--switch-filter .toaew-pct__plan-card:not(.is-active) {
+	opacity: 0.55;
+}
+
+/* -------------------------------------------------------------------------
+ * Tooltip (keyboard accessible — toggled by pricing-table.js)
+ * ---------------------------------------------------------------------- */
+.toaew-pct__tip {
+	position: relative;
+	display: inline-block;
+	margin-left: 0.35rem;
+	vertical-align: middle;
+}
+
+.toaew-pct__tip-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: calc(var(--toaew-pct-tip-size, 16px) + 2px);
+	height: calc(var(--toaew-pct-tip-size, 16px) + 2px);
+	padding: 0;
+	border: 1px solid currentColor;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--toaew-pct-tip-color, #9ca3af);
+	font-size: calc(var(--toaew-pct-tip-size, 16px) * 0.65);
+	font-weight: 700;
+	font-style: italic;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.toaew-pct__tip-btn:focus-visible {
+	outline: 2px solid var(--toaew-pct-tip-color, #9ca3af);
+	outline-offset: 2px;
+}
+
+.toaew-pct__tip-bubble {
+	position: absolute;
+	bottom: calc(100% + 8px);
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 10;
+	width: max-content;
+	max-width: 220px;
+	padding: 0.5rem 0.75rem;
+	border-radius: 0.375rem;
+	background: var(--toaew-pct-tip-bubble-bg, #1f2937);
+	color: var(--toaew-pct-tip-bubble-color, #ffffff);
+	font-size: 0.75rem;
+	font-weight: 400;
+	line-height: 1.5;
+	text-align: left;
+	text-transform: none;
+	letter-spacing: normal;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.15s ease;
+}
+
+.toaew-pct__tip-bubble::after {
+	content: "";
+	position: absolute;
+	top: 100%;
+	left: 50%;
+	transform: translateX(-50%);
+	border: 5px solid transparent;
+	border-top-color: var(--toaew-pct-tip-bubble-bg, #1f2937);
+}
+
+.toaew-pct__tip:hover .toaew-pct__tip-bubble,
+.toaew-pct__tip.is-open .toaew-pct__tip-bubble {
+	opacity: 1;
+	visibility: visible;
+}
+
+/* -------------------------------------------------------------------------
+ * Footer CTA row
+ * ---------------------------------------------------------------------- */
+.toaew-pct__footer-row {
+	margin-top: 0.5rem;
+}
+
+.toaew-pct__footer-cell {
+	background: transparent !important;
+}
+
+.toaew-pct__footer-cell .toaew-pct__cta {
+	width: 100%;
+}
+
+/* -------------------------------------------------------------------------
+ * "View all features" collapse / progressive disclosure
+ * ---------------------------------------------------------------------- */
+.toaew-pct--collapsible:not(.is-expanded) .toaew-pct__row--extra {
+	display: none;
+}
+
+/* Soft gradient over the last visible rows while collapsed. */
+.toaew-pct--collapsible.toaew-pct--collapse-fade:not(.is-expanded) .toaew-pct__body {
+	position: relative;
+}
+
+.toaew-pct__more {
+	display: flex;
+	justify-content: center;
+	margin-top: 2rem;
+	position: relative;
+	z-index: 3;
+}
+
+.toaew-pct__more-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	padding: 0.75rem 1.25rem;
+	border: 1px solid var(--toaew-pct-more-border, #e5e7eb);
+	border-radius: var(--toaew-pct-more-radius, 9999px);
+	background: var(--toaew-pct-more-bg, #ffffff);
+	color: var(--toaew-pct-more-color, #1f2937);
+	font-size: 0.875rem;
+	font-weight: 500;
+	line-height: 1;
+	cursor: pointer;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+	transition:
+		background-color 0.2s ease,
+		border-color 0.2s ease,
+		color 0.2s ease,
+		padding 0.2s ease,
+		width 0.2s ease,
+		height 0.2s ease;
+}
+
+.toaew-pct__more-close {
+	display: none;
+	align-items: center;
+	justify-content: center;
+	width: 1rem;
+	height: 1rem;
+}
+
+.toaew-pct__more-close svg {
+	width: 100%;
+	height: 100%;
+	stroke: currentColor;
+}
+
+.toaew-pct.is-expanded .toaew-pct__more-open {
+	display: none;
+}
+
+.toaew-pct.is-expanded .toaew-pct__more-close {
+	display: inline-flex;
+}
+
+.toaew-pct.is-expanded .toaew-pct__more-btn {
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0;
+	border-radius: 9999px;
+}
+
+.toaew-pct__more-btn:hover,
+.toaew-pct__more-btn:focus {
+	background: var(--toaew-pct-more-bg, #ffffff);
+	color: var(--toaew-pct-more-color, #1f2937);
+	border-color: var(--toaew-pct-more-border, #e5e7eb);
+}
+
+.toaew-pct__more-btn:focus-visible {
+	outline: 3px solid var(--toaew-pct-more-border, #93c5fd);
+	outline-offset: 2px;
+}
+
+/* -------------------------------------------------------------------------
+ * Tablet reduced spacing
+ * ---------------------------------------------------------------------- */
+@media (max-width: 1024px) and (min-width: 768px) {
+
+	.toaew-pct--tablet-reduce .toaew-pct__plans-head,
+	.toaew-pct--tablet-reduce .toaew-pct__row,
+	.toaew-pct--tablet-reduce .toaew-pct__section-title {
+		gap: 0.75rem;
+	}
+
+	.toaew-pct--tablet-reduce .toaew-pct__cell {
+		padding: 0.5rem;
+	}
+
+	.toaew-pct--tablet-reduce .toaew-pct__amount {
+		font-size: 1.5rem;
+	}
+}
+
+/* -------------------------------------------------------------------------
+ * Mobile: stack the whole table (below 768px). Each value cell shows its
+ * plan name inline; the desktop plan-card header row is hidden.
+ * ---------------------------------------------------------------------- */
+@media (max-width: 767px) {
+
+	.toaew-pct__plans-head {
+		display: none !important;
+	}
+
+	.toaew-pct__row,
+	.toaew-pct__section-title {
+		display: block !important;
+	}
+
+	.toaew-pct__cell--section-spacer {
+		display: none !important;
+	}
+
+	.toaew-pct__section-title {
+		display: block !important;
+		margin-top: 1.25rem;
+	}
+
+	.toaew-pct__row {
+		margin-bottom: 0.75rem;
+		padding-bottom: 0.75rem;
+		border-bottom: var(--toaew-pct-divider-w, 1px) var(--toaew-pct-divider-style, solid) var(--toaew-pct-border-color, #f3f4f6);
+	}
+
+	.toaew-pct__feature {
+		padding: 0 0 0.35rem;
+		font-weight: 600;
+		color: var(--toaew-pct-plan-name-color, #111827);
+	}
+
+	.toaew-pct__cell {
+		justify-content: space-between;
+		padding: 0.5rem 0.75rem;
+		margin-top: 0.35rem;
+		border-radius: 0.375rem;
+	}
+
+	.toaew-pct__cell-label {
+		display: inline-block;
+		font-size: 0.8125rem;
+		font-weight: 600;
+		color: var(--toaew-pct-plan-name-color, #111827);
+	}
+
+	.toaew-pct__footer-cell {
+		background: var(--toaew-pct-surface, #f9fafb);
+	}
+}
+
+/* -------------------------------------------------------------------------
+ * Respect user OS "reduce motion" preference.
+ * ---------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+
+	.toaew-pct .toaew-pct__cta,
+	.toaew-pct .toaew-pct__tip-bubble,
+	.toaew-pct .toaew-pct__more-btn {
+		transition: none !important;
+	}
+
+	.toaew-pct .toaew-pct__cta:hover {
+		transform: none !important;
+	}
+}

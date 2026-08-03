@@ -1,0 +1,96 @@
+<?php
+/**
+ * Widget loader — requires and registers widget classes.
+ *
+ * @package TOAEW
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Loads widget PHP files from the widgets/ directory and registers them with Elementor.
+ */
+class TOAEW_Widget_Loader {
+
+	/**
+	 * Relative paths (from the plugin widgets/ folder) of widget class files to load.
+	 *
+	 * Leave empty until Phase Two+ adds concrete widgets.
+	 * Example entry: 'class-hero-banner.php'
+	 *
+	 * @var string[]
+	 */
+	private $toaew_widgets = array(
+		'class-animated-button-one.php',
+		'class-animated-button-two.php',
+		'class-pricing-comparison-table.php',
+		'class-text-ticker.php',
+		'class-testimonial-marquee.php',
+		'class-case-study-showcase.php',
+		'class-scrollable-tabs.php',
+		'class-pie-chart.php',
+		'class-scroll-text-fill.php',
+		'class-vertical-image-tabs.php',
+		'class-scroll-gallery.php',
+		'class-horizontal-scroll-gallery.php',
+		'class-feature-glow-icon.php',
+		'class-process-zigzag.php',
+		'class-testimonial-boxes.php',
+	);
+
+	/**
+	 * Require each widget file and register its class with Elementor.
+	 *
+	 * Convention: each file in $toaew_widgets must define a class whose name
+	 * is derived from the filename, e.g. class-hero-banner.php → TOAEW_Widget_Hero_Banner.
+	 * Until widgets are added, this method is a no-op loop over an empty list.
+	 *
+	 * @param \Elementor\Widgets_Manager $widgets_manager Elementor widgets manager.
+	 * @return void
+	 */
+	public function toaew_register( $widgets_manager ) {
+		foreach ( $this->toaew_widgets as $toaew_widget_file ) {
+			$toaew_file_path = TOAEW_PLUGIN_DIR . 'widgets/' . $toaew_widget_file;
+
+			if ( ! file_exists( $toaew_file_path ) ) {
+				continue;
+			}
+
+			require_once $toaew_file_path;
+
+			$toaew_class_name = $this->toaew_class_from_file( $toaew_widget_file );
+
+			if ( ! class_exists( $toaew_class_name ) ) {
+				continue;
+			}
+
+			$widget = new $toaew_class_name();
+
+			// Elementor 3.5+ uses register(); older versions use register_widget_type().
+			if ( method_exists( $widgets_manager, 'register' ) ) {
+				$widgets_manager->register( $widget );
+			} elseif ( method_exists( $widgets_manager, 'register_widget_type' ) ) {
+				$widgets_manager->register_widget_type( $widget );
+			}
+		}
+	}
+
+	/**
+	 * Convert a widget filename to its expected class name.
+	 *
+	 * class-hero-banner.php → TOAEW_Widget_Hero_Banner
+	 *
+	 * @param string $toaew_filename Widget PHP filename.
+	 * @return string
+	 */
+	private function toaew_class_from_file( $toaew_filename ) {
+		$toaew_basename = basename( $toaew_filename, '.php' );
+		$toaew_basename = preg_replace( '/^class-/', '', $toaew_basename );
+		$toaew_parts    = explode( '-', $toaew_basename );
+		$toaew_parts    = array_map( 'ucfirst', $toaew_parts );
+
+		return 'TOAEW_Widget_' . implode( '_', $toaew_parts );
+	}
+}
