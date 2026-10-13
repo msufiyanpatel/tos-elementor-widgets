@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget: TO Testimonial Marquee
+ * Widget: TOS Testimonial Marquee
  *
  * Dual-row horizontal marquee of testimonial cards with edge fades,
  * pause-on-hover, and opposite scroll directions on row two.
@@ -65,7 +65,7 @@ class TOAEW_Widget_Testimonial_Marquee extends \Elementor\Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'TO Testimonial Marquee', 'techoven-aew' );
+		return esc_html__( 'TOS Testimonial Marquee', 'techoven-aew' );
 	}
 
 	/**
@@ -92,7 +92,7 @@ class TOAEW_Widget_Testimonial_Marquee extends \Elementor\Widget_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'testimonial', 'marquee', 'review', 'carousel', 'scroll', 'techoven' );
+		return array( 'testimonial', 'marquee', 'review', 'carousel', 'scroll', 'techoven', 'tos' );
 	}
 
 	/**

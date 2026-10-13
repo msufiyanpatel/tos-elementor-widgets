@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget: TO Bento Grid
+ * Widget: TOS Bento Grid
  *
  * Asymmetric card grid: every card sets its own column / row span per
  * breakpoint. Cards can be content cards or full-bleed image cards, with
@@ -50,7 +50,7 @@ class TOAEW_Widget_Bento_Grid extends TOAEW_Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'TO Bento Grid', 'techoven-aew' );
+		return esc_html__( 'TOS Bento Grid', 'techoven-aew' );
 	}
 
 	/**
@@ -68,7 +68,7 @@ class TOAEW_Widget_Bento_Grid extends TOAEW_Widget_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'bento', 'grid', 'cards', 'features', 'masonry', 'layout', 'techoven' );
+		return array( 'bento', 'grid', 'cards', 'features', 'masonry', 'layout', 'techoven', 'tos' );
 	}
 
 	/**

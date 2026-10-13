@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget: TO Text Effects
+ * Widget: TOS Animated Headline
  *
  * Animated headline effects: typewriter and scramble/decode (rotating
  * words), split reveal (letters or words, on view) and animated highlight
@@ -51,7 +51,7 @@ class TOAEW_Widget_Text_Effects extends TOAEW_Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'TO Text Effects', 'techoven-aew' );
+		return esc_html__( 'TOS Animated Headline', 'techoven-aew' );
 	}
 
 	/**
@@ -69,7 +69,7 @@ class TOAEW_Widget_Text_Effects extends TOAEW_Widget_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'typewriter', 'scramble', 'reveal', 'highlight', 'headline', 'animated', 'text', 'techoven' );
+		return array( 'typewriter', 'scramble', 'reveal', 'highlight', 'headline', 'animated', 'text', 'techoven', 'tos', 'effects' );
 	}
 
 	/**

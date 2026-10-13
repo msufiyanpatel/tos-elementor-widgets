@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget: TO Testimonial Boxes
+ * Widget: TOS Testimonial Grid
  *
  * 6-card grid (3×2 by default): avatar, quote, name, optional role.
  *
@@ -58,7 +58,7 @@ class TOAEW_Widget_Testimonial_Boxes extends \Elementor\Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'TO Testimonial Boxes', 'techoven-aew' );
+		return esc_html__( 'TOS Testimonial Grid', 'techoven-aew' );
 	}
 
 	/**
@@ -67,7 +67,7 @@ class TOAEW_Widget_Testimonial_Boxes extends \Elementor\Widget_Base {
 	 * @return string
 	 */
 	public function get_icon() {
-		return 'eicon-posts-grid';
+		return 'eicon-testimonial';
 	}
 
 	/**
@@ -85,7 +85,7 @@ class TOAEW_Widget_Testimonial_Boxes extends \Elementor\Widget_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'testimonial', 'review', 'quote', 'grid', 'boxes', 'avatar', 'techoven' );
+		return array( 'testimonial', 'review', 'quote', 'grid', 'boxes', 'avatar', 'techoven', 'tos' );
 	}
 
 	/**

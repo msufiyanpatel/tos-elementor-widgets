@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       TOS Design for Elementor
- * Description:       34 advanced, fully styleable widgets for Elementor — scroll storytelling, mega menu, charts, pricing, marquees and more — grouped under the "TOS Design" category.
- * Version:           1.21.0
+ * Description:       35 advanced, fully styleable widgets for Elementor — scroll storytelling, mega menu, charts, pricing, marquees and more — grouped under the "TOS Design" category.
+ * Version:           1.23.0
  * Author:            TechOven
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TOAEW_VERSION', '1.21.0' );
+define( 'TOAEW_VERSION', '1.23.0' );
 define( 'TOAEW_MIN_ELEMENTOR_VERSION', '3.5.0' );
 define( 'TOAEW_PLUGIN_FILE', __FILE__ );
 define( 'TOAEW_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );

@@ -94,7 +94,7 @@ final class TOAEW_Plugin {
 	/**
 	 * [toaew_switch monthly="$9" yearly="$90" group="billing"]
 	 *
-	 * Prints both values; TO Pricing Toggle (same group) shows one at a time.
+	 * Prints both values; TOS Pricing Toggle (same group) shows one at a time.
 	 * Lets Elementor Pro widgets (e.g. Price Table via the Shortcode dynamic
 	 * tag, or a Text Editor) switch prices without duplicating the widget.
 	 *

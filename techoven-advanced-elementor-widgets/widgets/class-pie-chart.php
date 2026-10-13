@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget: TO Pie Chart
+ * Widget: TOS Pie & Doughnut Chart
  *
  * Dependency-free SVG pie / doughnut chart with repeater data points.
  *
@@ -68,7 +68,7 @@ class TOAEW_Widget_Pie_Chart extends \Elementor\Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'TO Pie Chart', 'techoven-aew' );
+		return esc_html__( 'TOS Pie & Doughnut Chart', 'techoven-aew' );
 	}
 
 	/**
@@ -95,7 +95,7 @@ class TOAEW_Widget_Pie_Chart extends \Elementor\Widget_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'pie', 'chart', 'graph', 'doughnut', 'stats', 'techoven' );
+		return array( 'pie', 'chart', 'graph', 'doughnut', 'stats', 'techoven', 'tos' );
 	}
 
 	/**

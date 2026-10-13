@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget: TO Horizontal Scroll Gallery
+ * Widget: TOS Horizontal Scroll Gallery
  *
  * Portrait images in a horizontal row. Vertical page scroll drives
  * horizontal motion: scroll down → right-to-left; scroll up → left-to-right.
@@ -71,7 +71,7 @@ class TOAEW_Widget_Horizontal_Scroll_Gallery extends \Elementor\Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'TO Horizontal Scroll Gallery', 'techoven-aew' );
+		return esc_html__( 'TOS Horizontal Scroll Gallery', 'techoven-aew' );
 	}
 
 	/**
@@ -98,7 +98,7 @@ class TOAEW_Widget_Horizontal_Scroll_Gallery extends \Elementor\Widget_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'gallery', 'horizontal', 'scroll', 'images', 'portrait', 'parallax', 'techoven' );
+		return array( 'gallery', 'horizontal', 'scroll', 'images', 'portrait', 'parallax', 'techoven', 'tos' );
 	}
 
 	/**

@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget: TO Animated Button 01
+ * Widget: TOS Arrow Swap Button
  *
  * Recreates the Uiverse.io "loud-chicken-53" animated button
  * (by gharsh11032000) as a fully controllable Elementor widget.
@@ -70,7 +70,7 @@ class TOAEW_Widget_Animated_Button_One extends \Elementor\Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'TO Animated Button 01', 'techoven-aew' );
+		return esc_html__( 'TOS Arrow Swap Button', 'techoven-aew' );
 	}
 
 	/**
@@ -97,7 +97,7 @@ class TOAEW_Widget_Animated_Button_One extends \Elementor\Widget_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'button', 'animated', 'cta', 'link', 'techoven' );
+		return array( 'button', 'animated', 'cta', 'link', 'techoven', 'tos' );
 	}
 
 	/**

@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget: TO Image Hotspots
+ * Widget: TOS Image Hotspots
  *
  * Pins positioned on an image (per-breakpoint X/Y) open accessible
  * popovers with title, text, image and link. Optional guided-tour mode adds
@@ -52,7 +52,7 @@ class TOAEW_Widget_Image_Hotspots extends TOAEW_Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'TO Image Hotspots', 'techoven-aew' );
+		return esc_html__( 'TOS Image Hotspots', 'techoven-aew' );
 	}
 
 	/**
@@ -70,7 +70,7 @@ class TOAEW_Widget_Image_Hotspots extends TOAEW_Widget_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'hotspot', 'pins', 'tooltip', 'tour', 'map', 'product', 'techoven' );
+		return array( 'hotspot', 'pins', 'tooltip', 'tour', 'map', 'product', 'techoven', 'tos', 'image', 'hotspots' );
 	}
 
 	/**

@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget: TO Journey Insights
+ * Widget: TOS Journey Timeline
  *
  * Process timeline (steps with icons on a connector line) plus a values bar.
  *
@@ -58,7 +58,7 @@ class TOAEW_Widget_Journey_Insights extends \Elementor\Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'TO Journey Insights', 'techoven-aew' );
+		return esc_html__( 'TOS Journey Timeline', 'techoven-aew' );
 	}
 
 	/**
@@ -67,7 +67,7 @@ class TOAEW_Widget_Journey_Insights extends \Elementor\Widget_Base {
 	 * @return string
 	 */
 	public function get_icon() {
-		return 'eicon-flow';
+		return 'eicon-info-box';
 	}
 
 	/**
@@ -85,7 +85,7 @@ class TOAEW_Widget_Journey_Insights extends \Elementor\Widget_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'journey', 'process', 'timeline', 'steps', 'insights', 'values', 'techoven' );
+		return array( 'journey', 'process', 'timeline', 'steps', 'insights', 'values', 'techoven', 'tos' );
 	}
 
 	/**

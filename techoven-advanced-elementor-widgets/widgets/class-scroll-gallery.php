@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget: TO Scroll Gallery
+ * Widget: TOS Sticky Batch Gallery
  *
  * Portrait image gallery showing 6 at a time. Extra images appear in
  * later batches as the user scrolls through the pinned section.
@@ -72,7 +72,7 @@ class TOAEW_Widget_Scroll_Gallery extends \Elementor\Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'TO Scroll Gallery', 'techoven-aew' );
+		return esc_html__( 'TOS Sticky Batch Gallery', 'techoven-aew' );
 	}
 
 	/**
@@ -99,7 +99,7 @@ class TOAEW_Widget_Scroll_Gallery extends \Elementor\Widget_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'gallery', 'images', 'scroll', 'portrait', 'grid', 'batch', 'techoven' );
+		return array( 'gallery', 'images', 'scroll', 'portrait', 'grid', 'batch', 'techoven', 'tos' );
 	}
 
 	/**

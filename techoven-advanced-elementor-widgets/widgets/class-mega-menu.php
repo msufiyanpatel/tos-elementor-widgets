@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget: TO Mega Menu
+ * Widget: TOS Mega Menu
  *
  * Horizontal navigation whose items can open wide panels. A panel shows a
  * saved Elementor template (any Elementor / Elementor Pro content), link
@@ -63,7 +63,7 @@ class TOAEW_Widget_Mega_Menu extends TOAEW_Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'TO Mega Menu', 'techoven-aew' );
+		return esc_html__( 'TOS Mega Menu', 'techoven-aew' );
 	}
 
 	/**
@@ -81,7 +81,7 @@ class TOAEW_Widget_Mega_Menu extends TOAEW_Widget_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'menu', 'mega', 'navigation', 'nav', 'dropdown', 'header', 'techoven' );
+		return array( 'menu', 'mega', 'navigation', 'nav', 'dropdown', 'header', 'techoven', 'tos' );
 	}
 
 	/**

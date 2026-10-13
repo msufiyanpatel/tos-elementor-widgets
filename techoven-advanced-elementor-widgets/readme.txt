@@ -4,11 +4,11 @@ Tags: elementor, widgets, page builder, pricing table, tabs
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.21.0
+Stable tag: 1.23.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A collection of 34 advanced, style-scoped Elementor widgets by TechOven: scroll-driven storytelling, mega menu, charts, comparison sliders, hotspots, animated backgrounds, pricing, marquees and more.
+A collection of 35 advanced, style-scoped Elementor widgets by TechOven: scroll-driven storytelling, mega menu, charts, comparison sliders, hotspots, animated backgrounds, pricing, marquees and more.
 
 == Description ==
 
@@ -19,7 +19,7 @@ A collection of 34 advanced, style-scoped Elementor widgets by TechOven: scroll-
 * WordPress 5.8 or newer
 * PHP 7.4 or newer
 * [Elementor](https://wordpress.org/plugins/elementor/) 3.5 or newer, installed and **activated** (this plugin does nothing without it)
-* TO Scrollable Tabs additionally needs Elementor's Flexbox Container and Nested Elements features (on by default in current Elementor)
+* TOS Scrollable Tabs additionally needs Elementor's Flexbox Container and Nested Elements features (on by default in current Elementor)
 
 = Elementor category =
 
@@ -30,74 +30,75 @@ All widgets register under a dedicated category:
 
 = Widgets =
 
-**1. TO Animated Button 01** (`toaew-animated-button-one`)
+**1. TOS Arrow Swap Button** (`toaew-animated-button-one`)
 A pure-CSS animated button inspired by Uiverse.io's "loud-chicken-53" (by gharsh11032000): border-radius morph on hover, an expanding fill circle, an animated glow ring, and icon transforms. Fully controllable typography, spacing, background, border, shadow, icon, and animation (including a "disable animation" switch and automatic `prefers-reduced-motion` support).
 
-**2. TO Animated Button 02** (`toaew-animated-button-two`)
+**2. TOS Circle Fill Button** (`toaew-animated-button-two`)
 A pure-CSS "Learn More" style button inspired by Uiverse.io's "massive-mayfly-74" (by cssbuttons-io): a circle that expands to fill the button on hover while the text inverts color. Supports a custom icon or the built-in CSS arrow, full-width toggle, and hover transforms (translate, scale, rotate, skew, 3D perspective/tilt), plus a "disable heavy animation on mobile" switch.
 
-**3. TO Pricing Comparison Table** (`toaew-pricing-comparison-table`)
+**3. TOS Pricing Comparison Table** (`toaew-pricing-comparison-table`)
 A Preline.co-style feature comparison table: 2–4 plan columns across the top (name, price, badge, CTA) and feature rows down the left, with per-feature values (Included / Excluded / Custom Text / Custom Icon). Includes a keyboard-accessible tooltip for feature descriptions, sticky header row / sticky feature column options, alternating row colors, and responsive layout controls — horizontal scroll or reduced spacing on tablet, horizontal scroll or fully stacked plan cards on mobile.
 
-**4. TO Text Ticker** (`toaew-text-ticker`)
+**4. TOS Text Marquee** (`toaew-text-ticker`)
 A horizontal marquee banner with seamless looping, left/right edge fades, and pause-on-hover. Add ticker items via a repeater (icon or emoji + text). Controls for scroll direction, speed, typography, colors, borders, spacing, and fade width. Pure CSS animation with `prefers-reduced-motion` support.
 
-**5. TO Testimonial Marquee** (`toaew-testimonial-marquee`)
+**5. TOS Testimonial Marquee** (`toaew-testimonial-marquee`)
 A dual-row testimonial carousel with avatar cards, names, handles, and quotes. Row 1 scrolls left; row 2 scrolls in reverse by default. Edge fades, pause-on-hover, separate repeaters per row, and full card/typography styling. Pure CSS marquee with seamless duplicated tracks.
 
-**6. TO Case Study Showcase** (`toaew-case-study-showcase`)
+**6. TOS Case Study Slider** (`toaew-case-study-showcase`)
 A tabbed case-study slider with logo, description, stats, CTA button, and feature image per slide. Pill tab switcher with sliding white indicator, per-slide accent and media panel colors, keyboard navigation, and responsive stacked layout.
 
-**7. TO Scrollable Tabs** (`toaew-scrollable-tabs`)
+**7. TOS Scrollable Tabs** (`toaew-scrollable-tabs`)
 Horizontally scrollable pill tabs where every tab holds an Elementor container — drop any widgets into each pane. Keyboard navigation (arrows, Home/End).
 
-**8. TO Pie Chart** (`toaew-pie-chart`)
+**8. TOS Pie & Doughnut Chart** (`toaew-pie-chart`)
 Pie / doughnut chart drawn as SVG with no third-party library: slice labels, tooltips, click-to-explode, legend in four positions, light/dark palettes, sweep-in animation, and a screen-reader data table.
 
-**9. TO Scroll Text Fill** (`toaew-scroll-text-fill`)
+**9. TOS Scroll Fill Text** (`toaew-scroll-text-fill`)
 Word-by-word color fill driven by page scroll.
 
-**10. TO Vertical Image Tabs** (`toaew-vertical-image-tabs`)
+**10. TOS Vertical Image Tabs** (`toaew-vertical-image-tabs`)
 Vertical tab list with icons and subtitles that swaps a large image panel.
 
-**11. TO Scroll Gallery** (`toaew-scroll-gallery`)
+**11. TOS Sticky Batch Gallery** (`toaew-scroll-gallery`)
 Pinned portrait gallery that advances through image batches as you scroll.
 
-**12. TO Horizontal Scroll Gallery** (`toaew-horizontal-scroll-gallery`)
+**12. TOS Horizontal Scroll Gallery** (`toaew-horizontal-scroll-gallery`)
 Pinned image row where vertical scrolling moves the row horizontally (either direction).
 
-**13. TO Feature Glow Icon** (`toaew-feature-glow-icon`)
+**13. TOS Glow Icon Box** (`toaew-feature-glow-icon`)
 Icon on a soft blurred glow with heading and paragraph.
 
-**14. TO Process Zigzag** (`toaew-process-zigzag`)
+**14. TOS Zigzag Steps** (`toaew-process-zigzag`)
 Alternating how-it-works steps with media cards and a scroll-drawn connector line.
 
-**15. TO Testimonial Boxes** (`toaew-testimonial-boxes`)
+**15. TOS Testimonial Grid** (`toaew-testimonial-boxes`)
 Grid of quote cards with avatar, name and role.
 
-**16. TO Journey Insights** (`toaew-journey-insights`)
+**16. TOS Journey Timeline** (`toaew-journey-insights`)
 Numbered journey steps with icons plus a row of value highlights.
 
 = Added in 1.20.0 =
 
-**17. TO Stacking Cards** — cards pin and stack while scrolling; cards underneath scale down and dim.
-**18. TO Scroll Image Sequence** — Apple-style frame scrubbing on a canvas with progressive preloading, phone frame-skipping, timed captions.
-**19. TO Pinned Split Section** — sticky media column that cross-fades as steps scroll past; stacks on tablet/mobile.
-**20. TO Scroll Timeline** — line fills with scroll, milestones activate; alternating or single-side layout.
-**21. TO Before / After Slider** — drag, touch, hover-follow and keyboard comparison; horizontal or vertical.
-**22. TO Chart (Bar / Line / Area)** — grouped/stacked bars, smooth lines, stacked areas, tooltips, accessible data table.
-**23. TO Pricing Toggle** — Monthly/Yearly switch that shows/hides any element with the CSS class toaew-{group}-monthly / -yearly and switches TO Pricing Comparison Table prices.
-**24. TO Image Hotspots** — positioned pins with popovers (image, text, link) and a guided-tour mode.
-**25. TO Mega Menu** — panels from saved Elementor templates (any Elementor/Pro content), link columns or text; full/container/custom width; keyboard accessible; mobile accordion.
-**26. TO Feature Explorer** — accordion feature list with synced media and autoplay progress.
-**27. TO Bento Grid** — per-card column/row spans per breakpoint, image or content cards, hover effects.
-**28. TO Spotlight Cards** — cursor-following border and inner glow across a card grid.
-**29. TO Animated Gradient Background** — mesh / flowing / aurora backgrounds with grain; standalone hero or background of its parent container.
-**30. TO Text Effects** — typewriter, scramble/decode, split reveal and animated highlight marks.
-**31. TO Logo Marquee** — seamless one- or two-row logo strip with grayscale hover.
-**32. TO Stats Counter** — count-up statistics with prefixes, suffixes, decimals and separators.
-**33. TO Phased Process Flow** — numbered steps grouped into phases with sequentially drawn arrow rails; vertical timeline on phones.
-**34. TO Review Showcase** — rating score cards plus a pausable quote marquee or grid.
+**17. TOS Stacking Cards** — cards pin and stack while scrolling; cards underneath scale down and dim.
+**18. TOS Scroll Image Sequence** — Apple-style frame scrubbing on a canvas with progressive preloading, phone frame-skipping, timed captions.
+**19. TOS Sticky Split Section** — sticky media column that cross-fades as steps scroll past; stacks on tablet/mobile.
+**20. TOS Scroll Timeline** — line fills with scroll, milestones activate; alternating or single-side layout.
+**21. TOS Before & After Slider** — drag, touch, hover-follow and keyboard comparison; horizontal or vertical.
+**22. TOS Bar, Line & Area Chart** — grouped/stacked bars, smooth lines, stacked areas, tooltips, accessible data table.
+**23. TOS Pricing Toggle** — Monthly/Yearly switch that shows/hides any element with the CSS class toaew-{group}-monthly / -yearly and switches TOS Pricing Comparison Table prices.
+**24. TOS Image Hotspots** — positioned pins with popovers (image, text, link) and a guided-tour mode.
+**25. TOS Mega Menu** — panels from saved Elementor templates (any Elementor/Pro content), link columns or text; full/container/custom width; keyboard accessible; mobile accordion.
+**26. TOS Feature Accordion** — accordion feature list with synced media and autoplay progress.
+**27. TOS Bento Grid** — per-card column/row spans per breakpoint, image or content cards, hover effects.
+**28. TOS Spotlight Cards** — cursor-following border and inner glow across a card grid.
+**29. TOS Gradient Background** — mesh / flowing / aurora backgrounds with grain; standalone hero or background of its parent container.
+**30. TOS Animated Headline** — typewriter, scramble/decode, split reveal and animated highlight marks.
+**31. TOS Logo Marquee** — seamless one- or two-row logo strip with grayscale hover.
+**32. TOS Stats Counter** — count-up statistics with prefixes, suffixes, decimals and separators.
+**33. TOS Process Steps** — numbered steps grouped into phases with sequentially drawn arrow rails; vertical timeline on phones.
+**34. TOS Ratings & Reviews** — rating score cards plus a pausable quote marquee or grid.
+**35. TOS Review Carousel** — review cards only: continuous drift or swipe slider (arrows, dots / progress / counter, autoplay, loop, mouse drag), with its own tablet and mobile mode (drift, slider or stacked list with "Show more"), next-card peek, cards per view, line limit and per-device visibility.
 
 Titles in several widgets support {curly braces} to highlight words.
 
@@ -142,7 +143,7 @@ Yes. With custom breakpoints (Site Settings → Layout → Breakpoints) the plug
 
 Stacking Cards, Pinned Split, Image Sequence, the scroll galleries and the pricing table's sticky header need no "overflow" on their parent elements. If your theme sets overflow-x: hidden on the page, the plugin switches it to the equivalent overflow-x: clip automatically. If a parent container has Overflow set to Hidden in Elementor, set it back to Default (the editor console names the element).
 
-= Can Elementor Pro widgets switch prices with TO Pricing Toggle? =
+= Can Elementor Pro widgets switch prices with TOS Pricing Toggle? =
 
 Yes. Add the CSS class toaew-billing-monthly or toaew-billing-yearly to any widget, or use the shortcode [toaew_switch monthly="$9" yearly="$90"] (e.g. through Pro's Shortcode dynamic tag in a Price Table).
 
@@ -172,6 +173,12 @@ The plugin clears Elementor's generated CSS automatically after each update. If 
 
 == Changelog ==
 
+= 1.23.0 =
+* New TOS Review Carousel: just the review cards, as a continuous drift or a swipe slider, with separate tablet/mobile modes and full card, text, avatar, star and navigation styling.
+
+= 1.22.0 =
+* Clearer widget names with a "TOS" prefix (e.g. Animated Button 01 → TOS Arrow Swap Button, Text Effects → TOS Animated Headline) and distinct icons. Widget IDs are unchanged, so existing pages are unaffected.
+
 = 1.21.0 =
 * Renamed to TOS Design for Elementor (category "TOS Design"); slug and data unchanged.
 * Layouts follow custom Elementor breakpoints; sticky widgets work under themes with overflow-x: hidden.
@@ -179,7 +186,7 @@ The plugin clears Elementor's generated CSS automatically after each update. If 
 
 = 1.20.0 =
 * 18 new widgets (see the list above), a shared base class and a shared frontend runtime (toaew-core.js).
-* Pricing Comparison Table: optional yearly price per plan, switched by TO Pricing Toggle.
+* Pricing Comparison Table: optional yearly price per plan, switched by TOS Pricing Toggle.
 
 = 1.19.0 =
 * Production hardening release — see `changelog.txt` for the full list.

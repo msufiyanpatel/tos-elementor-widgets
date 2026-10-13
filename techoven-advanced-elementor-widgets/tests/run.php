@@ -166,6 +166,34 @@ $html = render_widget( 'TOAEW_Widget_Pie_Chart' );
 check( 'pie: no CanvasJS', false === stripos( $html, 'canvasjs' ) );
 check( 'pie: data table', false !== strpos( $html, 'toaew-pie__data' ) );
 
+$html = render_widget( 'TOAEW_Widget_Review_Carousel' );
+check( 'review carousel: 8 slides', 8 === substr_count( $html, 'class="toaew-trc__slide"' ) );
+check( 'review carousel: no header/score markup', false === strpos( $html, 'toaew-rvs' ) && false === strpos( $html, '<h2' ) );
+check( 'review carousel: carousel semantics', false !== strpos( $html, 'aria-roledescription="carousel"' ) && false !== strpos( $html, 'aria-label="1 of 8"' ) );
+check( 'review carousel: default mobile mode is slider', false !== strpos( $html, '&quot;mobile&quot;:&quot;slider&quot;' ) );
+
+$html = render_widget(
+	'TOAEW_Widget_Review_Carousel',
+	array(
+		'mode'            => 'evil',
+		'mobile_mode'     => 'x"><script>',
+		'arrows_position' => 'sides',
+		'show_rating'     => 'yes',
+		'pause_button'    => 'none',
+		'reviews'         => array(
+			array( 'quote' => '<img src=x onerror=alert(1)>', 'name' => 'A', 'meta' => '', 'rating' => array( 'size' => 3.5 ) ),
+			array( 'quote' => '', 'name' => 'Empty', 'meta' => '' ),
+		),
+	)
+);
+check( 'review carousel: modes whitelisted', false !== strpos( $html, 'data-mode="drift"' ) && false === strpos( $html, '<script' ) );
+check( 'review carousel: quote escaped', false === strpos( $html, '<img src=x' ) );
+check( 'review carousel: empty reviews skipped', 1 === substr_count( $html, 'class="toaew-trc__slide"' ) );
+check( 'review carousel: half star', false !== strpos( $html, 'Rated 3.5 out of 5' ) && 1 === substr_count( $html, '--toaew-trc-fill:50%' ) );
+check( 'review carousel: side arrows in stage', false !== strpos( $html, 'toaew-trc--sides-outside' ) && 1 === substr_count( $html, 'toaew-trc__arrows' ) );
+check( 'review carousel: pause button optional', false === strpos( $html, 'toaew-trc__pause' ) );
+check( 'review carousel: empty list renders nothing', '' === trim( render_widget( 'TOAEW_Widget_Review_Carousel', array( 'reviews' => array() ) ) ) );
+
 // ---------------------------------------------------------------------
 // JavaScript syntax (needs node).
 // ---------------------------------------------------------------------

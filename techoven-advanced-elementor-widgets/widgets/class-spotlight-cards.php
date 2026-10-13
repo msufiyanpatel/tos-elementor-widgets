@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget: TO Spotlight Cards
+ * Widget: TOS Spotlight Cards
  *
  * Card grid with a glow that follows the cursor across the whole grid:
  * border highlight + soft inner light on every card near the pointer.
@@ -48,7 +48,7 @@ class TOAEW_Widget_Spotlight_Cards extends TOAEW_Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'TO Spotlight Cards', 'techoven-aew' );
+		return esc_html__( 'TOS Spotlight Cards', 'techoven-aew' );
 	}
 
 	/**
@@ -66,7 +66,7 @@ class TOAEW_Widget_Spotlight_Cards extends TOAEW_Widget_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'spotlight', 'glow', 'cards', 'cursor', 'features', 'grid', 'techoven' );
+		return array( 'spotlight', 'glow', 'cards', 'cursor', 'features', 'grid', 'techoven', 'tos' );
 	}
 
 	/**

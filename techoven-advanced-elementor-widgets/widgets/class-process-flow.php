@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget: TO Phased Process Flow
+ * Widget: TOS Process Steps
  *
  * Numbered process steps grouped into labelled phases, with arrow rails
  * between nodes that draw in sequence when the section enters the viewport.
@@ -62,7 +62,7 @@ class TOAEW_Widget_Process_Flow extends TOAEW_Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'TO Phased Process Flow', 'techoven-aew' );
+		return esc_html__( 'TOS Process Steps', 'techoven-aew' );
 	}
 
 	/**
@@ -80,7 +80,7 @@ class TOAEW_Widget_Process_Flow extends TOAEW_Widget_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'process', 'steps', 'phases', 'ecosystem', 'timeline', 'flow', 'techoven' );
+		return array( 'process', 'steps', 'phases', 'ecosystem', 'timeline', 'flow', 'techoven', 'tos', 'phased' );
 	}
 
 	/**

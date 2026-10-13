@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget: TO Feature Explorer
+ * Widget: TOS Feature Accordion
  *
  * Accordion-style feature list beside a media panel that cross-fades to the
  * active feature. Optional autoplay with a progress bar on the active item
@@ -51,7 +51,7 @@ class TOAEW_Widget_Feature_Explorer extends TOAEW_Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'TO Feature Explorer', 'techoven-aew' );
+		return esc_html__( 'TOS Feature Accordion', 'techoven-aew' );
 	}
 
 	/**
@@ -69,7 +69,7 @@ class TOAEW_Widget_Feature_Explorer extends TOAEW_Widget_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'features', 'accordion', 'tabs', 'explorer', 'autoplay', 'showcase', 'techoven' );
+		return array( 'features', 'accordion', 'tabs', 'explorer', 'autoplay', 'showcase', 'techoven', 'tos', 'feature' );
 	}
 
 	/**

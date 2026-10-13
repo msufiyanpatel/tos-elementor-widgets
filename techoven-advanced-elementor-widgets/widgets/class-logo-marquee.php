@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget: TO Logo Marquee
+ * Widget: TOS Logo Marquee
  *
  * Infinite, seamless logo strip (one or two rows, opposite directions),
  * grayscale-to-colour hover, edge fades, pause on hover and a static grid
@@ -40,7 +40,7 @@ class TOAEW_Widget_Logo_Marquee extends TOAEW_Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'TO Logo Marquee', 'techoven-aew' );
+		return esc_html__( 'TOS Logo Marquee', 'techoven-aew' );
 	}
 
 	/**
@@ -58,7 +58,7 @@ class TOAEW_Widget_Logo_Marquee extends TOAEW_Widget_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'logo', 'clients', 'partners', 'brands', 'marquee', 'ticker', 'techoven' );
+		return array( 'logo', 'clients', 'partners', 'brands', 'marquee', 'ticker', 'techoven', 'tos' );
 	}
 
 	/**

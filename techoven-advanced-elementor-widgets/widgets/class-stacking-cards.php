@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget: TO Stacking Cards
+ * Widget: TOS Stacking Cards
  *
  * Cards pin (position: sticky) and stack on top of each other while the
  * page scrolls; cards underneath scale down and dim as new ones arrive.
@@ -49,7 +49,7 @@ class TOAEW_Widget_Stacking_Cards extends TOAEW_Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'TO Stacking Cards', 'techoven-aew' );
+		return esc_html__( 'TOS Stacking Cards', 'techoven-aew' );
 	}
 
 	/**
@@ -67,7 +67,7 @@ class TOAEW_Widget_Stacking_Cards extends TOAEW_Widget_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'stack', 'sticky', 'cards', 'scroll', 'pin', 'techoven' );
+		return array( 'stack', 'sticky', 'cards', 'scroll', 'pin', 'techoven', 'tos', 'stacking' );
 	}
 
 	/**

@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget: TO Vertical Image Tabs
+ * Widget: TOS Vertical Image Tabs
  *
  * Left: vertical tabs with avatar icon, heading, subtitle.
  * Right: large rounded image panel for the active tab.
@@ -69,7 +69,7 @@ class TOAEW_Widget_Vertical_Image_Tabs extends \Elementor\Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'TO Vertical Image Tabs', 'techoven-aew' );
+		return esc_html__( 'TOS Vertical Image Tabs', 'techoven-aew' );
 	}
 
 	/**
@@ -78,7 +78,7 @@ class TOAEW_Widget_Vertical_Image_Tabs extends \Elementor\Widget_Base {
 	 * @return string
 	 */
 	public function get_icon() {
-		return 'eicon-tabs';
+		return 'eicon-image-box';
 	}
 
 	/**
@@ -96,7 +96,7 @@ class TOAEW_Widget_Vertical_Image_Tabs extends \Elementor\Widget_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'tabs', 'vertical', 'image', 'avatar', 'icon', 'features', 'techoven' );
+		return array( 'tabs', 'vertical', 'image', 'avatar', 'icon', 'features', 'techoven', 'tos' );
 	}
 
 	/**

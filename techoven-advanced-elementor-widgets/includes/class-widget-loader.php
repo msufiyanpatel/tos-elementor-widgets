@@ -57,6 +57,8 @@ class TOAEW_Widget_Loader {
 		'class-stats-counter.php',
 		'class-process-flow.php',
 		'class-review-showcase.php',
+		// 1.23.0.
+		'class-review-carousel.php',
 	);
 
 	/**

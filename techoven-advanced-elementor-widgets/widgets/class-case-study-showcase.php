@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget: TO Case Study Showcase
+ * Widget: TOS Case Study Slider
  *
  * Tabbed case-study cards with logo, description, stats, CTA,
  * feature image, and a sliding pill tab switcher.
@@ -69,7 +69,7 @@ class TOAEW_Widget_Case_Study_Showcase extends \Elementor\Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'TO Case Study Showcase', 'techoven-aew' );
+		return esc_html__( 'TOS Case Study Slider', 'techoven-aew' );
 	}
 
 	/**
@@ -78,7 +78,7 @@ class TOAEW_Widget_Case_Study_Showcase extends \Elementor\Widget_Base {
 	 * @return string
 	 */
 	public function get_icon() {
-		return 'eicon-slider-push';
+		return 'eicon-slides';
 	}
 
 	/**
@@ -96,7 +96,7 @@ class TOAEW_Widget_Case_Study_Showcase extends \Elementor\Widget_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'case study', 'showcase', 'tabs', 'slider', 'stats', 'techoven' );
+		return array( 'case study', 'showcase', 'tabs', 'slider', 'stats', 'techoven', 'tos', 'case', 'study' );
 	}
 
 	/**

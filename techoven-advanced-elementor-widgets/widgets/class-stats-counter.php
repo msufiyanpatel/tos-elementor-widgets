@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget: TO Stats Counter
+ * Widget: TOS Stats Counter
  *
  * Group of statistics that count up when scrolled into view (eased,
  * decimals, prefix/suffix, thousands separator). The final value is in the
@@ -53,7 +53,7 @@ class TOAEW_Widget_Stats_Counter extends TOAEW_Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'TO Stats Counter', 'techoven-aew' );
+		return esc_html__( 'TOS Stats Counter', 'techoven-aew' );
 	}
 
 	/**
@@ -71,7 +71,7 @@ class TOAEW_Widget_Stats_Counter extends TOAEW_Widget_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'stats', 'counter', 'numbers', 'count up', 'metrics', 'kpi', 'techoven' );
+		return array( 'stats', 'counter', 'numbers', 'count up', 'metrics', 'kpi', 'techoven', 'tos' );
 	}
 
 	/**

@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget: TO Pinned Split Section
+ * Widget: TOS Sticky Split Section
  *
  * One column stays pinned (sticky) while steps scroll past in the other;
  * the pinned media cross-fades to match the step in the middle of the
@@ -51,7 +51,7 @@ class TOAEW_Widget_Pinned_Split extends TOAEW_Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'TO Pinned Split Section', 'techoven-aew' );
+		return esc_html__( 'TOS Sticky Split Section', 'techoven-aew' );
 	}
 
 	/**
@@ -69,7 +69,7 @@ class TOAEW_Widget_Pinned_Split extends TOAEW_Widget_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'sticky', 'pinned', 'split', 'scroll', 'steps', 'scrollytelling', 'techoven' );
+		return array( 'sticky', 'pinned', 'split', 'scroll', 'steps', 'scrollytelling', 'techoven', 'tos', 'section' );
 	}
 
 	/**

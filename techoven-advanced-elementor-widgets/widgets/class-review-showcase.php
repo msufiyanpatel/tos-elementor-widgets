@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget: TO Review Showcase
+ * Widget: TOS Ratings & Reviews
  *
  * Header, rating score cards and customer quote cards shown as a seamless,
  * pausable marquee (or a static grid), plus a source note.
@@ -39,7 +39,7 @@ class TOAEW_Widget_Review_Showcase extends TOAEW_Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'TO Review Showcase', 'techoven-aew' );
+		return esc_html__( 'TOS Ratings & Reviews', 'techoven-aew' );
 	}
 
 	/**
@@ -57,7 +57,7 @@ class TOAEW_Widget_Review_Showcase extends TOAEW_Widget_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'reviews', 'ratings', 'score', 'testimonials', 'marquee', 'techoven' );
+		return array( 'reviews', 'ratings', 'score', 'testimonials', 'marquee', 'techoven', 'tos', 'review', 'showcase' );
 	}
 
 	/**

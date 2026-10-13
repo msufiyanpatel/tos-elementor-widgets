@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget: TO Process Zigzag
+ * Widget: TOS Zigzag Steps
  *
  * Alternating “How it works” steps: numbered text + media card with glow blob,
  * optional CTA, and a wavy connector line between steps.
@@ -69,7 +69,7 @@ class TOAEW_Widget_Process_Zigzag extends \Elementor\Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'TO Process Zigzag', 'techoven-aew' );
+		return esc_html__( 'TOS Zigzag Steps', 'techoven-aew' );
 	}
 
 	/**
@@ -96,7 +96,7 @@ class TOAEW_Widget_Process_Zigzag extends \Elementor\Widget_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'process', 'how it works', 'steps', 'zigzag', 'timeline', 'techoven' );
+		return array( 'process', 'how it works', 'steps', 'zigzag', 'timeline', 'techoven', 'tos' );
 	}
 
 	/**

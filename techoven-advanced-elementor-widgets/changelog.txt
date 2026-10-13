@@ -1,5 +1,44 @@
 == Changelog ==
 
+= 1.23.0 (2026-10-13) =
+
+* New widget: TOS Review Carousel (toaew-review-carousel). The quote carousel
+  from Ratings & Reviews on its own, without the header and score cards.
+  - Modes: continuous drift (seamless marquee) or swipe slider (native
+    scroll-snap with arrows, dots / progress bar / counter, autoplay, loop,
+    arrows move one card or a full view, mouse drag, keyboard arrows).
+  - Tablet and mobile each pick their own mode: drift, slider or a stacked
+    list that shows the first N reviews behind a "Show more" button. Default
+    on phones: swipe slider with a peek of the next card, no autoplay.
+  - Per device: card width, cards per view, next-card peek, gap, fade width,
+    padding, font sizes, review line limit, and show/hide quote mark, stars,
+    avatar and details. Mobile drift speed multiplier.
+  - Reviews: text, name (optional link), details, avatar, 0–5 star rating
+    with halves. Card background/gradient, border, radius, shadow, top
+    accent, hover lift/shadow, alignment, equal heights.
+  - Pause/Play button (always, keyboard-focus only, or none); motion also
+    pauses on hover, focus, touch, when off-screen and in hidden tabs.
+    Reduced motion: drift becomes a manual slider, autoplay is off.
+* Ratings & Reviews is unchanged; existing pages are not affected.
+
+= 1.22.0 (2026-10-13) =
+
+* Clearer widget names with a "TOS" prefix (was "TO"). Display names only:
+  widget IDs are unchanged, so existing pages keep working, and the old names
+  still match in the panel search.
+  Animated Button 01 → Arrow Swap Button · Animated Button 02 → Circle Fill
+  Button · Animated Gradient Background → Gradient Background · Before / After
+  Slider → Before & After Slider · Case Study Showcase → Case Study Slider ·
+  Chart (Bar / Line / Area) → Bar, Line & Area Chart · Feature Explorer →
+  Feature Accordion · Feature Glow Icon → Glow Icon Box · Journey Insights →
+  Journey Timeline · Pie Chart → Pie & Doughnut Chart · Pinned Split Section →
+  Sticky Split Section · Phased Process Flow → Process Steps · Process Zigzag
+  → Zigzag Steps · Review Showcase → Ratings & Reviews · Scroll Gallery →
+  Sticky Batch Gallery · Scroll Text Fill → Scroll Fill Text · Testimonial
+  Boxes → Testimonial Grid · Text Effects → Animated Headline · Text Ticker →
+  Text Marquee. Unchanged apart from the prefix: the other 15.
+* Every widget now has a distinct panel icon.
+
 = 1.21.0 (2026-10-12) =
 
 * Renamed to "TOS Design for Elementor"; the widget category is now

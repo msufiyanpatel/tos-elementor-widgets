@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget: TO Animated Button 02
+ * Widget: TOS Circle Fill Button
  *
  * Recreates the Uiverse.io "massive-mayfly-74" button (by cssbuttons-io):
  * a circle with an arrow that expands to fill the button on hover while
@@ -67,7 +67,7 @@ class TOAEW_Widget_Animated_Button_Two extends \Elementor\Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'TO Animated Button 02', 'techoven-aew' );
+		return esc_html__( 'TOS Circle Fill Button', 'techoven-aew' );
 	}
 
 	/**
@@ -76,7 +76,7 @@ class TOAEW_Widget_Animated_Button_Two extends \Elementor\Widget_Base {
 	 * @return string
 	 */
 	public function get_icon() {
-		return 'eicon-button';
+		return 'eicon-call-to-action';
 	}
 
 	/**
@@ -94,7 +94,7 @@ class TOAEW_Widget_Animated_Button_Two extends \Elementor\Widget_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'button', 'animated', 'learn more', 'arrow', 'cta', 'techoven' );
+		return array( 'button', 'animated', 'learn more', 'arrow', 'cta', 'techoven', 'tos' );
 	}
 
 	/**

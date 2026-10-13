@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget: TO Scroll Image Sequence
+ * Widget: TOS Scroll Image Sequence
  *
  * Apple-style frame-by-frame animation scrubbed by page scroll. Frames are
  * drawn on a <canvas> inside a pinned (sticky) stage and preloaded
@@ -41,7 +41,7 @@ class TOAEW_Widget_Image_Sequence extends TOAEW_Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'TO Scroll Image Sequence', 'techoven-aew' );
+		return esc_html__( 'TOS Scroll Image Sequence', 'techoven-aew' );
 	}
 
 	/**
@@ -59,7 +59,7 @@ class TOAEW_Widget_Image_Sequence extends TOAEW_Widget_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'sequence', 'frames', 'scroll', 'apple', 'canvas', 'scrub', 'techoven' );
+		return array( 'sequence', 'frames', 'scroll', 'apple', 'canvas', 'scrub', 'techoven', 'tos', 'image' );
 	}
 
 	/**

@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget: TO Feature Glow Icon
+ * Widget: TOS Glow Icon Box
  *
  * Centered feature block: icon on a soft blurred glow, heading, and paragraph.
  * Icon, glow, heading, and description are independently styleable.
@@ -59,7 +59,7 @@ class TOAEW_Widget_Feature_Glow_Icon extends \Elementor\Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'TO Feature Glow Icon', 'techoven-aew' );
+		return esc_html__( 'TOS Glow Icon Box', 'techoven-aew' );
 	}
 
 	/**
@@ -68,7 +68,7 @@ class TOAEW_Widget_Feature_Glow_Icon extends \Elementor\Widget_Base {
 	 * @return string
 	 */
 	public function get_icon() {
-		return 'eicon-favorite';
+		return 'eicon-icon-box';
 	}
 
 	/**
@@ -86,7 +86,7 @@ class TOAEW_Widget_Feature_Glow_Icon extends \Elementor\Widget_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'feature', 'icon', 'glow', 'benefit', 'heading', 'sparkle', 'techoven' );
+		return array( 'feature', 'icon', 'glow', 'benefit', 'heading', 'sparkle', 'techoven', 'tos' );
 	}
 
 	/**

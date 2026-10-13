@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget: TO Chart (bar / line / area)
+ * Widget: TOS Bar, Line & Area Chart
  *
  * Dependency-free SVG chart: grouped or stacked bars, straight or smooth
  * lines, stacked areas, nice axis ticks, shared hover tooltip, animate on
@@ -56,7 +56,7 @@ class TOAEW_Widget_Chart extends TOAEW_Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'TO Chart (Bar / Line / Area)', 'techoven-aew' );
+		return esc_html__( 'TOS Bar, Line & Area Chart', 'techoven-aew' );
 	}
 
 	/**
@@ -74,7 +74,7 @@ class TOAEW_Widget_Chart extends TOAEW_Widget_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'chart', 'graph', 'bar', 'line', 'area', 'data', 'stats', 'techoven' );
+		return array( 'chart', 'graph', 'bar', 'line', 'area', 'data', 'stats', 'techoven', 'tos' );
 	}
 
 	/**

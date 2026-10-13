@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget: TO Text Ticker
+ * Widget: TOS Text Marquee
  *
  * Horizontal scrolling marquee with edge fades, pause-on-hover,
  * and a repeater of icon/emoji + text items.
@@ -65,7 +65,7 @@ class TOAEW_Widget_Text_Ticker extends \Elementor\Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'TO Text Ticker', 'techoven-aew' );
+		return esc_html__( 'TOS Text Marquee', 'techoven-aew' );
 	}
 
 	/**
@@ -74,7 +74,7 @@ class TOAEW_Widget_Text_Ticker extends \Elementor\Widget_Base {
 	 * @return string
 	 */
 	public function get_icon() {
-		return 'eicon-animation-text';
+		return 'eicon-text-area';
 	}
 
 	/**
@@ -92,7 +92,7 @@ class TOAEW_Widget_Text_Ticker extends \Elementor\Widget_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'ticker', 'marquee', 'scroll', 'announcement', 'banner', 'techoven' );
+		return array( 'ticker', 'marquee', 'scroll', 'announcement', 'banner', 'techoven', 'tos', 'text' );
 	}
 
 	/**

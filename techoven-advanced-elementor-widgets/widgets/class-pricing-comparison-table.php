@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget: TO Pricing Comparison Table
+ * Widget: TOS Pricing Comparison Table
  *
  * A Preline.co-style feature comparison table: plan columns across the top
  * (name, price, CTA), feature rows down the left, and per-plan values in
@@ -99,7 +99,7 @@ class TOAEW_Widget_Pricing_Comparison_Table extends \Elementor\Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'TO Pricing Comparison Table', 'techoven-aew' );
+		return esc_html__( 'TOS Pricing Comparison Table', 'techoven-aew' );
 	}
 
 	/**
@@ -126,7 +126,7 @@ class TOAEW_Widget_Pricing_Comparison_Table extends \Elementor\Widget_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'pricing', 'comparison', 'table', 'plans', 'features', 'techoven' );
+		return array( 'pricing', 'comparison', 'table', 'plans', 'features', 'techoven', 'tos' );
 	}
 
 	/**
@@ -641,7 +641,7 @@ class TOAEW_Widget_Pricing_Comparison_Table extends \Elementor\Widget_Base {
 			'billing_group',
 			array(
 				'label'       => esc_html__( 'Billing Toggle Group', 'techoven-aew' ),
-				'description' => esc_html__( 'Group name of a TO Pricing Toggle on the same page (e.g. billing). Plans with a yearly price switch with it.', 'techoven-aew' ),
+				'description' => esc_html__( 'Group name of a TOS Pricing Toggle on the same page (e.g. billing). Plans with a yearly price switch with it.', 'techoven-aew' ),
 				'type'        => \Elementor\Controls_Manager::TEXT,
 				'default'     => '',
 			)
@@ -700,7 +700,7 @@ class TOAEW_Widget_Pricing_Comparison_Table extends \Elementor\Widget_Base {
 			'plan_price_alt',
 			array(
 				'label'       => esc_html__( 'Yearly Price (Pricing Toggle)', 'techoven-aew' ),
-				'description' => esc_html__( 'Shown when a TO Pricing Toggle with this table\'s group is set to its second option. Leave empty to keep one price.', 'techoven-aew' ),
+				'description' => esc_html__( 'Shown when a TOS Pricing Toggle with this table\'s group is set to its second option. Leave empty to keep one price.', 'techoven-aew' ),
 				'type'        => \Elementor\Controls_Manager::TEXT,
 				'default'     => '',
 				'dynamic'     => array( 'active' => true ),

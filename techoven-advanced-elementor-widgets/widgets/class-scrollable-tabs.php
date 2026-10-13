@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget: TO Scrollable Tabs
+ * Widget: TOS Scrollable Tabs
  *
  * Horizontally scrollable pill tab navigation with an Elementor
  * container per tab (nested elements). Drag any widgets into each tab pane.
@@ -135,7 +135,7 @@ class TOAEW_Widget_Scrollable_Tabs extends Widget_Nested_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'TO Scrollable Tabs', 'techoven-aew' );
+		return esc_html__( 'TOS Scrollable Tabs', 'techoven-aew' );
 	}
 
 	/**
@@ -162,7 +162,7 @@ class TOAEW_Widget_Scrollable_Tabs extends Widget_Nested_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'tabs', 'scroll', 'nested', 'container', 'accordion', 'techoven' );
+		return array( 'tabs', 'scroll', 'nested', 'container', 'accordion', 'techoven', 'tos', 'scrollable' );
 	}
 
 	/**

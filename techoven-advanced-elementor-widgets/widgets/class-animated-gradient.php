@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget: TO Animated Gradient
+ * Widget: TOS Gradient Background
  *
  * Lightweight animated background (flowing gradient, mesh blobs or aurora
  * bands, optional film grain) — pure CSS animation, paused off-screen and
@@ -42,7 +42,7 @@ class TOAEW_Widget_Animated_Gradient extends TOAEW_Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'TO Animated Gradient Background', 'techoven-aew' );
+		return esc_html__( 'TOS Gradient Background', 'techoven-aew' );
 	}
 
 	/**
@@ -60,7 +60,7 @@ class TOAEW_Widget_Animated_Gradient extends TOAEW_Widget_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'gradient', 'mesh', 'aurora', 'background', 'hero', 'animated', 'techoven' );
+		return array( 'gradient', 'mesh', 'aurora', 'background', 'hero', 'animated', 'techoven', 'tos' );
 	}
 
 	/**

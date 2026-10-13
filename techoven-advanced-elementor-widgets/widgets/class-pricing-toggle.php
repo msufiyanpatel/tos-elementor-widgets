@@ -1,12 +1,12 @@
 <?php
 /**
- * Widget: TO Pricing Toggle
+ * Widget: TOS Pricing Toggle
  *
  * Monthly / Yearly (or any two-option) switch that flips content anywhere
  * on the page. Elements with the CSS classes
  *   toaew-{group}-monthly / toaew-{group}-yearly
  * (Advanced → CSS Classes on any Elementor or Elementor Pro widget) are
- * shown for their state only. The TO Pricing Comparison Table can also
+ * shown for their state only. The TOS Pricing Comparison Table can also
  * show per-plan alternative prices for the same group.
  *
  * @package TOAEW
@@ -52,7 +52,7 @@ class TOAEW_Widget_Pricing_Toggle extends TOAEW_Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'TO Pricing Toggle', 'techoven-aew' );
+		return esc_html__( 'TOS Pricing Toggle', 'techoven-aew' );
 	}
 
 	/**
@@ -70,7 +70,7 @@ class TOAEW_Widget_Pricing_Toggle extends TOAEW_Widget_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'pricing', 'toggle', 'switch', 'monthly', 'yearly', 'annual', 'billing', 'techoven' );
+		return array( 'pricing', 'toggle', 'switch', 'monthly', 'yearly', 'annual', 'billing', 'techoven', 'tos' );
 	}
 
 	/**
@@ -100,7 +100,7 @@ class TOAEW_Widget_Pricing_Toggle extends TOAEW_Widget_Base {
 			'usage_note',
 			array(
 				'type'            => \Elementor\Controls_Manager::RAW_HTML,
-				'raw'             => esc_html__( 'Add the CSS class toaew-billing-monthly or toaew-billing-yearly (Advanced → CSS Classes) to any widget or container to show it only for that option. Replace "billing" with your group name. TO Pricing Comparison Table: set its "Billing Toggle Group" and fill each plan\'s yearly price. Anywhere else (e.g. an Elementor Pro Price Table via the Shortcode dynamic tag): [toaew_switch monthly="$9" yearly="$90"].', 'techoven-aew' ),
+				'raw'             => esc_html__( 'Add the CSS class toaew-billing-monthly or toaew-billing-yearly (Advanced → CSS Classes) to any widget or container to show it only for that option. Replace "billing" with your group name. TOS Pricing Comparison Table: set its "Billing Toggle Group" and fill each plan\'s yearly price. Anywhere else (e.g. an Elementor Pro Price Table via the Shortcode dynamic tag): [toaew_switch monthly="$9" yearly="$90"].', 'techoven-aew' ),
 				'content_classes' => 'elementor-descriptor',
 			)
 		);

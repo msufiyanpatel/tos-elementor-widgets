@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: TOS Design for Elementor 1.21.0\n"
+"Project-Id-Version: TOS Design for Elementor 1.23.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-12 03:03+0500\n"
+"POT-Creation-Date: 2026-10-13 22:00+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -40,7 +40,7 @@ msgid ""
 msgstr ""
 
 #: widgets/class-animated-button-one.php:73
-msgid "TO Animated Button 01"
+msgid "TOS Arrow Swap Button"
 msgstr ""
 
 #: widgets/class-animated-button-one.php:153
@@ -169,7 +169,8 @@ msgstr ""
 #: widgets/class-pricing-comparison-table.php:279
 #: widgets/class-pricing-comparison-table.php:1227
 #: widgets/class-pricing-comparison-table.php:2046
-#: widgets/class-pricing-toggle.php:169 widgets/class-scroll-text-fill.php:302
+#: widgets/class-pricing-toggle.php:169 widgets/class-review-carousel.php:938
+#: widgets/class-scroll-text-fill.php:302
 #: widgets/class-scroll-text-fill.php:387 widgets/class-stacking-cards.php:221
 #: widgets/class-stats-counter.php:263 widgets/class-testimonial-boxes.php:556
 #: widgets/class-text-effects.php:167 widgets/class-vertical-image-tabs.php:281
@@ -192,7 +193,8 @@ msgstr ""
 #: widgets/class-pricing-comparison-table.php:287
 #: widgets/class-pricing-comparison-table.php:1235
 #: widgets/class-pricing-comparison-table.php:2054
-#: widgets/class-pricing-toggle.php:177 widgets/class-scroll-text-fill.php:310
+#: widgets/class-pricing-toggle.php:177 widgets/class-review-carousel.php:946
+#: widgets/class-scroll-text-fill.php:310
 #: widgets/class-scroll-text-fill.php:395 widgets/class-stacking-cards.php:220
 #: widgets/class-stats-counter.php:271 widgets/class-testimonial-boxes.php:564
 #: widgets/class-text-effects.php:175 widgets/class-vertical-image-tabs.php:285
@@ -214,8 +216,9 @@ msgstr ""
 #: widgets/class-animated-button-one.php:666
 #: widgets/class-animated-button-two.php:616 widgets/class-bento-grid.php:334
 #: widgets/class-logo-marquee.php:190 widgets/class-process-flow.php:271
-#: widgets/class-process-flow.php:374 widgets/class-testimonial-marquee.php:399
-#: widgets/class-text-ticker.php:269
+#: widgets/class-process-flow.php:374 widgets/class-review-carousel.php:370
+#: widgets/class-review-carousel.php:924
+#: widgets/class-testimonial-marquee.php:399 widgets/class-text-ticker.php:269
 msgid "None"
 msgstr ""
 
@@ -249,7 +252,8 @@ msgstr ""
 #: widgets/class-pricing-comparison-table.php:283
 #: widgets/class-pricing-comparison-table.php:1231
 #: widgets/class-pricing-comparison-table.php:2050
-#: widgets/class-pricing-toggle.php:173 widgets/class-scroll-text-fill.php:306
+#: widgets/class-pricing-toggle.php:173 widgets/class-review-carousel.php:942
+#: widgets/class-scroll-text-fill.php:306
 #: widgets/class-scroll-text-fill.php:391 widgets/class-stats-counter.php:267
 #: widgets/class-testimonial-boxes.php:560 widgets/class-text-effects.php:171
 msgid "Center"
@@ -296,6 +300,7 @@ msgstr ""
 #: widgets/class-animated-button-two.php:647
 #: widgets/class-animated-button-two.php:770
 #: widgets/class-pricing-comparison-table.php:2103
+#: widgets/class-review-carousel.php:1193
 msgid "Normal"
 msgstr ""
 
@@ -326,6 +331,7 @@ msgstr ""
 #: widgets/class-animated-button-two.php:662
 #: widgets/class-animated-button-two.php:785
 #: widgets/class-pricing-comparison-table.php:2133
+#: widgets/class-review-carousel.php:1198
 msgid "Hover"
 msgstr ""
 
@@ -342,11 +348,11 @@ msgstr ""
 #: widgets/class-pricing-comparison-table.php:1262
 #: widgets/class-pricing-comparison-table.php:2190
 #: widgets/class-process-flow.php:805 widgets/class-process-flow.php:1004
-#: widgets/class-review-showcase.php:699 widgets/class-review-showcase.php:862
-#: widgets/class-scroll-gallery.php:333 widgets/class-scroll-text-fill.php:371
-#: widgets/class-scroll-timeline.php:353 widgets/class-scrollable-tabs.php:453
-#: widgets/class-spotlight-cards.php:253 widgets/class-stacking-cards.php:380
-#: widgets/class-testimonial-boxes.php:338
+#: widgets/class-review-carousel.php:857 widgets/class-review-showcase.php:699
+#: widgets/class-review-showcase.php:862 widgets/class-scroll-gallery.php:333
+#: widgets/class-scroll-text-fill.php:371 widgets/class-scroll-timeline.php:353
+#: widgets/class-scrollable-tabs.php:453 widgets/class-spotlight-cards.php:253
+#: widgets/class-stacking-cards.php:380 widgets/class-testimonial-boxes.php:338
 #: widgets/class-testimonial-boxes.php:429
 #: widgets/class-testimonial-marquee.php:523
 #: widgets/class-vertical-image-tabs.php:378
@@ -403,7 +409,8 @@ msgstr ""
 #: widgets/class-pricing-comparison-table.php:2146
 #: widgets/class-pricing-comparison-table.php:2294
 #: widgets/class-process-flow.php:767 widgets/class-process-flow.php:967
-#: widgets/class-process-zigzag.php:693 widgets/class-review-showcase.php:649
+#: widgets/class-process-zigzag.php:693 widgets/class-review-carousel.php:1195
+#: widgets/class-review-carousel.php:1200 widgets/class-review-showcase.php:649
 #: widgets/class-review-showcase.php:824 widgets/class-scroll-gallery.php:345
 #: widgets/class-scroll-timeline.php:325 widgets/class-scrollable-tabs.php:424
 #: widgets/class-stacking-cards.php:339 widgets/class-testimonial-boxes.php:328
@@ -457,6 +464,8 @@ msgstr ""
 
 #: widgets/class-animated-button-one.php:654
 #: widgets/class-animated-button-two.php:604
+#: widgets/class-review-carousel.php:1196
+#: widgets/class-review-carousel.php:1201
 msgid "Border"
 msgstr ""
 
@@ -520,6 +529,7 @@ msgid "Keyboard focus ring (focus-visible)."
 msgstr ""
 
 #: widgets/class-animated-button-one.php:756
+#: widgets/class-review-carousel.php:926
 msgid "Shadow"
 msgstr ""
 
@@ -698,7 +708,7 @@ msgid "Scale applied while the button is pressed."
 msgstr ""
 
 #: widgets/class-animated-button-two.php:70
-msgid "TO Animated Button 02"
+msgid "TOS Circle Fill Button"
 msgstr ""
 
 #: widgets/class-animated-button-two.php:157
@@ -749,8 +759,8 @@ msgstr ""
 #: widgets/class-pricing-comparison-table.php:2177
 #: widgets/class-pricing-comparison-table.php:2321
 #: widgets/class-process-flow.php:833 widgets/class-process-zigzag.php:721
-#: widgets/class-scroll-gallery.php:403 widgets/class-stacking-cards.php:392
-#: widgets/class-testimonial-boxes.php:407
+#: widgets/class-review-carousel.php:885 widgets/class-scroll-gallery.php:403
+#: widgets/class-stacking-cards.php:392 widgets/class-testimonial-boxes.php:407
 #: widgets/class-testimonial-marquee.php:571
 #: widgets/class-vertical-image-tabs.php:530
 #: widgets/class-vertical-image-tabs.php:601
@@ -838,7 +848,7 @@ msgid "3D Tilt (Rotate X)"
 msgstr ""
 
 #: widgets/class-animated-gradient.php:45
-msgid "TO Animated Gradient Background"
+msgid "TOS Gradient Background"
 msgstr ""
 
 #: widgets/class-animated-gradient.php:75 widgets/class-text-effects.php:91
@@ -971,7 +981,8 @@ msgstr ""
 #: widgets/class-animated-gradient.php:255 widgets/class-bento-grid.php:129
 #: widgets/class-image-hotspots.php:180 widgets/class-image-sequence.php:279
 #: widgets/class-process-flow.php:314 widgets/class-process-flow.php:382
-#: widgets/class-process-zigzag.php:506 widgets/class-scroll-text-fill.php:149
+#: widgets/class-process-zigzag.php:506 widgets/class-review-carousel.php:973
+#: widgets/class-scroll-text-fill.php:149
 #: widgets/class-scroll-text-fill.php:262 widgets/class-scroll-timeline.php:114
 #: widgets/class-scroll-timeline.php:418 widgets/class-spotlight-cards.php:113
 #: widgets/class-stacking-cards.php:112 widgets/class-stacking-cards.php:451
@@ -1024,7 +1035,7 @@ msgid "Content Max Width"
 msgstr ""
 
 #: widgets/class-before-after.php:43
-msgid "TO Before / After Slider"
+msgid "TOS Before & After Slider"
 msgstr ""
 
 #: widgets/class-before-after.php:73
@@ -1118,6 +1129,7 @@ msgid "Labels"
 msgstr ""
 
 #: widgets/class-before-after.php:192 widgets/class-logo-marquee.php:189
+#: widgets/class-review-carousel.php:368
 #: widgets/class-testimonial-marquee.php:398 widgets/class-text-ticker.php:268
 msgid "Always visible"
 msgstr ""
@@ -1194,7 +1206,7 @@ msgid "Handle Arrows"
 msgstr ""
 
 #: widgets/class-bento-grid.php:53
-msgid "TO Bento Grid"
+msgid "TOS Bento Grid"
 msgstr ""
 
 #: widgets/class-bento-grid.php:83 widgets/class-bento-grid.php:216
@@ -1322,11 +1334,11 @@ msgstr ""
 msgid "Fill Gaps (dense packing)"
 msgstr ""
 
-#: widgets/class-bento-grid.php:330
+#: widgets/class-bento-grid.php:330 widgets/class-review-carousel.php:920
 msgid "Hover Effect"
 msgstr ""
 
-#: widgets/class-bento-grid.php:335
+#: widgets/class-bento-grid.php:335 widgets/class-review-carousel.php:925
 msgid "Lift"
 msgstr ""
 
@@ -1361,7 +1373,7 @@ msgid "Title Typography"
 msgstr ""
 
 #: widgets/class-case-study-showcase.php:72
-msgid "TO Case Study Showcase"
+msgid "TOS Case Study Slider"
 msgstr ""
 
 #: widgets/class-case-study-showcase.php:142
@@ -1380,6 +1392,7 @@ msgstr ""
 #: widgets/class-pricing-comparison-table.php:218
 #: widgets/class-pricing-comparison-table.php:633
 #: widgets/class-pricing-comparison-table.php:1176
+#: widgets/class-review-carousel.php:573 widgets/class-review-carousel.php:635
 #: widgets/class-testimonial-marquee.php:313
 #: widgets/class-testimonial-marquee.php:409 widgets/class-text-ticker.php:280
 msgid "Show"
@@ -1389,6 +1402,8 @@ msgstr ""
 #: widgets/class-pricing-comparison-table.php:219
 #: widgets/class-pricing-comparison-table.php:634
 #: widgets/class-pricing-comparison-table.php:1177
+#: widgets/class-review-carousel.php:574 widgets/class-review-carousel.php:636
+#: widgets/class-review-carousel.php:780
 #: widgets/class-testimonial-marquee.php:314
 #: widgets/class-testimonial-marquee.php:410 widgets/class-text-ticker.php:281
 msgid "Hide"
@@ -1552,7 +1567,8 @@ msgid "Heading Color"
 msgstr ""
 
 #: widgets/class-case-study-showcase.php:533
-#: widgets/class-stacking-cards.php:331 widgets/class-testimonial-boxes.php:389
+#: widgets/class-review-carousel.php:801 widgets/class-stacking-cards.php:331
+#: widgets/class-testimonial-boxes.php:389
 #: widgets/class-testimonial-marquee.php:485
 msgid "Card"
 msgstr ""
@@ -1629,7 +1645,7 @@ msgid "Slide %d"
 msgstr ""
 
 #: widgets/class-chart.php:59
-msgid "TO Chart (Bar / Line / Area)"
+msgid "TOS Bar, Line & Area Chart"
 msgstr ""
 
 #: widgets/class-chart.php:89
@@ -1688,7 +1704,7 @@ msgstr ""
 msgid "Options"
 msgstr ""
 
-#: widgets/class-chart.php:182
+#: widgets/class-chart.php:182 widgets/class-review-carousel.php:261
 msgid "Stacked"
 msgstr ""
 
@@ -1757,7 +1773,7 @@ msgid "Legend Typography"
 msgstr ""
 
 #: widgets/class-feature-explorer.php:54
-msgid "TO Feature Explorer"
+msgid "TOS Feature Accordion"
 msgstr ""
 
 #: widgets/class-feature-explorer.php:84 widgets/class-feature-explorer.php:153
@@ -1804,7 +1820,7 @@ msgstr ""
 msgid "Media Side"
 msgstr ""
 
-#: widgets/class-feature-explorer.php:191
+#: widgets/class-feature-explorer.php:191 widgets/class-review-carousel.php:510
 msgid "Autoplay"
 msgstr ""
 
@@ -1849,7 +1865,7 @@ msgid "Media Radius"
 msgstr ""
 
 #: widgets/class-feature-glow-icon.php:62
-msgid "TO Feature Glow Icon"
+msgid "TOS Glow Icon Box"
 msgstr ""
 
 #: widgets/class-feature-glow-icon.php:146
@@ -1909,7 +1925,7 @@ msgid "Opacity"
 msgstr ""
 
 #: widgets/class-horizontal-scroll-gallery.php:74
-msgid "TO Horizontal Scroll Gallery"
+msgid "TOS Horizontal Scroll Gallery"
 msgstr ""
 
 #. translators: %d: image number
@@ -2028,7 +2044,7 @@ msgid "Fill"
 msgstr ""
 
 #: widgets/class-image-hotspots.php:55
-msgid "TO Image Hotspots"
+msgid "TOS Image Hotspots"
 msgstr ""
 
 #: widgets/class-image-hotspots.php:104 widgets/class-image-hotspots.php:234
@@ -2167,7 +2183,7 @@ msgid "Close"
 msgstr ""
 
 #: widgets/class-image-sequence.php:44
-msgid "TO Scroll Image Sequence"
+msgid "TOS Scroll Image Sequence"
 msgstr ""
 
 #: widgets/class-image-sequence.php:74 widgets/class-image-sequence.php:94
@@ -2362,7 +2378,7 @@ msgid "Add frames (gallery or URL pattern) to build the scroll sequence."
 msgstr ""
 
 #: widgets/class-journey-insights.php:61
-msgid "TO Journey Insights"
+msgid "TOS Journey Timeline"
 msgstr ""
 
 #: widgets/class-journey-insights.php:136
@@ -2450,7 +2466,7 @@ msgid "Divider"
 msgstr ""
 
 #: widgets/class-logo-marquee.php:43
-msgid "TO Logo Marquee"
+msgid "TOS Logo Marquee"
 msgstr ""
 
 #: widgets/class-logo-marquee.php:73 widgets/class-logo-marquee.php:122
@@ -2494,11 +2510,13 @@ msgstr ""
 msgid "Row 1 Direction"
 msgstr ""
 
-#: widgets/class-logo-marquee.php:164 widgets/class-review-showcase.php:402
+#: widgets/class-logo-marquee.php:164 widgets/class-review-carousel.php:325
+#: widgets/class-review-showcase.php:402
 msgid "Scroll left"
 msgstr ""
 
-#: widgets/class-logo-marquee.php:165 widgets/class-review-showcase.php:403
+#: widgets/class-logo-marquee.php:165 widgets/class-review-carousel.php:326
+#: widgets/class-review-showcase.php:403
 msgid "Scroll right"
 msgstr ""
 
@@ -2524,7 +2542,8 @@ msgstr ""
 msgid "On keyboard focus"
 msgstr ""
 
-#: widgets/class-logo-marquee.php:198 widgets/class-review-showcase.php:442
+#: widgets/class-logo-marquee.php:198 widgets/class-review-carousel.php:399
+#: widgets/class-review-showcase.php:442
 msgid "Fade Edges"
 msgstr ""
 
@@ -2559,7 +2578,7 @@ msgid "Play animation"
 msgstr ""
 
 #: widgets/class-mega-menu.php:66
-msgid "TO Mega Menu"
+msgid "TOS Mega Menu"
 msgstr ""
 
 #: widgets/class-mega-menu.php:96
@@ -2835,7 +2854,7 @@ msgid "Show submenu for %s"
 msgstr ""
 
 #: widgets/class-pie-chart.php:71
-msgid "TO Pie Chart"
+msgid "TOS Pie & Doughnut Chart"
 msgstr ""
 
 #: widgets/class-pie-chart.php:150
@@ -2955,7 +2974,7 @@ msgid "Share"
 msgstr ""
 
 #: widgets/class-pinned-split.php:54
-msgid "TO Pinned Split Section"
+msgid "TOS Sticky Split Section"
 msgstr ""
 
 #: widgets/class-pinned-split.php:106 widgets/class-process-zigzag.php:204
@@ -3045,7 +3064,7 @@ msgid "Accent"
 msgstr ""
 
 #: widgets/class-pricing-comparison-table.php:102
-msgid "TO Pricing Comparison Table"
+msgid "TOS Pricing Comparison Table"
 msgstr ""
 
 #: widgets/class-pricing-comparison-table.php:208
@@ -3194,7 +3213,7 @@ msgstr ""
 
 #: widgets/class-pricing-comparison-table.php:644
 msgid ""
-"Group name of a TO Pricing Toggle on the same page (e.g. billing). Plans "
+"Group name of a TOS Pricing Toggle on the same page (e.g. billing). Plans "
 "with a yearly price switch with it."
 msgstr ""
 
@@ -3220,7 +3239,7 @@ msgstr ""
 
 #: widgets/class-pricing-comparison-table.php:703
 msgid ""
-"Shown when a TO Pricing Toggle with this table's group is set to its second "
+"Shown when a TOS Pricing Toggle with this table's group is set to its second "
 "option. Leave empty to keep one price."
 msgstr ""
 
@@ -3730,7 +3749,7 @@ msgid "Choose a plan"
 msgstr ""
 
 #: widgets/class-pricing-toggle.php:55
-msgid "TO Pricing Toggle"
+msgid "TOS Pricing Toggle"
 msgstr ""
 
 #: widgets/class-pricing-toggle.php:85
@@ -3751,7 +3770,7 @@ msgstr ""
 msgid ""
 "Add the CSS class toaew-billing-monthly or toaew-billing-yearly (Advanced → "
 "CSS Classes) to any widget or container to show it only for that option. "
-"Replace \"billing\" with your group name. TO Pricing Comparison Table: set "
+"Replace \"billing\" with your group name. TOS Pricing Comparison Table: set "
 "its \"Billing Toggle Group\" and fill each plan's yearly price. Anywhere "
 "else (e.g. an Elementor Pro Price Table via the Shortcode dynamic tag): "
 "[toaew_switch monthly=\"$9\" yearly=\"$90\"]."
@@ -3822,7 +3841,7 @@ msgid "Switch Size"
 msgstr ""
 
 #: widgets/class-process-flow.php:65
-msgid "TO Phased Process Flow"
+msgid "TOS Process Steps"
 msgstr ""
 
 #: widgets/class-process-flow.php:93
@@ -4140,7 +4159,7 @@ msgid "Bold Text Color"
 msgstr ""
 
 #: widgets/class-process-zigzag.php:72
-msgid "TO Process Zigzag"
+msgid "TOS Zigzag Steps"
 msgstr ""
 
 #: widgets/class-process-zigzag.php:145
@@ -4275,8 +4294,542 @@ msgstr ""
 msgid "Add card image"
 msgstr ""
 
+#: widgets/class-review-carousel.php:45
+msgid "TOS Review Carousel"
+msgstr ""
+
+#: widgets/class-review-carousel.php:121 widgets/class-review-carousel.php:193
+msgid "Reviews"
+msgstr ""
+
+#: widgets/class-review-carousel.php:130
+msgid "Review"
+msgstr ""
+
+#: widgets/class-review-carousel.php:133 widgets/class-review-showcase.php:300
+msgid "A short, specific line from a real review."
+msgstr ""
+
+#: widgets/class-review-carousel.php:141
+msgid "Name / Source (bold)"
+msgstr ""
+
+#: widgets/class-review-carousel.php:144
+msgid "Customer"
+msgstr ""
+
+#: widgets/class-review-carousel.php:152 widgets/class-review-carousel.php:768
+#: widgets/class-review-showcase.php:216
+msgid "Details"
+msgstr ""
+
+#: widgets/class-review-carousel.php:153
+msgid "e.g. role, location or date."
+msgstr ""
+
+#: widgets/class-review-carousel.php:156 widgets/class-review-showcase.php:320
+msgid "Verified customer"
+msgstr ""
+
+#: widgets/class-review-carousel.php:164
+msgid "Avatar (optional)"
+msgstr ""
+
+#: widgets/class-review-carousel.php:173
+msgid "Star Rating"
+msgstr ""
+
+#: widgets/class-review-carousel.php:183
+msgid "Link to Review (optional)"
+msgstr ""
+
+#: widgets/class-review-carousel.php:184
+msgid "Makes the name a link, e.g. to the original review."
+msgstr ""
+
+#: widgets/class-review-carousel.php:204
+msgid "Carousel Label (screen readers)"
+msgstr ""
+
+#: widgets/class-review-carousel.php:207 widgets/class-review-showcase.php:342
+msgid "Customer reviews"
+msgstr ""
+
+#: widgets/class-review-carousel.php:214 widgets/class-review-carousel.php:765
+msgid "Quote Mark"
+msgstr ""
+
+#: widgets/class-review-carousel.php:225
+msgid "Star Ratings"
+msgstr ""
+
+#: widgets/class-review-carousel.php:235
+msgid "Avatars"
+msgstr ""
+
+#: widgets/class-review-carousel.php:236
+msgid "Shown for reviews that have an avatar image."
+msgstr ""
+
+#: widgets/class-review-carousel.php:246
+msgid "Divider Above Name"
+msgstr ""
+
+#: widgets/class-review-carousel.php:256
+msgid "Name & Details Layout"
+msgstr ""
+
+#: widgets/class-review-carousel.php:260
+msgid "Side by side"
+msgstr ""
+
+#: widgets/class-review-carousel.php:278
+msgid "Carousel"
+msgstr ""
+
+#: widgets/class-review-carousel.php:285
+msgid "Desktop Mode"
+msgstr ""
+
+#: widgets/class-review-carousel.php:289 widgets/class-review-carousel.php:677
+msgid "Continuous drift"
+msgstr ""
+
+#: widgets/class-review-carousel.php:290
+msgid "Swipe slider (arrows / dots)"
+msgstr ""
+
+#: widgets/class-review-carousel.php:292
+msgid "Tablet and mobile can use a different mode (see \"Tablet & Mobile\")."
+msgstr ""
+
+#: widgets/class-review-carousel.php:299
+msgid "Continuous Drift"
+msgstr ""
+
+#: widgets/class-review-carousel.php:308 widgets/class-review-showcase.php:384
+msgid "Speed (seconds per card)"
+msgstr ""
+
+#: widgets/class-review-carousel.php:309 widgets/class-review-showcase.php:385
+msgid "Higher = slower."
+msgstr ""
+
+#: widgets/class-review-carousel.php:321 widgets/class-review-showcase.php:398
+#: widgets/class-text-ticker.php:222
+msgid "Direction"
+msgstr ""
+
+#: widgets/class-review-carousel.php:334
+msgid "Pause On Hover / Touch"
+msgstr ""
+
+#: widgets/class-review-carousel.php:344 widgets/class-review-showcase.php:412
+msgid "Card Width"
+msgstr ""
+
+#: widgets/class-review-carousel.php:363 widgets/class-review-showcase.php:453
+msgid "Pause / Play Button"
+msgstr ""
+
+#: widgets/class-review-carousel.php:364
+msgid ""
+"Lets visitors stop the motion (WCAG 2.2.2). Applies to drift and slider "
+"autoplay."
+msgstr ""
+
+#: widgets/class-review-carousel.php:369
+msgid "On keyboard focus only"
+msgstr ""
+
+#: widgets/class-review-carousel.php:379 widgets/class-review-showcase.php:465
+msgid "Pause Label"
+msgstr ""
+
+#: widgets/class-review-carousel.php:381 widgets/class-review-showcase.php:467
+msgid "Pause"
+msgstr ""
+
+#: widgets/class-review-carousel.php:389 widgets/class-review-showcase.php:478
+msgid "Play Label"
+msgstr ""
+
+#: widgets/class-review-carousel.php:391 widgets/class-review-showcase.php:480
+msgid "Play"
+msgstr ""
+
+#: widgets/class-review-carousel.php:410
+msgid "Fade Width"
+msgstr ""
+
+#: widgets/class-review-carousel.php:429 widgets/class-review-showcase.php:711
+#: widgets/class-testimonial-marquee.php:508
+msgid "Gap Between Cards"
+msgstr ""
+
+#: widgets/class-review-carousel.php:444
+msgid "Equal Height Cards"
+msgstr ""
+
+#: widgets/class-review-carousel.php:463
+msgid "Swipe Slider"
+msgstr ""
+
+#: widgets/class-review-carousel.php:471
+msgid ""
+"Used when a device is set to \"Swipe slider\" (desktop mode, or the tablet / "
+"mobile mode)."
+msgstr ""
+
+#: widgets/class-review-carousel.php:479
+msgid "Cards Per View"
+msgstr ""
+
+#: widgets/class-review-carousel.php:494
+msgid "Peek Of Next Card"
+msgstr ""
+
+#: widgets/class-review-carousel.php:495
+msgid "Shows part of the next card as a \"swipe me\" hint."
+msgstr ""
+
+#: widgets/class-review-carousel.php:521
+msgid "Autoplay Delay (seconds)"
+msgstr ""
+
+#: widgets/class-review-carousel.php:534
+msgid "Loop (rewind at the end)"
+msgstr ""
+
+#: widgets/class-review-carousel.php:544
+msgid "Arrows Move"
+msgstr ""
+
+#: widgets/class-review-carousel.php:548
+msgid "One card"
+msgstr ""
+
+#: widgets/class-review-carousel.php:549
+msgid "A full view"
+msgstr ""
+
+#: widgets/class-review-carousel.php:557
+msgid "Drag With Mouse"
+msgstr ""
+
+#: widgets/class-review-carousel.php:558
+msgid "Touch swipe always works."
+msgstr ""
+
+#: widgets/class-review-carousel.php:568
+msgid "Arrows"
+msgstr ""
+
+#: widgets/class-review-carousel.php:586
+msgid "Arrows Position"
+msgstr ""
+
+#: widgets/class-review-carousel.php:590
+msgid "On the sides"
+msgstr ""
+
+#: widgets/class-review-carousel.php:591
+msgid "Below, left"
+msgstr ""
+
+#: widgets/class-review-carousel.php:592
+msgid "Below, center"
+msgstr ""
+
+#: widgets/class-review-carousel.php:593
+msgid "Below, right"
+msgstr ""
+
+#: widgets/class-review-carousel.php:594
+msgid "Above, right"
+msgstr ""
+
+#: widgets/class-review-carousel.php:602
+msgid "Side Arrows Placement"
+msgstr ""
+
+#: widgets/class-review-carousel.php:606
+msgid "Beside the cards"
+msgstr ""
+
+#: widgets/class-review-carousel.php:607
+msgid "Over the cards"
+msgstr ""
+
+#: widgets/class-review-carousel.php:616
+msgid "Side Arrows Offset"
+msgstr ""
+
+#: widgets/class-review-carousel.php:631 widgets/class-review-carousel.php:652
+msgid "Dots"
+msgstr ""
+
+#: widgets/class-review-carousel.php:647
+msgid "Dots Style"
+msgstr ""
+
+#: widgets/class-review-carousel.php:651
+msgid "Dots (active stretches)"
+msgstr ""
+
+#: widgets/class-review-carousel.php:653
+msgid "Progress bar"
+msgstr ""
+
+#: widgets/class-review-carousel.php:654
+msgid "Counter (2 / 8)"
+msgstr ""
+
+#: widgets/class-review-carousel.php:671
+msgid "Tablet & Mobile"
+msgstr ""
+
+#: widgets/class-review-carousel.php:676
+msgid "Same as larger screen"
+msgstr ""
+
+#: widgets/class-review-carousel.php:678
+msgid "Swipe slider"
+msgstr ""
+
+#: widgets/class-review-carousel.php:679
+msgid "Stacked list"
+msgstr ""
+
+#: widgets/class-review-carousel.php:685
+msgid "Tablet Mode"
+msgstr ""
+
+#: widgets/class-review-carousel.php:695
+msgid "Mobile Mode"
+msgstr ""
+
+#: widgets/class-review-carousel.php:696
+msgid ""
+"Swipe slider is the most comfortable on phones: native touch scrolling with "
+"momentum."
+msgstr ""
+
+#: widgets/class-review-carousel.php:706
+msgid "Stacked List: Show First"
+msgstr ""
+
+#: widgets/class-review-carousel.php:707
+msgid "Remaining reviews appear behind a \"Show more\" button. 0 = show all."
+msgstr ""
+
+#: widgets/class-review-carousel.php:718
+msgid "\"Show More\" Label"
+msgstr ""
+
+#: widgets/class-review-carousel.php:720
+msgid "Show more reviews"
+msgstr ""
+
+#: widgets/class-review-carousel.php:727
+msgid "Mobile Drift Speed"
+msgstr ""
+
+#: widgets/class-review-carousel.php:728
+msgid ""
+"1 = same as desktop, 1.5 = 50% slower (easier to read on small screens)."
+msgstr ""
+
+#: widgets/class-review-carousel.php:741
+msgid "Slider Autoplay On Mobile"
+msgstr ""
+
+#: widgets/class-review-carousel.php:751
+msgid "Limit Review To Lines"
+msgstr ""
+
+#: widgets/class-review-carousel.php:752
+msgid "Long reviews are cut with \"…\". Leave empty or 0 for no limit."
+msgstr ""
+
+#: widgets/class-review-carousel.php:766
+msgid "Stars"
+msgstr ""
+
+#: widgets/class-review-carousel.php:767
+#: widgets/class-testimonial-boxes.php:174
+#: widgets/class-testimonial-boxes.php:466
+#: widgets/class-testimonial-marquee.php:141
+msgid "Avatar"
+msgstr ""
+
+#. translators: %s: element name.
+#: widgets/class-review-carousel.php:775
+#, php-format
+msgid "Show %s"
+msgstr ""
+
+#: widgets/class-review-carousel.php:779
+msgid "Default"
+msgstr ""
+
+#: widgets/class-review-carousel.php:831
+msgid "Top Accent Color"
+msgstr ""
+
+#: widgets/class-review-carousel.php:843
+msgid "Top Accent Width"
+msgstr ""
+
+#: widgets/class-review-carousel.php:899 widgets/class-stacking-cards.php:363
+#: widgets/class-vertical-image-tabs.php:623
+msgid "Min Height"
+msgstr ""
+
+#: widgets/class-review-carousel.php:934
+msgid "Text Alignment"
+msgstr ""
+
+#: widgets/class-review-carousel.php:981 widgets/class-review-showcase.php:874
+msgid "Quote Mark Color"
+msgstr ""
+
+#: widgets/class-review-carousel.php:993
+msgid "Quote Mark Size"
+msgstr ""
+
+#: widgets/class-review-carousel.php:1004
+msgid "Quote Mark Font"
+msgstr ""
+
+#: widgets/class-review-carousel.php:1009
+msgid "Review Color"
+msgstr ""
+
+#: widgets/class-review-carousel.php:1019
+msgid "Review Typography"
+msgstr ""
+
+#: widgets/class-review-carousel.php:1024
+msgid "Space Below Review"
+msgstr ""
+
+#: widgets/class-review-carousel.php:1038 widgets/class-review-showcase.php:911
+#: widgets/class-stats-counter.php:306
+msgid "Divider Color"
+msgstr ""
+
+#: widgets/class-review-carousel.php:1051 widgets/class-review-showcase.php:766
+#: widgets/class-testimonial-marquee.php:645
+msgid "Name Color"
+msgstr ""
+
+#: widgets/class-review-carousel.php:1060 widgets/class-review-showcase.php:776
+#: widgets/class-testimonial-marquee.php:656
+msgid "Name Typography"
+msgstr ""
+
+#: widgets/class-review-carousel.php:1065 widgets/class-review-showcase.php:781
+msgid "Details Color"
+msgstr ""
+
+#: widgets/class-review-carousel.php:1074 widgets/class-review-showcase.php:802
+msgid "Details Typography"
+msgstr ""
+
+#: widgets/class-review-carousel.php:1088
+msgid "Avatar & Stars"
+msgstr ""
+
+#: widgets/class-review-carousel.php:1096
+#: widgets/class-testimonial-marquee.php:593
+#: widgets/class-vertical-image-tabs.php:489
+msgid "Avatar Size"
+msgstr ""
+
+#: widgets/class-review-carousel.php:1110
+msgid "Avatar Radius"
+msgstr ""
+
+#: widgets/class-review-carousel.php:1124
+msgid "Star Color"
+msgstr ""
+
+#: widgets/class-review-carousel.php:1137
+msgid "Empty Star Color"
+msgstr ""
+
+#: widgets/class-review-carousel.php:1149
+msgid "Star Size"
+msgstr ""
+
+#: widgets/class-review-carousel.php:1172
+msgid "Arrows, Dots & Pause"
+msgstr ""
+
+#: widgets/class-review-carousel.php:1180
+msgid "Arrow Button Size"
+msgstr ""
+
+#: widgets/class-review-carousel.php:1194
+#: widgets/class-review-carousel.php:1199
+msgid "Arrow Color"
+msgstr ""
+
+#: widgets/class-review-carousel.php:1208
+msgid "Arrow Radius"
+msgstr ""
+
+#: widgets/class-review-carousel.php:1222
+msgid "Space Above Arrows / Dots"
+msgstr ""
+
+#: widgets/class-review-carousel.php:1233
+msgid "Dot Color"
+msgstr ""
+
+#: widgets/class-review-carousel.php:1234
+msgid "Active Dot / Progress Color"
+msgstr ""
+
+#: widgets/class-review-carousel.php:1239
+msgid "Dot Size"
+msgstr ""
+
+#: widgets/class-review-carousel.php:1250
+msgid "Pause Button Text"
+msgstr ""
+
+#: widgets/class-review-carousel.php:1251
+msgid "Pause Button Border"
+msgstr ""
+
+#: widgets/class-review-carousel.php:1252
+msgid "Pause / More Button Typography"
+msgstr ""
+
+#. translators: %s: rating out of 5.
+#: widgets/class-review-carousel.php:1265
+#, php-format
+msgid "Rated %s out of 5"
+msgstr ""
+
+#: widgets/class-review-carousel.php:1285
+msgid "Previous review"
+msgstr ""
+
+#: widgets/class-review-carousel.php:1286
+msgid "Next review"
+msgstr ""
+
+#. translators: 1: slide number, 2: total.
+#: widgets/class-review-carousel.php:1366
+#, php-format
+msgid "%1$d of %2$d"
+msgstr ""
+
 #: widgets/class-review-showcase.php:42
-msgid "TO Review Showcase"
+msgid "TOS Ratings & Reviews"
 msgstr ""
 
 #: widgets/class-review-showcase.php:128
@@ -4315,10 +4868,6 @@ msgstr ""
 msgid "Property"
 msgstr ""
 
-#: widgets/class-review-showcase.php:216
-msgid "Details"
-msgstr ""
-
 #: widgets/class-review-showcase.php:217
 msgid "New lines are kept. Allowed: <strong>, <em>, <a>."
 msgstr ""
@@ -4346,10 +4895,6 @@ msgstr ""
 msgid "Quote"
 msgstr ""
 
-#: widgets/class-review-showcase.php:300
-msgid "A short, specific line from a real review."
-msgstr ""
-
 #: widgets/class-review-showcase.php:308
 msgid "Source (bold)"
 msgstr ""
@@ -4358,16 +4903,8 @@ msgstr ""
 msgid "Source Details"
 msgstr ""
 
-#: widgets/class-review-showcase.php:320
-msgid "Verified customer"
-msgstr ""
-
 #: widgets/class-review-showcase.php:339
 msgid "List Label (screen readers)"
-msgstr ""
-
-#: widgets/class-review-showcase.php:342
-msgid "Customer reviews"
 msgstr ""
 
 #: widgets/class-review-showcase.php:353
@@ -4382,44 +4919,8 @@ msgstr ""
 msgid "Grid Columns"
 msgstr ""
 
-#: widgets/class-review-showcase.php:384
-msgid "Speed (seconds per card)"
-msgstr ""
-
-#: widgets/class-review-showcase.php:385
-msgid "Higher = slower."
-msgstr ""
-
-#: widgets/class-review-showcase.php:398 widgets/class-text-ticker.php:222
-msgid "Direction"
-msgstr ""
-
-#: widgets/class-review-showcase.php:412
-msgid "Card Width"
-msgstr ""
-
-#: widgets/class-review-showcase.php:453
-msgid "Pause / Play Button"
-msgstr ""
-
 #: widgets/class-review-showcase.php:454
 msgid "Recommended: lets visitors stop moving content (WCAG 2.2.2)."
-msgstr ""
-
-#: widgets/class-review-showcase.php:465
-msgid "Pause Label"
-msgstr ""
-
-#: widgets/class-review-showcase.php:467
-msgid "Pause"
-msgstr ""
-
-#: widgets/class-review-showcase.php:478
-msgid "Play Label"
-msgstr ""
-
-#: widgets/class-review-showcase.php:480
-msgid "Play"
 msgstr ""
 
 #: widgets/class-review-showcase.php:500
@@ -4451,11 +4952,6 @@ msgstr ""
 msgid "Note Typography"
 msgstr ""
 
-#: widgets/class-review-showcase.php:711
-#: widgets/class-testimonial-marquee.php:508
-msgid "Gap Between Cards"
-msgstr ""
-
 #: widgets/class-review-showcase.php:726
 msgid "Score Color"
 msgstr ""
@@ -4472,34 +4968,12 @@ msgstr ""
 msgid "Suffix Size (relative)"
 msgstr ""
 
-#: widgets/class-review-showcase.php:766
-#: widgets/class-testimonial-marquee.php:645
-msgid "Name Color"
-msgstr ""
-
-#: widgets/class-review-showcase.php:776
-#: widgets/class-testimonial-marquee.php:656
-msgid "Name Typography"
-msgstr ""
-
-#: widgets/class-review-showcase.php:781
-msgid "Details Color"
-msgstr ""
-
 #: widgets/class-review-showcase.php:793
 msgid "Details Bold Color"
 msgstr ""
 
-#: widgets/class-review-showcase.php:802
-msgid "Details Typography"
-msgstr ""
-
 #: widgets/class-review-showcase.php:816
 msgid "Quote Cards"
-msgstr ""
-
-#: widgets/class-review-showcase.php:874
-msgid "Quote Mark Color"
 msgstr ""
 
 #: widgets/class-review-showcase.php:887
@@ -4514,10 +4988,6 @@ msgstr ""
 #: widgets/class-review-showcase.php:906
 #: widgets/class-testimonial-marquee.php:694
 msgid "Quote Typography"
-msgstr ""
-
-#: widgets/class-review-showcase.php:911 widgets/class-stats-counter.php:306
-msgid "Divider Color"
 msgstr ""
 
 #: widgets/class-review-showcase.php:924
@@ -4541,7 +5011,7 @@ msgid "Hover Color"
 msgstr ""
 
 #: widgets/class-scroll-gallery.php:75
-msgid "TO Scroll Gallery"
+msgid "TOS Sticky Batch Gallery"
 msgstr ""
 
 #: widgets/class-scroll-gallery.php:242
@@ -4576,7 +5046,7 @@ msgid "Small Height Scale"
 msgstr ""
 
 #: widgets/class-scroll-text-fill.php:72
-msgid "TO Scroll Text Fill"
+msgid "TOS Scroll Fill Text"
 msgstr ""
 
 #: widgets/class-scroll-text-fill.php:153
@@ -4626,7 +5096,7 @@ msgid "Base Color"
 msgstr ""
 
 #: widgets/class-scroll-timeline.php:54
-msgid "TO Scroll Timeline"
+msgid "TOS Scroll Timeline"
 msgstr ""
 
 #: widgets/class-scroll-timeline.php:84 widgets/class-scroll-timeline.php:143
@@ -4727,7 +5197,7 @@ msgid "Date"
 msgstr ""
 
 #: widgets/class-scrollable-tabs.php:138
-msgid "TO Scrollable Tabs"
+msgid "TOS Scrollable Tabs"
 msgstr ""
 
 #. translators: %d: tab number
@@ -4837,7 +5307,7 @@ msgid "Tab %d"
 msgstr ""
 
 #: widgets/class-spotlight-cards.php:51
-msgid "TO Spotlight Cards"
+msgid "TOS Spotlight Cards"
 msgstr ""
 
 #: widgets/class-spotlight-cards.php:115
@@ -4886,7 +5356,7 @@ msgid "Inner Glow Strength (%)"
 msgstr ""
 
 #: widgets/class-stacking-cards.php:52
-msgid "TO Stacking Cards"
+msgid "TOS Stacking Cards"
 msgstr ""
 
 #: widgets/class-stacking-cards.php:114
@@ -4953,13 +5423,8 @@ msgstr ""
 msgid "Below 768px, show the cards as a normal list without pinning."
 msgstr ""
 
-#: widgets/class-stacking-cards.php:363
-#: widgets/class-vertical-image-tabs.php:623
-msgid "Min Height"
-msgstr ""
-
 #: widgets/class-stats-counter.php:56
-msgid "TO Stats Counter"
+msgid "TOS Stats Counter"
 msgstr ""
 
 #: widgets/class-stats-counter.php:86 widgets/class-stats-counter.php:167
@@ -5039,17 +5504,11 @@ msgid "Number Typography"
 msgstr ""
 
 #: widgets/class-testimonial-boxes.php:61
-msgid "TO Testimonial Boxes"
+msgid "TOS Testimonial Grid"
 msgstr ""
 
 #: widgets/class-testimonial-boxes.php:164
 msgid "Boxes"
-msgstr ""
-
-#: widgets/class-testimonial-boxes.php:174
-#: widgets/class-testimonial-boxes.php:466
-#: widgets/class-testimonial-marquee.php:141
-msgid "Avatar"
 msgstr ""
 
 #: widgets/class-testimonial-boxes.php:186
@@ -5101,7 +5560,7 @@ msgid "Role"
 msgstr ""
 
 #: widgets/class-testimonial-marquee.php:68
-msgid "TO Testimonial Marquee"
+msgid "TOS Testimonial Marquee"
 msgstr ""
 
 #: widgets/class-testimonial-marquee.php:154
@@ -5227,11 +5686,6 @@ msgstr ""
 msgid "Edge Fade Width"
 msgstr ""
 
-#: widgets/class-testimonial-marquee.php:593
-#: widgets/class-vertical-image-tabs.php:489
-msgid "Avatar Size"
-msgstr ""
-
 #: widgets/class-testimonial-marquee.php:607
 msgid "Avatar Shape"
 msgstr ""
@@ -5253,7 +5707,7 @@ msgid "Handle Typography"
 msgstr ""
 
 #: widgets/class-text-effects.php:54
-msgid "TO Text Effects"
+msgid "TOS Animated Headline"
 msgstr ""
 
 #: widgets/class-text-effects.php:95
@@ -5377,7 +5831,7 @@ msgid "Marker Color"
 msgstr ""
 
 #: widgets/class-text-ticker.php:68
-msgid "TO Text Ticker"
+msgid "TOS Text Marquee"
 msgstr ""
 
 #: widgets/class-text-ticker.php:137
@@ -5455,7 +5909,7 @@ msgid ""
 msgstr ""
 
 #: widgets/class-vertical-image-tabs.php:72
-msgid "TO Vertical Image Tabs"
+msgid "TOS Vertical Image Tabs"
 msgstr ""
 
 #: widgets/class-vertical-image-tabs.php:141

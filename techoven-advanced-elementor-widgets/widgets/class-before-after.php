@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget: TO Before / After Slider
+ * Widget: TOS Before & After Slider
  *
  * Two stacked images with a draggable divider (pointer, touch and keyboard:
  * role="slider" with arrow / Page / Home / End keys). Horizontal or
@@ -40,7 +40,7 @@ class TOAEW_Widget_Before_After extends TOAEW_Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'TO Before / After Slider', 'techoven-aew' );
+		return esc_html__( 'TOS Before & After Slider', 'techoven-aew' );
 	}
 
 	/**
@@ -58,7 +58,7 @@ class TOAEW_Widget_Before_After extends TOAEW_Widget_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'before', 'after', 'compare', 'comparison', 'slider', 'image', 'techoven' );
+		return array( 'before', 'after', 'compare', 'comparison', 'slider', 'image', 'techoven', 'tos' );
 	}
 
 	/**

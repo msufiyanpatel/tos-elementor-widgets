@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget: TO Scroll Text Fill
+ * Widget: TOS Scroll Fill Text
  *
  * Word-by-word color fill driven by scroll position.
  * Scroll down fills inactive → active; scroll up reverses.
@@ -69,7 +69,7 @@ class TOAEW_Widget_Scroll_Text_Fill extends \Elementor\Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'TO Scroll Text Fill', 'techoven-aew' );
+		return esc_html__( 'TOS Scroll Fill Text', 'techoven-aew' );
 	}
 
 	/**
@@ -96,7 +96,7 @@ class TOAEW_Widget_Scroll_Text_Fill extends \Elementor\Widget_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'scroll', 'text', 'fill', 'reveal', 'highlight', 'words', 'animation', 'techoven' );
+		return array( 'scroll', 'text', 'fill', 'reveal', 'highlight', 'words', 'animation', 'techoven', 'tos' );
 	}
 
 	/**

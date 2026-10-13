@@ -1,6 +1,6 @@
 <?php
 /**
- * Widget: TO Scroll Timeline
+ * Widget: TOS Scroll Timeline
  *
  * Vertical timeline whose line fills as the page scrolls; each milestone
  * activates (marker + card reveal) when the fill reaches it.
@@ -51,7 +51,7 @@ class TOAEW_Widget_Scroll_Timeline extends TOAEW_Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'TO Scroll Timeline', 'techoven-aew' );
+		return esc_html__( 'TOS Scroll Timeline', 'techoven-aew' );
 	}
 
 	/**
@@ -69,7 +69,7 @@ class TOAEW_Widget_Scroll_Timeline extends TOAEW_Widget_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'timeline', 'history', 'roadmap', 'milestones', 'scroll', 'techoven' );
+		return array( 'timeline', 'history', 'roadmap', 'milestones', 'scroll', 'techoven', 'tos' );
 	}
 
 	/**
