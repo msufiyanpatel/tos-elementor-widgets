@@ -1,0 +1,6 @@
+tests
+.distignore
+.claude
+.gitignore
+.github
+.DS_Store
