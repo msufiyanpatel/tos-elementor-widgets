@@ -1,0 +1,116 @@
+/**
+ * TO Scroll Image Sequence — scoped under .toaew-iseq / --toaew-iseq-*.
+ *
+ * The root is tall (stage height + scroll length × 100vh); the stage is
+ * sticky inside it, so scrolling through the root scrubs the frames.
+ */
+
+.toaew-iseq {
+	--toaew-iseq-length: 3;
+	--toaew-iseq-stage-h: 100vh;
+	--toaew-iseq-top: 0px;
+	--toaew-iseq-bg: #000000;
+	--toaew-iseq-caption: #ffffff;
+
+	position: relative;
+	height: calc(var(--toaew-iseq-stage-h) + var(--toaew-iseq-length) * 100vh);
+}
+
+.toaew-iseq__stage {
+	position: sticky;
+	top: var(--toaew-iseq-top);
+	height: var(--toaew-iseq-stage-h);
+	overflow: hidden;
+	background: var(--toaew-iseq-bg);
+}
+
+.toaew-iseq__canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+.toaew-iseq__loader {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 3px;
+	background: rgba(255, 255, 255, 0.15);
+	transition: opacity 0.4s ease;
+}
+
+.toaew-iseq__loader-bar {
+	display: block;
+	width: var(--toaew-iseq-loaded, 0%);
+	height: 100%;
+	background: var(--toaew-iseq-caption);
+	transition: width 0.2s linear;
+}
+
+.toaew-iseq.is-loaded .toaew-iseq__loader {
+	opacity: 0;
+}
+
+.toaew-iseq__caption {
+	position: absolute;
+	max-width: min(32rem, 80%);
+	padding: clamp(1rem, 4vw, 3rem);
+	color: var(--toaew-iseq-caption);
+	opacity: 0;
+	transform: translateY(16px);
+	transition: opacity 0.35s ease, transform 0.35s ease;
+	pointer-events: none;
+}
+
+.toaew-iseq__caption.is-visible {
+	opacity: 1;
+	transform: none;
+}
+
+.toaew-iseq__caption--top-left { top: 0; left: 0; }
+.toaew-iseq__caption--top-center { top: 0; left: 50%; text-align: center; translate: -50% 0; }
+.toaew-iseq__caption--center-left { top: 50%; left: 0; translate: 0 -50%; }
+.toaew-iseq__caption--center { top: 50%; left: 50%; text-align: center; translate: -50% -50%; }
+.toaew-iseq__caption--center-right { top: 50%; right: 0; text-align: right; translate: 0 -50%; }
+.toaew-iseq__caption--bottom-left { bottom: 0; left: 0; }
+.toaew-iseq__caption--bottom-center { bottom: 0; left: 50%; text-align: center; translate: -50% 0; }
+
+.toaew-iseq__caption-heading {
+	margin: 0 0 0.5rem;
+	color: var(--toaew-iseq-caption);
+	font-size: clamp(1.5rem, 3.5vw, 3rem);
+	font-weight: 700;
+	line-height: 1.1;
+}
+
+.toaew-iseq__caption-text {
+	margin: 0;
+	font-size: 1.0625rem;
+	line-height: 1.6;
+	opacity: 0.85;
+}
+
+/* Reduced motion: one still frame, no pinning, captions always visible. */
+.toaew-iseq--static {
+	height: auto;
+}
+
+.toaew-iseq--static .toaew-iseq__stage {
+	position: relative;
+	top: auto;
+}
+
+.toaew-iseq--static .toaew-iseq__caption {
+	opacity: 1;
+	transform: none;
+	transition: none;
+}
+
+.toaew-iseq__empty {
+	padding: 2rem;
+	border: 1px dashed #c3c4c7;
+	border-radius: 8px;
+	text-align: center;
+	color: #50575e;
+}

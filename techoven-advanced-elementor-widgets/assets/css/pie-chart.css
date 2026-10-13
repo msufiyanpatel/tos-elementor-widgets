@@ -1,24 +1,189 @@
 /**
  * TO Pie Chart — scoped styles (.toaew-pie / --toaew-pie-*)
+ *
+ * The canvas box has the fixed height set by the Height control; the title,
+ * the plot (SVG drawn by pie-chart.js) and the legend share that height.
  */
 
 .toaew-pie {
-	--toaew-pie-bg: transparent;
-	--toaew-pie-title-color: inherit;
-	--toaew-pie-legend-color: inherit;
+	--toaew-pie-text: #333333;
+	--toaew-pie-muted: #8a8f98;
+	--toaew-pie-slice-border: #ffffff;
 
 	position: relative;
 	width: 100%;
 	max-width: 920px;
 	margin-left: auto;
 	margin-right: auto;
-	background: var( --toaew-pie-bg );
+	background: var(--toaew-pie-bg, transparent);
+}
+
+.toaew-pie--dark {
+	--toaew-pie-text: #f2f2f2;
+	--toaew-pie-muted: #a5a9b0;
+	--toaew-pie-slice-border: rgba(0, 0, 0, 0.35);
 }
 
 .toaew-pie__canvas {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
 	width: 100%;
 	height: 360px;
 	min-height: 150px;
+}
+
+.toaew-pie__title {
+	flex: 0 0 auto;
+	margin: 0 0 0.75rem;
+	color: var(--toaew-pie-title-color, var(--toaew-pie-text));
+	font-size: 1.25rem;
+	font-weight: 600;
+	line-height: 1.3;
+	text-align: center;
+}
+
+.toaew-pie__body {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: 0.75rem;
+	min-height: 0;
+}
+
+.toaew-pie--legend-top .toaew-pie__body {
+	flex-direction: column-reverse;
+}
+
+.toaew-pie--legend-left .toaew-pie__body,
+.toaew-pie--legend-right .toaew-pie__body {
+	flex-direction: row;
+	align-items: center;
+}
+
+.toaew-pie--legend-left .toaew-pie__body {
+	flex-direction: row-reverse;
+}
+
+.toaew-pie__plot {
+	position: relative;
+	flex: 1 1 auto;
+	min-width: 0;
+	min-height: 0;
+	align-self: stretch;
+}
+
+.toaew-pie__svg {
+	display: block;
+	overflow: visible;
+}
+
+.toaew-pie__slice {
+	stroke: var(--toaew-pie-slice-border);
+	stroke-width: 1.5;
+	stroke-linejoin: round;
+	transition: filter 0.2s ease;
+}
+
+.toaew-pie__slice:hover,
+.toaew-pie__slice:focus {
+	filter: brightness(1.08);
+}
+
+.toaew-pie__slice[role="button"] {
+	cursor: pointer;
+}
+
+.toaew-pie__slice:focus {
+	outline: none;
+}
+
+.toaew-pie__slice:focus-visible {
+	stroke: var(--toaew-pie-text);
+	stroke-width: 2.5;
+}
+
+.toaew-pie__label {
+	fill: var(--toaew-pie-legend-color, var(--toaew-pie-text));
+	font-size: 12px;
+}
+
+.toaew-pie__leader {
+	stroke: var(--toaew-pie-legend-color, var(--toaew-pie-muted));
+	stroke-width: 1;
+	opacity: 0.7;
+}
+
+.toaew-pie__legend {
+	display: flex;
+	flex: 0 0 auto;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.375rem 1rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	color: var(--toaew-pie-legend-color, var(--toaew-pie-text));
+	font-size: 0.875rem;
+	line-height: 1.4;
+}
+
+.toaew-pie--legend-left .toaew-pie__legend,
+.toaew-pie--legend-right .toaew-pie__legend {
+	flex-direction: column;
+	flex-wrap: nowrap;
+	max-width: 40%;
+	max-height: 100%;
+	overflow: auto;
+}
+
+.toaew-pie__legend-item {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin: 0;
+	padding: 0;
+}
+
+.toaew-pie__swatch {
+	flex: 0 0 auto;
+	width: 0.75em;
+	height: 0.75em;
+	border-radius: 2px;
+}
+
+.toaew-pie__tooltip {
+	position: absolute;
+	z-index: 3;
+	max-width: 260px;
+	padding: 0.4rem 0.6rem;
+	border-left: 3px solid var(--toaew-pie-tip-accent, #6d78ad);
+	border-radius: 4px;
+	background: rgba(255, 255, 255, 0.97);
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+	color: #1f2933;
+	font-size: 0.8125rem;
+	line-height: 1.35;
+	pointer-events: none;
+	white-space: normal;
+}
+
+.toaew-pie__tooltip[hidden] {
+	display: none;
+}
+
+/* Accessible data table: visually hidden, available to screen readers. */
+.toaew-pie__data {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	margin: -1px !important;
+	padding: 0 !important;
+	overflow: hidden !important;
+	clip: rect(0, 0, 0, 0) !important;
+	white-space: nowrap !important;
+	border: 0 !important;
 }
 
 .toaew-pie__empty {
@@ -32,8 +197,24 @@
 	background: #f9fafb;
 }
 
+/* Phones: side legends move under the chart. */
+@media (max-width: 767px) {
+	.toaew-pie--legend-left .toaew-pie__body,
+	.toaew-pie--legend-right .toaew-pie__body {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.toaew-pie--legend-left .toaew-pie__legend,
+	.toaew-pie--legend-right .toaew-pie__legend {
+		flex-direction: row;
+		flex-wrap: wrap;
+		max-width: none;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
-	.toaew-pie__canvas canvas {
-		animation: none !important;
+	.toaew-pie__slice {
+		transition: none;
 	}
 }

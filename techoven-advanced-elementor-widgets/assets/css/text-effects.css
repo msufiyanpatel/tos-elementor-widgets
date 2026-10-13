@@ -1,0 +1,184 @@
+/**
+ * TO Text Effects — scoped under .toaew-tfx / --toaew-tfx-*.
+ */
+
+.toaew-tfx {
+	--toaew-tfx-color: #111827;
+	--toaew-tfx-accent: #4f46e5;
+	--toaew-tfx-mark: rgba(250, 204, 21, 0.55);
+
+	margin: 0;
+	color: var(--toaew-tfx-color);
+}
+
+span.toaew-tfx {
+	display: block;
+}
+
+.toaew-tfx__sr {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	margin: -1px !important;
+	padding: 0 !important;
+	overflow: hidden !important;
+	clip: rect(0, 0, 0, 0) !important;
+	white-space: nowrap !important;
+	border: 0 !important;
+}
+
+/* ---- Typewriter / scramble ------------------------------------------- */
+.toaew-tfx__dynamic {
+	color: var(--toaew-tfx-accent);
+	white-space: pre;
+}
+
+.toaew-tfx.has-cursor .toaew-tfx__dynamic::after {
+	content: "";
+	display: inline-block;
+	width: 0.08em;
+	height: 1em;
+	margin-left: 0.06em;
+	background: currentColor;
+	vertical-align: -0.12em;
+	animation: toaew-tfx-blink 1s steps(1) infinite;
+}
+
+@keyframes toaew-tfx-blink {
+	50% {
+		opacity: 0;
+	}
+}
+
+.toaew-tfx--scramble .toaew-tfx__word {
+	font-variant-numeric: tabular-nums;
+}
+
+.toaew-tfx__scramble-char {
+	opacity: 0.55;
+}
+
+/* ---- Split reveal ----------------------------------------------------- */
+.toaew-tfx__piece {
+	display: inline-block;
+	white-space: pre;
+}
+
+.toaew-tfx.is-split .toaew-tfx__piece {
+	transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.6s ease, clip-path 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+	transition-delay: var(--d, 0ms);
+}
+
+.toaew-tfx--up.is-split:not(.is-in) .toaew-tfx__piece {
+	opacity: 0;
+	transform: translateY(0.6em);
+}
+
+.toaew-tfx--fade.is-split:not(.is-in) .toaew-tfx__piece {
+	opacity: 0;
+}
+
+.toaew-tfx--blur.is-split:not(.is-in) .toaew-tfx__piece {
+	opacity: 0;
+	filter: blur(8px);
+}
+
+.toaew-tfx--mask.is-split .toaew-tfx__piece {
+	clip-path: inset(-0.2em -0.05em -0.2em -0.05em);
+}
+
+.toaew-tfx--mask.is-split:not(.is-in) .toaew-tfx__piece {
+	clip-path: inset(100% -0.05em -0.2em -0.05em);
+	transform: translateY(0.4em);
+}
+
+/* ---- Highlight marks -------------------------------------------------- */
+.toaew-tfx__mark {
+	position: relative;
+	display: inline-block;
+	white-space: nowrap;
+}
+
+.toaew-tfx__mark-text {
+	position: relative;
+	z-index: 1;
+}
+
+.toaew-tfx__mark-svg {
+	display: none;
+}
+
+.toaew-tfx--mark-marker .toaew-tfx__mark {
+	padding: 0 0.12em;
+	background-image: linear-gradient(var(--toaew-tfx-mark), var(--toaew-tfx-mark));
+	background-repeat: no-repeat;
+	background-position: 0 85%;
+	background-size: 0% 45%;
+	transition: background-size 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s;
+}
+
+.toaew-tfx--mark-marker.is-in .toaew-tfx__mark {
+	background-size: 100% 45%;
+}
+
+.toaew-tfx--mark-underline .toaew-tfx__mark::after,
+.toaew-tfx--mark-strike .toaew-tfx__mark::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: -0.05em;
+	height: 0.12em;
+	border-radius: 999px;
+	background: var(--toaew-tfx-accent);
+	transform: scaleX(0);
+	transform-origin: left center;
+	transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s;
+}
+
+.toaew-tfx--mark-strike .toaew-tfx__mark::after {
+	top: 52%;
+	bottom: auto;
+	z-index: 2;
+	height: 0.08em;
+}
+
+.toaew-tfx--mark-underline.is-in .toaew-tfx__mark::after,
+.toaew-tfx--mark-strike.is-in .toaew-tfx__mark::after {
+	transform: scaleX(1);
+}
+
+.toaew-tfx--mark-circle .toaew-tfx__mark-svg {
+	position: absolute;
+	top: -20%;
+	left: -8%;
+	display: block;
+	width: 116%;
+	height: 140%;
+	overflow: visible;
+	fill: none;
+	stroke: var(--toaew-tfx-accent);
+	stroke-width: 3;
+	stroke-linecap: round;
+	stroke-dasharray: 1;
+	stroke-dashoffset: 1;
+	transition: stroke-dashoffset 1.1s ease 0.2s;
+	vector-effect: non-scaling-stroke;
+}
+
+.toaew-tfx--mark-circle.is-in .toaew-tfx__mark-svg {
+	stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.toaew-tfx.has-cursor .toaew-tfx__dynamic::after {
+		animation: none;
+	}
+
+	.toaew-tfx.is-split .toaew-tfx__piece,
+	.toaew-tfx__mark,
+	.toaew-tfx__mark::after,
+	.toaew-tfx__mark-svg {
+		transition: none !important;
+	}
+}

@@ -34,6 +34,12 @@ class TOAEW_Widget_Testimonial_Marquee extends \Elementor\Widget_Base {
 	 * @return void
 	 */
 	private function toaew_register_assets() {
+		TOAEW_Widget_Base::toaew_register_core();
+
+		if ( ! wp_script_is( 'toaew-marquee-pause', 'registered' ) ) {
+			wp_register_script( 'toaew-marquee-pause', TOAEW_PLUGIN_URL . 'assets/js/marquee-pause.js', array( 'toaew-core' ), TOAEW_VERSION, true );
+		}
+
 		if ( ! wp_style_is( 'toaew-testimonial-marquee', 'registered' ) ) {
 			wp_register_style(
 				'toaew-testimonial-marquee',
@@ -87,6 +93,15 @@ class TOAEW_Widget_Testimonial_Marquee extends \Elementor\Widget_Base {
 	 */
 	public function get_keywords() {
 		return array( 'testimonial', 'marquee', 'review', 'carousel', 'scroll', 'techoven' );
+	}
+
+	/**
+	 * Script dependencies (pause button).
+	 *
+	 * @return string[]
+	 */
+	public function get_script_depends() {
+		return array( 'toaew-core', 'toaew-marquee-pause' );
 	}
 
 	/**
@@ -156,7 +171,7 @@ class TOAEW_Widget_Testimonial_Marquee extends \Elementor\Widget_Base {
 			array(
 				'label'   => esc_html__( 'Quote', 'techoven-aew' ),
 				'type'    => \Elementor\Controls_Manager::TEXTAREA,
-				'default' => esc_html__( 'Preline made our launch site feel polished in days, not weeks.', 'techoven-aew' ),
+				'default' => esc_html__( 'This marquee made our launch site feel polished in days, not weeks.', 'techoven-aew' ),
 				'dynamic' => array( 'active' => true ),
 			)
 		);
@@ -172,31 +187,31 @@ class TOAEW_Widget_Testimonial_Marquee extends \Elementor\Widget_Base {
 	private function toaew_default_row_one() {
 		return array(
 			array(
-				'avatar' => array( 'url' => 'https://images.unsplash.com/photo-1541101767792-f9b2b1c4f127?auto=format&fit=facearea&facepad=3&w=128&h=128&q=80' ),
+				'avatar' => array( 'url' => \Elementor\Utils::get_placeholder_image_src() ),
 				'name'   => 'Ava M.',
 				'handle' => '@avam',
-				'quote'  => esc_html__( 'Preline made our launch site feel polished in days, not weeks.', 'techoven-aew' ),
+				'quote'  => esc_html__( 'This marquee made our launch site feel polished in days, not weeks.', 'techoven-aew' ),
 			),
 			array(
-				'avatar' => array( 'url' => 'https://images.unsplash.com/photo-1601935111741-ae98b2b230b0?auto=format&fit=facearea&facepad=2.5&w=128&h=128&q=80' ),
+				'avatar' => array( 'url' => \Elementor\Utils::get_placeholder_image_src() ),
 				'name'   => 'Liam R.',
 				'handle' => '@liamr',
 				'quote'  => esc_html__( 'The component quality is high enough that our team ships faster with fewer design tweaks.', 'techoven-aew' ),
 			),
 			array(
-				'avatar' => array( 'url' => 'https://images.unsplash.com/photo-1570654639102-bdd95efeca7a?auto=format&fit=facearea&facepad=2.5&w=128&h=128&q=80' ),
+				'avatar' => array( 'url' => \Elementor\Utils::get_placeholder_image_src() ),
 				'name'   => 'Sophie D.',
 				'handle' => '@sophied',
 				'quote'  => esc_html__( 'We reused the same pattern across marketing and dashboard pages without it feeling repetitive.', 'techoven-aew' ),
 			),
 			array(
-				'avatar' => array( 'url' => 'https://images.unsplash.com/photo-1659482634023-2c4fda99ac0c?auto=format&fit=facearea&facepad=2.5&w=128&h=128&q=80' ),
+				'avatar' => array( 'url' => \Elementor\Utils::get_placeholder_image_src() ),
 				'name'   => 'Jessica T.',
 				'handle' => '@jessicat',
 				'quote'  => esc_html__( 'A moving testimonial row adds energy while keeping the content lightweight.', 'techoven-aew' ),
 			),
 			array(
-				'avatar' => array( 'url' => 'https://images.unsplash.com/photo-1679412330254-90cb240038c5?auto=format&fit=facearea&facepad=2.5&w=128&h=128&q=80' ),
+				'avatar' => array( 'url' => \Elementor\Utils::get_placeholder_image_src() ),
 				'name'   => 'Lucas K.',
 				'handle' => '@lucask',
 				'quote'  => esc_html__( 'The pause-on-hover detail makes the interaction feel considered instead of noisy.', 'techoven-aew' ),
@@ -212,31 +227,31 @@ class TOAEW_Widget_Testimonial_Marquee extends \Elementor\Widget_Base {
 	private function toaew_default_row_two() {
 		return array(
 			array(
-				'avatar' => array( 'url' => 'https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&fit=facearea&facepad=2.5&w=128&h=128&q=80' ),
+				'avatar' => array( 'url' => \Elementor\Utils::get_placeholder_image_src() ),
 				'name'   => 'Daniel N.',
 				'handle' => '@danieln',
 				'quote'  => esc_html__( 'It is one of those patterns that instantly makes a page feel alive without adding JavaScript.', 'techoven-aew' ),
 			),
 			array(
-				'avatar' => array( 'url' => 'https://images.unsplash.com/photo-1531927557220-a9e23c1e4794?auto=format&fit=facearea&facepad=2&w=128&h=128&q=80' ),
+				'avatar' => array( 'url' => \Elementor\Utils::get_placeholder_image_src() ),
 				'name'   => 'Rachel S.',
 				'handle' => '@rachels',
 				'quote'  => esc_html__( 'We used it for logos first, then swapped in reviews and it still looked great.', 'techoven-aew' ),
 			),
 			array(
-				'avatar' => array( 'url' => 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=facearea&facepad=2&w=128&h=128&q=80' ),
+				'avatar' => array( 'url' => \Elementor\Utils::get_placeholder_image_src() ),
 				'name'   => 'Michael D.',
 				'handle' => '@michaeld',
 				'quote'  => esc_html__( 'Small cards, soft borders, and motion together make the whole section feel premium.', 'techoven-aew' ),
 			),
 			array(
-				'avatar' => array( 'url' => 'https://images.unsplash.com/photo-1568048689711-5e0325cea8c0?auto=format&fit=facearea&facepad=2.5&w=128&h=128&q=80' ),
+				'avatar' => array( 'url' => \Elementor\Utils::get_placeholder_image_src() ),
 				'name'   => 'Christina N.',
 				'handle' => '@christinan',
 				'quote'  => esc_html__( 'The duplicated track keeps the loop smooth enough that users barely notice the reset.', 'techoven-aew' ),
 			),
 			array(
-				'avatar' => array( 'url' => 'https://images.unsplash.com/photo-1670272505340-d906d8d77d03?auto=format&fit=facearea&facepad=2.5&w=128&h=128&q=80' ),
+				'avatar' => array( 'url' => \Elementor\Utils::get_placeholder_image_src() ),
 				'name'   => 'Helen Y.',
 				'handle' => '@heleny',
 				'quote'  => esc_html__( 'It works especially well inside landing pages with testimonials, stats, or partner logos.', 'techoven-aew' ),
@@ -372,6 +387,21 @@ class TOAEW_Widget_Testimonial_Marquee extends \Elementor\Widget_Base {
 		);
 
 		$this->add_control(
+			'pause_button',
+			array(
+				'label'       => esc_html__( 'Pause Button', 'techoven-aew' ),
+				'description' => esc_html__( 'Lets visitors stop the motion (accessibility requirement WCAG 2.2.2). "On keyboard focus" keeps the design unchanged: the button appears only when tabbed to.', 'techoven-aew' ),
+				'type'        => \Elementor\Controls_Manager::SELECT,
+				'default'     => 'focus',
+				'options'     => array(
+					'focus'  => esc_html__( 'On keyboard focus', 'techoven-aew' ),
+					'always' => esc_html__( 'Always visible', 'techoven-aew' ),
+					'none'   => esc_html__( 'None', 'techoven-aew' ),
+				),
+			)
+		);
+
+		$this->add_control(
 			'show_fade',
 			array(
 				'label'        => esc_html__( 'Edge Fade', 'techoven-aew' ),
@@ -418,6 +448,9 @@ class TOAEW_Widget_Testimonial_Marquee extends \Elementor\Widget_Base {
 				'size_units' => array( 'px', 'rem' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 80 ) ),
 				'default'    => array( 'unit' => 'rem', 'size' => 0.5 ),
+				'selectors'  => array(
+					'{{WRAPPER}} .toaew-tmarquee' => '--toaew-tmarquee-row-gap: {{SIZE}}{{UNIT}};',
+				),
 			)
 		);
 
@@ -492,6 +525,9 @@ class TOAEW_Widget_Testimonial_Marquee extends \Elementor\Widget_Base {
 				'size_units' => array( 'px', 'rem' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 60 ) ),
 				'default'    => array( 'unit' => 'rem', 'size' => 1 ),
+				'selectors'  => array(
+					'{{WRAPPER}} .toaew-tmarquee' => '--toaew-tmarquee-card-pad: {{SIZE}}{{UNIT}};',
+				),
 			)
 		);
 
@@ -523,6 +559,9 @@ class TOAEW_Widget_Testimonial_Marquee extends \Elementor\Widget_Base {
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 10 ) ),
 				'default'    => array( 'unit' => 'px', 'size' => 1 ),
+				'selectors'  => array(
+					'{{WRAPPER}} .toaew-tmarquee' => '--toaew-tmarquee-card-border-w: {{SIZE}}{{UNIT}};',
+				),
 			)
 		);
 
@@ -534,6 +573,9 @@ class TOAEW_Widget_Testimonial_Marquee extends \Elementor\Widget_Base {
 				'size_units' => array( 'px', 'rem' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
 				'default'    => array( 'unit' => 'rem', 'size' => 0.75 ),
+				'selectors'  => array(
+					'{{WRAPPER}} .toaew-tmarquee' => '--toaew-tmarquee-card-radius: {{SIZE}}{{UNIT}};',
+				),
 			)
 		);
 
@@ -553,6 +595,9 @@ class TOAEW_Widget_Testimonial_Marquee extends \Elementor\Widget_Base {
 				'size_units' => array( 'px', 'rem' ),
 				'range'      => array( 'px' => array( 'min' => 24, 'max' => 96 ) ),
 				'default'    => array( 'unit' => 'rem', 'size' => 2.5 ),
+				'selectors'  => array(
+					'{{WRAPPER}} .toaew-tmarquee' => '--toaew-tmarquee-avatar-size: {{SIZE}}{{UNIT}};',
+				),
 			)
 		);
 
@@ -655,21 +700,6 @@ class TOAEW_Widget_Testimonial_Marquee extends \Elementor\Widget_Base {
 	}
 
 	/**
-	 * Format slider value.
-	 *
-	 * @param mixed  $value Slider value.
-	 * @param string $unit  Default unit.
-	 * @return string
-	 */
-	private function toaew_slider( $value, $unit = 'px' ) {
-		if ( ! is_array( $value ) || ! isset( $value['size'] ) || '' === $value['size'] ) {
-			return '';
-		}
-		$u = ( isset( $value['unit'] ) && '' !== $value['unit'] ) ? $value['unit'] : $unit;
-		return $value['size'] . $u;
-	}
-
-	/**
 	 * Build inline CSS variables.
 	 *
 	 * @param array $settings Widget settings.
@@ -678,18 +708,15 @@ class TOAEW_Widget_Testimonial_Marquee extends \Elementor\Widget_Base {
 	private function toaew_build_vars( $settings ) {
 		$vars = array();
 		$add  = static function ( $name, $val ) use ( &$vars ) {
-			if ( '' !== $val && null !== $val ) {
+			$val = toaew_css_value( $val );
+			if ( '' !== $val ) {
 				$vars[] = $name . ':' . $val;
 			}
 		};
 
-		$add( '--toaew-tmarquee-row-gap', $this->toaew_slider( $settings['row_gap'], 'rem' ) );
-		$add( '--toaew-tmarquee-card-pad', $this->toaew_slider( $settings['card_padding'], 'rem' ) );
-		$add( '--toaew-tmarquee-card-border-w', $this->toaew_slider( $settings['card_border_width'] ) );
-		$add( '--toaew-tmarquee-card-radius', $this->toaew_slider( $settings['card_radius'], 'rem' ) );
-		$add( '--toaew-tmarquee-avatar-size', $this->toaew_slider( $settings['avatar_size'], 'rem' ) );
-
-		$speed = max( 10, (int) $settings['speed'] );
+		// Gaps, padding, borders, radius and avatar size are responsive and
+		// emitted via Elementor selectors.
+		$speed = min( 600, max( 10, (int) $settings['speed'] ) );
 		$add( '--toaew-tmarquee-duration', $speed . 's' );
 
 		return implode( ';', $vars );
@@ -717,7 +744,7 @@ class TOAEW_Widget_Testimonial_Marquee extends \Elementor\Widget_Base {
 					<img
 						class="toaew-tmarquee__avatar"
 						src="<?php echo esc_url( $avatar ); ?>"
-						alt="<?php echo esc_attr( $name ); ?>"
+						alt=""
 						loading="lazy"
 						decoding="async"
 					>
@@ -775,6 +802,29 @@ class TOAEW_Widget_Testimonial_Marquee extends \Elementor\Widget_Base {
 	}
 
 	/**
+	 * Pause / play button for the marquee (WCAG 2.2.2).
+	 *
+	 * @param array  $settings Widget settings.
+	 * @param string $class    BEM block class for styling.
+	 * @return void
+	 */
+	private function toaew_render_pause_button( $settings, $class ) {
+		$mode = toaew_css_choice( $settings['pause_button'] ?? 'focus', array( 'focus', 'always', 'none' ), 'focus' );
+
+		if ( 'none' === $mode ) {
+			return;
+		}
+
+		printf(
+			'<button type="button" class="%1$s %1$s--%2$s" data-pause="%3$s" data-play="%4$s">%3$s</button>',
+			esc_attr( $class ),
+			esc_attr( $mode ),
+			esc_attr__( 'Pause animation', 'techoven-aew' ),
+			esc_attr__( 'Play animation', 'techoven-aew' )
+		);
+	}
+
+	/**
 	 * Frontend render.
 	 *
 	 * @return void
@@ -810,6 +860,7 @@ class TOAEW_Widget_Testimonial_Marquee extends \Elementor\Widget_Base {
 			<?php if ( 'yes' === $settings['show_row_two'] && ! empty( $row_two ) ) : ?>
 				<?php $this->toaew_render_row( $row_two, 'yes' === $settings['row_two_reverse'] ); ?>
 			<?php endif; ?>
+			<?php $this->toaew_render_pause_button( $settings, 'toaew-tmarquee__pause' ); ?>
 		</div>
 		<?php
 	}

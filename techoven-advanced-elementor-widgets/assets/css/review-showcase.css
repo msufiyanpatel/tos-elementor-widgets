@@ -1,0 +1,273 @@
+/**
+ * TO Review Showcase — scoped under .toaew-rvs / --toaew-rvs-*.
+ */
+
+.toaew-rvs {
+	--toaew-rvs-gap: 30px;
+	--toaew-rvs-card-w: 380px;
+	--toaew-rvs-toggle: #4B4B4B;
+	--toaew-rvs-toggle-border: #DAD9D4;
+	--toaew-rvs-toggle-hover: #2A4C6F;
+
+	color: #141414;
+}
+
+.toaew-rvs *,
+.toaew-rvs *::before,
+.toaew-rvs *::after {
+	box-sizing: border-box;
+}
+
+.toaew-rvs__kicker {
+	margin: 0 0 22px;
+	color: #2A4C6F;
+	letter-spacing: 0.12em;
+}
+
+.toaew-rvs__title {
+	margin: 0 0 56px;
+	color: #141414;
+	line-height: 0.95;
+}
+
+span.toaew-rvs__title {
+	display: block;
+}
+
+.toaew-rvs__hl {
+	color: #2A4C6F;
+}
+
+/* ---- Score cards ------------------------------------------------------ */
+.toaew-rvs__scores {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 30px;
+	margin-bottom: 30px;
+}
+
+.toaew-rvs__score {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	align-items: center;
+	gap: 6px 28px;
+	padding: 30px 28px 26px;
+	border: 1px solid #DAD9D4;
+	border-top: 3px solid #2A4C6F;
+	background: #ffffff;
+}
+
+.toaew-rvs__score-num {
+	grid-row: span 2;
+	color: #2A4C6F;
+	line-height: 0.85;
+	white-space: nowrap;
+}
+
+.toaew-rvs__score-suffix {
+	margin-left: 4px;
+	color: #8E9AA6;
+	font-size: 0.4em;
+}
+
+.toaew-rvs__score-name {
+	align-self: end;
+	line-height: 1;
+}
+
+.toaew-rvs__score-meta {
+	align-self: start;
+	color: #4B4B4B;
+	line-height: 1.5;
+}
+
+.toaew-rvs__score-meta strong,
+.toaew-rvs__score-meta b {
+	color: #141414;
+	font-weight: 600;
+}
+
+/* ---- Quote cards ------------------------------------------------------ */
+.toaew-rvs__quote {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	padding: 34px 28px 28px;
+	border-top: 2px solid #2A4C6F;
+	background: #E6E5E1;
+}
+
+.toaew-rvs__mark {
+	height: 30px;
+	color: #2A4C6F;
+	font-family: "Bebas Neue", Oswald, Impact, sans-serif;
+	font-size: 70px;
+	line-height: 0.5;
+}
+
+.toaew-rvs__quote-text {
+	flex: 1;
+	margin: 0 0 26px;
+	padding: 0;
+	border: 0;
+	color: #141414;
+	line-height: 1.55;
+	font-style: normal;
+	quotes: none;
+}
+
+.toaew-rvs__quote-text::before,
+.toaew-rvs__quote-text::after {
+	content: none;
+}
+
+.toaew-rvs__src {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 4px 12px;
+	padding-top: 16px;
+	border-top: 1px solid #DAD9D4;
+	color: #4B4B4B;
+}
+
+.toaew-rvs__src-name {
+	color: #141414;
+	font-weight: 400;
+}
+
+.toaew-rvs__grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--toaew-rvs-gap);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* ---- Marquee ------------------------------------------------------------
+ * The track holds the cards plus aria-hidden clones (added by JS, enough to
+ * exceed the viewport twice). It slides by -50% minus half a gap, which is
+ * exactly one copy's width, so the loop is seamless. */
+.toaew-rvs__marquee {
+	position: relative;
+	overflow: hidden;
+}
+
+.toaew-rvs__marquee.has-fade {
+	-webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+	mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.toaew-rvs__track {
+	display: flex;
+	gap: var(--toaew-rvs-gap);
+	width: max-content;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	direction: ltr;
+}
+
+.toaew-rvs__track .toaew-rvs__quote {
+	flex: none;
+	width: var(--toaew-rvs-card-w);
+}
+
+[dir="rtl"] .toaew-rvs__track .toaew-rvs__quote {
+	direction: rtl;
+}
+
+.toaew-rvs__marquee.is-running .toaew-rvs__track {
+	animation: toaew-rvs-drift var(--toaew-rvs-duration, 48s) linear infinite;
+}
+
+.toaew-rvs__marquee.is-reverse.is-running .toaew-rvs__track {
+	animation-direction: reverse;
+}
+
+.toaew-rvs__marquee:hover .toaew-rvs__track,
+.toaew-rvs__marquee:focus-within .toaew-rvs__track,
+.toaew-rvs__marquee.is-paused .toaew-rvs__track {
+	animation-play-state: paused;
+}
+
+@keyframes toaew-rvs-drift {
+	from {
+		transform: translateX(0);
+	}
+
+	to {
+		transform: translateX(calc(-50% - var(--toaew-rvs-gap) / 2));
+	}
+}
+
+.toaew-rvs__toggle {
+	margin-top: 18px;
+	padding: 10px 16px;
+	border: 1px solid var(--toaew-rvs-toggle-border);
+	background: none;
+	color: var(--toaew-rvs-toggle);
+	cursor: pointer;
+	line-height: 1;
+}
+
+.toaew-rvs__toggle:hover,
+.toaew-rvs__toggle:focus-visible {
+	border-color: var(--toaew-rvs-toggle-hover);
+	color: var(--toaew-rvs-toggle-hover);
+}
+
+.toaew-rvs__note {
+	margin: 28px 0 0;
+	color: #8a8a8a;
+}
+
+.toaew-rvs__note a {
+	color: #2A4C6F;
+}
+
+@media (max-width: 1024px) {
+	.toaew-rvs__scores {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.toaew-rvs__marquee {
+		overflow-x: auto;
+	}
+
+	.toaew-rvs__marquee.is-running .toaew-rvs__track {
+		animation: none;
+	}
+
+	.toaew-rvs__toggle {
+		display: none;
+	}
+}
+
+/* Elementor Site Settings isolation (see button-one.css for rationale). */
+html body .toaew-rvs__toggle {
+	padding: 10px 16px;
+	border: 1px solid var(--toaew-rvs-toggle-border);
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	color: var(--toaew-rvs-toggle);
+	text-decoration: none;
+	text-shadow: none;
+}
+
+html body .toaew-rvs__toggle:hover,
+html body .toaew-rvs__toggle:focus {
+	background: none;
+	box-shadow: none;
+	border-color: var(--toaew-rvs-toggle-hover);
+	color: var(--toaew-rvs-toggle-hover);
+}
+
+html body .toaew-rvs__note a {
+	text-transform: none;
+}

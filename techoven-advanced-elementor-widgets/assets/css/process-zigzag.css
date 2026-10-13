@@ -249,3 +249,30 @@
 		font-size: clamp( 1.25rem, 5vw, 1.5rem );
 	}
 }
+
+/* -------------------------------------------------------------------------
+ * Elementor Site Settings isolation.
+ * Site Settings → Buttons / Typography → Links style every <button> and <a>
+ * on the page with ".elementor-kit-N button" (0,1,1) and "…:hover" (0,2,1),
+ * which beats this file's single-class rules. These "html body" rules
+ * (0,1,2)/(0,2,2) restore the widget's own look while staying below the
+ * widget's style controls ({{WRAPPER}} … = 0,2,0+), which still win.
+ * ---------------------------------------------------------------------- */
+html body .toaew-pz__btn,
+html body .toaew-pz__btn:hover,
+html body .toaew-pz__btn:focus {
+	color: var( --toaew-pz-btn-color );
+	font-family: inherit;
+	font-size: 0.9rem;
+	font-weight: 600;
+	font-style: normal;
+	line-height: 1.2;
+	letter-spacing: normal;
+	text-transform: none;
+	text-decoration: none;
+}
+
+/* "span" chosen as the heading HTML tag: keep the heading layout. */
+span.toaew-pz__title {
+	display: block;
+}

@@ -1,12 +1,16 @@
 <?php
 /**
- * Plugin Name:       TechOven Advanced Elementor Widgets — Phase One
- * Description:       Advanced Elementor widgets by TechOven under the "TechOven Advanced Widgets" category.
- * Version:           1.16.0
+ * Plugin Name:       TOS Design for Elementor
+ * Description:       34 advanced, fully styleable widgets for Elementor — scroll storytelling, mega menu, charts, pricing, marquees and more — grouped under the "TOS Design" category.
+ * Version:           1.21.0
  * Author:            TechOven
+ * License:           GPL-2.0-or-later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       techoven-aew
+ * Domain Path:       /languages
  * Requires at least: 5.8
  * Requires PHP:      7.4
+ * Requires Plugins:  elementor
  *
  * @package TOAEW
  */
@@ -15,7 +19,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TOAEW_VERSION', '1.16.0' );
+define( 'TOAEW_VERSION', '1.21.0' );
+define( 'TOAEW_MIN_ELEMENTOR_VERSION', '3.5.0' );
 define( 'TOAEW_PLUGIN_FILE', __FILE__ );
 define( 'TOAEW_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TOAEW_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -33,9 +38,41 @@ function toaew_elementor_missing_notice() {
 
 	printf(
 		'<div class="notice notice-error"><p>%s</p></div>',
-		esc_html__( '"TechOven Advanced Elementor Widgets — Phase One" requires Elementor to be installed and activated.', 'techoven-aew' )
+		esc_html__( '"TOS Design for Elementor" requires Elementor to be installed and activated.', 'techoven-aew' )
 	);
 }
+
+/**
+ * Display an admin notice when the installed Elementor is too old.
+ *
+ * @return void
+ */
+function toaew_elementor_version_notice() {
+	if ( ! current_user_can( 'update_plugins' ) ) {
+		return;
+	}
+
+	printf(
+		'<div class="notice notice-error"><p>%s</p></div>',
+		esc_html(
+			sprintf(
+				/* translators: %s: minimum required Elementor version. */
+				__( '"TOS Design for Elementor" requires Elementor version %s or newer. Please update Elementor.', 'techoven-aew' ),
+				TOAEW_MIN_ELEMENTOR_VERSION
+			)
+		)
+	);
+}
+
+/**
+ * Load translations.
+ *
+ * @return void
+ */
+function toaew_load_textdomain() {
+	load_plugin_textdomain( 'techoven-aew', false, dirname( TOAEW_PLUGIN_BASENAME ) . '/languages' );
+}
+add_action( 'init', 'toaew_load_textdomain' );
 
 /**
  * Bootstrap the plugin.
@@ -52,6 +89,11 @@ function toaew_elementor_missing_notice() {
 function toaew_init() {
 	if ( ! did_action( 'elementor/loaded' ) && ! class_exists( '\Elementor\Plugin' ) ) {
 		add_action( 'admin_notices', 'toaew_elementor_missing_notice' );
+		return;
+	}
+
+	if ( defined( 'ELEMENTOR_VERSION' ) && version_compare( ELEMENTOR_VERSION, TOAEW_MIN_ELEMENTOR_VERSION, '<' ) ) {
+		add_action( 'admin_notices', 'toaew_elementor_version_notice' );
 		return;
 	}
 

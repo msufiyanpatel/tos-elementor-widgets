@@ -17,7 +17,6 @@ class TOAEW_Widget_Loader {
 	/**
 	 * Relative paths (from the plugin widgets/ folder) of widget class files to load.
 	 *
-	 * Leave empty until Phase Two+ adds concrete widgets.
 	 * Example entry: 'class-hero-banner.php'
 	 *
 	 * @var string[]
@@ -38,6 +37,26 @@ class TOAEW_Widget_Loader {
 		'class-feature-glow-icon.php',
 		'class-process-zigzag.php',
 		'class-testimonial-boxes.php',
+		'class-journey-insights.php',
+		// 1.20.0.
+		'class-stacking-cards.php',
+		'class-image-sequence.php',
+		'class-pinned-split.php',
+		'class-scroll-timeline.php',
+		'class-before-after.php',
+		'class-chart.php',
+		'class-pricing-toggle.php',
+		'class-image-hotspots.php',
+		'class-mega-menu.php',
+		'class-feature-explorer.php',
+		'class-bento-grid.php',
+		'class-spotlight-cards.php',
+		'class-animated-gradient.php',
+		'class-text-effects.php',
+		'class-logo-marquee.php',
+		'class-stats-counter.php',
+		'class-process-flow.php',
+		'class-review-showcase.php',
 	);
 
 	/**
@@ -45,12 +64,13 @@ class TOAEW_Widget_Loader {
 	 *
 	 * Convention: each file in $toaew_widgets must define a class whose name
 	 * is derived from the filename, e.g. class-hero-banner.php → TOAEW_Widget_Hero_Banner.
-	 * Until widgets are added, this method is a no-op loop over an empty list.
 	 *
 	 * @param \Elementor\Widgets_Manager $widgets_manager Elementor widgets manager.
 	 * @return void
 	 */
 	public function toaew_register( $widgets_manager ) {
+		require_once TOAEW_PLUGIN_DIR . 'includes/class-widget-base.php';
+
 		foreach ( $this->toaew_widgets as $toaew_widget_file ) {
 			$toaew_file_path = TOAEW_PLUGIN_DIR . 'widgets/' . $toaew_widget_file;
 

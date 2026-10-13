@@ -13,24 +13,12 @@
  * fallback that reproduces the original reference look.
  */
 
+/* Alignment (incl. per-breakpoint "justify") is written onto the wrapper by
+   the responsive Alignment control as text-align + --toaew-btn-display /
+   --toaew-btn-width. */
 .toaew-btn-one__wrap {
 	display: block;
-}
-
-.toaew-btn-one__wrap--left {
 	text-align: left;
-}
-
-.toaew-btn-one__wrap--center {
-	text-align: center;
-}
-
-.toaew-btn-one__wrap--right {
-	text-align: right;
-}
-
-.toaew-btn-one__wrap--justify {
-	text-align: center;
 }
 
 /* -------------------------------------------------------------------------
@@ -46,7 +34,8 @@
  */
 .toaew-btn-one {
 	position: relative;
-	display: inline-flex;
+	display: var(--toaew-btn-display, inline-flex);
+	width: var(--toaew-btn-width, auto);
 	align-items: center;
 	justify-content: center;
 	box-sizing: border-box;
@@ -75,11 +64,6 @@
 		border-radius var(--toaew-btn-duration, 600ms) var(--toaew-btn-easing, cubic-bezier(0.23, 1, 0.32, 1)),
 		box-shadow var(--toaew-btn-duration, 600ms) var(--toaew-btn-easing, cubic-bezier(0.23, 1, 0.32, 1)),
 		transform var(--toaew-btn-duration, 600ms) var(--toaew-btn-easing, cubic-bezier(0.23, 1, 0.32, 1));
-}
-
-.toaew-btn-one--justify {
-	display: flex;
-	width: 100%;
 }
 
 /* -------------------------------------------------------------------------
@@ -351,4 +335,40 @@
 	.toaew-btn-one {
 		max-width: 100%;
 	}
+}
+
+/* -------------------------------------------------------------------------
+ * Elementor Site Settings isolation.
+ * Site Settings → Buttons / Typography → Links style every <button> and <a>
+ * on the page with ".elementor-kit-N button" (0,1,1) and "…:hover" (0,2,1),
+ * which beats this file's single-class rules. These "html body" rules
+ * (0,1,2)/(0,2,2) restore the widget's own look while staying below the
+ * widget's style controls ({{WRAPPER}} … = 0,2,0+), which still win.
+ * ---------------------------------------------------------------------- */
+html body .toaew-btn-one {
+	padding: var(--toaew-btn-padding, 12px 40px);
+	border-radius: var(--toaew-btn-radius, 100px);
+	background: transparent;
+	color: var(--toaew-btn-color, greenyellow);
+	font-family: inherit;
+	font-size: 16px;
+	font-weight: 600;
+	font-style: normal;
+	line-height: 1.2;
+	letter-spacing: normal;
+	text-transform: none;
+	text-decoration: none;
+	text-shadow: none;
+}
+
+html body .toaew-btn-one:focus {
+	background: transparent;
+	color: var(--toaew-btn-color, greenyellow);
+}
+
+html body .toaew-btn-one:hover {
+	background: transparent;
+	color: var(--toaew-btn-color-hover, #212121);
+	border-radius: var(--toaew-btn-radius-hover, 12px);
+	text-decoration: none;
 }

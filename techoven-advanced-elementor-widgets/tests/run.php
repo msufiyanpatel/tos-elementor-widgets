@@ -1,0 +1,185 @@
+<?php
+/**
+ * TOS Design for Elementor — smoke test suite.
+ *
+ * Usage:  php tests/run.php
+ *
+ * Renders every registered widget with its default settings (and a few
+ * variants) through minimal WordPress/Elementor stubs, and unit-tests the
+ * security/formatting helpers. Any PHP notice or warning fails the run.
+ * This does not replace testing in a real Elementor editor.
+ *
+ * @package TOAEW\Tests
+ */
+
+// Command line only: never executable through a web request.
+if ( 'cli' !== PHP_SAPI ) {
+	exit;
+}
+
+error_reporting( E_ALL );
+
+$notices = array();
+set_error_handler(
+	function ( $no, $str, $file, $line ) use ( &$notices ) {
+		$notices[] = "PHP[$no] $str in " . basename( $file ) . ":$line";
+		return true;
+	}
+);
+
+// The current URL is resolved once per request (as in WordPress).
+$_SERVER['REQUEST_URI'] = '/services/design/';
+$_SERVER['HTTP_HOST']   = 'example.test';
+
+require __DIR__ . '/bootstrap/wordpress.php';
+require __DIR__ . '/bootstrap/elementor.php';
+require TOAEW_PLUGIN_DIR . 'includes/class-color-helper.php';
+require TOAEW_PLUGIN_DIR . 'includes/class-assets.php';
+require TOAEW_PLUGIN_DIR . 'includes/class-widget-base.php';
+require TOAEW_PLUGIN_DIR . 'includes/class-plugin.php';
+
+$pass = 0;
+$fail = array();
+
+/**
+ * Record an assertion.
+ *
+ * @param string $name Test name.
+ * @param bool   $ok   Result.
+ * @param string $info Extra info on failure.
+ */
+function check( $name, $ok, $info = '' ) {
+	global $pass, $fail;
+	if ( $ok ) {
+		++$pass;
+	} else {
+		$fail[] = $name . ( '' !== $info ? " — $info" : '' );
+	}
+}
+
+/**
+ * Render a widget class with settings.
+ *
+ * @param string $class    Class name.
+ * @param array  $settings Settings override.
+ * @return string
+ */
+function render_widget( $class, array $settings = array() ) {
+	$widget = new $class( array( 'settings' => $settings ) );
+	ob_start();
+	$widget->render_public();
+	return (string) ob_get_clean();
+}
+
+// ---------------------------------------------------------------------
+// Helpers.
+// ---------------------------------------------------------------------
+check( 'css_value strips declaration injection', '' === toaew_css_value( '2px; background:url(x)' ) );
+check( 'css_value strips braces/quotes', 'ab' === toaew_css_value( 'a;b' ) );
+check( 'css_value keeps var()', 'var( --e-global-color-primary )' === toaew_css_value( 'var( --e-global-color-primary )' ) );
+check( 'css_easing accepts cubic-bezier', 'cubic-bezier(0.2, 1, 0.3, 1)' === toaew_css_easing( 'cubic-bezier(0.2, 1, 0.3, 1)' ) );
+check( 'css_easing rejects injection', 'ease' === toaew_css_easing( 'ease;color:red' ) );
+check( 'css_choice whitelists', 'solid' === toaew_css_choice( 'evil', array( 'solid', 'dashed' ), 'solid' ) );
+check( 'heading_tag whitelists', 'h3' === toaew_heading_tag( 'script', 'h3' ) && 'h1' === toaew_heading_tag( 'h1' ) );
+check( 'class list sanitized', 'foo bar baz' === toaew_sanitize_class_list( ' foo  bar"> baz ' ) );
+check( 'highlight escapes HTML', false === strpos( toaew_highlight_text( '<script>x</script> {hi}', 'hl' ), '<script>' ) );
+check( 'highlight wraps braces', false !== strpos( toaew_highlight_text( 'a {b} c', 'hl' ), '<span class="hl">b</span>' ) );
+check( 'toggle group sanitized', 'plans2' === toaew_toggle_group( 'Plans 2!' ) && 'billing' === toaew_toggle_group( '' ) );
+check(
+	'breakpoint rewrite',
+	'@media (max-width: 600px){} @media (max-width: 1100px) and (min-width: 601px){}' === TOAEW_Assets::rewrite_media_queries( '@media (max-width: 767px){} @media ( max-width: 1024px ) and (min-width: 768px){}', 600, 1100 )
+);
+
+$plugin_ref = new ReflectionClass( 'TOAEW_Plugin' );
+$plugin     = $plugin_ref->newInstanceWithoutConstructor();
+$shortcode  = $plugin->toaew_switch_shortcode( array( 'monthly' => '$9', 'yearly' => '<b>$90</b>' ) );
+check( 'switch shortcode classes', false !== strpos( $shortcode, 'toaew-billing-monthly' ) && false !== strpos( $shortcode, 'toaew-billing-yearly' ) );
+check( 'switch shortcode escapes', false === strpos( $shortcode, '<b>' ) );
+
+// ---------------------------------------------------------------------
+// Widgets: every loader entry exists, instantiates and renders cleanly.
+// ---------------------------------------------------------------------
+$loader = file_get_contents( TOAEW_PLUGIN_DIR . 'includes/class-widget-loader.php' );
+preg_match( '/\$toaew_widgets = array\((.*?)\);/s', $loader, $list );
+preg_match_all( "/'(class-[a-z-]+\.php)'/", $list[1], $files );
+$names = array();
+
+foreach ( $files[1] as $file ) {
+	$path = TOAEW_PLUGIN_DIR . 'widgets/' . $file;
+	check( "file exists: $file", file_exists( $path ) );
+	if ( ! file_exists( $path ) || 'class-scrollable-tabs.php' === $file ) {
+		continue; // Scrollable Tabs needs Elementor's nested-elements runtime.
+	}
+
+	require_once $path;
+	$class = 'TOAEW_Widget_' . implode( '_', array_map( 'ucfirst', explode( '-', preg_replace( '/^class-|\.php$/', '', $file ) ) ) );
+	check( "class exists: $class", class_exists( $class ) );
+	if ( ! class_exists( $class ) ) {
+		continue;
+	}
+
+	$before = count( $notices );
+	$html   = render_widget( $class );
+	$widget = new $class();
+	$names[] = $widget->get_name();
+
+	check( "renders without notices: $class", count( $notices ) === $before, implode( ' | ', array_slice( $notices, $before ) ) );
+	if ( 'TOAEW_Widget_Image_Sequence' !== $class ) {
+		check( "renders markup: $class", strlen( trim( $html ) ) > 40 );
+	}
+	check( "no unescaped default script tag: $class", false === stripos( $html, '<script' ) );
+}
+
+$all_files = array_map( 'basename', glob( TOAEW_PLUGIN_DIR . 'widgets/class-*.php' ) );
+check( 'every widget file is registered', array() === array_diff( $all_files, $files[1] ), implode( ',', array_diff( $all_files, $files[1] ) ) );
+check( 'widget names unique', count( $names ) === count( array_unique( $names ) ) );
+
+// ---------------------------------------------------------------------
+// Variants / regressions.
+// ---------------------------------------------------------------------
+$html = render_widget( 'TOAEW_Widget_Animated_Button_One', array( 'custom_css_class' => 'a"><script>', 'easing' => 'custom', 'easing_custom' => 'ease;background:red' ) );
+check( 'button: custom class sanitized', false === strpos( $html, '<script' ) );
+check( 'button: easing injection blocked', false === strpos( $html, 'background:red' ) );
+
+$html = render_widget( 'TOAEW_Widget_Pricing_Comparison_Table', array( 'billing_group' => 'billing', 'plan_count' => '2', 'plans' => array( array( '_id' => 'a', 'plan_name' => 'A', 'plan_price' => '9', 'plan_price_alt' => '90' ), array( '_id' => 'b', 'plan_name' => 'B', 'plan_price' => '19', 'plan_price_alt' => '190' ) ) ) );
+check( 'pricing table: yearly prices for toggle', 2 === substr_count( $html, 'toaew-billing-yearly' ) );
+
+$html = render_widget( 'TOAEW_Widget_Pricing_Comparison_Table', array( 'header_heading_tag' => 'h1' ) );
+check( 'pricing table: heading tag option', false !== strpos( $html, '<h1 class="toaew-pct__heading"' ) );
+
+$html = render_widget( 'TOAEW_Widget_Mega_Menu', array( 'source' => 'wp_menu', 'wp_menu' => '3' ) );
+check( 'mega menu: WP menu current sub-link', false !== strpos( $html, 'aria-current="page"' ) );
+check( 'mega menu: parent marked current', false !== strpos( $html, 'has-panel is-current' ) );
+check( 'mega menu: column from 3rd level', false !== strpos( $html, 'toaew-mm__col-title">Industries' ) );
+
+$html = render_widget( 'TOAEW_Widget_Text_Ticker', array( 'pause_button' => 'always' ) );
+check( 'ticker: pause button rendered', false !== strpos( $html, 'toaew-ticker__pause--always' ) );
+
+$html = render_widget( 'TOAEW_Widget_Stats_Counter' );
+check( 'stats: no gap between number and suffix', false === strpos( $html, '</span> <span class="toaew-stats__affix">' ) && false === strpos( $html, "</span>\n" . '<span class="toaew-stats__affix">' ) );
+
+$html = render_widget( 'TOAEW_Widget_Process_Flow' );
+check( 'process flow: highlight span', false !== strpos( $html, 'toaew-pflow__hl' ) );
+check( 'process flow: 8 steps', 8 === substr_count( $html, 'class="toaew-pflow__step"' ) );
+
+$html = render_widget( 'TOAEW_Widget_Pie_Chart' );
+check( 'pie: no CanvasJS', false === stripos( $html, 'canvasjs' ) );
+check( 'pie: data table', false !== strpos( $html, 'toaew-pie__data' ) );
+
+// ---------------------------------------------------------------------
+// JavaScript syntax (needs node).
+// ---------------------------------------------------------------------
+$node = trim( (string) shell_exec( 'command -v node 2>/dev/null' ) );
+if ( '' !== $node ) {
+	foreach ( glob( TOAEW_PLUGIN_DIR . 'assets/js/*.js' ) as $js ) {
+		exec( escapeshellarg( $node ) . ' --check ' . escapeshellarg( $js ) . ' 2>&1', $out, $code );
+		check( 'js syntax: ' . basename( $js ), 0 === $code );
+	}
+}
+
+// ---------------------------------------------------------------------
+echo "\n$pass passed, " . count( $fail ) . " failed\n";
+foreach ( $fail as $f ) {
+	echo "  FAIL: $f\n";
+}
+exit( empty( $fail ) ? 0 : 1 );

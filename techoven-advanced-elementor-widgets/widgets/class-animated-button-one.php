@@ -233,6 +233,9 @@ class TOAEW_Widget_Animated_Button_One extends \Elementor\Widget_Base {
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 60 ) ),
 				'default'    => array( 'unit' => 'px', 'size' => 16 ),
 				'condition'  => array( 'arrow_swap' => 'yes' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .toaew-btn-one' => '--toaew-btn-arrow-inset: {{SIZE}}{{UNIT}};',
+				),
 			)
 		);
 
@@ -246,6 +249,9 @@ class TOAEW_Widget_Animated_Button_One extends \Elementor\Widget_Base {
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
 				'default'    => array( 'unit' => 'px', 'size' => 12 ),
 				'condition'  => array( 'arrow_swap' => 'yes' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .toaew-btn-one' => '--toaew-btn-text-shift: {{SIZE}}{{UNIT}};',
+				),
 			)
 		);
 
@@ -282,6 +288,9 @@ class TOAEW_Widget_Animated_Button_One extends \Elementor\Widget_Base {
 					'icon_position!'        => 'none',
 					'arrow_swap!'           => 'yes',
 				),
+				'selectors'  => array(
+					'{{WRAPPER}} .toaew-btn-one' => '--toaew-btn-icon-gap: {{SIZE}}{{UNIT}};',
+				),
 			)
 		);
 
@@ -308,6 +317,15 @@ class TOAEW_Widget_Animated_Button_One extends \Elementor\Widget_Base {
 						'title' => esc_html__( 'Justified', 'techoven-aew' ),
 						'icon'  => 'eicon-text-align-justify',
 					),
+				),
+				'selectors_dictionary' => array(
+					'left'    => 'text-align: left; --toaew-btn-display: inline-flex; --toaew-btn-width: auto;',
+					'center'  => 'text-align: center; --toaew-btn-display: inline-flex; --toaew-btn-width: auto;',
+					'right'   => 'text-align: right; --toaew-btn-display: inline-flex; --toaew-btn-width: auto;',
+					'justify' => 'text-align: center; --toaew-btn-display: flex; --toaew-btn-width: 100%;',
+				),
+				'selectors'            => array(
+					'{{WRAPPER}} .toaew-btn-one__wrap' => '{{VALUE}}',
 				),
 			)
 		);
@@ -449,6 +467,9 @@ class TOAEW_Widget_Animated_Button_One extends \Elementor\Widget_Base {
 				'label'      => esc_html__( 'Margin', 'techoven-aew' ),
 				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em', 'rem' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .toaew-btn-one' => '--toaew-btn-margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
 			)
 		);
 
@@ -480,6 +501,9 @@ class TOAEW_Widget_Animated_Button_One extends \Elementor\Widget_Base {
 					'px' => array( 'min' => 0, 'max' => 1200 ),
 					'%'  => array( 'min' => 0, 'max' => 100 ),
 				),
+				'selectors'  => array(
+					'{{WRAPPER}} .toaew-btn-one' => '--toaew-btn-max-width: {{SIZE}}{{UNIT}};',
+				),
 			)
 		);
 
@@ -505,6 +529,9 @@ class TOAEW_Widget_Animated_Button_One extends \Elementor\Widget_Base {
 				'size_units' => array( 'px', '%' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 200 ) ),
 				'default'    => array( 'unit' => 'px', 'size' => 100 ),
+				'selectors'  => array(
+					'{{WRAPPER}} .toaew-btn-one' => '--toaew-btn-radius: {{SIZE}}{{UNIT}};',
+				),
 			)
 		);
 
@@ -517,6 +544,9 @@ class TOAEW_Widget_Animated_Button_One extends \Elementor\Widget_Base {
 				'size_units'  => array( 'px', '%' ),
 				'range'       => array( 'px' => array( 'min' => 0, 'max' => 200 ) ),
 				'default'     => array( 'unit' => 'px', 'size' => 12 ),
+				'selectors'  => array(
+					'{{WRAPPER}} .toaew-btn-one' => '--toaew-btn-radius-hover: {{SIZE}}{{UNIT}};',
+				),
 			)
 		);
 
@@ -651,6 +681,9 @@ class TOAEW_Widget_Animated_Button_One extends \Elementor\Widget_Base {
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 20 ) ),
 				'default'    => array( 'unit' => 'px', 'size' => 2 ),
 				'condition'  => array( 'border_style!' => 'none' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .toaew-btn-one' => '--toaew-btn-border-width: {{SIZE}}{{UNIT}};',
+				),
 			)
 		);
 
@@ -1061,29 +1094,6 @@ class TOAEW_Widget_Animated_Button_One extends \Elementor\Widget_Base {
 	}
 
 	/**
-	 * Format a dimensions control value into a CSS shorthand string.
-	 *
-	 * @param mixed $value Dimensions control value.
-	 * @return string
-	 */
-	private function toaew_dimensions( $value ) {
-		if ( ! is_array( $value ) || ! isset( $value['top'] ) || '' === $value['top'] ) {
-			return '';
-		}
-
-		$unit = ( isset( $value['unit'] ) && '' !== $value['unit'] ) ? $value['unit'] : 'px';
-
-		return sprintf(
-			'%1$s%5$s %2$s%5$s %3$s%5$s %4$s%5$s',
-			$value['top'],
-			$value['right'],
-			$value['bottom'],
-			$value['left'],
-			$unit
-		);
-	}
-
-	/**
 	 * Build the inline CSS-variable style string from settings.
 	 *
 	 * Only editable values live here; the CSS file consumes them via var().
@@ -1095,33 +1105,22 @@ class TOAEW_Widget_Animated_Button_One extends \Elementor\Widget_Base {
 		$vars = array();
 
 		$add = static function ( $name, $val ) use ( &$vars ) {
-			if ( '' !== $val && null !== $val ) {
+			$val = toaew_css_value( $val );
+			if ( '' !== $val ) {
 				$vars[] = $name . ':' . $val;
 			}
 		};
 
-		// Border.
-		$add( '--toaew-btn-border-style', $s['border_style'] );
-		$add( '--toaew-btn-border-width', $this->toaew_slider( $s['border_width'] ) );
-
-		// Radius morph.
-		$add( '--toaew-btn-radius', $this->toaew_slider( $s['border_radius'] ) );
-		$add( '--toaew-btn-radius-hover', $this->toaew_slider( $s['border_radius_hover'] ) );
+		// Border (width + radius are responsive and emitted via selectors).
+		$add( '--toaew-btn-border-style', toaew_css_choice( $s['border_style'], array( 'none', 'solid', 'dashed', 'dotted', 'double' ), 'solid' ) );
 
 		// Ring.
 		$add( '--toaew-btn-ring-width', $this->toaew_slider( $s['ring_width'] ) );
 
-		// Sizes (padding / min-width / height / icon-size via Elementor selectors for responsive).
-		$add( '--toaew-btn-max-width', $this->toaew_slider( $s['max_width'] ) );
+		// Fill circle (padding / sizes / spacing / margin use responsive selectors).
 		$add( '--toaew-btn-fill-size', $this->toaew_slider( $s['fill_size'] ) );
 
-		// Spacing.
-		$add( '--toaew-btn-margin', $this->toaew_dimensions( $s['margin'] ) );
-
-		// Icon.
-		$add( '--toaew-btn-icon-gap', $this->toaew_slider( $s['icon_spacing'] ) );
-		$add( '--toaew-btn-arrow-inset', $this->toaew_slider( $s['arrow_inset'] ) );
-		$add( '--toaew-btn-text-shift', $this->toaew_slider( $s['text_shift'] ) );
+		// Icon hover transform.
 		$add( '--toaew-btn-icon-hover-x', $this->toaew_slider( $s['icon_hover_x'] ) );
 		$add( '--toaew-btn-icon-hover-y', $this->toaew_slider( $s['icon_hover_y'] ) );
 		$add( '--toaew-btn-icon-hover-rotate', $this->toaew_slider( $s['icon_hover_rotate'], 'deg' ) );
@@ -1131,7 +1130,7 @@ class TOAEW_Widget_Animated_Button_One extends \Elementor\Widget_Base {
 		$add( '--toaew-btn-duration', $this->toaew_slider( $s['transition_duration'], 'ms' ) );
 
 		$easing = ( 'custom' === $s['easing'] ) ? $s['easing_custom'] : $s['easing'];
-		$add( '--toaew-btn-easing', $easing );
+		$add( '--toaew-btn-easing', toaew_css_easing( $easing, 'cubic-bezier(0.23, 1, 0.32, 1)' ) );
 
 		$add( '--toaew-btn-hover-x', $this->toaew_slider( $s['hover_translate_x'] ) );
 		$add( '--toaew-btn-hover-y', $this->toaew_slider( $s['hover_translate_y'] ) );
@@ -1156,16 +1155,9 @@ class TOAEW_Widget_Animated_Button_One extends \Elementor\Widget_Base {
 
 		$text          = isset( $settings['button_text'] ) ? $settings['button_text'] : '';
 		$tag           = ( 'button' === $settings['html_tag'] ) ? 'button' : 'a';
-		$icon_position = ! empty( $settings['icon_position'] ) ? $settings['icon_position'] : 'left';
-		$align         = ! empty( $settings['align'] ) ? $settings['align'] : 'left';
+		$icon_position = toaew_css_choice( $settings['icon_position'], array( 'left', 'right', 'top', 'bottom', 'none' ), 'right' );
 		$arrow_swap    = ( 'yes' === $settings['arrow_swap'] );
 		$has_icon      = ( 'none' !== $icon_position ) && ! empty( $settings['selected_icon']['value'] );
-
-		// Whitelist alignment for the wrapper class.
-		$align_allowed = array( 'left', 'center', 'right', 'justify' );
-		if ( ! in_array( $align, $align_allowed, true ) ) {
-			$align = 'left';
-		}
 
 		// Button classes.
 		$this->add_render_attribute( 'button', 'class', 'toaew-btn-one' );
@@ -1175,16 +1167,13 @@ class TOAEW_Widget_Animated_Button_One extends \Elementor\Widget_Base {
 			$this->add_render_attribute( 'button', 'class', 'toaew-btn-one--icon-' . sanitize_html_class( $icon_position ) );
 		}
 
-		if ( 'justify' === $align ) {
-			$this->add_render_attribute( 'button', 'class', 'toaew-btn-one--justify' );
-		}
-
 		if ( 'yes' === $settings['disable_animation'] ) {
 			$this->add_render_attribute( 'button', 'class', 'toaew-btn-one--no-anim' );
 		}
 
-		if ( ! empty( $settings['custom_css_class'] ) ) {
-			$this->add_render_attribute( 'button', 'class', $settings['custom_css_class'] );
+		$custom_class = toaew_sanitize_class_list( $settings['custom_css_class'] );
+		if ( '' !== $custom_class ) {
+			$this->add_render_attribute( 'button', 'class', $custom_class );
 		}
 
 		// Inline CSS variables.
@@ -1226,9 +1215,8 @@ class TOAEW_Widget_Animated_Button_One extends \Elementor\Widget_Base {
 		// arrow glyph when the user has cleared the icon control.
 		$arrow_html = ( '' !== $icon_html ) ? $icon_html : self::TOAEW_ARROW_SVG;
 
-		$wrap_class = 'toaew-btn-one__wrap toaew-btn-one__wrap--' . $align;
 		?>
-		<div class="<?php echo esc_attr( $wrap_class ); ?>">
+		<div class="toaew-btn-one__wrap">
 			<<?php echo esc_html( $tag ); ?> <?php echo $this->get_render_attribute_string( 'button' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor escapes attributes. ?>>
 				<span class="toaew-btn-one__surface" aria-hidden="true">
 					<span class="toaew-btn-one__circle"></span>

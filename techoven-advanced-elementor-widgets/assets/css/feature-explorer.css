@@ -1,0 +1,245 @@
+/**
+ * TO Feature Explorer — scoped under .toaew-fx / --toaew-fx-*.
+ */
+
+.toaew-fx {
+	--toaew-fx-accent: #4f46e5;
+	--toaew-fx-active-bg: #f5f5ff;
+	--toaew-fx-title: #111827;
+	--toaew-fx-text: #4b5563;
+	--toaew-fx-track: #e5e7eb;
+	--toaew-fx-media-bg: #f3f4f6;
+	--toaew-fx-media-w: 55%;
+	--toaew-fx-media-h: 480px;
+	--toaew-fx-radius: 20px;
+	--toaew-fx-duration: 6000ms;
+
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) var(--toaew-fx-media-w);
+	align-items: center;
+	gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+.toaew-fx--media-left {
+	grid-template-columns: var(--toaew-fx-media-w) minmax(0, 1fr);
+}
+
+.toaew-fx--media-left .toaew-fx__media {
+	order: -1;
+}
+
+.toaew-fx__list {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.toaew-fx__item {
+	position: relative;
+	overflow: hidden;
+	border-radius: 14px;
+	transition: background-color 0.3s ease;
+}
+
+.toaew-fx__item.is-active {
+	background: var(--toaew-fx-active-bg);
+}
+
+.toaew-fx__head {
+	display: flex;
+	align-items: center;
+	gap: 0.85rem;
+	width: 100%;
+	padding: 1rem 1.25rem;
+	border: 0;
+	background: transparent;
+	color: var(--toaew-fx-title);
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.toaew-fx__head:focus-visible {
+	outline: 2px solid var(--toaew-fx-accent);
+	outline-offset: -2px;
+	border-radius: 14px;
+}
+
+.toaew-fx__icon {
+	display: inline-flex;
+	color: var(--toaew-fx-accent);
+	font-size: 1.25rem;
+}
+
+.toaew-fx__icon svg {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
+
+.toaew-fx__title {
+	font-size: 1.125rem;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+/* Smooth height animation via grid rows 0fr → 1fr. */
+.toaew-fx__body {
+	display: grid;
+	grid-template-rows: 0fr;
+	transition: grid-template-rows 0.4s ease;
+}
+
+.toaew-fx__item.is-active .toaew-fx__body {
+	grid-template-rows: 1fr;
+}
+
+.toaew-fx__body-inner {
+	min-height: 0;
+	overflow: hidden;
+	padding: 0 1.25rem;
+}
+
+.toaew-fx__item.is-active .toaew-fx__body-inner {
+	padding-bottom: 1.25rem;
+}
+
+.toaew-fx__text {
+	margin: 0;
+	color: var(--toaew-fx-text);
+	line-height: 1.6;
+}
+
+.toaew-fx__link {
+	display: inline-block;
+	margin-top: 0.75rem;
+	color: var(--toaew-fx-accent);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.toaew-fx__progress {
+	position: absolute;
+	right: 1.25rem;
+	bottom: 0;
+	left: 1.25rem;
+	height: 2px;
+	background: var(--toaew-fx-track);
+}
+
+.toaew-fx__item.is-active .toaew-fx__progress {
+	background: transparent;
+}
+
+.toaew-fx__bar {
+	display: block;
+	width: 100%;
+	height: 100%;
+	background: var(--toaew-fx-accent);
+	transform: scaleX(0);
+	transform-origin: left center;
+}
+
+.toaew-fx.is-autoplay .toaew-fx__item.is-active .toaew-fx__bar {
+	animation: toaew-fx-progress var(--toaew-fx-duration) linear forwards;
+}
+
+.toaew-fx.is-paused .toaew-fx__item.is-active .toaew-fx__bar {
+	animation-play-state: paused;
+}
+
+@keyframes toaew-fx-progress {
+	to {
+		transform: scaleX(1);
+	}
+}
+
+.toaew-fx__media {
+	position: relative;
+	height: var(--toaew-fx-media-h);
+	overflow: hidden;
+	border-radius: var(--toaew-fx-radius);
+	background: var(--toaew-fx-media-bg);
+}
+
+.toaew-fx__frame {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	transform: scale(1.03);
+	transition: opacity 0.5s ease, transform 0.8s ease;
+}
+
+.toaew-fx__frame.is-active {
+	opacity: 1;
+	transform: none;
+}
+
+.toaew-fx__frame img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.toaew-fx__inline-media {
+	display: none;
+}
+
+@media (max-width: 1024px) {
+	.toaew-fx,
+	.toaew-fx--media-left {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.toaew-fx__media {
+		display: none;
+	}
+
+	.toaew-fx__inline-media {
+		display: block;
+		margin-top: 1rem;
+		overflow: hidden;
+		border-radius: calc(var(--toaew-fx-radius) * 0.6);
+	}
+
+	.toaew-fx__inline-media img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.toaew-fx__body,
+	.toaew-fx__frame,
+	.toaew-fx__item {
+		transition: none;
+	}
+
+	.toaew-fx.is-autoplay .toaew-fx__item.is-active .toaew-fx__bar {
+		animation: none;
+	}
+}
+
+/* Elementor Site Settings isolation (see button-one.css for rationale). */
+html body .toaew-fx__head,
+html body .toaew-fx__head:hover,
+html body .toaew-fx__head:focus {
+	padding: 1rem 1.25rem;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	color: var(--toaew-fx-title);
+	font-family: inherit;
+	text-transform: none;
+	text-decoration: none;
+	text-shadow: none;
+}
+
+html body .toaew-fx__link,
+html body .toaew-fx__link:hover {
+	color: var(--toaew-fx-accent);
+	text-transform: none;
+}

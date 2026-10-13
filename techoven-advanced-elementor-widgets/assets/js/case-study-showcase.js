@@ -13,8 +13,16 @@
 	var LOADING = 'is-loading';
 	var ANIM_NAME = 'toaew-cstudy-load';
 
-	/** @type {WeakMap<Element, number>} */
+	/**
+	 * Pending auto-advance per widget: timeout id, when it started and how
+	 * long it was scheduled for (so a paused timer can resume where it left).
+	 *
+	 * @type {WeakMap<Element, {id: number, start: number, ms: number}>}
+	 */
 	var advanceTimers = new WeakMap();
+
+	/** @type {WeakMap<Element, number>} Remaining ms while paused. */
+	var pausedRemaining = new WeakMap();
 
 	/**
 	 * Whether autoplay is enabled for this widget.
@@ -37,23 +45,49 @@
 	}
 
 	/**
+	 * Whether the pointer or keyboard focus is inside the widget (autoplay
+	 * pauses so people can read and interact — WCAG 2.2.2).
+	 *
+	 * @param {Element} root Widget root.
+	 * @return {boolean}
+	 */
+	function isHeld( root ) {
+		return root.getAttribute( 'data-hover' ) === '1' || root.getAttribute( 'data-focus' ) === '1';
+	}
+
+	/**
+	 * Pause / resume the active item's fill animation.
+	 *
+	 * @param {Element} root  Widget root.
+	 * @param {string}  state running|paused.
+	 */
+	function setFillState( root, state ) {
+		var fill = root.querySelector( ITEM + '.' + LOADING + ' ' + FILL );
+		if ( fill ) {
+			fill.style.animationPlayState = state;
+		}
+	}
+
+	/**
 	 * Clear any pending auto-advance timer.
 	 *
 	 * @param {Element} root Widget root.
 	 */
 	function clearAdvanceTimer( root ) {
 		if ( advanceTimers.has( root ) ) {
-			window.clearTimeout( advanceTimers.get( root ) );
+			window.clearTimeout( advanceTimers.get( root ).id );
 			advanceTimers.delete( root );
 		}
+		pausedRemaining.delete( root );
 	}
 
 	/**
 	 * Schedule auto-advance after the load duration.
 	 *
 	 * @param {Element} root Widget root.
+	 * @param {number}  [ms] Override delay (used when resuming).
 	 */
-	function scheduleAdvance( root ) {
+	function scheduleAdvance( root, ms ) {
 		clearAdvanceTimer( root );
 
 		var loader = root.querySelector( LOADER );
@@ -65,14 +99,55 @@
 			return;
 		}
 
-		var ms = loadDurationMs( loader );
-		advanceTimers.set(
-			root,
-			window.setTimeout( function () {
+		var delay = 'number' === typeof ms ? ms : loadDurationMs( loader );
+
+		if ( isHeld( root ) ) {
+			pausedRemaining.set( root, delay );
+			setFillState( root, 'paused' );
+			return;
+		}
+
+		advanceTimers.set( root, {
+			start: Date.now(),
+			ms: delay,
+			id: window.setTimeout( function () {
 				advanceTimers.delete( root );
 				advanceSlide( root );
-			}, ms )
-		);
+			}, delay ),
+		} );
+	}
+
+	/**
+	 * Pause autoplay, remembering the remaining time.
+	 *
+	 * @param {Element} root Widget root.
+	 */
+	function pauseAutoplay( root ) {
+		if ( ! advanceTimers.has( root ) ) {
+			return;
+		}
+
+		var timer = advanceTimers.get( root );
+		window.clearTimeout( timer.id );
+		advanceTimers.delete( root );
+		pausedRemaining.set( root, Math.max( 0, timer.ms - ( Date.now() - timer.start ) ) );
+		setFillState( root, 'paused' );
+	}
+
+	/**
+	 * Resume autoplay once neither hover nor focus holds it.
+	 *
+	 * @param {Element} root Widget root.
+	 */
+	function resumeAutoplay( root ) {
+		if ( isHeld( root ) || ! pausedRemaining.has( root ) ) {
+			return;
+		}
+
+		var remaining = pausedRemaining.get( root );
+		pausedRemaining.delete( root );
+		setFillState( root, 'running' );
+		scheduleAdvance( root, remaining );
 	}
 
 	/**
@@ -88,6 +163,7 @@
 		}
 
 		var ms = loadDurationMs( loader );
+		fill.style.animationPlayState = '';
 		fill.style.animation = 'none';
 		fill.style.transform = 'scaleX(0)';
 		void fill.offsetWidth;
@@ -209,6 +285,29 @@
 
 		loader.setAttribute( 'data-toaew-cstudy-bound', '1' );
 
+		root.addEventListener( 'mouseenter', function () {
+			root.setAttribute( 'data-hover', '1' );
+			pauseAutoplay( root );
+		} );
+
+		root.addEventListener( 'mouseleave', function () {
+			root.removeAttribute( 'data-hover' );
+			resumeAutoplay( root );
+		} );
+
+		root.addEventListener( 'focusin', function () {
+			root.setAttribute( 'data-focus', '1' );
+			pauseAutoplay( root );
+		} );
+
+		root.addEventListener( 'focusout', function ( e ) {
+			if ( e.relatedTarget && root.contains( e.relatedTarget ) ) {
+				return;
+			}
+			root.removeAttribute( 'data-focus' );
+			resumeAutoplay( root );
+		} );
+
 		loader.addEventListener( 'animationend', function ( e ) {
 			if ( e.animationName !== ANIM_NAME ) {
 				return;
@@ -228,7 +327,7 @@
 			}
 
 			// Timer is the primary driver; animationend is a backup sync.
-			if ( ! advanceTimers.has( root ) ) {
+			if ( ! advanceTimers.has( root ) && ! pausedRemaining.has( root ) && ! isHeld( root ) ) {
 				advanceSlide( root );
 			}
 		} );
@@ -241,9 +340,11 @@
 	 */
 	function initRoot( root ) {
 		var loader = root.querySelector( LOADER );
-		if ( ! loader ) {
+		if ( ! loader || root.getAttribute( 'data-toaew-cstudy-init' ) === '1' ) {
 			return;
 		}
+
+		root.setAttribute( 'data-toaew-cstudy-init', '1' );
 
 		bindLoader( root, loader );
 
@@ -318,8 +419,6 @@
 		items[ next ].focus();
 	} );
 
-	window.addEventListener( 'load', boot );
-
 	if ( document.readyState === 'loading' ) {
 		document.addEventListener( 'DOMContentLoaded', boot );
 	} else {
@@ -350,7 +449,8 @@
 				if ( el ) {
 					var root = el.querySelector( ROOT ) || el.closest( ROOT );
 					if ( root ) {
-						clearAdvanceTimer( root );
+						// No-op when boot() already initialised this node; in the
+						// editor each re-render produces a fresh, uninitialised node.
 						initRoot( root );
 					}
 				}

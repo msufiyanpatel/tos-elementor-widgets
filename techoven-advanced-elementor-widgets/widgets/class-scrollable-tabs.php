@@ -216,14 +216,7 @@ class TOAEW_Widget_Scrollable_Tabs extends Widget_Nested_Base {
 	 * @return bool
 	 */
 	public function show_in_panel() {
-		if ( ! class_exists( '\Elementor\Plugin' ) ) {
-			return false;
-		}
-
-		$experiments = Plugin::$instance->experiments;
-
-		return $experiments->is_feature_active( 'container' )
-			&& $experiments->is_feature_active( 'nested-elements' );
+		return TOAEW_Plugin::toaew_nested_elements_supported();
 	}
 
 	/**
@@ -333,6 +326,17 @@ class TOAEW_Widget_Scrollable_Tabs extends Widget_Nested_Base {
 			)
 		);
 
+		$this->add_control(
+			'header_title_tag',
+			array(
+				'label'   => esc_html__( 'Header Title HTML Tag', 'techoven-aew' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'h2',
+				'options' => toaew_heading_tag_options(),
+				'condition' => array( 'show_header' => 'yes' ),
+			)
+		);
+
 		$this->end_controls_section();
 
 		$this->start_controls_section(
@@ -391,7 +395,7 @@ class TOAEW_Widget_Scrollable_Tabs extends Widget_Nested_Base {
 					array( 'tab_title' => esc_html__( 'Pricing', 'techoven-aew' ) ),
 					array( 'tab_title' => esc_html__( 'Gallery', 'techoven-aew' ) ),
 				),
-				'title_field' => '{{{ tab_title }}}',
+				'title_field' => '{{ tab_title }}',
 				'button_text' => esc_html__( 'Add Tab', 'techoven-aew' ),
 			)
 		);
@@ -430,7 +434,16 @@ class TOAEW_Widget_Scrollable_Tabs extends Widget_Nested_Base {
 				'label'     => esc_html__( 'Text Color', 'techoven-aew' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#ffffff',
-				'selectors' => toaew_color_var_selectors( '--toaew-stabs-header-color', '{{WRAPPER}} .toaew-stabs' ),
+				'selectors' => toaew_heading_color_selectors( '--toaew-stabs-header-color', '{{WRAPPER}} .toaew-stabs', '{{WRAPPER}} .toaew-stabs__title' ),
+			)
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Typography::get_type(),
+			array(
+				'name'     => 'header_title_typography',
+				'label'    => esc_html__( 'Title Typography', 'techoven-aew' ),
+				'selector' => '{{WRAPPER}} .toaew-stabs__title',
 			)
 		);
 
@@ -733,7 +746,7 @@ class TOAEW_Widget_Scrollable_Tabs extends Widget_Nested_Base {
 		$item  = $item_settings['item'];
 		$count = $item_settings['tab_count'];
 		$is_first = ( 1 === $count );
-		$tab_id = ! empty( $item['element_id'] ) ? $item['element_id'] : $item_settings['tab_id'];
+		$tab_id = $item_settings['tab_id'];
 
 		$this->add_render_attribute(
 			$key,
@@ -802,7 +815,7 @@ class TOAEW_Widget_Scrollable_Tabs extends Widget_Nested_Base {
 							? $item_settings['item']['tab_title']
 							: sprintf(
 								/* translators: %d: tab number */
-								esc_attr__( 'Tab %d', 'techoven-aew' ),
+								__( 'Tab %d', 'techoven-aew' ),
 								$item_settings['tab_count']
 							),
 					)
@@ -869,7 +882,8 @@ class TOAEW_Widget_Scrollable_Tabs extends Widget_Nested_Base {
 		<div <?php echo $this->get_render_attribute_string( 'root' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 			<?php if ( 'yes' === $settings['show_header'] && ! empty( $settings['header_title'] ) ) : ?>
 				<div class="toaew-stabs__header">
-					<h2 class="toaew-stabs__title"><?php echo esc_html( $settings['header_title'] ); ?></h2>
+					<?php $title_tag = toaew_heading_tag( $settings['header_title_tag'] ?? 'h2' ); ?>
+					<<?php echo esc_attr( $title_tag ); ?> class="toaew-stabs__title"><?php echo esc_html( $settings['header_title'] ); ?></<?php echo esc_attr( $title_tag ); ?>>
 				</div>
 			<?php endif; ?>
 
@@ -879,6 +893,13 @@ class TOAEW_Widget_Scrollable_Tabs extends Widget_Nested_Base {
 					$tab_count = $index + 1;
 					$tab_id    = 'toaew-stab-title-' . $widget_number . '-' . $tab_count;
 					$pane_id   = 'toaew-stab-pane-' . $widget_number . '-' . $tab_count;
+
+					// A custom CSS ID replaces the generated button id, so the
+					// pane's aria-labelledby must point at the same value.
+					$custom_id = ! empty( $item['element_id'] ) ? sanitize_html_class( $item['element_id'] ) : '';
+					if ( '' !== $custom_id ) {
+						$tab_id = $custom_id;
+					}
 
 					$item_settings = array(
 						'index'     => $index,
@@ -990,7 +1011,7 @@ class TOAEW_Widget_Scrollable_Tabs extends Widget_Nested_Base {
 			<# if ( !! item.tab_icon.value ) { #>
 				<span {{{ view.getRenderAttributeString( iconKey ) }}}>{{{ iconHTML.value }}}</span>
 			<# } #>
-			<span {{{ view.getRenderAttributeString( textKey ) }}}>{{{ item.tab_title }}}</span>
+			<span {{{ view.getRenderAttributeString( textKey ) }}}>{{ item.tab_title }}</span>
 		</button>
 		<?php
 	}
@@ -1021,7 +1042,10 @@ class TOAEW_Widget_Scrollable_Tabs extends Widget_Nested_Base {
 		<div class="toaew-stabs">
 			<# if ( 'yes' === settings.show_header && settings.header_title ) { #>
 				<div class="toaew-stabs__header">
-					<h2 class="toaew-stabs__title">{{{ settings.header_title }}}</h2>
+					<#
+					var toaewTitleTag = [ 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'div', 'span', 'p' ].indexOf( settings.header_title_tag ) !== -1 ? settings.header_title_tag : 'h2';
+					#>
+					<{{ toaewTitleTag }} class="toaew-stabs__title">{{ settings.header_title }}</{{ toaewTitleTag }}>
 				</div>
 			<# } #>
 			<div class="toaew-stabs__nav" role="tablist" aria-orientation="horizontal">

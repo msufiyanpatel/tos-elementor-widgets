@@ -1,0 +1,160 @@
+/**
+ * TO Pricing Toggle — scoped under .toaew-ptog / --toaew-ptog-*.
+ */
+
+.toaew-ptog {
+	--toaew-ptog-accent: #4f46e5;
+	--toaew-ptog-track: #e5e7eb;
+	--toaew-ptog-label: #6b7280;
+	--toaew-ptog-label-active: #111827;
+	--toaew-ptog-badge-bg: #dcfce7;
+	--toaew-ptog-badge-color: #15803d;
+	--toaew-ptog-size: 28px;
+
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 0.85rem;
+}
+
+.toaew-ptog__label {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	color: var(--toaew-ptog-label);
+	font-weight: 600;
+	cursor: pointer;
+	transition: color 0.2s ease;
+}
+
+.toaew-ptog[data-state="monthly"] .toaew-ptog__label[data-value="monthly"],
+.toaew-ptog[data-state="yearly"] .toaew-ptog__label[data-value="yearly"] {
+	color: var(--toaew-ptog-label-active);
+}
+
+.toaew-ptog__switch {
+	position: relative;
+	flex: none;
+	width: calc(var(--toaew-ptog-size) * 1.85);
+	height: var(--toaew-ptog-size);
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background: var(--toaew-ptog-track);
+	cursor: pointer;
+	transition: background-color 0.25s ease;
+}
+
+.toaew-ptog__switch[aria-checked="true"] {
+	background: var(--toaew-ptog-accent);
+}
+
+.toaew-ptog__thumb {
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: calc(var(--toaew-ptog-size) - 6px);
+	height: calc(var(--toaew-ptog-size) - 6px);
+	border-radius: 50%;
+	background: #ffffff;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+	transition: transform 0.25s cubic-bezier(0.3, 0.7, 0.4, 1.2);
+}
+
+.toaew-ptog__switch[aria-checked="true"] .toaew-ptog__thumb {
+	transform: translateX(calc(var(--toaew-ptog-size) * 0.85));
+}
+
+.toaew-ptog__switch:focus-visible,
+.toaew-ptog__seg:focus-visible {
+	outline: 2px solid var(--toaew-ptog-accent);
+	outline-offset: 3px;
+}
+
+.toaew-ptog__badge {
+	display: inline-block;
+	padding: 0.2rem 0.55rem;
+	border-radius: 999px;
+	background: var(--toaew-ptog-badge-bg);
+	color: var(--toaew-ptog-badge-color);
+	font-size: 0.75rem;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.toaew-ptog__segments {
+	display: inline-flex;
+	gap: 4px;
+	padding: 4px;
+	border-radius: 999px;
+	background: var(--toaew-ptog-track);
+}
+
+.toaew-ptog__seg {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	padding: 0.55rem 1.1rem;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+	color: var(--toaew-ptog-label);
+	font-weight: 600;
+	cursor: pointer;
+	transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.toaew-ptog__seg[aria-checked="true"] {
+	background: #ffffff;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+	color: var(--toaew-ptog-label-active);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.toaew-ptog__thumb,
+	.toaew-ptog__switch,
+	.toaew-ptog__seg {
+		transition: none;
+	}
+}
+
+/* Elementor Site Settings isolation (see button-one.css for rationale). */
+html body .toaew-ptog__switch,
+html body .toaew-ptog__switch:hover,
+html body .toaew-ptog__switch:focus {
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background: var(--toaew-ptog-track);
+	box-shadow: none;
+}
+
+html body .toaew-ptog__switch[aria-checked="true"],
+html body .toaew-ptog__switch[aria-checked="true"]:hover,
+html body .toaew-ptog__switch[aria-checked="true"]:focus {
+	background: var(--toaew-ptog-accent);
+}
+
+html body .toaew-ptog__seg,
+html body .toaew-ptog__seg:hover,
+html body .toaew-ptog__seg:focus {
+	padding: 0.55rem 1.1rem;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+	box-shadow: none;
+	color: var(--toaew-ptog-label);
+	font-family: inherit;
+	text-transform: none;
+	text-decoration: none;
+}
+
+html body .toaew-ptog__seg[aria-checked="true"],
+html body .toaew-ptog__seg[aria-checked="true"]:hover,
+html body .toaew-ptog__seg[aria-checked="true"]:focus {
+	background: #ffffff;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+	color: var(--toaew-ptog-label-active);
+}

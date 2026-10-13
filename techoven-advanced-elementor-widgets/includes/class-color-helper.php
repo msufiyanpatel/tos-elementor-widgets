@@ -33,7 +33,7 @@ function toaew_global_color_to_css_var( $global_ref ) {
 		return '';
 	}
 
-	$id = substr( $global_ref, strlen( 'globals/colors?id=' ) );
+	$id = preg_replace( '/[^A-Za-z0-9_-]/', '', substr( $global_ref, strlen( 'globals/colors?id=' ) ) );
 
 	if ( '' === $id ) {
 		return '';
@@ -95,40 +95,31 @@ function toaew_kit_color_by_id( $color_id ) {
 }
 
 /**
- * Resolve a global color reference to a concrete color via Elementor's data API.
+ * Turn a global color reference into a value for inline CSS.
  *
- * @param string $global_ref Global reference string.
- * @return string Hex/rgba color, CSS var(), or empty string.
+ * Returns Elementor's own custom property, e.g.
+ * "var( --e-global-color-primary, #6EC1E4 )", so the color keeps following
+ * Site Settings → Global Colors even when the page HTML is cached. The kit's
+ * current hex is added as a fallback for contexts without the kit CSS.
+ *
+ * @param string $global_ref Global reference string (globals/colors?id=…).
+ * @return string CSS value or empty string.
  */
 function toaew_global_color_to_value( $global_ref ) {
-	if ( ! is_string( $global_ref ) || '' === $global_ref ) {
+	$css_var = toaew_global_color_to_css_var( $global_ref );
+
+	if ( '' === $css_var ) {
 		return '';
 	}
 
-	if ( ! class_exists( '\Elementor\Plugin' ) ) {
-		return toaew_global_color_to_css_var( $global_ref );
+	$color_id  = substr( $global_ref, strlen( 'globals/colors?id=' ) );
+	$kit_color = toaew_kit_color_by_id( $color_id );
+
+	if ( '' !== $kit_color && preg_match( '/^(#[0-9a-f]{3,8}|rgba?\([^)]*\)|hsla?\([^)]*\))$/i', trim( $kit_color ) ) ) {
+		return substr( $css_var, 0, -2 ) . ', ' . trim( $kit_color ) . ' )';
 	}
 
-	$plugin = \Elementor\Plugin::$instance;
-
-	if ( isset( $plugin->data_manager_v2 ) ) {
-		$data = $plugin->data_manager_v2->run( $global_ref );
-
-		if ( ! empty( $data['value'] ) && is_string( $data['value'] ) ) {
-			return $data['value'];
-		}
-	}
-
-	if ( 0 === strpos( $global_ref, 'globals/colors?id=' ) ) {
-		$color_id = substr( $global_ref, strlen( 'globals/colors?id=' ) );
-		$kit_color = toaew_kit_color_by_id( $color_id );
-
-		if ( '' !== $kit_color ) {
-			return $kit_color;
-		}
-	}
-
-	return toaew_global_color_to_css_var( $global_ref );
+	return $css_var;
 }
 
 /**
@@ -189,12 +180,203 @@ function toaew_resolve_color( array $settings, $control_name ) {
 	}
 
 	if ( '' !== $global_ref ) {
-		return toaew_global_color_to_value( $global_ref );
+		return toaew_css_value( toaew_global_color_to_value( $global_ref ) );
 	}
 
 	if ( ! is_string( $value ) || '' === $value || 'global' === $value ) {
 		return '';
 	}
 
-	return $value;
+	return toaew_css_value( $value );
+}
+
+/**
+ * Make a value safe to place inside an inline style="" declaration.
+ *
+ * Attribute escaping alone stops HTML injection but still lets a value
+ * such as "0; background:url(//evil)" add extra declarations. Strip the
+ * characters that end or nest a declaration, plus url()/expression()
+ * payloads, so a setting can only ever produce a single CSS value.
+ *
+ * @param mixed $value Raw value.
+ * @return string Sanitized value, or '' when nothing safe remains.
+ */
+function toaew_css_value( $value ) {
+	if ( ! is_scalar( $value ) ) {
+		return '';
+	}
+
+	$value = (string) $value;
+
+	if ( preg_match( '/url\s*\(|expression\s*\(|javascript:|@import/i', $value ) ) {
+		return '';
+	}
+
+	$value = preg_replace( '/[;{}<>"\'\\\\]/', '', $value );
+
+	return trim( (string) $value );
+}
+
+/**
+ * Return $value when it is one of $allowed, otherwise $default.
+ *
+ * Used for SELECT controls whose value lands in CSS: saved data can be
+ * edited outside the panel, so never trust it to match the options list.
+ *
+ * @param mixed    $value   Raw value.
+ * @param string[] $allowed Allowed values.
+ * @param string   $default Fallback value.
+ * @return string
+ */
+function toaew_css_choice( $value, array $allowed, $default ) {
+	return ( is_string( $value ) && in_array( $value, $allowed, true ) ) ? $value : $default;
+}
+
+/**
+ * Validate a CSS easing function (keyword, cubic-bezier() or steps()).
+ *
+ * @param mixed  $value   Raw easing value.
+ * @param string $default Fallback easing.
+ * @return string
+ */
+function toaew_css_easing( $value, $default = 'ease' ) {
+	if ( ! is_string( $value ) ) {
+		return $default;
+	}
+
+	$value = trim( $value );
+
+	if ( in_array( $value, array( 'ease', 'ease-in', 'ease-out', 'ease-in-out', 'linear', 'step-start', 'step-end' ), true ) ) {
+		return $value;
+	}
+
+	$number = '-?\d*\.?\d+';
+
+	if ( preg_match( '/^cubic-bezier\(\s*' . $number . '\s*,\s*' . $number . '\s*,\s*' . $number . '\s*,\s*' . $number . '\s*\)$/i', $value ) ) {
+		return $value;
+	}
+
+	if ( preg_match( '/^steps\(\s*\d+\s*(,\s*(jump-start|jump-end|jump-none|jump-both|start|end)\s*)?\)$/i', $value ) ) {
+		return $value;
+	}
+
+	return $default;
+}
+
+/**
+ * Sanitize a space-separated list of CSS class names.
+ *
+ * @param mixed $classes Raw class string.
+ * @return string
+ */
+function toaew_sanitize_class_list( $classes ) {
+	if ( ! is_string( $classes ) || '' === trim( $classes ) ) {
+		return '';
+	}
+
+	$clean = array_filter( array_map( 'sanitize_html_class', preg_split( '/\s+/', trim( $classes ) ) ) );
+
+	return implode( ' ', $clean );
+}
+
+/**
+ * Options for "HTML Tag" controls on widget headings.
+ *
+ * @return array<string, string>
+ */
+function toaew_heading_tag_options() {
+	return array(
+		'h1'   => 'H1',
+		'h2'   => 'H2',
+		'h3'   => 'H3',
+		'h4'   => 'H4',
+		'h5'   => 'H5',
+		'h6'   => 'H6',
+		'div'  => 'div',
+		'span' => 'span',
+		'p'    => 'p',
+	);
+}
+
+/**
+ * Validate a heading tag setting against toaew_heading_tag_options().
+ *
+ * @param mixed  $value   Saved value.
+ * @param string $default Fallback tag.
+ * @return string
+ */
+function toaew_heading_tag( $value, $default = 'h2' ) {
+	return toaew_css_choice( $value, array_keys( toaew_heading_tag_options() ), $default );
+}
+
+/**
+ * Color selectors for a heading-capable element.
+ *
+ * Writes the custom property (as toaew_color_var_selectors() does) and also
+ * sets `color` directly on the heading. Site Settings → Typography → H1–H6
+ * colors use ".elementor-kit-N h2" (0,1,1), which beats the widget CSS's
+ * single-class var() rule, so without the direct rule a color chosen in the
+ * widget would be ignored whenever the site defines heading colors.
+ *
+ * @param string $css_var          Custom property name.
+ * @param string $var_selector     Element that receives the custom property.
+ * @param string $heading_selector Heading element selector.
+ * @return array<string, string>
+ */
+function toaew_heading_color_selectors( $css_var, $var_selector, $heading_selector ) {
+	return array(
+		$var_selector     => $css_var . ': {{VALUE}};',
+		$heading_selector => 'color: {{VALUE}};',
+	);
+}
+
+/**
+ * Escape a title and turn {curly braces} into a highlight span.
+ *
+ * "Eight steps. {One team} responsible" → Eight steps. <span class="…">One
+ * team</span> responsible. Line breaks become <br>.
+ *
+ * @param string $text  Raw title text.
+ * @param string $class CSS class for the highlight span.
+ * @return string Safe HTML.
+ */
+function toaew_highlight_text( $text, $class ) {
+	$html = esc_html( (string) $text );
+	$html = preg_replace( '/\{([^{}]+)\}/', '<span class="' . esc_attr( $class ) . '">$1</span>', $html );
+
+	return nl2br( $html, false );
+}
+
+/**
+ * Allowed inline HTML for short rich text fields (notes, meta lines).
+ *
+ * @return array<string, array<string, bool>>
+ */
+function toaew_inline_kses() {
+	return array(
+		'strong' => array(),
+		'b'      => array(),
+		'em'     => array(),
+		'i'      => array(),
+		'br'     => array(),
+		'span'   => array( 'class' => true ),
+		'a'      => array(
+			'href'   => true,
+			'target' => true,
+			'rel'    => true,
+			'title'  => true,
+		),
+	);
+}
+
+/**
+ * Sanitize a Pricing Toggle group name (shared by the toggle and tables).
+ *
+ * @param mixed $group Raw group.
+ * @return string Lowercase [a-z0-9-], default "billing".
+ */
+function toaew_toggle_group( $group ) {
+	$group = strtolower( preg_replace( '/[^A-Za-z0-9-]/', '', (string) $group ) );
+
+	return '' !== $group ? $group : 'billing';
 }

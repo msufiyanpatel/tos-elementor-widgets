@@ -1,0 +1,129 @@
+/**
+ * TO Chart — scoped under .toaew-chart / --toaew-chart-*.
+ */
+
+.toaew-chart {
+	--toaew-chart-axis: #6b7280;
+	--toaew-chart-grid: #e5e7eb;
+	--toaew-chart-legend: #374151;
+
+	position: relative;
+	width: 100%;
+}
+
+.toaew-chart__plot {
+	position: relative;
+	height: 360px;
+	font-size: 12px;
+}
+
+.toaew-chart__svg {
+	display: block;
+	overflow: visible;
+}
+
+.toaew-chart__axis-label {
+	fill: var(--toaew-chart-axis);
+	font: inherit;
+}
+
+.toaew-chart__grid-line {
+	stroke: var(--toaew-chart-grid);
+	stroke-width: 1;
+	shape-rendering: crispEdges;
+}
+
+.toaew-chart__baseline {
+	stroke: var(--toaew-chart-axis);
+	stroke-opacity: 0.4;
+	stroke-width: 1;
+	shape-rendering: crispEdges;
+}
+
+.toaew-chart__guide {
+	stroke: var(--toaew-chart-axis);
+	stroke-opacity: 0.35;
+	stroke-dasharray: 3 3;
+}
+
+.toaew-chart__band {
+	fill: var(--toaew-chart-axis);
+	fill-opacity: 0.06;
+}
+
+.toaew-chart__point {
+	stroke: #ffffff;
+	stroke-width: 2;
+}
+
+.toaew-chart__legend {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.4rem 1.25rem;
+	margin: 0.75rem 0;
+	padding: 0;
+	list-style: none;
+	color: var(--toaew-chart-legend);
+	font-size: 0.875rem;
+}
+
+.toaew-chart__legend li {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	margin: 0;
+}
+
+.toaew-chart__swatch {
+	width: 0.75em;
+	height: 0.75em;
+	border-radius: 3px;
+}
+
+.toaew-chart__tooltip {
+	position: absolute;
+	z-index: 3;
+	min-width: 140px;
+	padding: 0.5rem 0.65rem;
+	border-radius: 8px;
+	background: rgba(17, 24, 39, 0.94);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+	color: #ffffff;
+	font-size: 0.8125rem;
+	line-height: 1.5;
+	pointer-events: none;
+}
+
+.toaew-chart__tooltip[hidden] {
+	display: none;
+}
+
+.toaew-chart__tooltip strong {
+	display: block;
+	margin-bottom: 0.2rem;
+}
+
+.toaew-chart__tooltip-row {
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+}
+
+.toaew-chart__tooltip-row b {
+	margin-left: auto;
+	padding-left: 0.75rem;
+	font-weight: 600;
+}
+
+.toaew-chart__data {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	margin: -1px !important;
+	padding: 0 !important;
+	overflow: hidden !important;
+	clip: rect(0, 0, 0, 0) !important;
+	white-space: nowrap !important;
+	border: 0 !important;
+}

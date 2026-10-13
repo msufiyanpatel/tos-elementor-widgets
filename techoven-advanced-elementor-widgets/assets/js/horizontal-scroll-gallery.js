@@ -79,6 +79,10 @@
 	 * @param {Element} root Root.
 	 */
 	function prepare( root ) {
+		if ( window.TOAEW && window.TOAEW.ensureSticky ) {
+			window.TOAEW.ensureSticky( root );
+		}
+
 		var track = root.querySelector( TRACK );
 		var viewport = root.querySelector( VIEWPORT );
 
@@ -156,20 +160,20 @@
 			return;
 		}
 
-		// Re-measure occasionally in case images load late.
-		var overflow = Math.max( 0, meta.track.scrollWidth - meta.viewport.clientWidth );
-		if ( overflow !== meta.maxX ) {
-			meta.maxX = overflow;
-		}
-
+		// maxX is measured in prepare() (on resize / image load), never here:
+		// reading scrollWidth every scroll frame forces a synchronous layout.
 		if ( meta.maxX <= 0 ) {
 			root.style.setProperty( '--toaew-hsg-x', '0px' );
 			return;
 		}
 
 		var progress = getProgress( root );
+
+		// rtl: start at the first image and slide left to reveal the rest.
+		// ltr: start at the last image (track shifted fully left) and slide
+		// right, so the movement is left → right and every image is shown.
 		var x = meta.direction === 'ltr'
-			? progress * meta.maxX
+			? -( 1 - progress ) * meta.maxX
 			: -progress * meta.maxX;
 
 		root.style.setProperty( '--toaew-hsg-x', x.toFixed( 2 ) + 'px' );
@@ -201,6 +205,7 @@
 			cache.delete( root );
 			prepare( root );
 			updateRoot( root );
+			watchImages( root );
 		} );
 	}
 
@@ -213,24 +218,54 @@
 		listenersBound = true;
 		window.addEventListener( 'scroll', onScroll, { passive: true } );
 		window.addEventListener( 'resize', function () {
+			// Mobile browsers fire resize when the URL bar shows/hides while
+			// scrolling; re-pinning then would make the page jump. Only width
+			// changes affect the layout here.
+			var width = window.innerWidth;
+			if ( width === lastWidth ) {
+				return;
+			}
+			lastWidth = width;
+			roots = roots.filter( function ( root ) {
+				return root.isConnected;
+			} );
 			roots.forEach( prepare );
 			onScroll();
 		}, { passive: true } );
+	}
+
+	var lastWidth = window.innerWidth;
+
+	/**
+	 * Re-measure a gallery when one of its images finishes loading.
+	 *
+	 * @param {Element} root Root.
+	 */
+	function watchImages( root ) {
+		Array.prototype.forEach.call( root.querySelectorAll( 'img' ), function ( img ) {
+			if ( img.complete ) {
+				return;
+			}
+			img.addEventListener( 'load', function () {
+				if ( root.isConnected ) {
+					prepare( root );
+					onScroll();
+				}
+			}, { once: true } );
+		} );
 	}
 
 	function boot() {
 		refreshRoots();
 		bindListeners();
 		onScroll();
-
-		// Images may load after first measure.
-		window.setTimeout( function () {
-			roots.forEach( prepare );
-			onScroll();
-		}, 400 );
 	}
 
-	window.addEventListener( 'load', boot );
+	// Fonts and late layout can shift sizes after DOMContentLoaded.
+	window.addEventListener( 'load', function () {
+		roots.forEach( prepare );
+		onScroll();
+	} );
 
 	if ( document.readyState === 'loading' ) {
 		document.addEventListener( 'DOMContentLoaded', boot );
@@ -264,6 +299,7 @@
 					if ( roots.indexOf( root ) === -1 ) {
 						roots.push( root );
 					}
+					watchImages( root );
 					bindListeners();
 					updateRoot( root );
 				}

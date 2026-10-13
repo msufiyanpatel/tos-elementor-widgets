@@ -34,6 +34,12 @@ class TOAEW_Widget_Text_Ticker extends \Elementor\Widget_Base {
 	 * @return void
 	 */
 	private function toaew_register_assets() {
+		TOAEW_Widget_Base::toaew_register_core();
+
+		if ( ! wp_script_is( 'toaew-marquee-pause', 'registered' ) ) {
+			wp_register_script( 'toaew-marquee-pause', TOAEW_PLUGIN_URL . 'assets/js/marquee-pause.js', array( 'toaew-core' ), TOAEW_VERSION, true );
+		}
+
 		if ( ! wp_style_is( 'toaew-text-ticker', 'registered' ) ) {
 			wp_register_style(
 				'toaew-text-ticker',
@@ -90,7 +96,16 @@ class TOAEW_Widget_Text_Ticker extends \Elementor\Widget_Base {
 	}
 
 	/**
-	 * Scoped style dependencies.
+	 * Script dependencies (pause button).
+	 *
+	 * @return string[]
+	 */
+	public function get_script_depends() {
+		return array( 'toaew-core', 'toaew-marquee-pause' );
+	}
+
+	/**
+	 * Style dependencies.
 	 *
 	 * @return string[]
 	 */
@@ -208,8 +223,10 @@ class TOAEW_Widget_Text_Ticker extends \Elementor\Widget_Base {
 				'type'    => \Elementor\Controls_Manager::SELECT,
 				'default' => 'ltr',
 				'options' => array(
-					'ltr' => esc_html__( 'Left to Right', 'techoven-aew' ),
-					'rtl' => esc_html__( 'Right to Left', 'techoven-aew' ),
+					// Keys kept for saved pages: "ltr" has always scrolled content
+					// toward the left, "rtl" toward the right.
+					'ltr' => esc_html__( 'Scroll Left', 'techoven-aew' ),
+					'rtl' => esc_html__( 'Scroll Right', 'techoven-aew' ),
 				),
 			)
 		);
@@ -236,6 +253,21 @@ class TOAEW_Widget_Text_Ticker extends \Elementor\Widget_Base {
 				'label_off'    => esc_html__( 'No', 'techoven-aew' ),
 				'return_value' => 'yes',
 				'default'      => 'yes',
+			)
+		);
+
+		$this->add_control(
+			'pause_button',
+			array(
+				'label'       => esc_html__( 'Pause Button', 'techoven-aew' ),
+				'description' => esc_html__( 'Lets visitors stop the motion (accessibility requirement WCAG 2.2.2). "On keyboard focus" keeps the design unchanged: the button appears only when tabbed to.', 'techoven-aew' ),
+				'type'        => \Elementor\Controls_Manager::SELECT,
+				'default'     => 'focus',
+				'options'     => array(
+					'focus'  => esc_html__( 'On keyboard focus', 'techoven-aew' ),
+					'always' => esc_html__( 'Always visible', 'techoven-aew' ),
+					'none'   => esc_html__( 'None', 'techoven-aew' ),
+				),
 			)
 		);
 
@@ -297,6 +329,9 @@ class TOAEW_Widget_Text_Ticker extends \Elementor\Widget_Base {
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 10 ) ),
 				'default'    => array( 'unit' => 'px', 'size' => 1 ),
+				'selectors'  => array(
+					'{{WRAPPER}} .toaew-ticker' => '--toaew-ticker-border-w: {{SIZE}}{{UNIT}};',
+				),
 			)
 		);
 
@@ -376,7 +411,7 @@ class TOAEW_Widget_Text_Ticker extends \Elementor\Widget_Base {
 				'label'   => esc_html__( 'Text Color', 'techoven-aew' ),
 				'type'    => \Elementor\Controls_Manager::COLOR,
 				'default' => '#111827',
-				'selectors'   => toaew_color_var_selectors( '--toaew-ticker-color', '{{WRAPPER}} .toaew-ticker__text' ),
+				'selectors'   => toaew_color_var_selectors( '--toaew-ticker-color', '{{WRAPPER}} .toaew-ticker' ),
 			)
 		);
 
@@ -403,6 +438,9 @@ class TOAEW_Widget_Text_Ticker extends \Elementor\Widget_Base {
 				'size_units' => array( 'px', 'em' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 40 ) ),
 				'default'    => array( 'unit' => 'px', 'size' => 8 ),
+				'selectors'  => array(
+					'{{WRAPPER}} .toaew-ticker' => '--toaew-ticker-icon-gap: {{SIZE}}{{UNIT}};',
+				),
 			)
 		);
 
@@ -426,61 +464,24 @@ class TOAEW_Widget_Text_Ticker extends \Elementor\Widget_Base {
 	}
 
 	/**
-	 * Format a slider control value.
-	 *
-	 * @param mixed  $value Slider value.
-	 * @param string $unit  Default unit.
-	 * @return string
-	 */
-	private function toaew_slider( $value, $unit = 'px' ) {
-		if ( ! is_array( $value ) || ! isset( $value['size'] ) || '' === $value['size'] ) {
-			return '';
-		}
-		$u = ( isset( $value['unit'] ) && '' !== $value['unit'] ) ? $value['unit'] : $unit;
-		return $value['size'] . $u;
-	}
-
-	/**
-	 * Normalize icon size control to a unitless scale factor.
-	 *
-	 * @param mixed $value Slider value.
-	 * @return string
-	 */
-	private function toaew_icon_scale( $value ) {
-		if ( ! is_array( $value ) || ! isset( $value['size'] ) || '' === $value['size'] ) {
-			return '';
-		}
-
-		$size = (float) $value['size'];
-		$unit = isset( $value['unit'] ) ? $value['unit'] : 'em';
-
-		// Legacy px sizes (10–48) mapped to a sensible scale range.
-		if ( 'px' === $unit && $size > 3 ) {
-			$size = max( 0.75, min( 3, $size / 14 ) );
-		}
-
-		return (string) $size;
-	}
-
-	/**
 	 * Build inline CSS variables.
 	 *
 	 * @param array $settings Widget settings.
+	 * @param int   $repeat   Item repetitions per set (keeps speed constant).
 	 * @return string
 	 */
-	private function toaew_build_vars( $settings ) {
+	private function toaew_build_vars( $settings, $repeat = 1 ) {
 		$vars = array();
 		$add  = static function ( $name, $val ) use ( &$vars ) {
-			if ( '' !== $val && null !== $val ) {
+			$val = toaew_css_value( $val );
+			if ( '' !== $val ) {
 				$vars[] = $name . ':' . $val;
 			}
 		};
 
-		$add( '--toaew-ticker-border-w', $this->toaew_slider( $settings['border_width'] ) );
-		$add( '--toaew-ticker-icon-gap', $this->toaew_slider( $settings['icon_gap'] ) );
-
-		$speed = max( 5, (int) $settings['speed'] );
-		$add( '--toaew-ticker-duration', $speed . 's' );
+		// Border width and icon gap are responsive and emitted via selectors.
+		$speed = min( 600, max( 5, (int) $settings['speed'] ) );
+		$add( '--toaew-ticker-duration', ( $speed * max( 1, (int) $repeat ) ) . 's' );
 
 		return implode( ';', $vars );
 	}
@@ -515,29 +516,74 @@ class TOAEW_Widget_Text_Ticker extends \Elementor\Widget_Base {
 	}
 
 	/**
-	 * Render one set of ticker items.
+	 * Render one copy of the ticker content.
 	 *
-	 * @param array  $items    Repeater items.
-	 * @param bool   $hidden   Whether this duplicate set is aria-hidden.
-	 * @param string $pad_side Padding side class modifier.
+	 * Short lists are repeated inside each set so a single set is always
+	 * wider than the viewport; otherwise a gap would open up before the
+	 * loop wraps. Only the very first copy is exposed to assistive tech.
+	 *
+	 * @param array  $items    Repeater items with text.
+	 * @param bool   $hidden   Whether the whole set is a decorative duplicate.
+	 * @param string $pad_side Set modifier (start|end).
+	 * @param int    $repeat   How many times the items are repeated in the set.
 	 * @return void
 	 */
-	private function toaew_render_item_set( $items, $hidden, $pad_side ) {
+	private function toaew_render_item_set( $items, $hidden, $pad_side, $repeat = 1 ) {
 		$set_class = 'toaew-ticker__set toaew-ticker__set--' . $pad_side;
 		$attr      = $hidden ? ' aria-hidden="true"' : '';
 		?>
 		<div class="<?php echo esc_attr( $set_class ); ?>"<?php echo $attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static attribute. ?>>
-			<?php foreach ( $items as $item ) : ?>
-				<?php if ( empty( $item['item_text'] ) ) : ?>
-					<?php continue; ?>
-				<?php endif; ?>
-				<span class="toaew-ticker__item">
-					<?php $this->toaew_render_item_icon( $item ); ?>
-					<span class="toaew-ticker__text"><?php echo esc_html( $item['item_text'] ); ?></span>
-				</span>
-			<?php endforeach; ?>
+			<?php for ( $copy = 0; $copy < $repeat; $copy++ ) : ?>
+				<?php foreach ( $items as $item ) : ?>
+					<span class="toaew-ticker__item"<?php echo ( ! $hidden && $copy > 0 ) ? ' aria-hidden="true"' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static attribute. ?>>
+						<?php $this->toaew_render_item_icon( $item ); ?>
+						<span class="toaew-ticker__text"><?php echo esc_html( $item['item_text'] ); ?></span>
+					</span>
+				<?php endforeach; ?>
+			<?php endfor; ?>
 		</div>
 		<?php
+	}
+
+	/**
+	 * How many times the items must repeat inside one set to overflow wide
+	 * viewports. Estimated from text length (no layout info server-side).
+	 *
+	 * @param array $items Repeater items with text.
+	 * @return int
+	 */
+	private function toaew_repeat_count( array $items ) {
+		$estimated = 0;
+
+		foreach ( $items as $item ) {
+			$length     = function_exists( 'mb_strlen' ) ? mb_strlen( $item['item_text'] ) : strlen( $item['item_text'] );
+			$estimated += ( $length * 9 ) + 80;
+		}
+
+		return (int) max( 1, min( 12, ceil( 2560 / max( 1, $estimated ) ) ) );
+	}
+
+	/**
+	 * Pause / play button for the marquee (WCAG 2.2.2).
+	 *
+	 * @param array  $settings Widget settings.
+	 * @param string $class    BEM block class for styling.
+	 * @return void
+	 */
+	private function toaew_render_pause_button( $settings, $class ) {
+		$mode = toaew_css_choice( $settings['pause_button'] ?? 'focus', array( 'focus', 'always', 'none' ), 'focus' );
+
+		if ( 'none' === $mode ) {
+			return;
+		}
+
+		printf(
+			'<button type="button" class="%1$s %1$s--%2$s" data-pause="%3$s" data-play="%4$s">%3$s</button>',
+			esc_attr( $class ),
+			esc_attr( $mode ),
+			esc_attr__( 'Pause animation', 'techoven-aew' ),
+			esc_attr__( 'Play animation', 'techoven-aew' )
+		);
 	}
 
 	/**
@@ -549,9 +595,20 @@ class TOAEW_Widget_Text_Ticker extends \Elementor\Widget_Base {
 		$settings = toaew_merge_widget_globals( $this, $this->get_settings_for_display() );
 		$items    = is_array( $settings['items'] ) ? $settings['items'] : array();
 
+		$items = array_values(
+			array_filter(
+				$items,
+				static function ( $item ) {
+					return isset( $item['item_text'] ) && '' !== trim( (string) $item['item_text'] );
+				}
+			)
+		);
+
 		if ( empty( $items ) ) {
 			return;
 		}
+
+		$repeat = $this->toaew_repeat_count( $items );
 
 		$this->add_render_attribute( 'ticker', 'class', 'toaew-ticker' );
 
@@ -567,7 +624,7 @@ class TOAEW_Widget_Text_Ticker extends \Elementor\Widget_Base {
 			$this->add_render_attribute( 'ticker', 'class', 'toaew-ticker--no-fade' );
 		}
 
-		$style = $this->toaew_build_vars( $settings );
+		$style = $this->toaew_build_vars( $settings, $repeat );
 		if ( '' !== $style ) {
 			$this->add_render_attribute( 'ticker', 'style', $style );
 		}
@@ -575,10 +632,11 @@ class TOAEW_Widget_Text_Ticker extends \Elementor\Widget_Base {
 		<div <?php echo $this->get_render_attribute_string( 'ticker' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor escapes attributes. ?>>
 			<div class="toaew-ticker__viewport">
 				<div class="toaew-ticker__track">
-					<?php $this->toaew_render_item_set( $items, false, 'start' ); ?>
-					<?php $this->toaew_render_item_set( $items, true, 'end' ); ?>
+					<?php $this->toaew_render_item_set( $items, false, 'start', $repeat ); ?>
+					<?php $this->toaew_render_item_set( $items, true, 'end', $repeat ); ?>
 				</div>
 			</div>
+			<?php $this->toaew_render_pause_button( $settings, 'toaew-ticker__pause' ); ?>
 		</div>
 		<?php
 	}

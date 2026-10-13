@@ -366,3 +366,55 @@
 		animation: none !important;
 	}
 }
+
+/* -------------------------------------------------------------------------
+ * Elementor Site Settings isolation.
+ * Site Settings → Buttons / Typography → Links style every <button> and <a>
+ * on the page with ".elementor-kit-N button" (0,1,1) and "…:hover" (0,2,1),
+ * which beats this file's single-class rules. These "html body" rules
+ * (0,1,2)/(0,2,2) restore the widget's own look while staying below the
+ * widget's style controls ({{WRAPPER}} … = 0,2,0+), which still win.
+ * ---------------------------------------------------------------------- */
+html body .toaew-cstudy__loader-item,
+html body .toaew-cstudy__loader-item:hover,
+html body .toaew-cstudy__loader-item:focus {
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	text-transform: none;
+	text-decoration: none;
+	text-shadow: none;
+}
+
+html body .toaew-cstudy__loader-item:focus-visible {
+	border-radius: 999px;
+}
+
+html body .toaew-cstudy__cta {
+	font-family: inherit;
+	font-style: normal;
+	letter-spacing: normal;
+	text-transform: none;
+}
+
+html body .toaew-cstudy__cta,
+html body .toaew-cstudy__cta:hover,
+html body .toaew-cstudy__cta:focus {
+	text-decoration: none;
+}
+
+/* "span" chosen as the heading HTML tag: keep the heading layout. */
+span.toaew-cstudy__heading {
+	display: block;
+}
+
+/* Browsers without color-mix(): solid accent border instead of a tinted one. */
+@supports not (color: color-mix(in srgb, red 50%, blue)) {
+	.toaew-cstudy__cta {
+		border-color: var(--toaew-cstudy-accent);
+	}
+}

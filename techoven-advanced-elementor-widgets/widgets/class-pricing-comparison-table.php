@@ -62,6 +62,8 @@ class TOAEW_Widget_Pricing_Comparison_Table extends \Elementor\Widget_Base {
 	 * @return void
 	 */
 	private function toaew_register_assets() {
+		TOAEW_Widget_Base::toaew_register_core();
+
 		if ( ! wp_style_is( 'toaew-pricing-table', 'registered' ) ) {
 			wp_register_style(
 				'toaew-pricing-table',
@@ -75,7 +77,7 @@ class TOAEW_Widget_Pricing_Comparison_Table extends \Elementor\Widget_Base {
 			wp_register_script(
 				'toaew-pricing-table',
 				TOAEW_PLUGIN_URL . 'assets/js/pricing-table.js',
-				array(),
+				array( 'toaew-core' ),
 				TOAEW_VERSION,
 				true
 			);
@@ -142,7 +144,7 @@ class TOAEW_Widget_Pricing_Comparison_Table extends \Elementor\Widget_Base {
 	 * @return string[]
 	 */
 	public function get_script_depends() {
-		return array( 'toaew-pricing-table' );
+		return array( 'toaew-core', 'toaew-pricing-table' );
 	}
 
 	/**
@@ -244,6 +246,17 @@ class TOAEW_Widget_Pricing_Comparison_Table extends \Elementor\Widget_Base {
 		);
 
 		$this->add_control(
+			'header_heading_tag',
+			array(
+				'label'   => esc_html__( 'Heading HTML Tag', 'techoven-aew' ),
+				'type'    => \Elementor\Controls_Manager::SELECT,
+				'default' => 'h2',
+				'options' => toaew_heading_tag_options(),
+				'condition' => array( 'show_header' => 'yes' ),
+			)
+		);
+
+		$this->add_control(
 			'header_description',
 			array(
 				'label'     => esc_html__( 'Description', 'techoven-aew' ),
@@ -276,6 +289,14 @@ class TOAEW_Widget_Pricing_Comparison_Table extends \Elementor\Widget_Base {
 					),
 				),
 				'condition' => array( 'show_header' => 'yes' ),
+				'selectors_dictionary' => array(
+					'left'   => 'margin-inline: 0 auto; text-align: left;',
+					'center' => 'margin-inline: auto; text-align: center;',
+					'right'  => 'margin-inline: auto 0; text-align: right;',
+				),
+				'selectors'            => array(
+					'{{WRAPPER}} .toaew-pct__header' => '{{VALUE}}',
+				),
 			)
 		);
 
@@ -616,6 +637,16 @@ class TOAEW_Widget_Pricing_Comparison_Table extends \Elementor\Widget_Base {
 			)
 		);
 
+		$this->add_control(
+			'billing_group',
+			array(
+				'label'       => esc_html__( 'Billing Toggle Group', 'techoven-aew' ),
+				'description' => esc_html__( 'Group name of a TO Pricing Toggle on the same page (e.g. billing). Plans with a yearly price switch with it.', 'techoven-aew' ),
+				'type'        => \Elementor\Controls_Manager::TEXT,
+				'default'     => '',
+			)
+		);
+
 		$plan = new \Elementor\Repeater();
 
 		$plan->add_control(
@@ -662,6 +693,27 @@ class TOAEW_Widget_Pricing_Comparison_Table extends \Elementor\Widget_Base {
 				'label'   => esc_html__( 'Billing Period', 'techoven-aew' ),
 				'type'    => \Elementor\Controls_Manager::TEXT,
 				'default' => esc_html__( '/month', 'techoven-aew' ),
+			)
+		);
+
+		$plan->add_control(
+			'plan_price_alt',
+			array(
+				'label'       => esc_html__( 'Yearly Price (Pricing Toggle)', 'techoven-aew' ),
+				'description' => esc_html__( 'Shown when a TO Pricing Toggle with this table\'s group is set to its second option. Leave empty to keep one price.', 'techoven-aew' ),
+				'type'        => \Elementor\Controls_Manager::TEXT,
+				'default'     => '',
+				'dynamic'     => array( 'active' => true ),
+				'separator'   => 'before',
+			)
+		);
+
+		$plan->add_control(
+			'plan_period_alt',
+			array(
+				'label'   => esc_html__( 'Yearly Billing Period', 'techoven-aew' ),
+				'type'    => \Elementor\Controls_Manager::TEXT,
+				'default' => esc_html__( '/year', 'techoven-aew' ),
 			)
 		);
 
@@ -1315,7 +1367,7 @@ class TOAEW_Widget_Pricing_Comparison_Table extends \Elementor\Widget_Base {
 			array(
 				'label' => esc_html__( 'Heading Color', 'techoven-aew' ),
 				'type'  => \Elementor\Controls_Manager::COLOR,
-				'selectors'   => toaew_color_var_selectors( '--toaew-pct-heading-color', '{{WRAPPER}} .toaew-pct' ),
+				'selectors'   => toaew_heading_color_selectors( '--toaew-pct-heading-color', '{{WRAPPER}} .toaew-pct', '{{WRAPPER}} .toaew-pct__heading' ),
 			)
 		);
 
@@ -1747,6 +1799,9 @@ class TOAEW_Widget_Pricing_Comparison_Table extends \Elementor\Widget_Base {
 				'type'       => \Elementor\Controls_Manager::SLIDER,
 				'size_units' => array( 'px' ),
 				'range'      => array( 'px' => array( 'min' => 0, 'max' => 60 ) ),
+				'selectors'  => array(
+					'{{WRAPPER}} .toaew-pct' => '--toaew-pct-badge-radius: {{SIZE}}{{UNIT}};',
+				),
 			)
 		);
 
@@ -1756,6 +1811,9 @@ class TOAEW_Widget_Pricing_Comparison_Table extends \Elementor\Widget_Base {
 				'label'      => esc_html__( 'Badge Padding', 'techoven-aew' ),
 				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => array( 'px', 'em' ),
+				'selectors'  => array(
+					'{{WRAPPER}} .toaew-pct' => '--toaew-pct-badge-pad: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				),
 			)
 		);
 
@@ -2383,29 +2441,6 @@ class TOAEW_Widget_Pricing_Comparison_Table extends \Elementor\Widget_Base {
 	}
 
 	/**
-	 * Format a dimensions control value into a CSS shorthand string.
-	 *
-	 * @param mixed $value Dimensions control value.
-	 * @return string
-	 */
-	private function toaew_dimensions( $value ) {
-		if ( ! is_array( $value ) || ! isset( $value['top'] ) || '' === $value['top'] ) {
-			return '';
-		}
-
-		$unit = ( isset( $value['unit'] ) && '' !== $value['unit'] ) ? $value['unit'] : 'px';
-
-		return sprintf(
-			'%1$s%5$s %2$s%5$s %3$s%5$s %4$s%5$s',
-			$value['top'],
-			$value['right'],
-			$value['bottom'],
-			$value['left'],
-			$unit
-		);
-	}
-
-	/**
 	 * Build the inline CSS-variable style string for non-responsive
 	 * editable values (responsive values are emitted by Elementor's
 	 * selectors mechanism into breakpoint media queries).
@@ -2417,28 +2452,27 @@ class TOAEW_Widget_Pricing_Comparison_Table extends \Elementor\Widget_Base {
 		$vars = array();
 
 		$add = static function ( $name, $val ) use ( &$vars ) {
-			if ( '' !== $val && null !== $val ) {
+			$val = toaew_css_value( $val );
+			if ( '' !== $val ) {
 				$vars[] = $name . ':' . $val;
 			}
 		};
 
 		// Wrapper.
-		$add( '--toaew-pct-wrap-overflow', $s['wrapper_overflow'] );
+		$add( '--toaew-pct-wrap-overflow', toaew_css_choice( $s['wrapper_overflow'], array( 'visible', 'hidden', 'auto' ), 'visible' ) );
 
 		// Table.
-		$add( '--toaew-pct-divider-style', $s['divider_style'] );
+		$add( '--toaew-pct-divider-style', toaew_css_choice( $s['divider_style'], array( 'none', 'solid', 'dashed', 'dotted', 'double' ), 'solid' ) );
 		$add( '--toaew-pct-divider-w', $this->toaew_slider( $s['divider_width'] ) );
 
-		// Badge.
-		$add( '--toaew-pct-badge-radius', $this->toaew_slider( $s['badge_radius'] ) );
-		$add( '--toaew-pct-badge-pad', $this->toaew_dimensions( $s['badge_padding'] ) );
+		// Badge radius / padding are responsive and emitted via selectors.
 
 		// CTA.
 		$add( '--toaew-pct-cta-border-w', $this->toaew_slider( $s['cta_border_width'] ) );
 		$add( '--toaew-pct-cta-hover-y', $this->toaew_slider( $s['cta_hover_y'] ) );
 		$add( '--toaew-pct-cta-hover-scale', $this->toaew_number( $s['cta_hover_scale'] ) );
 		$add( '--toaew-pct-cta-duration', $this->toaew_slider( $s['cta_duration'], 'ms' ) );
-		$add( '--toaew-pct-cta-easing', $s['cta_easing'] );
+		$add( '--toaew-pct-cta-easing', toaew_css_easing( $s['cta_easing'], 'ease' ) );
 
 		return implode( ';', $vars );
 	}
@@ -2519,7 +2553,9 @@ class TOAEW_Widget_Pricing_Comparison_Table extends \Elementor\Widget_Base {
 		if ( ! empty( $plan['plan_cta_link']['url'] ) ) {
 			$this->add_link_attributes( $key, $plan['plan_cta_link'] );
 		} else {
-			$this->add_render_attribute( $key, 'href', '#' );
+			// No URL yet: keep the styling but don't render a "#" link that
+			// scrolls visitors back to the top of the page.
+			$this->add_render_attribute( $key, 'aria-disabled', 'true' );
 		}
 
 		$icon = ! empty( $plan['plan_cta_icon'] ) ? $this->toaew_icon_html( $plan['plan_cta_icon'] ) : '';
@@ -2615,17 +2651,29 @@ class TOAEW_Widget_Pricing_Comparison_Table extends \Elementor\Widget_Base {
 							<span class="toaew-pct__plan-subtitle"><?php echo esc_html( $plan['plan_subtitle'] ); ?></span>
 						<?php endif; ?>
 
-						<?php if ( '' !== (string) $plan['plan_price'] ) : ?>
-							<span class="toaew-pct__price">
-								<?php if ( ! empty( $plan['plan_currency'] ) ) : ?>
-									<span class="toaew-pct__currency"><?php echo esc_html( $plan['plan_currency'] ); ?></span>
-								<?php endif; ?>
-								<span class="toaew-pct__amount"><?php echo esc_html( $plan['plan_price'] ); ?></span>
-								<?php if ( ! empty( $plan['plan_period'] ) ) : ?>
-									<span class="toaew-pct__period"><?php echo esc_html( $plan['plan_period'] ); ?></span>
-								<?php endif; ?>
-							</span>
-						<?php endif; ?>
+						<?php
+						$billing_group = ! empty( $settings['billing_group'] ) ? toaew_toggle_group( $settings['billing_group'] ) : '';
+						$has_alt       = '' !== $billing_group && '' !== trim( (string) ( $plan['plan_price_alt'] ?? '' ) );
+						$price_sets    = array(
+							array( $plan['plan_price'], $plan['plan_period'] ?? '', $has_alt ? 'toaew-' . $billing_group . '-monthly' : '' ),
+						);
+						if ( $has_alt ) {
+							$price_sets[] = array( $plan['plan_price_alt'], $plan['plan_period_alt'] ?? '', 'toaew-' . $billing_group . '-yearly' );
+						}
+						?>
+						<?php foreach ( $price_sets as $price_set ) : ?>
+							<?php if ( '' !== (string) $price_set[0] ) : ?>
+								<span class="toaew-pct__price <?php echo esc_attr( $price_set[2] ); ?>">
+									<?php if ( ! empty( $plan['plan_currency'] ) ) : ?>
+										<span class="toaew-pct__currency"><?php echo esc_html( $plan['plan_currency'] ); ?></span>
+									<?php endif; ?>
+									<span class="toaew-pct__amount"><?php echo esc_html( $price_set[0] ); ?></span>
+									<?php if ( '' !== (string) $price_set[1] ) : ?>
+										<span class="toaew-pct__period"><?php echo esc_html( $price_set[1] ); ?></span>
+									<?php endif; ?>
+								</span>
+							<?php endif; ?>
+						<?php endforeach; ?>
 
 						<?php if ( ! empty( $plan['plan_description'] ) ) : ?>
 							<span class="toaew-pct__plan-description"><?php echo wp_kses_post( $plan['plan_description'] ); ?></span>
@@ -2703,7 +2751,7 @@ class TOAEW_Widget_Pricing_Comparison_Table extends \Elementor\Widget_Base {
 		if ( $is_extra ) {
 			$row_class .= ' toaew-pct__row--extra';
 		}
-		$default_plan = max( 1, (int) $settings['default_active_plan'] );
+		$default_plan = max( 1, min( count( $plans ), (int) $settings['default_active_plan'] ) );
 		?>
 		<div class="<?php echo esc_attr( $row_class ); ?>" role="row"<?php echo $is_extra ? ' aria-hidden="true"' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static attribute. ?>>
 			<div class="toaew-pct__feature" role="rowheader">
@@ -2819,7 +2867,8 @@ class TOAEW_Widget_Pricing_Comparison_Table extends \Elementor\Widget_Base {
 						<p class="toaew-pct__eyebrow"><?php echo esc_html( $settings['header_eyebrow'] ); ?></p>
 					<?php endif; ?>
 					<?php if ( ! empty( $settings['header_heading'] ) ) : ?>
-						<h2 class="toaew-pct__heading"><?php echo esc_html( $settings['header_heading'] ); ?></h2>
+						<?php $heading_tag = toaew_heading_tag( $settings['header_heading_tag'] ?? 'h2' ); ?>
+						<<?php echo esc_attr( $heading_tag ); ?> class="toaew-pct__heading"><?php echo esc_html( $settings['header_heading'] ); ?></<?php echo esc_attr( $heading_tag ); ?>>
 					<?php endif; ?>
 					<?php if ( ! empty( $settings['header_description'] ) ) : ?>
 						<div class="toaew-pct__description"><?php echo wp_kses_post( $settings['header_description'] ); ?></div>

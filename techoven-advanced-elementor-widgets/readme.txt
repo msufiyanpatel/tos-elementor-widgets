@@ -1,33 +1,34 @@
-=== TechOven Advanced Elementor Widgets ===
+=== TOS Design for Elementor ===
 Contributors: techoven
-Tags: elementor, widgets, page builder, buttons, pricing table
+Tags: elementor, widgets, page builder, pricing table, tabs
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.21.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A collection of advanced, style-scoped Elementor widgets by TechOven. Phase One ships animated buttons, a pricing comparison table, a text ticker, a testimonial marquee, and a case study showcase.
+A collection of 34 advanced, style-scoped Elementor widgets by TechOven: scroll-driven storytelling, mega menu, charts, comparison sliders, hotspots, animated backgrounds, pricing, marquees and more.
 
 == Description ==
 
-**TechOven Advanced Elementor Widgets — Phase One** adds a small set of hand-built, highly customizable widgets to Elementor, grouped under their own category so they're easy to find in the editor panel.
+**TOS Design for Elementor** adds a set of hand-built, highly customizable widgets to Elementor, grouped under their own category so they're easy to find in the editor panel.
 
 = Requirements =
 
 * WordPress 5.8 or newer
 * PHP 7.4 or newer
 * [Elementor](https://wordpress.org/plugins/elementor/) 3.5 or newer, installed and **activated** (this plugin does nothing without it)
+* TO Scrollable Tabs additionally needs Elementor's Flexbox Container and Nested Elements features (on by default in current Elementor)
 
 = Elementor category =
 
 All widgets register under a dedicated category:
 
-* **Category title:** TechOven Advanced Widgets
+* **Category title:** TOS Design
 * **Category slug:** `techoven-advanced-widgets`
 
-= Widgets included in Phase One =
+= Widgets =
 
 **1. TO Animated Button 01** (`toaew-animated-button-one`)
 A pure-CSS animated button inspired by Uiverse.io's "loud-chicken-53" (by gharsh11032000): border-radius morph on hover, an expanding fill circle, an animated glow ring, and icon transforms. Fully controllable typography, spacing, background, border, shadow, icon, and animation (including a "disable animation" switch and automatic `prefers-reduced-motion` support).
@@ -47,19 +48,73 @@ A dual-row testimonial carousel with avatar cards, names, handles, and quotes. R
 **6. TO Case Study Showcase** (`toaew-case-study-showcase`)
 A tabbed case-study slider with logo, description, stats, CTA button, and feature image per slide. Pill tab switcher with sliding white indicator, per-slide accent and media panel colors, keyboard navigation, and responsive stacked layout.
 
+**7. TO Scrollable Tabs** (`toaew-scrollable-tabs`)
+Horizontally scrollable pill tabs where every tab holds an Elementor container — drop any widgets into each pane. Keyboard navigation (arrows, Home/End).
+
+**8. TO Pie Chart** (`toaew-pie-chart`)
+Pie / doughnut chart drawn as SVG with no third-party library: slice labels, tooltips, click-to-explode, legend in four positions, light/dark palettes, sweep-in animation, and a screen-reader data table.
+
+**9. TO Scroll Text Fill** (`toaew-scroll-text-fill`)
+Word-by-word color fill driven by page scroll.
+
+**10. TO Vertical Image Tabs** (`toaew-vertical-image-tabs`)
+Vertical tab list with icons and subtitles that swaps a large image panel.
+
+**11. TO Scroll Gallery** (`toaew-scroll-gallery`)
+Pinned portrait gallery that advances through image batches as you scroll.
+
+**12. TO Horizontal Scroll Gallery** (`toaew-horizontal-scroll-gallery`)
+Pinned image row where vertical scrolling moves the row horizontally (either direction).
+
+**13. TO Feature Glow Icon** (`toaew-feature-glow-icon`)
+Icon on a soft blurred glow with heading and paragraph.
+
+**14. TO Process Zigzag** (`toaew-process-zigzag`)
+Alternating how-it-works steps with media cards and a scroll-drawn connector line.
+
+**15. TO Testimonial Boxes** (`toaew-testimonial-boxes`)
+Grid of quote cards with avatar, name and role.
+
+**16. TO Journey Insights** (`toaew-journey-insights`)
+Numbered journey steps with icons plus a row of value highlights.
+
+= Added in 1.20.0 =
+
+**17. TO Stacking Cards** — cards pin and stack while scrolling; cards underneath scale down and dim.
+**18. TO Scroll Image Sequence** — Apple-style frame scrubbing on a canvas with progressive preloading, phone frame-skipping, timed captions.
+**19. TO Pinned Split Section** — sticky media column that cross-fades as steps scroll past; stacks on tablet/mobile.
+**20. TO Scroll Timeline** — line fills with scroll, milestones activate; alternating or single-side layout.
+**21. TO Before / After Slider** — drag, touch, hover-follow and keyboard comparison; horizontal or vertical.
+**22. TO Chart (Bar / Line / Area)** — grouped/stacked bars, smooth lines, stacked areas, tooltips, accessible data table.
+**23. TO Pricing Toggle** — Monthly/Yearly switch that shows/hides any element with the CSS class toaew-{group}-monthly / -yearly and switches TO Pricing Comparison Table prices.
+**24. TO Image Hotspots** — positioned pins with popovers (image, text, link) and a guided-tour mode.
+**25. TO Mega Menu** — panels from saved Elementor templates (any Elementor/Pro content), link columns or text; full/container/custom width; keyboard accessible; mobile accordion.
+**26. TO Feature Explorer** — accordion feature list with synced media and autoplay progress.
+**27. TO Bento Grid** — per-card column/row spans per breakpoint, image or content cards, hover effects.
+**28. TO Spotlight Cards** — cursor-following border and inner glow across a card grid.
+**29. TO Animated Gradient Background** — mesh / flowing / aurora backgrounds with grain; standalone hero or background of its parent container.
+**30. TO Text Effects** — typewriter, scramble/decode, split reveal and animated highlight marks.
+**31. TO Logo Marquee** — seamless one- or two-row logo strip with grayscale hover.
+**32. TO Stats Counter** — count-up statistics with prefixes, suffixes, decimals and separators.
+**33. TO Phased Process Flow** — numbered steps grouped into phases with sequentially drawn arrow rails; vertical timeline on phones.
+**34. TO Review Showcase** — rating score cards plus a pausable quote marquee or grid.
+
+Titles in several widgets support {curly braces} to highlight words.
+
 = Design principles behind every widget =
 
+* **No external requests.** All CSS/JS ships with the plugin; nothing is loaded from CDNs and demo content uses Elementor's local placeholder image.
 * **Nothing loads site-wide.** Each widget registers its CSS/JS via `get_style_depends()` / `get_script_depends()`, so files are only enqueued on pages where that specific widget is actually placed.
 * **Zero style leakage.** Every widget uses its own unique class namespace (`toaew-btn-one`, `toaew-btn-two`, `toaew-pct`, `toaew-ticker`, `toaew-tmarquee`, `toaew-cstudy`) and its own CSS custom-property namespace.
-* **Accessible by default:** semantic tags (`<a>`/`<button>`, real `<table>` with `<th scope="col">` / `<th scope="row">`), `aria-label` fallbacks, visible `:focus-visible` rings, and `prefers-reduced-motion` support.
+* **Accessible by default:** semantic tags (`<a>`/`<button>`, ARIA table roles on the pricing grid), `aria-label` fallbacks, visible `:focus-visible` rings, and `prefers-reduced-motion` support.
 * **Escaped output:** all dynamic text uses `esc_html()`, all attributes use `esc_attr()`, all links go through Elementor's `add_link_attributes()` (which escapes via `esc_url()` internally), and the two rich-text-capable fields (header/plan descriptions) use `wp_kses_post()`.
 
 == Installation ==
 
 1. Make sure [Elementor](https://wordpress.org/plugins/elementor/) is installed and activated.
 2. Upload the `techoven-advanced-elementor-widgets` folder to `/wp-content/plugins/`, or upload the zip via **Plugins → Add New → Upload Plugin**.
-3. Activate **TechOven Advanced Elementor Widgets** through the **Plugins** screen.
-4. Edit any page with Elementor. Open the widget panel and look for the **TechOven Advanced Widgets** category.
+3. Activate **TOS Design for Elementor** through the **Plugins** screen.
+4. Edit any page with Elementor. Open the widget panel and look for the **TOS Design** category.
 
 == Frequently Asked Questions ==
 
@@ -69,7 +124,7 @@ This plugin requires Elementor. Install and activate Elementor, then the notice 
 
 = Are CSS and JS loaded on every page? =
 
-No. Each widget's stylesheet (and, for the pricing table, its small tooltip script) is only enqueued on pages where that widget is actually used, via Elementor's `get_style_depends()` / `get_script_depends()` mechanism.
+No. Each widget's stylesheet and script is only enqueued on pages where that widget is actually used, via Elementor's `get_style_depends()` / `get_script_depends()` mechanism.
 
 = Can I use both buttons, or a button and the pricing table, on the same page? =
 
@@ -77,19 +132,61 @@ Yes. Each widget uses a fully separate CSS class prefix and CSS variable namespa
 
 = Does the pricing table integrate with WooCommerce or pull live prices? =
 
-Not in Phase One. See **Known Limitations** below.
+No. See **Known Limitations** below.
 
-== Known Limitations (Phase One test build) ==
+= Do the widgets follow my custom Elementor breakpoints? =
 
-* This is a **Phase One** release intended for review and testing, not a finished commercial product.
+Yes. With custom breakpoints (Site Settings → Layout → Breakpoints) the plugin writes adjusted copies of its stylesheets to wp-content/uploads/toaew-css/ and loads those. With default breakpoints nothing is written.
+
+= Sticky / pinned widgets don't pin =
+
+Stacking Cards, Pinned Split, Image Sequence, the scroll galleries and the pricing table's sticky header need no "overflow" on their parent elements. If your theme sets overflow-x: hidden on the page, the plugin switches it to the equivalent overflow-x: clip automatically. If a parent container has Overflow set to Hidden in Elementor, set it back to Default (the editor console names the element).
+
+= Can Elementor Pro widgets switch prices with TO Pricing Toggle? =
+
+Yes. Add the CSS class toaew-billing-monthly or toaew-billing-yearly to any widget, or use the shortcode [toaew_switch monthly="$9" yearly="$90"] (e.g. through Pro's Shortcode dynamic tag in a Price Table).
+
+= Can the Mega Menu use my WordPress menu? =
+
+Yes: Items Source → WordPress menu. Sub-items become the panel; third-level items become columns. The current page is highlighted automatically.
+
+= Content Security Policy =
+
+Like Elementor itself, the widgets use inline style attributes, so a CSP must allow style-src 'unsafe-inline'.
+
+= Running the tests =
+
+Developers can run php tests/run.php (PHP 7.4+, optional Node.js for JS syntax checks). The tests folder is excluded from release builds via .distignore and refuses to run through a web request.
+
+= I updated the plugin and a widget looks unstyled =
+
+The plugin clears Elementor's generated CSS automatically after each update. If you use a page cache or CDN, purge it too. You can also run **Elementor → Tools → Regenerate CSS & Data**.
+
+== Known Limitations ==
+
 * **No WooCommerce integration.** Prices, currencies, and billing periods are static text entered in the editor; nothing is pulled from WooCommerce products or subscriptions.
 * **No dynamic pricing API.** There is no support for live/remote pricing feeds, currency conversion, or A/B price testing.
 * **Pricing table supports a maximum of 4 plan columns.** The "Number of Plans" control is capped at 2–4; additional plans in the repeater beyond the selected count are ignored.
 * The pricing table's "Stacked Cards" mobile layout duplicates plan/feature markup (hidden via CSS/media query) so it can reflow without JavaScript; this is intentional and does not affect accessibility, since the inactive block is not screen-reader visible.
-* No dedicated unit/integration test suite ships in Phase One.
+* No dedicated unit/integration test suite ships with the plugin.
 
 == Changelog ==
 
-= 1.0.0 — Phase One =
-* Initial release: plugin foundation, Elementor dependency check, custom widget category, and three widgets — TO Animated Button 01, TO Animated Button 02, and TO Pricing Comparison Table.
-* See `changelog.txt` for full detail and acceptance criteria per widget.
+= 1.21.0 =
+* Renamed to TOS Design for Elementor (category "TOS Design"); slug and data unchanged.
+* Layouts follow custom Elementor breakpoints; sticky widgets work under themes with overflow-x: hidden.
+* Pause button for Text Ticker, Testimonial Marquee and Logo Marquee; Mega Menu supports WordPress menus and highlights the current page; [toaew_switch] shortcode; new widgets default to Global Colors; bundled test suite.
+
+= 1.20.0 =
+* 18 new widgets (see the list above), a shared base class and a shared frontend runtime (toaew-core.js).
+* Pricing Comparison Table: optional yearly price per plan, switched by TO Pricing Toggle.
+
+= 1.19.0 =
+* Production hardening release — see `changelog.txt` for the full list.
+* Pie Chart no longer depends on the commercial CanvasJS library loaded from a CDN; it now renders with built-in SVG.
+* Fixed responsive (tablet/mobile) values being ignored on 26 controls across the buttons, ticker, marquee, pricing table and case study.
+* Fixed seamless-loop jumps in Text Ticker and Testimonial Marquee, Horizontal Scroll Gallery "Left → Right" mode, and several accessibility/keyboard issues.
+* Security: all values written into inline styles are now sanitized.
+
+= 1.0.0 =
+* Initial release.

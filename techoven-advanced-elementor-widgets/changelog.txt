@@ -1,5 +1,166 @@
 == Changelog ==
 
+= 1.21.0 (2026-10-12) =
+
+* Renamed to "TOS Design for Elementor"; the widget category is now
+  "TOS Design". Folder, slug, text domain and saved data are unchanged.
+* Custom Elementor breakpoints: stylesheets are rewritten to the site's
+  mobile/tablet breakpoints (cached in uploads/toaew-css/, cleared on update
+  and uninstall). Default breakpoints: no change, no files written.
+* Sticky widgets (Stacking Cards, Pinned Split, Image Sequence, Scroll /
+  Horizontal Scroll Gallery, Pricing Table sticky header): a theme's
+  overflow-x: hidden on <html>/<body> (which silently breaks sticky) is
+  switched to overflow-x: clip; parents with overflow are reported in the
+  editor console.
+* Pause button (WCAG 2.2.2) for Text Ticker, Testimonial Marquee and Logo
+  Marquee — shown on keyboard focus by default (design unchanged), or always.
+* Mega Menu: "WordPress menu" items source (3 levels → bar / panel /
+  columns, item descriptions) and current-page highlighting with
+  aria-current for custom and WordPress items.
+* [toaew_switch monthly="…" yearly="…" group="…"] shortcode so Elementor Pro
+  widgets can switch prices with TO Pricing Toggle without duplication.
+* The 16 generic 1.20.0 widgets default to Global Colors (Primary headings,
+  Text body copy, Accent highlights). Older widgets and the two
+  design-matched widgets keep fixed colours so live pages don't change.
+* Image Sequence: "Desktop: use every Nth frame" for long sequences.
+* Fallbacks: :has() (Animated Gradient fill mode, card focus rings) and
+  color-mix() (Spotlight, Bento, Case Study) for older browsers.
+* Scrollable Tabs editor: the $e.run wrapper now forwards all arguments and
+  can never block an Elementor command if its own sync fails.
+* tests/run.php: 224-check smoke suite (helpers, every widget renders with
+  no PHP notices, regressions, JS syntax). Excluded from builds via
+  .distignore; CLI-only.
+
+= 1.20.0 (2026-10-11) =
+
+New widgets
+* TO Phased Process Flow and TO Review Showcase (built from two client
+  reference designs; every colour, size and font is a control, demo content
+  is neutral placeholder copy).
+* TO Stacking Cards, TO Scroll Image Sequence, TO Pinned Split Section,
+  TO Scroll Timeline, TO Before / After Slider, TO Chart (bar/line/area),
+  TO Pricing Toggle, TO Image Hotspots, TO Mega Menu, TO Feature Explorer,
+  TO Bento Grid, TO Spotlight Cards, TO Animated Gradient Background,
+  TO Text Effects, TO Logo Marquee, TO Stats Counter.
+
+Platform
+* includes/class-widget-base.php: shared base (scoped asset registration,
+  srcset-aware image output, typography/colour control helpers).
+* assets/js/toaew-core.js: shared runtime — init once per instance (page
+  load + Elementor editor re-renders), one rAF-throttled scroll/resize loop,
+  in-view helper, reduced-motion, number formatting.
+* Helpers: toaew_highlight_text() ({curly} highlights), toaew_inline_kses(),
+  toaew_toggle_group().
+* Pricing Comparison Table: "Billing Toggle Group" + per-plan yearly
+  price/period for TO Pricing Toggle.
+
+= 1.19.0 (2026-10-10) =
+
+Production-hardening release. No settings were renamed, so existing pages
+keep their content; Elementor's CSS cache is flushed automatically on update.
+
+Security
+* All values written into inline `style` attributes are sanitized
+  (`toaew_css_value()`, `toaew_css_choice()`, `toaew_css_easing()`), so a
+  saved setting can no longer inject extra CSS declarations. The Custom
+  Easing text field is validated as a real easing function.
+* Custom CSS Class fields (both buttons) are sanitized class-by-class.
+* Scrollable Tabs editor template now escapes tab titles and header text,
+  matching the PHP render.
+
+Compatibility / plugin core
+* Added `Requires Plugins: elementor`, License and Domain Path headers, an
+  Elementor minimum-version check (3.5.0) with admin notice, and textdomain
+  loading. Added `languages/techoven-aew.pot`.
+* Removed the deprecated `elementor/widgets/widgets_registered` hook (caused
+  deprecation notices on Elementor 3.5+).
+* Elementor's generated CSS is cleared once after each plugin update so
+  changed control selectors take effect without "Regenerate CSS".
+* Scrollable Tabs detection no longer hides the widget on Elementor builds
+  where Container / Nested Elements graduated from experiments to core.
+* Added `uninstall.php` (removes the plugin's single option) and
+  `index.php` directory guards.
+
+Pie Chart
+* Replaced CanvasJS (commercial licence, loaded from cdn.canvasjs.com) with a
+  built-in SVG renderer: same settings and placeholders ({y}, {indexLabel},
+  #percent, #total; formats like `#,##0,,.## Million`), slice labels with
+  leader lines and overlap avoidance, tooltips, keyboard-accessible
+  click-to-explode, legend positions, light/dark palettes, sweep animation
+  (starts when visible, respects reduced motion).
+* Title and legend are rendered server-side and now use the Typography
+  controls directly (any unit); a visually hidden data table is output for
+  screen readers.
+* Labels fall back to legend + tooltip on screens too narrow to fit them.
+
+Responsive controls that ignored tablet/mobile values
+* Animated Button 01: arrow inset, label shift, icon spacing, margin, max
+  width, border radius (normal/hover), border width, alignment (incl.
+  per-breakpoint Justify).
+* Animated Button 02: alignment, min/max width, margin, border radius,
+  border width, icon size.
+* Text Ticker: border width, icon gap. Testimonial Marquee: row gap, card
+  padding, border width, radius, avatar size. Pricing Table: header
+  alignment, badge radius, badge padding. Case Study: card radius (inline
+  desktop value overrode the responsive one).
+
+Elementor Site Settings (global colors, fonts, buttons, links)
+* Site Settings → Buttons and → Typography → Links styles (".elementor-kit-N
+  button / a") overrode the widgets' own buttons, tabs and CTAs (e.g. tabs
+  turned into site-coloured buttons). Added scoped isolation rules in Vertical
+  Image Tabs, Scrollable Tabs, Case Study, Pricing Table, Process Zigzag and
+  both buttons; the widgets' own style controls still take priority.
+* Global colors picked in repeater items (Case Study slides, Pie slices,
+  Zigzag blobs/lines) now output var(--e-global-color-…, fallback) instead of
+  a frozen hex, so changing the global palette updates them immediately, even
+  with page caching.
+* Pie Chart title/legend/label fonts now come from the Typography controls,
+  so Global Fonts work (the CanvasJS build ignored them).
+* Journey Insights colors were also printed inline (blocked live editor
+  preview).
+
+Heading tags
+* New "HTML Tag" option (H1–H6, div, span, p; default H2, so existing pages
+  are unchanged) for the Pricing Table heading, Case Study heading, Journey
+  Insights title and Scrollable Tabs header title. Process Zigzag and Feature
+  Glow Icon now offer the same full list.
+* Scrollable Tabs: new Title Typography control for the header title.
+* Heading color controls now also set `color` on the heading itself, so the
+  widget's color wins over Site Settings → Typography → H1–H6 colors
+  (previously the site heading color silently replaced it).
+
+Widget fixes
+* Text Ticker / Testimonial Marquee: fixed the visible jump at the end of
+  every loop (-50% translate did not equal one set width because of track
+  gap/padding). Short ticker lists are repeated so no gap opens on wide
+  screens. Direction labels corrected ("Left to Right" actually scrolled
+  left) — saved values unchanged. Icon colour now follows Text Colour.
+  RTL sites supported.
+* Horizontal Scroll Gallery: "Left → Right" mode slid the track into empty
+  space and never showed the last images; no forced layout on every scroll
+  frame; re-measures on image load.
+* Scroll / Horizontal galleries: ignore height-only resizes (mobile URL bar)
+  that made the page jump.
+* Case Study Showcase: autoplay pauses on hover and keyboard focus (WCAG
+  2.2.2); no longer re-initialised three times per page load.
+* Scrollable Tabs: nested tab widgets no longer control each other; custom
+  CSS IDs keep pane `aria-labelledby` in sync; Home/End keys; activating a
+  tab no longer scrolls the whole page; editor re-renders no longer steal
+  the panel selection.
+* Pricing Table: Enter/Space on a CTA inside a switchable plan card now
+  follows the link; CTAs without a URL no longer render `href="#"`.
+* Process Zigzag: connector gradient works with global colours; connectors
+  redraw via ResizeObserver instead of timed polling.
+* Colour controls in Feature Glow Icon, Vertical Image Tabs, Testimonial
+  Boxes, Scroll Text Fill, Process Zigzag and the galleries were also
+  printed inline, which blocked live colour preview in the editor.
+* Demo content no longer hotlinks Unsplash / framerusercontent images or
+  names real companies; Elementor's local placeholder is used instead.
+
+= 1.16.0 – 1.18.0 =
+
+* Not recorded in this file (included TO Journey Insights).
+
 = 1.15.0 (2026-08-03) =
 
 * New widget: **TO Testimonial Boxes** (`toaew-testimonial-boxes`). 3×2 quote

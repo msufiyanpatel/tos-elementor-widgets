@@ -1,0 +1,211 @@
+/**
+ * TO Scroll Timeline — scoped under .toaew-stl / --toaew-stl-*.
+ * scroll-timeline.js sets --toaew-stl-progress (0–1) and .is-active items.
+ */
+
+.toaew-stl {
+	--toaew-stl-track: #e5e7eb;
+	--toaew-stl-fill: #4f46e5;
+	--toaew-stl-line-w: 3px;
+	--toaew-stl-marker: 40px;
+	--toaew-stl-marker-bg: #ffffff;
+	--toaew-stl-marker-active: #ffffff;
+	--toaew-stl-card-bg: #ffffff;
+	--toaew-stl-date: #4f46e5;
+	--toaew-stl-title: #111827;
+	--toaew-stl-text: #4b5563;
+	--toaew-stl-gap: clamp(1rem, 3vw, 2.5rem);
+	--toaew-stl-line-x: 50%;
+
+	position: relative;
+}
+
+.toaew-stl--left {
+	--toaew-stl-line-x: calc(var(--toaew-stl-marker) / 2);
+}
+
+.toaew-stl--right {
+	--toaew-stl-line-x: calc(100% - var(--toaew-stl-marker) / 2);
+}
+
+.toaew-stl__track {
+	position: absolute;
+	top: calc(var(--toaew-stl-marker) / 2);
+	bottom: calc(var(--toaew-stl-marker) / 2);
+	left: var(--toaew-stl-line-x);
+	width: var(--toaew-stl-line-w);
+	overflow: hidden;
+	border-radius: 999px;
+	background: var(--toaew-stl-track);
+	translate: -50% 0;
+}
+
+.toaew-stl__fill {
+	display: block;
+	width: 100%;
+	height: 100%;
+	background: linear-gradient(to bottom, var(--toaew-stl-fill), var(--toaew-stl-fill-2, var(--toaew-stl-fill)));
+	transform: scaleY(var(--toaew-stl-progress, 0));
+	transform-origin: 50% 0;
+}
+
+.toaew-stl__list {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: clamp(2rem, 5vw, 4rem);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.toaew-stl__item {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) var(--toaew-stl-marker) minmax(0, 1fr);
+	column-gap: var(--toaew-stl-gap);
+	align-items: start;
+	margin: 0;
+	padding: 0;
+}
+
+.toaew-stl__marker {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	grid-row: 1;
+	grid-column: 2;
+	width: var(--toaew-stl-marker);
+	height: var(--toaew-stl-marker);
+	border: var(--toaew-stl-line-w) solid var(--toaew-stl-track);
+	border-radius: 50%;
+	box-sizing: border-box;
+	background: var(--toaew-stl-marker-bg);
+	color: var(--toaew-stl-fill);
+	font-size: calc(var(--toaew-stl-marker) * 0.42);
+	transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease, transform 0.35s ease;
+}
+
+.toaew-stl__marker svg {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
+
+.toaew-stl__item.is-active .toaew-stl__marker {
+	border-color: var(--toaew-stl-fill);
+	background: var(--toaew-stl-fill);
+	color: var(--toaew-stl-marker-active);
+	transform: scale(1.08);
+}
+
+.toaew-stl__card {
+	grid-row: 1;
+	grid-column: 1;
+	padding: 1.5rem;
+	border-radius: 16px;
+	background: var(--toaew-stl-card-bg);
+	box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+	text-align: right;
+	transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.toaew-stl--alternate .toaew-stl__item:nth-child(even) .toaew-stl__card {
+	grid-column: 3;
+	text-align: left;
+}
+
+.toaew-stl--left .toaew-stl__item {
+	grid-template-columns: var(--toaew-stl-marker) minmax(0, 1fr);
+}
+
+.toaew-stl--left .toaew-stl__marker {
+	grid-column: 1;
+}
+
+.toaew-stl--left .toaew-stl__card {
+	grid-column: 2;
+	text-align: left;
+}
+
+.toaew-stl--right .toaew-stl__item {
+	grid-template-columns: minmax(0, 1fr) var(--toaew-stl-marker);
+}
+
+.toaew-stl--right .toaew-stl__marker {
+	grid-column: 2;
+}
+
+/* Reveal only once JS is running, so content is never hidden without it. */
+.toaew-stl.is-ready .toaew-stl__item:not(.is-active) .toaew-stl__card {
+	opacity: 0.25;
+	transform: translateY(24px);
+}
+
+.toaew-stl__date {
+	display: block;
+	margin-bottom: 0.4rem;
+	color: var(--toaew-stl-date);
+	font-size: 0.875rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+}
+
+.toaew-stl__title {
+	margin: 0 0 0.5rem;
+	color: var(--toaew-stl-title);
+	font-size: 1.25rem;
+	line-height: 1.3;
+}
+
+span.toaew-stl__title {
+	display: block;
+}
+
+.toaew-stl__text {
+	margin: 0;
+	color: var(--toaew-stl-text);
+	line-height: 1.6;
+}
+
+.toaew-stl__img {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin-top: 1rem;
+	border-radius: 10px;
+}
+
+/* Phones: alternating layout collapses to line-on-left. */
+@media (max-width: 767px) {
+	.toaew-stl--alternate {
+		--toaew-stl-line-x: calc(var(--toaew-stl-marker) / 2);
+	}
+
+	.toaew-stl--alternate .toaew-stl__item {
+		grid-template-columns: var(--toaew-stl-marker) minmax(0, 1fr);
+	}
+
+	.toaew-stl--alternate .toaew-stl__marker {
+		grid-column: 1;
+	}
+
+	.toaew-stl--alternate .toaew-stl__card,
+	.toaew-stl--alternate .toaew-stl__item:nth-child(even) .toaew-stl__card {
+		grid-column: 2;
+		text-align: left;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.toaew-stl__card,
+	.toaew-stl__marker {
+		transition: none;
+	}
+
+	.toaew-stl.is-ready .toaew-stl__item:not(.is-active) .toaew-stl__card {
+		opacity: 1;
+		transform: none;
+	}
+}

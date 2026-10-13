@@ -2,7 +2,7 @@
 /**
  * Widget: TO Pie Chart
  *
- * CanvasJS-powered pie / doughnut chart with repeater data points.
+ * Dependency-free SVG pie / doughnut chart with repeater data points.
  *
  * @package TOAEW
  */
@@ -33,16 +33,6 @@ class TOAEW_Widget_Pie_Chart extends \Elementor\Widget_Base {
 	 * @return void
 	 */
 	private function toaew_register_assets() {
-		if ( ! wp_script_is( 'canvasjs', 'registered' ) ) {
-			wp_register_script(
-				'canvasjs',
-				'https://cdn.canvasjs.com/canvasjs.min.js',
-				array(),
-				'3.10.0',
-				true
-			);
-		}
-
 		if ( ! wp_style_is( 'toaew-pie-chart', 'registered' ) ) {
 			wp_register_style(
 				'toaew-pie-chart',
@@ -56,7 +46,7 @@ class TOAEW_Widget_Pie_Chart extends \Elementor\Widget_Base {
 			wp_register_script(
 				'toaew-pie-chart',
 				TOAEW_PLUGIN_URL . 'assets/js/pie-chart.js',
-				array( 'jquery', 'canvasjs', 'elementor-frontend' ),
+				array( 'jquery', 'elementor-frontend' ),
 				TOAEW_VERSION,
 				true
 			);
@@ -105,7 +95,7 @@ class TOAEW_Widget_Pie_Chart extends \Elementor\Widget_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'pie', 'chart', 'graph', 'canvasjs', 'doughnut', 'stats', 'techoven' );
+		return array( 'pie', 'chart', 'graph', 'doughnut', 'stats', 'techoven' );
 	}
 
 	/**
@@ -346,7 +336,7 @@ class TOAEW_Widget_Pie_Chart extends \Elementor\Widget_Base {
 				'label'       => esc_html__( 'Slice Label Format', 'techoven-aew' ),
 				'type'        => \Elementor\Controls_Manager::TEXT,
 				'default'     => '{indexLabel} - #percent%',
-				'description' => esc_html__( 'CanvasJS placeholders: {indexLabel}, #percent, {y}.', 'techoven-aew' ),
+				'description' => esc_html__( 'Placeholders: {indexLabel}, {y}, #percent, #total.', 'techoven-aew' ),
 				'condition'   => array( 'show_index_labels' => 'yes' ),
 			)
 		);
@@ -357,7 +347,7 @@ class TOAEW_Widget_Pie_Chart extends \Elementor\Widget_Base {
 				'label'       => esc_html__( 'Tooltip', 'techoven-aew' ),
 				'type'        => \Elementor\Controls_Manager::TEXT,
 				'default'     => '{y} - #percent %',
-				'description' => esc_html__( 'CanvasJS placeholders: {y}, #percent, {indexLabel}.', 'techoven-aew' ),
+				'description' => esc_html__( 'Placeholders: {indexLabel}, {y}, #percent, #total.', 'techoven-aew' ),
 			)
 		);
 
@@ -567,7 +557,7 @@ class TOAEW_Widget_Pie_Chart extends \Elementor\Widget_Base {
 			\Elementor\Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'title_typography',
-				'selector' => '{{WRAPPER}} .toaew-pie',
+				'selector' => '{{WRAPPER}} .toaew-pie__title',
 			)
 		);
 
@@ -583,9 +573,8 @@ class TOAEW_Widget_Pie_Chart extends \Elementor\Widget_Base {
 		$this->start_controls_section(
 			'section_style_legend',
 			array(
-				'label'     => esc_html__( 'Legend', 'techoven-aew' ),
+				'label'     => esc_html__( 'Legend & Labels', 'techoven-aew' ),
 				'tab'       => \Elementor\Controls_Manager::TAB_STYLE,
-				'condition' => array( 'show_legend' => 'yes' ),
 			)
 		);
 
@@ -602,7 +591,7 @@ class TOAEW_Widget_Pie_Chart extends \Elementor\Widget_Base {
 			\Elementor\Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'legend_typography',
-				'selector' => '{{WRAPPER}} .toaew-pie',
+				'selector' => '{{WRAPPER}} .toaew-pie__legend, {{WRAPPER}} .toaew-pie__label',
 			)
 		);
 
@@ -610,158 +599,162 @@ class TOAEW_Widget_Pie_Chart extends \Elementor\Widget_Base {
 	}
 
 	/**
-	 * Build CanvasJS chart configuration array.
+	 * Default slice palettes per theme (light/dark share a palette family).
 	 *
-	 * @param array $settings Widget settings.
-	 * @return array
+	 * @param string $theme Theme key.
+	 * @return string[]
 	 */
-	private function toaew_build_chart_config( array $settings ) {
-		$data_points = array();
-
-		if ( ! empty( $settings['data_points'] ) && is_array( $settings['data_points'] ) ) {
-			foreach ( $settings['data_points'] as $row ) {
-				$label = isset( $row['point_label'] ) ? $row['point_label'] : '';
-				$value = isset( $row['point_value'] ) ? floatval( $row['point_value'] ) : 0;
-
-				if ( '' === trim( (string) $label ) && $value <= 0 ) {
-					continue;
-				}
-
-				$point = array(
-					'y'          => $value,
-					'indexLabel' => $label,
-				);
-
-				$slice_color = toaew_resolve_color( $row, 'point_color' );
-
-				if ( '' !== $slice_color ) {
-					$point['color'] = $slice_color;
-				}
-
-				$data_points[] = $point;
-			}
+	private function toaew_palette( $theme ) {
+		if ( 'light1' === $theme || 'dark1' === $theme ) {
+			return array( '#4F81BC', '#C0504E', '#9BBB58', '#23BFAA', '#8064A1', '#4AACC5', '#F79647', '#7F6084', '#77A033', '#33558B', '#E59566' );
 		}
 
-		$legend_position = isset( $settings['legend_position'] ) ? $settings['legend_position'] : 'bottom';
-		$legend_align    = array(
-			'top'    => array( 'verticalAlign' => 'top', 'horizontalAlign' => 'center' ),
-			'bottom' => array( 'verticalAlign' => 'bottom', 'horizontalAlign' => 'center' ),
-			'left'   => array( 'verticalAlign' => 'center', 'horizontalAlign' => 'left' ),
-			'right'  => array( 'verticalAlign' => 'center', 'horizontalAlign' => 'right' ),
-		);
-
-		$legend = isset( $legend_align[ $legend_position ] )
-			? $legend_align[ $legend_position ]
-			: $legend_align['bottom'];
-
-		$inner_radius = 0;
-
-		if ( ! empty( $settings['inner_radius']['size'] ) ) {
-			$inner_radius = floatval( $settings['inner_radius']['size'] );
-		}
-
-		$series = array(
-			'type'               => 'pie',
-			'showInLegend'       => ( 'yes' === ( $settings['show_legend'] ?? 'yes' ) ),
-			'toolTipContent'     => isset( $settings['tooltip_content'] ) ? $settings['tooltip_content'] : '{y} - #percent %',
-			'yValueFormatString' => isset( $settings['value_format'] ) ? $settings['value_format'] : '#,##0',
-			'legendText'         => '{indexLabel}',
-			'startAngle'         => isset( $settings['start_angle'] ) ? intval( $settings['start_angle'] ) : 0,
-			'dataPoints'         => $data_points,
-		);
-
-		if ( $inner_radius > 0 ) {
-			$series['innerRadius'] = $inner_radius . '%';
-		}
-
-		if ( 'yes' === ( $settings['show_index_labels'] ?? 'no' ) ) {
-			$series['indexLabel'] = isset( $settings['index_label_format'] )
-				? $settings['index_label_format']
-				: '{indexLabel} - #percent%';
-		}
-
-		if ( 'yes' === ( $settings['explode_on_click'] ?? 'no' ) ) {
-			$series['explodeOnClick'] = true;
-		}
-
-		$config = array(
-			'animationEnabled' => ( 'yes' === ( $settings['animation_enabled'] ?? 'yes' ) ),
-			'backgroundColor'  => 'transparent',
-			'theme'            => isset( $settings['chart_theme'] ) ? $settings['chart_theme'] : 'light2',
-			'data'             => array( $series ),
-			'legend'           => $legend,
-		);
-
-		if ( 'yes' === ( $settings['show_title'] ?? 'yes' ) && ! empty( $settings['chart_title'] ) ) {
-			$config['title'] = array(
-				'text' => $settings['chart_title'],
-			);
-
-			$title_color = toaew_resolve_color( $settings, 'title_color' );
-
-			if ( '' !== $title_color ) {
-				$config['title']['fontColor'] = $title_color;
-			}
-
-			$this->toaew_apply_typography_to_chart_text(
-				$config['title'],
-				$settings,
-				'title_typography'
-			);
-		}
-
-		if ( 'yes' === ( $settings['show_legend'] ?? 'yes' ) ) {
-			$legend_color = toaew_resolve_color( $settings, 'legend_color' );
-
-			if ( '' !== $legend_color ) {
-				$config['legend']['fontColor'] = $legend_color;
-			}
-
-			$this->toaew_apply_typography_to_chart_text(
-				$config['legend'],
-				$settings,
-				'legend_typography'
-			);
-		}
-
-		return $config;
+		return array( '#6D78AD', '#51CDA0', '#DF7970', '#4C9CA0', '#AE7D99', '#C9D45C', '#5592AD', '#DF874D', '#52BCA8', '#8E7AA3', '#E3CB64', '#C77B85', '#C39762', '#8DD17E', '#B57952', '#FCC26C' );
 	}
 
 	/**
-	 * Map Elementor typography group settings onto a CanvasJS text object.
+	 * Format a number with a CanvasJS-style pattern, e.g. "#,##0.##" or
+	 * "#,##0,,.## Million" (each comma right before the decimal point
+	 * divides by 1,000). Mirrors formatNumber() in assets/js/pie-chart.js.
 	 *
-	 * @param array  $target   CanvasJS title/legend config (by reference).
-	 * @param array  $settings Widget settings.
-	 * @param string $prefix   Typography control prefix.
-	 * @return void
+	 * @param float  $value  Number.
+	 * @param string $format Pattern.
+	 * @return string
 	 */
-	private function toaew_apply_typography_to_chart_text( array &$target, array $settings, $prefix ) {
-		$size_key = $prefix . '_font_size';
+	private function toaew_format_number( $value, $format ) {
+		$format = (string) $format;
 
-		if ( ! empty( $settings[ $size_key ]['size'] ) ) {
-			$size = floatval( $settings[ $size_key ]['size'] );
-			$unit = isset( $settings[ $size_key ]['unit'] ) ? $settings[ $size_key ]['unit'] : 'px';
+		if ( '' === trim( $format ) ) {
+			$format = '#,##0.##';
+		}
 
-			if ( 'px' === $unit ) {
-				$target['fontSize'] = $size;
+		if ( ! preg_match( '/[#0][#0,.]*|\.[#0][#0,.]*/', $format, $match, PREG_OFFSET_CAPTURE ) ) {
+			return $format;
+		}
+
+		$pattern = $match[0][0];
+		$prefix  = substr( $format, 0, $match[0][1] );
+		$suffix  = substr( $format, $match[0][1] + strlen( $pattern ) );
+		$parts   = explode( '.', $pattern, 2 );
+		$int_pat = $parts[0];
+		$dec_pat = isset( $parts[1] ) ? str_replace( ',', '', $parts[1] ) : '';
+
+		$scale = 0;
+		while ( '' !== $int_pat && ',' === substr( $int_pat, -1 ) ) {
+			++$scale;
+			$int_pat = substr( $int_pat, 0, -1 );
+		}
+
+		$grouping = false !== strpos( $int_pat, ',' );
+		$min_int  = substr_count( $int_pat, '0' );
+		$min_dec  = substr_count( $dec_pat, '0' );
+		$max_dec  = strlen( $dec_pat );
+
+		$number   = (float) $value / pow( 1000, $scale );
+		$negative = $number < 0;
+		$fixed    = number_format( abs( $number ), $max_dec, '.', '' );
+		$pieces   = explode( '.', $fixed, 2 );
+		$int_part = $pieces[0];
+		$dec_part = isset( $pieces[1] ) ? $pieces[1] : '';
+
+		while ( strlen( $dec_part ) > $min_dec && '0' === substr( $dec_part, -1 ) ) {
+			$dec_part = substr( $dec_part, 0, -1 );
+		}
+
+		$int_part = str_pad( ltrim( $int_part, '0' ), max( 1, $min_int ), '0', STR_PAD_LEFT );
+
+		if ( $grouping ) {
+			$int_part = preg_replace( '/\B(?=(\d{3})+(?!\d))/', ',', $int_part );
+		}
+
+		return $prefix . ( $negative ? '-' : '' ) . $int_part . ( '' !== $dec_part ? '.' . $dec_part : '' ) . $suffix;
+	}
+
+	/**
+	 * Collect drawable slices (label, value, resolved color).
+	 *
+	 * @param array  $settings Widget settings (repeater rows carry __globals__).
+	 * @param string $theme    Theme key.
+	 * @return array<int, array<string, mixed>>
+	 */
+	private function toaew_collect_points( array $settings, $theme ) {
+		$points  = array();
+		$palette = $this->toaew_palette( $theme );
+
+		if ( empty( $settings['data_points'] ) || ! is_array( $settings['data_points'] ) ) {
+			return $points;
+		}
+
+		foreach ( $settings['data_points'] as $row ) {
+			$label = isset( $row['point_label'] ) ? (string) $row['point_label'] : '';
+			$value = isset( $row['point_value'] ) && is_numeric( $row['point_value'] ) ? (float) $row['point_value'] : 0;
+
+			// Zero/negative values cannot be drawn as a slice.
+			if ( $value <= 0 ) {
+				continue;
 			}
+
+			$color = toaew_resolve_color( $row, 'point_color' );
+
+			if ( '' === $color ) {
+				$color = $palette[ count( $points ) % count( $palette ) ];
+			}
+
+			$points[] = array(
+				'y'          => $value,
+				'indexLabel' => $label,
+				'color'      => $color,
+			);
 		}
 
-		$family_key = $prefix . '_font_family';
+		return $points;
+	}
 
-		if ( ! empty( $settings[ $family_key ] ) ) {
-			$target['fontFamily'] = $settings[ $family_key ];
+	/**
+	 * Build the chart config consumed by assets/js/pie-chart.js.
+	 *
+	 * The shape (data[0].dataPoints, legend, title…) is kept from the
+	 * earlier CanvasJS build so saved settings keep their meaning.
+	 *
+	 * @param array  $settings Widget settings.
+	 * @param array  $points   Slices from toaew_collect_points().
+	 * @param string $theme    Theme key.
+	 * @return array
+	 */
+	private function toaew_build_chart_config( array $settings, array $points, $theme ) {
+		$inner_radius = 0;
+
+		if ( ! empty( $settings['inner_radius']['size'] ) ) {
+			$inner_radius = max( 0, min( 90, (float) $settings['inner_radius']['size'] ) );
 		}
 
-		$weight_key = $prefix . '_font_weight';
+		$series = array(
+			'toolTipContent'     => isset( $settings['tooltip_content'] ) ? (string) $settings['tooltip_content'] : '{indexLabel}: {y} (#percent%)',
+			'yValueFormatString' => isset( $settings['value_format'] ) ? (string) $settings['value_format'] : '#,##0.##',
+			'startAngle'         => isset( $settings['start_angle'] ) ? (int) $settings['start_angle'] : 0,
+			'innerRadius'        => $inner_radius,
+			'explodeOnClick'     => ( 'yes' === ( $settings['explode_on_click'] ?? '' ) ),
+			'dataPoints'         => $points,
+		);
 
-		if ( ! empty( $settings[ $weight_key ] ) ) {
-			$target['fontWeight'] = $settings[ $weight_key ];
+		if ( 'yes' === ( $settings['show_index_labels'] ?? '' ) ) {
+			$series['indexLabel'] = isset( $settings['index_label_format'] ) && '' !== $settings['index_label_format']
+				? (string) $settings['index_label_format']
+				: '{indexLabel} - #percent%';
 		}
+
+		return array(
+			'animationEnabled' => ( 'yes' === ( $settings['animation_enabled'] ?? 'yes' ) ),
+			'dark'             => ( 0 === strpos( $theme, 'dark' ) ),
+			'data'             => array( $series ),
+		);
 	}
 
 	/**
 	 * Render widget output.
+	 *
+	 * Title, legend and an accessible data table are rendered server-side;
+	 * pie-chart.js draws the SVG slices, labels, tooltips and animation.
 	 *
 	 * @return void
 	 */
@@ -780,16 +773,27 @@ class TOAEW_Widget_Pie_Chart extends \Elementor\Widget_Base {
 			unset( $row );
 		}
 
-		$chart_id = 'toaew-pie-chart-' . $this->get_id();
-		$config   = $this->toaew_build_chart_config( $settings );
+		$theme  = toaew_css_choice( $settings['chart_theme'] ?? 'light2', array( 'light1', 'light2', 'dark1', 'dark2' ), 'light2' );
+		$points = $this->toaew_collect_points( $settings, $theme );
+		$config = $this->toaew_build_chart_config( $settings, $points, $theme );
 
-		$legend_position = isset( $settings['legend_position'] ) ? $settings['legend_position'] : 'bottom';
+		$show_title  = ( 'yes' === ( $settings['show_title'] ?? 'yes' ) ) && ! empty( $settings['chart_title'] );
+		$show_legend = ( 'yes' === ( $settings['show_legend'] ?? 'yes' ) );
+		$legend_pos  = toaew_css_choice( $settings['legend_position'] ?? 'bottom', array( 'top', 'bottom', 'left', 'right' ), 'bottom' );
+		$format      = $config['data'][0]['yValueFormatString'];
+		$total       = array_sum( wp_list_pluck( $points, 'y' ) );
+		$chart_id    = 'toaew-pie-chart-' . $this->get_id();
+		$label       = $show_title ? $settings['chart_title'] : esc_html__( 'Pie chart', 'techoven-aew' );
 
 		$this->add_render_attribute(
 			'root',
 			array(
-				'class'                => 'toaew-pie',
-				'data-legend-position' => $legend_position,
+				'class'                => array(
+					'toaew-pie',
+					'toaew-pie--legend-' . $legend_pos,
+					0 === strpos( $theme, 'dark' ) ? 'toaew-pie--dark' : 'toaew-pie--light',
+				),
+				'data-legend-position' => $legend_pos,
 			)
 		);
 
@@ -798,18 +802,57 @@ class TOAEW_Widget_Pie_Chart extends \Elementor\Widget_Base {
 			array(
 				'id'                => $chart_id,
 				'class'             => 'toaew-pie__canvas',
-				'role'              => 'img',
-				'aria-label'        => ! empty( $settings['chart_title'] )
-					? $settings['chart_title']
-					: esc_html__( 'Pie chart', 'techoven-aew' ),
 				'data-chart-config' => wp_json_encode( $config ),
 			)
 		);
 		?>
 		<div <?php $this->print_render_attribute_string( 'root' ); ?>>
-			<div <?php $this->print_render_attribute_string( 'canvas' ); ?>></div>
-			<?php if ( empty( $config['data'][0]['dataPoints'] ) ) : ?>
-				<p class="toaew-pie__empty"><?php echo esc_html__( 'Add data points to display the chart.', 'techoven-aew' ); ?></p>
+			<div <?php $this->print_render_attribute_string( 'canvas' ); ?>>
+				<?php if ( $show_title ) : ?>
+					<div class="toaew-pie__title" id="<?php echo esc_attr( $chart_id . '-title' ); ?>"><?php echo esc_html( $settings['chart_title'] ); ?></div>
+				<?php endif; ?>
+
+				<?php if ( empty( $points ) ) : ?>
+					<p class="toaew-pie__empty"><?php echo esc_html__( 'Add data points with a value above 0 to display the chart.', 'techoven-aew' ); ?></p>
+				<?php else : ?>
+					<div class="toaew-pie__body">
+						<div class="toaew-pie__plot" role="img" aria-label="<?php echo esc_attr( $label ); ?>"></div>
+
+						<?php if ( $show_legend ) : ?>
+							<ul class="toaew-pie__legend" aria-hidden="true">
+								<?php foreach ( $points as $point ) : ?>
+									<li class="toaew-pie__legend-item">
+										<span class="toaew-pie__swatch" style="<?php echo esc_attr( 'background-color:' . $point['color'] ); ?>"></span>
+										<span class="toaew-pie__legend-text"><?php echo esc_html( $point['indexLabel'] ); ?></span>
+									</li>
+								<?php endforeach; ?>
+							</ul>
+						<?php endif; ?>
+					</div>
+					<div class="toaew-pie__tooltip" role="presentation" hidden></div>
+				<?php endif; ?>
+			</div>
+
+			<?php if ( ! empty( $points ) ) : ?>
+				<table class="toaew-pie__data">
+					<caption><?php echo esc_html( $label ); ?></caption>
+					<thead>
+						<tr>
+							<th scope="col"><?php esc_html_e( 'Label', 'techoven-aew' ); ?></th>
+							<th scope="col"><?php esc_html_e( 'Value', 'techoven-aew' ); ?></th>
+							<th scope="col"><?php esc_html_e( 'Share', 'techoven-aew' ); ?></th>
+						</tr>
+					</thead>
+					<tbody>
+						<?php foreach ( $points as $point ) : ?>
+							<tr>
+								<th scope="row"><?php echo esc_html( $point['indexLabel'] ); ?></th>
+								<td><?php echo esc_html( $this->toaew_format_number( $point['y'], $format ) ); ?></td>
+								<td><?php echo esc_html( $this->toaew_format_number( $total > 0 ? $point['y'] / $total * 100 : 0, '#0.##' ) . '%' ); ?></td>
+							</tr>
+						<?php endforeach; ?>
+					</tbody>
+				</table>
 			<?php endif; ?>
 		</div>
 		<?php

@@ -1,0 +1,87 @@
+/**
+ * TO Stats Counter — scoped under .toaew-stats / --toaew-stats-*.
+ */
+
+.toaew-stats {
+	--toaew-stats-cols: 4;
+	--toaew-stats-gap: 32px;
+	--toaew-stats-number: #111827;
+	--toaew-stats-affix: #4f46e5;
+	--toaew-stats-label: #111827;
+	--toaew-stats-desc: #6b7280;
+	--toaew-stats-icon: #4f46e5;
+	--toaew-stats-divider: #e5e7eb;
+
+	display: grid;
+	grid-template-columns: repeat(var(--toaew-stats-cols), minmax(0, 1fr));
+	gap: var(--toaew-stats-gap);
+}
+
+.toaew-stats__item {
+	position: relative;
+	min-width: 0;
+}
+
+.toaew-stats.has-dividers .toaew-stats__item + .toaew-stats__item::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: calc(var(--toaew-stats-gap) / -2);
+	width: 1px;
+	background: var(--toaew-stats-divider);
+}
+
+.toaew-stats.has-dividers .toaew-stats__item.is-row-start::before {
+	display: none;
+}
+
+.toaew-stats__icon {
+	display: inline-flex;
+	margin-bottom: 0.75rem;
+	color: var(--toaew-stats-icon);
+	font-size: 1.75rem;
+}
+
+.toaew-stats__icon svg {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
+
+.toaew-stats__number {
+	margin: 0;
+	color: var(--toaew-stats-number);
+	font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	line-height: 1;
+	white-space: nowrap;
+}
+
+.toaew-stats__affix {
+	color: var(--toaew-stats-affix);
+}
+
+.toaew-stats__label {
+	margin: 0.6rem 0 0;
+	color: var(--toaew-stats-label);
+	font-weight: 600;
+}
+
+.toaew-stats__desc {
+	margin: 0.35rem 0 0;
+	color: var(--toaew-stats-desc);
+	font-size: 0.9375rem;
+	line-height: 1.5;
+}
+
+.toaew-stats__sr {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	margin: -1px !important;
+	overflow: hidden !important;
+	clip: rect(0, 0, 0, 0) !important;
+	white-space: nowrap !important;
+}

@@ -149,3 +149,54 @@
 	fill: currentColor !important;
 }
 
+
+/* -------------------------------------------------------------------------
+ * Elementor Site Settings isolation.
+ * Site Settings → Buttons / Typography → Links style every <button> and <a>
+ * on the page with ".elementor-kit-N button" (0,1,1) and "…:hover" (0,2,1),
+ * which beats this file's single-class rules. These "html body" rules
+ * (0,1,2)/(0,2,2) restore the widget's own look while staying below the
+ * widget's style controls ({{WRAPPER}} … = 0,2,0+), which still win.
+ * ---------------------------------------------------------------------- */
+html body .toaew-stabs__btn {
+	padding: var(--toaew-stabs-btn-pad);
+	border: none;
+	border-radius: var(--toaew-stabs-btn-radius);
+	background: var(--toaew-stabs-btn-bg);
+	box-shadow: none;
+	color: var(--toaew-stabs-btn-color);
+	font-family: inherit;
+	font-size: var(--toaew-stabs-btn-size, 14px);
+	font-weight: var(--toaew-stabs-btn-weight, 600);
+	font-style: normal;
+	line-height: 1.2;
+	letter-spacing: normal;
+	text-transform: none;
+	text-decoration: none;
+	text-shadow: none;
+}
+
+html body .toaew-stabs__btn:hover,
+html body .toaew-stabs__btn:focus {
+	background: var(--toaew-stabs-btn-bg);
+	color: var(--toaew-stabs-btn-color);
+	box-shadow: none;
+}
+
+html body .toaew-stabs__btn:hover:not(.is-active),
+html body .toaew-stabs__btn:focus-visible:not(.is-active) {
+	background: var(--toaew-stabs-btn-bg-hover);
+	color: var(--toaew-stabs-btn-color-hover);
+}
+
+html body .toaew-stabs__btn.is-active,
+html body .toaew-stabs__btn.is-active:hover,
+html body .toaew-stabs__btn.is-active:focus {
+	background: var(--toaew-stabs-btn-bg-active);
+	color: var(--toaew-stabs-btn-color-active);
+}
+
+/* "span" chosen as the heading HTML tag: keep the heading layout. */
+span.toaew-stabs__title {
+	display: block;
+}

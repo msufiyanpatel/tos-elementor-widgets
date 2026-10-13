@@ -782,3 +782,82 @@
 		transform: none !important;
 	}
 }
+
+/* CTA without a URL yet (no href rendered). */
+.toaew-pct__cta[aria-disabled="true"] {
+	cursor: default;
+}
+
+/* -------------------------------------------------------------------------
+ * Elementor Site Settings isolation.
+ * Site Settings → Buttons / Typography → Links style every <button> and <a>
+ * on the page with ".elementor-kit-N button" (0,1,1) and "…:hover" (0,2,1),
+ * which beats this file's single-class rules. These "html body" rules
+ * (0,1,2)/(0,2,2) restore the widget's own look while staying below the
+ * widget's style controls ({{WRAPPER}} … = 0,2,0+), which still win.
+ * ---------------------------------------------------------------------- */
+html body .toaew-pct__tip-btn,
+html body .toaew-pct__tip-btn:hover,
+html body .toaew-pct__tip-btn:focus {
+	padding: 0;
+	border: 1px solid currentColor;
+	border-radius: 50%;
+	background: transparent;
+	box-shadow: none;
+	color: var(--toaew-pct-tip-color, #9ca3af);
+	font-family: inherit;
+	font-size: calc(var(--toaew-pct-tip-size, 16px) * 0.65);
+	font-weight: 700;
+	font-style: italic;
+	line-height: 1;
+	letter-spacing: normal;
+	text-transform: none;
+	text-decoration: none;
+	text-shadow: none;
+}
+
+html body .toaew-pct__more-btn {
+	padding: 0.75rem 1.25rem;
+	border: 1px solid var(--toaew-pct-more-border, #e5e7eb);
+	border-radius: var(--toaew-pct-more-radius, 9999px);
+	font-family: inherit;
+	font-size: 0.875rem;
+	font-weight: 500;
+	font-style: normal;
+	line-height: 1;
+	letter-spacing: normal;
+	text-transform: none;
+	text-decoration: none;
+	text-shadow: none;
+}
+
+html body .toaew-pct__more-btn,
+html body .toaew-pct__more-btn:hover,
+html body .toaew-pct__more-btn:focus {
+	background: var(--toaew-pct-more-bg, #ffffff);
+	border-color: var(--toaew-pct-more-border, #e5e7eb);
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+	color: var(--toaew-pct-more-color, #1f2937);
+}
+
+html body .toaew-pct__cta {
+	color: var(--toaew-pct-cta-color, #374151);
+	font-family: inherit;
+	font-size: 0.875rem;
+	font-weight: 500;
+	font-style: normal;
+	letter-spacing: normal;
+	text-transform: none;
+	text-decoration: none;
+}
+
+html body .toaew-pct__cta:hover,
+html body .toaew-pct__cta:focus {
+	color: var(--toaew-pct-cta-color-hover, #111827);
+	text-decoration: none;
+}
+
+/* "span" chosen as the heading HTML tag: keep the heading layout. */
+span.toaew-pct__heading {
+	display: block;
+}

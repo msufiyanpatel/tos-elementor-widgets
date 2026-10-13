@@ -155,17 +155,7 @@ class TOAEW_Widget_Feature_Glow_Icon extends \Elementor\Widget_Base {
 				'label'   => esc_html__( 'Heading HTML Tag', 'techoven-aew' ),
 				'type'    => \Elementor\Controls_Manager::SELECT,
 				'default' => 'h3',
-				'options' => array(
-					'h1'   => 'H1',
-					'h2'   => 'H2',
-					'h3'   => 'H3',
-					'h4'   => 'H4',
-					'h5'   => 'H5',
-					'h6'   => 'H6',
-					'div'  => 'div',
-					'span' => 'span',
-					'p'    => 'p',
-				),
+				'options' => toaew_heading_tag_options(),
 			)
 		);
 
@@ -576,7 +566,7 @@ class TOAEW_Widget_Feature_Glow_Icon extends \Elementor\Widget_Base {
 				'label'     => esc_html__( 'Color', 'techoven-aew' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'default'   => '#1a1a2e',
-				'selectors' => toaew_color_var_selectors( '--toaew-fgi-title', '{{WRAPPER}} .toaew-fgi' ),
+				'selectors' => toaew_heading_color_selectors( '--toaew-fgi-title', '{{WRAPPER}} .toaew-fgi', '{{WRAPPER}} .toaew-fgi__title' ),
 			)
 		);
 
@@ -683,35 +673,12 @@ class TOAEW_Widget_Feature_Glow_Icon extends \Elementor\Widget_Base {
 
 		$title = isset( $settings['title'] ) ? $settings['title'] : '';
 		$desc  = isset( $settings['description'] ) ? $settings['description'] : '';
-		$tag   = isset( $settings['title_tag'] ) ? $settings['title_tag'] : 'h3';
-		$allowed_tags = array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'div', 'span', 'p' );
-
-		if ( ! in_array( $tag, $allowed_tags, true ) ) {
-			$tag = 'h3';
-		}
+		$tag   = toaew_heading_tag( $settings['title_tag'] ?? 'h3', 'h3' );
 
 		$show_glow = ( 'yes' === ( $settings['show_glow'] ?? 'yes' ) );
 
-		$icon_c  = toaew_resolve_color( $settings, 'icon_color' );
-		$glow_1  = toaew_resolve_color( $settings, 'glow_color' );
-		$glow_2  = toaew_resolve_color( $settings, 'glow_color_2' );
-		$title_c = toaew_resolve_color( $settings, 'heading_color' );
-		$desc_c  = toaew_resolve_color( $settings, 'desc_color' );
-
-		$style = array();
-		$map   = array(
-			'--toaew-fgi-icon'   => $icon_c,
-			'--toaew-fgi-glow-1' => $glow_1,
-			'--toaew-fgi-glow-2' => $glow_2,
-			'--toaew-fgi-title'  => $title_c,
-			'--toaew-fgi-desc'   => $desc_c,
-		);
-
-		foreach ( $map as $var => $val ) {
-			if ( '' !== $val ) {
-				$style[] = $var . ':' . $val;
-			}
-		}
+		// Colors are written by the controls' Elementor selectors; repeating
+		// them inline would override live edits in the editor.
 
 		$classes = 'toaew-fgi';
 		if ( $show_glow ) {
@@ -719,10 +686,6 @@ class TOAEW_Widget_Feature_Glow_Icon extends \Elementor\Widget_Base {
 		}
 
 		$this->add_render_attribute( 'root', 'class', $classes );
-
-		if ( ! empty( $style ) ) {
-			$this->add_render_attribute( 'root', 'style', implode( ';', $style ) . ';' );
-		}
 
 		$has_icon = ! empty( $settings['selected_icon']['value'] );
 		?>

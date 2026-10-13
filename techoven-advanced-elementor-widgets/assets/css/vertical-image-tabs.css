@@ -219,3 +219,47 @@
 		animation: none;
 	}
 }
+
+/* -------------------------------------------------------------------------
+ * Elementor Site Settings isolation.
+ * Site Settings → Buttons / Typography → Links style every <button> and <a>
+ * on the page with ".elementor-kit-N button" (0,1,1) and "…:hover" (0,2,1),
+ * which beats this file's single-class rules. These "html body" rules
+ * (0,1,2)/(0,2,2) restore the widget's own look while staying below the
+ * widget's style controls ({{WRAPPER}} … = 0,2,0+), which still win.
+ * ---------------------------------------------------------------------- */
+html body .toaew-vit__tab {
+	padding: 14px 18px 14px 14px;
+	border: 0;
+	border-radius: var( --toaew-vit-active-radius );
+	background: transparent;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	letter-spacing: inherit;
+	word-spacing: inherit;
+	text-transform: none;
+	text-decoration: none;
+	text-shadow: none;
+}
+
+html body .toaew-vit__tab:hover,
+html body .toaew-vit__tab:focus {
+	color: inherit;
+	box-shadow: none;
+}
+
+html body .toaew-vit__tab:hover {
+	background: rgba( 255, 255, 255, 0.55 );
+}
+
+html body .toaew-vit__tab:focus:not(:hover) {
+	background: transparent;
+}
+
+html body .toaew-vit__tab.is-active,
+html body .toaew-vit__tab.is-active:hover,
+html body .toaew-vit__tab.is-active:focus {
+	background: var( --toaew-vit-active-bg );
+	box-shadow: var( --toaew-vit-shadow );
+}

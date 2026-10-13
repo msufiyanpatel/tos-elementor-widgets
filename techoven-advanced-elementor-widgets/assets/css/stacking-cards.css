@@ -1,0 +1,189 @@
+/**
+ * TO Stacking Cards — scoped under .toaew-sc / --toaew-sc-*.
+ *
+ * Each card wrapper is position: sticky with a top offset that grows by
+ * --toaew-sc-peek per card, so earlier cards stay visible as thin strips.
+ * stacking-cards.js writes --toaew-sc-depth (how many cards currently cover
+ * a card, fractional) which drives the scale-down and dimming.
+ */
+
+.toaew-sc {
+	--toaew-sc-top: 96px;
+	--toaew-sc-peek: 24px;
+	--toaew-sc-space: 20vh;
+	--toaew-sc-scale-step: 0.05;
+	--toaew-sc-dim-step: 0.08;
+	--toaew-sc-min-h: 420px;
+	--toaew-sc-radius: 28px;
+	--toaew-sc-bg: #ffffff;
+	--toaew-sc-color: #111827;
+	--toaew-sc-btn-bg: #111827;
+	--toaew-sc-btn-color: #ffffff;
+
+	display: flex;
+	flex-direction: column;
+	gap: var(--toaew-sc-space);
+}
+
+.toaew-sc__item {
+	position: sticky;
+	top: calc(var(--toaew-sc-top) + var(--toaew-sc-index, 0) * var(--toaew-sc-peek));
+	z-index: 1;
+}
+
+.toaew-sc__card {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	align-items: center;
+	gap: clamp(1.5rem, 4vw, 3rem);
+	box-sizing: border-box;
+	min-height: var(--toaew-sc-min-h);
+	margin: 0;
+	padding: clamp(1.5rem, 4vw, 3rem);
+	overflow: hidden;
+	border-radius: var(--toaew-sc-radius);
+	background: var(--toaew-sc-card-bg, var(--toaew-sc-bg));
+	box-shadow: 0 10px 40px rgba(15, 23, 42, 0.08);
+	color: var(--toaew-sc-card-color, var(--toaew-sc-color));
+	transform: scale(calc(1 - var(--toaew-sc-depth, 0) * var(--toaew-sc-scale-step)));
+	transform-origin: 50% 0;
+	filter: brightness(calc(1 - var(--toaew-sc-depth, 0) * var(--toaew-sc-dim-step)));
+	will-change: transform;
+}
+
+.toaew-sc__body {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.75rem;
+	min-width: 0;
+}
+
+.toaew-sc__eyebrow {
+	font-size: 0.875rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	opacity: 0.7;
+}
+
+.toaew-sc__title {
+	margin: 0;
+	color: inherit;
+	font-size: clamp(1.5rem, 3vw, 2.5rem);
+	line-height: 1.15;
+}
+
+span.toaew-sc__title {
+	display: block;
+}
+
+.toaew-sc__text {
+	margin: 0;
+	font-size: 1.0625rem;
+	line-height: 1.6;
+	opacity: 0.85;
+}
+
+.toaew-sc__btn {
+	display: inline-flex;
+	align-items: center;
+	margin-top: 0.5rem;
+	padding: 0.75rem 1.4rem;
+	border-radius: 999px;
+	background: var(--toaew-sc-btn-bg);
+	color: var(--toaew-sc-btn-color);
+	font-weight: 600;
+	text-decoration: none;
+	transition: opacity 0.2s ease;
+}
+
+.toaew-sc__btn:hover {
+	opacity: 0.88;
+}
+
+.toaew-sc__btn:focus-visible {
+	outline: 2px solid var(--toaew-sc-btn-bg);
+	outline-offset: 3px;
+}
+
+.toaew-sc__media {
+	align-self: stretch;
+	min-height: 220px;
+	overflow: hidden;
+	border-radius: calc(var(--toaew-sc-radius) * 0.6);
+}
+
+.toaew-sc__media img,
+.toaew-sc__img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* Image position (prefix_class on the widget wrapper). */
+.toaew-sc-img-left .toaew-sc__media {
+	order: -1;
+}
+
+.toaew-sc-img-top .toaew-sc__card {
+	grid-template-columns: minmax(0, 1fr);
+	align-items: start;
+}
+
+.toaew-sc-img-top .toaew-sc__media {
+	order: -1;
+	max-height: 320px;
+}
+
+.toaew-sc-img-none .toaew-sc__media {
+	display: none;
+}
+
+.toaew-sc-img-none .toaew-sc__card {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 767px) {
+	.toaew-sc__card {
+		grid-template-columns: minmax(0, 1fr);
+		align-items: start;
+	}
+
+	.toaew-sc__media {
+		order: -1;
+		min-height: 180px;
+		max-height: 240px;
+	}
+
+	.toaew-sc-mobile-plain-yes .toaew-sc__item {
+		position: static;
+	}
+
+	.toaew-sc-mobile-plain-yes .toaew-sc__card {
+		transform: none;
+		filter: none;
+	}
+
+	.toaew-sc-mobile-plain-yes .toaew-sc {
+		gap: 1.25rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.toaew-sc__card {
+		transform: none;
+		filter: none;
+	}
+}
+
+/* Elementor Site Settings isolation (see button-one.css for rationale). */
+html body .toaew-sc__btn,
+html body .toaew-sc__btn:hover,
+html body .toaew-sc__btn:focus {
+	color: var(--toaew-sc-btn-color);
+	font-family: inherit;
+	text-decoration: none;
+	text-transform: none;
+}

@@ -246,6 +246,9 @@
 		ticking = true;
 		window.requestAnimationFrame( function () {
 			ticking = false;
+			roots = roots.filter( function ( root ) {
+				return root.isConnected;
+			} );
 			for ( var i = 0; i < roots.length; i++ ) {
 				updateRoot( roots[ i ] );
 			}
@@ -257,7 +260,10 @@
 	 */
 	function refreshAll() {
 		roots = Array.prototype.slice.call( document.querySelectorAll( ROOT ) );
-		roots.forEach( drawConnectors );
+		roots.forEach( function ( root ) {
+			drawConnectors( root );
+			observe( root );
+		} );
 		onScroll();
 	}
 
@@ -266,6 +272,27 @@
 	function onResize() {
 		window.clearTimeout( resizeTimer );
 		resizeTimer = window.setTimeout( refreshAll, 100 );
+	}
+
+	/**
+	 * Redraw connectors whenever a widget's box changes size (lazy images,
+	 * web fonts, accordion/tab reveal) instead of polling with timeouts.
+	 */
+	var resizeObserver = 'ResizeObserver' in window
+		? new window.ResizeObserver( function ( entries ) {
+			entries.forEach( function ( entry ) {
+				if ( entry.target.isConnected ) {
+					drawConnectors( entry.target );
+				}
+			} );
+		} )
+		: null;
+
+	function observe( root ) {
+		if ( resizeObserver && ! root.hasAttribute( 'data-toaew-pz-observed' ) ) {
+			root.setAttribute( 'data-toaew-pz-observed', '1' );
+			resizeObserver.observe( root );
+		}
 	}
 
 	window.addEventListener( 'load', refreshAll );
@@ -277,9 +304,6 @@
 	} else {
 		refreshAll();
 	}
-
-	window.setTimeout( refreshAll, 300 );
-	window.setTimeout( refreshAll, 1000 );
 
 	var elementorHookRegistered = false;
 
@@ -306,9 +330,7 @@
 						roots.push( root );
 					}
 					drawConnectors( root );
-					window.setTimeout( function () {
-						drawConnectors( root );
-					}, 200 );
+					observe( root );
 				}
 			}
 		);

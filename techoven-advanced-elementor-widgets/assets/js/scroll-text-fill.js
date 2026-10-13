@@ -189,6 +189,10 @@
 		ticking = true;
 		window.requestAnimationFrame( function () {
 			ticking = false;
+			// Drop instances removed by editor re-renders.
+			roots = roots.filter( function ( root ) {
+				return root.isConnected;
+			} );
 			for ( var i = 0; i < roots.length; i++ ) {
 				updateRoot( roots[ i ] );
 			}
@@ -231,7 +235,8 @@
 		onScroll();
 	}
 
-	window.addEventListener( 'load', boot );
+	// Re-measure after fonts/images settle (text may re-wrap).
+	window.addEventListener( 'load', onScroll );
 
 	if ( document.readyState === 'loading' ) {
 		document.addEventListener( 'DOMContentLoaded', boot );

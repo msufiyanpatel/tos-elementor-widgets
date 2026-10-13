@@ -334,12 +334,7 @@ class TOAEW_Widget_Process_Zigzag extends \Elementor\Widget_Base {
 				'label'   => esc_html__( 'Heading HTML Tag', 'techoven-aew' ),
 				'type'    => \Elementor\Controls_Manager::SELECT,
 				'default' => 'h3',
-				'options' => array(
-					'h2'  => 'H2',
-					'h3'  => 'H3',
-					'h4'  => 'H4',
-					'div' => 'div',
-				),
+				'options' => toaew_heading_tag_options(),
 			)
 		);
 
@@ -527,7 +522,7 @@ class TOAEW_Widget_Process_Zigzag extends \Elementor\Widget_Base {
 				'label'     => esc_html__( 'Color', 'techoven-aew' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'default'   => '#111827',
-				'selectors' => toaew_color_var_selectors( '--toaew-pz-title', '{{WRAPPER}} .toaew-pz' ),
+				'selectors' => toaew_heading_color_selectors( '--toaew-pz-title', '{{WRAPPER}} .toaew-pz', '{{WRAPPER}} .toaew-pz__title' ),
 			)
 		);
 
@@ -854,8 +849,8 @@ class TOAEW_Widget_Process_Zigzag extends \Elementor\Widget_Base {
 		$image  = isset( $step['step_image']['url'] ) ? $step['step_image']['url'] : '';
 		$alt    = ! empty( $step['step_image']['alt'] ) ? $step['step_image']['alt'] : $title;
 
-		$blob_1 = ! empty( $step['blob_color_1'] ) ? $step['blob_color_1'] : '#ff4d8d';
-		$blob_2 = ! empty( $step['blob_color_2'] ) ? $step['blob_color_2'] : '#a78bfa';
+		$blob_1 = ! empty( $step['blob_color_1'] ) ? toaew_css_value( $step['blob_color_1'] ) : '#ff4d8d';
+		$blob_2 = ! empty( $step['blob_color_2'] ) ? toaew_css_value( $step['blob_color_2'] ) : '#a78bfa';
 
 		$btn_key = 'btn_' . $index;
 		$show_btn = ( 'yes' === ( $step['show_button'] ?? '' ) );
@@ -866,10 +861,9 @@ class TOAEW_Widget_Process_Zigzag extends \Elementor\Widget_Base {
 		$this->add_render_attribute( $btn_key, 'class', 'toaew-pz__btn' );
 
 		$style = sprintf(
-			'--toaew-pz-blob-1:%1$s;--toaew-pz-blob-2:%2$s;--toaew-pz-fit:%3$s;',
-			esc_attr( $blob_1 ),
-			esc_attr( $blob_2 ),
-			esc_attr( $fit )
+			'--toaew-pz-blob-1:%1$s;--toaew-pz-blob-2:%2$s;',
+			$blob_1,
+			$blob_2
 		);
 		?>
 		<div class="toaew-pz__step toaew-pz__step--media-<?php echo esc_attr( $side ); ?>" style="<?php echo esc_attr( $style ); ?>">
@@ -946,10 +940,7 @@ class TOAEW_Widget_Process_Zigzag extends \Elementor\Widget_Base {
 			unset( $step );
 		}
 
-		$tag = isset( $settings['title_tag'] ) ? $settings['title_tag'] : 'h3';
-		if ( ! in_array( $tag, array( 'h2', 'h3', 'h4', 'div' ), true ) ) {
-			$tag = 'h3';
-		}
+		$tag = toaew_heading_tag( $settings['title_tag'] ?? 'h3', 'h3' );
 
 		$fit = isset( $settings['image_fit'] ) ? $settings['image_fit'] : 'cover';
 		if ( ! in_array( $fit, array( 'cover', 'contain', 'fill' ), true ) ) {
@@ -959,41 +950,18 @@ class TOAEW_Widget_Process_Zigzag extends \Elementor\Widget_Base {
 		$show_line = ( 'yes' === ( $settings['show_connector'] ?? 'yes' ) );
 		$line_style = ( 'scurve' === ( $settings['line_style'] ?? 'elbow' ) ) ? 'scurve' : 'elbow';
 
-		$num_c   = toaew_resolve_color( $settings, 'number_color' );
-		$num_b   = toaew_resolve_color( $settings, 'number_border' );
-		$title_c = toaew_resolve_color( $settings, 'title_color' );
-		$desc_c  = toaew_resolve_color( $settings, 'desc_color' );
-		$card_bg = toaew_resolve_color( $settings, 'card_bg' );
-		$btn_bg  = toaew_resolve_color( $settings, 'btn_bg' );
-		$btn_c   = toaew_resolve_color( $settings, 'btn_color' );
 		$line_1  = toaew_resolve_color( $settings, 'line_color_1' );
 		$line_2  = toaew_resolve_color( $settings, 'line_color_2' );
 
 		if ( '' === $line_1 ) {
-			$line_1 = ! empty( $settings['line_color_1'] ) ? $settings['line_color_1'] : '#60a5fa';
+			$line_1 = '#60a5fa';
 		}
 		if ( '' === $line_2 ) {
-			$line_2 = ! empty( $settings['line_color_2'] ) ? $settings['line_color_2'] : '#f472b6';
+			$line_2 = '#f472b6';
 		}
 
-		$style = array( '--toaew-pz-fit:' . $fit );
-		$map   = array(
-			'--toaew-pz-num'         => $num_c,
-			'--toaew-pz-num-border'  => $num_b,
-			'--toaew-pz-title'       => $title_c,
-			'--toaew-pz-desc'        => $desc_c,
-			'--toaew-pz-card-bg'     => $card_bg,
-			'--toaew-pz-btn-bg'      => $btn_bg,
-			'--toaew-pz-btn-color'   => $btn_c,
-			'--toaew-pz-line-1'      => $line_1,
-			'--toaew-pz-line-2'      => $line_2,
-		);
-
-		foreach ( $map as $var => $val ) {
-			if ( '' !== $val ) {
-				$style[] = $var . ':' . $val;
-			}
-		}
+		// Colors and image fit are written by the controls' Elementor selectors;
+		// repeating them inline would override live edits in the editor.
 
 		$classes = 'toaew-pz toaew-pz--fit-' . $fit;
 		if ( $show_line ) {
@@ -1004,7 +972,6 @@ class TOAEW_Widget_Process_Zigzag extends \Elementor\Widget_Base {
 			'root',
 			array(
 				'class'            => $classes,
-				'style'            => implode( ';', $style ) . ';',
 				'data-line-style'  => $line_style,
 			)
 		);
@@ -1016,8 +983,9 @@ class TOAEW_Widget_Process_Zigzag extends \Elementor\Widget_Base {
 				<svg class="toaew-pz__connector" aria-hidden="true" focusable="false">
 					<defs>
 						<linearGradient id="toaew-pz-grad-<?php echo esc_attr( $uid ); ?>" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100">
-							<stop offset="0%" stop-color="<?php echo esc_attr( $line_1 ); ?>" />
-							<stop offset="100%" stop-color="<?php echo esc_attr( $line_2 ); ?>" />
+							<?php // style="" (not the stop-color attribute) so var() values from global colors work. ?>
+							<stop offset="0%" style="<?php echo esc_attr( 'stop-color:' . $line_1 ); ?>" />
+							<stop offset="100%" style="<?php echo esc_attr( 'stop-color:' . $line_2 ); ?>" />
 						</linearGradient>
 					</defs>
 					<g class="toaew-pz__connector-paths" data-grad="url(#toaew-pz-grad-<?php echo esc_attr( $uid ); ?>)"></g>

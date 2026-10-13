@@ -1,0 +1,168 @@
+/**
+ * TO Logo Marquee — scoped under .toaew-logos / --toaew-logos-*.
+ * logo-marquee.js clones logos (aria-hidden) so one copy exceeds the row
+ * width, then the track slides by exactly one copy (-50% − gap/2).
+ */
+
+.toaew-logos {
+	--toaew-logos-h: 40px;
+	--toaew-logos-gap: 64px;
+	--toaew-logos-opacity: 0.65;
+	--toaew-logos-row-gap: 32px;
+
+	display: flex;
+	flex-direction: column;
+	gap: var(--toaew-logos-row-gap);
+}
+
+.toaew-logos__row {
+	overflow: hidden;
+}
+
+.toaew-logos.has-fade .toaew-logos__row {
+	-webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+	mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.toaew-logos__track {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: var(--toaew-logos-gap);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.toaew-logos.is-running .toaew-logos__track {
+	flex-wrap: nowrap;
+	justify-content: flex-start;
+	width: max-content;
+	direction: ltr;
+	animation: toaew-logos-scroll var(--toaew-logos-duration, 30s) linear infinite;
+}
+
+.toaew-logos.is-running .toaew-logos__row.is-reverse .toaew-logos__track {
+	animation-direction: reverse;
+}
+
+.toaew-logos.pause-hover .toaew-logos__row:hover .toaew-logos__track,
+.toaew-logos .toaew-logos__row:focus-within .toaew-logos__track {
+	animation-play-state: paused;
+}
+
+@keyframes toaew-logos-scroll {
+	to {
+		transform: translateX(calc(-50% - var(--toaew-logos-gap) / 2));
+	}
+}
+
+.toaew-logos__item {
+	flex: none;
+	margin: 0;
+	padding: 0;
+	line-height: 0;
+}
+
+.toaew-logos__item a {
+	display: inline-block;
+}
+
+.toaew-logos__item a:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 4px;
+}
+
+.toaew-logos__img,
+.toaew-logos__item img {
+	display: block;
+	width: auto;
+	max-width: none;
+	height: var(--toaew-logos-h);
+	object-fit: contain;
+	opacity: var(--toaew-logos-opacity);
+	transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+.toaew-logos.is-grayscale .toaew-logos__item img {
+	filter: grayscale(1);
+}
+
+.toaew-logos__item:hover img,
+.toaew-logos__item a:focus-visible img {
+	opacity: 1;
+	filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.toaew-logos.is-running .toaew-logos__track {
+		flex-wrap: wrap;
+		justify-content: center;
+		width: auto;
+		animation: none;
+	}
+
+	.toaew-logos__item.is-clone {
+		display: none;
+	}
+}
+
+/* ---- Pause button (WCAG 2.2.2) ------------------------------------------ */
+.toaew-logos {
+	position: relative;
+}
+
+.toaew-logos.is-paused .toaew-logos__track {
+	animation-play-state: paused !important;
+}
+
+.toaew-logos__pause {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	z-index: 5;
+	padding: 0.35rem 0.75rem;
+	border: 1px solid rgba(0, 0, 0, 0.15);
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.92);
+	color: #111827;
+	font-size: 0.75rem;
+	font-weight: 600;
+	line-height: 1.2;
+	font-family: inherit;
+	cursor: pointer;
+}
+
+.toaew-logos__pause:focus-visible {
+	outline: 2px solid #111827;
+	outline-offset: 2px;
+}
+
+/* "On keyboard focus": invisible until tabbed to. */
+.toaew-logos__pause--focus:not(:focus-visible) {
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	overflow: hidden;
+	border: 0;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+}
+
+html body .toaew-logos__pause,
+html body .toaew-logos__pause:hover,
+html body .toaew-logos__pause:focus {
+	border: 1px solid rgba(0, 0, 0, 0.15);
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.92);
+	box-shadow: none;
+	color: #111827;
+	text-transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.toaew-logos__pause {
+		display: none;
+	}
+}

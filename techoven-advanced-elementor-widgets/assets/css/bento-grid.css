@@ -1,0 +1,207 @@
+/**
+ * TO Bento Grid — scoped under .toaew-bento / --toaew-bento-*.
+ */
+
+.toaew-bento {
+	--toaew-bento-cols: 4;
+	--toaew-bento-row: 220px;
+	--toaew-bento-gap: 16px;
+	--toaew-bento-bg: #f9fafb;
+	--toaew-bento-color: #111827;
+	--toaew-bento-accent: #6366f1;
+	--toaew-bento-border: rgba(17, 24, 39, 0.08);
+	--toaew-bento-radius: 24px;
+
+	display: grid;
+	grid-template-columns: repeat(var(--toaew-bento-cols), minmax(0, 1fr));
+	grid-auto-rows: minmax(var(--toaew-bento-row), auto);
+	grid-auto-flow: row dense;
+	gap: var(--toaew-bento-gap);
+}
+
+.toaew-bento__card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	grid-column: span min(var(--toaew-bento-span, 1), var(--toaew-bento-cols));
+	min-width: 0;
+	overflow: hidden;
+	border: 1px solid var(--toaew-bento-border);
+	border-radius: var(--toaew-bento-radius);
+	background: var(--toaew-bento-card-bg, var(--toaew-bento-bg));
+	color: var(--toaew-bento-card-color, var(--toaew-bento-color));
+	transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+	isolation: isolate;
+}
+
+.toaew-bento__media {
+	position: relative;
+	flex: 1 1 auto;
+	min-height: 120px;
+	overflow: hidden;
+	order: 2;
+}
+
+.toaew-bento__media img,
+.toaew-bento__img {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.toaew-bento__content {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	padding: 1.5rem;
+}
+
+.toaew-bento__card:not(.has-image) .toaew-bento__content {
+	flex: 1;
+	justify-content: flex-end;
+}
+
+.toaew-bento__icon {
+	display: inline-flex;
+	margin-bottom: 0.5rem;
+	color: var(--toaew-bento-accent);
+	font-size: 1.75rem;
+}
+
+.toaew-bento__icon svg {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
+
+.toaew-bento__title {
+	margin: 0;
+	color: var(--toaew-bento-card-color, var(--toaew-bento-color));
+	font-size: 1.25rem;
+	line-height: 1.25;
+}
+
+span.toaew-bento__title {
+	display: block;
+}
+
+.toaew-bento__text {
+	margin: 0;
+	font-size: 0.9375rem;
+	line-height: 1.55;
+	opacity: 0.8;
+}
+
+.toaew-bento__link {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* Whole card clickable via the title link. */
+.toaew-bento__link::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+}
+
+.toaew-bento__link:focus-visible {
+	outline: none;
+}
+
+.toaew-bento__card:has(.toaew-bento__link:focus-visible) {
+	outline: 3px solid var(--toaew-bento-accent);
+	outline-offset: 2px;
+}
+
+/* Full-image cards: image covers the card, text sits on a gradient. */
+.toaew-bento__card--image .toaew-bento__media {
+	position: absolute;
+	inset: 0;
+	order: 0;
+}
+
+.toaew-bento__card--image .toaew-bento__content {
+	margin-top: auto;
+	color: #ffffff;
+	background: linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent);
+	padding-top: 3rem;
+}
+
+.toaew-bento__card--image .toaew-bento__title {
+	color: #ffffff;
+}
+
+/* Hover effects. */
+.toaew-bento--lift .toaew-bento__card:hover {
+	box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
+	transform: translateY(-4px);
+}
+
+.toaew-bento--zoom .toaew-bento__card:hover .toaew-bento__media img {
+	transform: scale(1.06);
+}
+
+.toaew-bento--glow .toaew-bento__card:hover {
+	border-color: var(--toaew-bento-accent);
+	box-shadow: 0 0 0 1px var(--toaew-bento-accent), 0 0 32px -6px var(--toaew-bento-accent);
+}
+
+.toaew-bento--spotlight .toaew-bento__card::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	background: radial-gradient(360px circle at var(--toaew-bento-x, 50%) var(--toaew-bento-y, 50%), color-mix(in srgb, var(--toaew-bento-accent) 22%, transparent), transparent 60%);
+	opacity: 0;
+	transition: opacity 0.3s ease;
+	pointer-events: none;
+}
+
+.toaew-bento--spotlight .toaew-bento__card:hover::before {
+	opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.toaew-bento__card,
+	.toaew-bento__media img {
+		transition: none;
+	}
+
+	.toaew-bento--lift .toaew-bento__card:hover,
+	.toaew-bento--zoom .toaew-bento__card:hover .toaew-bento__media img {
+		transform: none;
+	}
+}
+
+html body .toaew-bento__link,
+html body .toaew-bento__link:hover {
+	color: inherit;
+	text-decoration: none;
+	text-transform: none;
+}
+
+/* Browsers without color-mix(): plain accent at reduced opacity. */
+@supports not (color: color-mix(in srgb, red 50%, blue)) {
+	.toaew-bento--spotlight .toaew-bento__card::before {
+		background: radial-gradient(360px circle at var(--toaew-bento-x, 50%) var(--toaew-bento-y, 50%), var(--toaew-bento-accent), transparent 60%);
+	}
+
+	.toaew-bento--spotlight .toaew-bento__card:hover::before {
+		opacity: 0.2;
+	}
+}
+
+/* Browsers without :has(): focus ring on the card via :focus-within. */
+@supports not selector(:has(a)) {
+	.toaew-bento__card:focus-within {
+		outline: 3px solid var(--toaew-bento-accent);
+		outline-offset: 2px;
+	}
+}

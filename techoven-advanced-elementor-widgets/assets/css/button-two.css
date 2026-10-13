@@ -20,19 +20,9 @@
 
 .toaew-btn-two__wrap {
 	display: block;
-}
-
-.toaew-btn-two__wrap--left {
 	text-align: left;
 }
 
-.toaew-btn-two__wrap--center {
-	text-align: center;
-}
-
-.toaew-btn-two__wrap--right {
-	text-align: right;
-}
 
 /* -------------------------------------------------------------------------
  * Button element
@@ -306,4 +296,38 @@
 	.toaew-btn-two--icon-right:hover .toaew-btn-two__icon {
 		transform: scaleX(-1) !important;
 	}
+}
+
+/* -------------------------------------------------------------------------
+ * Elementor Site Settings isolation.
+ * Site Settings → Buttons / Typography → Links style every <button> and <a>
+ * on the page with ".elementor-kit-N button" (0,1,1) and "…:hover" (0,2,1),
+ * which beats this file's single-class rules. These "html body" rules
+ * (0,1,2)/(0,2,2) restore the widget's own look while staying below the
+ * widget's style controls ({{WRAPPER}} … = 0,2,0+), which still win.
+ * ---------------------------------------------------------------------- */
+html body .toaew-btn-two {
+	padding: 0;
+	border-width: var(--toaew-btn2-border-width, 0);
+	border-style: var(--toaew-btn2-border-style, none);
+	border-color: var(--toaew-btn2-border-color, transparent);
+	border-radius: var(--toaew-btn2-radius, 1.625rem);
+	background: var(--toaew-btn2-bg, transparent);
+	font-family: inherit;
+	font-size: inherit;
+	font-style: normal;
+	letter-spacing: normal;
+	text-decoration: none;
+	text-shadow: none;
+}
+
+html body .toaew-btn-two:focus {
+	background: var(--toaew-btn2-bg, transparent);
+	border-color: var(--toaew-btn2-border-color, transparent);
+}
+
+html body .toaew-btn-two:hover {
+	background: var(--toaew-btn2-bg-hover, var(--toaew-btn2-bg, transparent));
+	border-color: var(--toaew-btn2-border-color-hover, var(--toaew-btn2-border-color, transparent));
+	text-decoration: none;
 }

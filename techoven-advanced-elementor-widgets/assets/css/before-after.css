@@ -1,0 +1,202 @@
+/**
+ * TO Before / After Slider — scoped under .toaew-ba / --toaew-ba-*.
+ * --toaew-ba-pos (0–100%) is the divider position, set by before-after.js.
+ */
+
+.toaew-ba {
+	--toaew-ba-pos: 50%;
+	--toaew-ba-line: #ffffff;
+	--toaew-ba-line-w: 2px;
+	--toaew-ba-handle: 48px;
+	--toaew-ba-handle-bg: #ffffff;
+	--toaew-ba-handle-color: #111827;
+	--toaew-ba-label-bg: rgba(17, 24, 39, 0.6);
+	--toaew-ba-label-color: #ffffff;
+
+	position: relative;
+	overflow: hidden;
+	aspect-ratio: 16 / 9;
+	border-radius: 16px;
+	background: #e5e7eb;
+	cursor: ew-resize;
+	touch-action: pan-y;
+	user-select: none;
+	-webkit-user-select: none;
+}
+
+.toaew-ba--vertical {
+	cursor: ns-resize;
+	touch-action: pan-x;
+}
+
+.toaew-ba__layer {
+	position: absolute;
+	inset: 0;
+}
+
+/* The "after" layer stays in flow so "Image ratio" (aspect auto) works. */
+.toaew-ba__layer--after {
+	position: relative;
+	height: 100%;
+}
+
+.toaew-ba__img,
+.toaew-ba__layer img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	pointer-events: none;
+}
+
+.toaew-ba__layer--before {
+	clip-path: inset(0 calc(100% - var(--toaew-ba-pos)) 0 0);
+}
+
+.toaew-ba--vertical .toaew-ba__layer--before {
+	clip-path: inset(0 0 calc(100% - var(--toaew-ba-pos)) 0);
+}
+
+.toaew-ba__label {
+	position: absolute;
+	top: 16px;
+	padding: 0.35rem 0.75rem;
+	border-radius: 999px;
+	background: var(--toaew-ba-label-bg);
+	color: var(--toaew-ba-label-color);
+	font-size: 0.8125rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	transition: opacity 0.25s ease;
+}
+
+.toaew-ba__label--before {
+	left: 16px;
+}
+
+.toaew-ba__label--after {
+	right: 16px;
+}
+
+.toaew-ba--vertical .toaew-ba__label--after {
+	top: auto;
+	right: auto;
+	bottom: 16px;
+	left: 16px;
+}
+
+.toaew-ba--labels-hover .toaew-ba__label {
+	opacity: 0;
+}
+
+.toaew-ba--labels-hover:hover .toaew-ba__label,
+.toaew-ba--labels-hover:focus-within .toaew-ba__label {
+	opacity: 1;
+}
+
+.toaew-ba__handle {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: var(--toaew-ba-pos);
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--toaew-ba-handle);
+	translate: -50% 0;
+	outline: none;
+}
+
+.toaew-ba__handle::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 50%;
+	width: var(--toaew-ba-line-w);
+	background: var(--toaew-ba-line);
+	box-shadow: 0 0 6px rgba(0, 0, 0, 0.25);
+	translate: -50% 0;
+}
+
+.toaew-ba--vertical .toaew-ba__handle {
+	top: var(--toaew-ba-pos);
+	right: 0;
+	bottom: auto;
+	left: 0;
+	width: auto;
+	height: var(--toaew-ba-handle);
+	translate: 0 -50%;
+}
+
+.toaew-ba--vertical .toaew-ba__handle::before {
+	top: 50%;
+	right: 0;
+	bottom: auto;
+	left: 0;
+	width: auto;
+	height: var(--toaew-ba-line-w);
+	translate: 0 -50%;
+}
+
+.toaew-ba__knob {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--toaew-ba-handle);
+	height: var(--toaew-ba-handle);
+	border-radius: 50%;
+	background: var(--toaew-ba-handle-bg);
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+	color: var(--toaew-ba-handle-color);
+	transition: transform 0.2s ease;
+}
+
+.toaew-ba__knob svg {
+	width: 55%;
+	height: 55%;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.toaew-ba--vertical .toaew-ba__knob svg {
+	rotate: 90deg;
+}
+
+.toaew-ba--handle-pill .toaew-ba__knob {
+	width: calc(var(--toaew-ba-handle) * 0.6);
+	height: calc(var(--toaew-ba-handle) * 1.25);
+	border-radius: 999px;
+}
+
+.toaew-ba--vertical.toaew-ba--handle-pill .toaew-ba__knob {
+	width: calc(var(--toaew-ba-handle) * 1.25);
+	height: calc(var(--toaew-ba-handle) * 0.6);
+}
+
+.toaew-ba--handle-line .toaew-ba__knob {
+	opacity: 0;
+}
+
+.toaew-ba.is-dragging .toaew-ba__knob,
+.toaew-ba__handle:hover .toaew-ba__knob {
+	transform: scale(1.08);
+}
+
+.toaew-ba__handle:focus-visible .toaew-ba__knob {
+	opacity: 1;
+	outline: 3px solid var(--toaew-ba-line);
+	outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.toaew-ba__knob,
+	.toaew-ba__label {
+		transition: none;
+	}
+}

@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Singleton responsible for booting TechOven Advanced Elementor Widgets.
+ * Singleton responsible for booting TOS Design for Elementor.
  */
 final class TOAEW_Plugin {
 
@@ -69,6 +69,7 @@ final class TOAEW_Plugin {
 	 */
 	private function toaew_includes() {
 		require_once TOAEW_PLUGIN_DIR . 'includes/class-color-helper.php';
+		require_once TOAEW_PLUGIN_DIR . 'includes/class-assets.php';
 		require_once TOAEW_PLUGIN_DIR . 'includes/class-widget-loader.php';
 	}
 
@@ -80,12 +81,106 @@ final class TOAEW_Plugin {
 	private function toaew_hooks() {
 		add_action( 'elementor/elements/categories_registered', array( $this, 'toaew_register_category' ) );
 
-		// Elementor 3.5+ uses elementor/widgets/register; older builds still
-		// fire elementor/widgets/widgets_registered. Hook both so widgets
-		// appear across Elementor versions.
+		// Elementor 3.5+ (the minimum supported version) fires
+		// elementor/widgets/register. The legacy widgets_registered hook is
+		// deprecated and triggers deprecation notices, so it is not used.
 		add_action( 'elementor/widgets/register', array( $this, 'toaew_register_widgets' ) );
-		add_action( 'elementor/widgets/widgets_registered', array( $this, 'toaew_register_widgets' ) );
 		add_action( 'elementor/editor/before_enqueue_scripts', array( $this, 'toaew_enqueue_editor_assets' ), 5 );
+		add_action( 'init', array( $this, 'toaew_maybe_upgrade' ), 20 );
+		add_shortcode( 'toaew_switch', array( $this, 'toaew_switch_shortcode' ) );
+		TOAEW_Assets::init();
+	}
+
+	/**
+	 * [toaew_switch monthly="$9" yearly="$90" group="billing"]
+	 *
+	 * Prints both values; TO Pricing Toggle (same group) shows one at a time.
+	 * Lets Elementor Pro widgets (e.g. Price Table via the Shortcode dynamic
+	 * tag, or a Text Editor) switch prices without duplicating the widget.
+	 *
+	 * @param array|string $atts Shortcode attributes.
+	 * @return string
+	 */
+	public function toaew_switch_shortcode( $atts ) {
+		$atts  = shortcode_atts(
+			array(
+				'group'   => 'billing',
+				'monthly' => '',
+				'yearly'  => '',
+			),
+			$atts,
+			'toaew_switch'
+		);
+		$group = toaew_toggle_group( $atts['group'] );
+
+		return sprintf(
+			'<span class="toaew-switch"><span class="toaew-%1$s-monthly">%2$s</span><span class="toaew-%1$s-yearly">%3$s</span></span>',
+			esc_attr( $group ),
+			esc_html( $atts['monthly'] ),
+			esc_html( $atts['yearly'] )
+		);
+	}
+
+	/**
+	 * Flush Elementor's generated CSS once after the plugin is updated.
+	 *
+	 * Widget controls emit CSS through Elementor's selectors mechanism and
+	 * Elementor caches that CSS per post. When a release changes selectors,
+	 * stale cached files would keep the old rules until someone manually
+	 * runs "Regenerate CSS", so clear the cache whenever the version changes.
+	 *
+	 * @return void
+	 */
+	public function toaew_maybe_upgrade() {
+		$stored = get_option( 'toaew_version', '' );
+
+		if ( TOAEW_VERSION === $stored ) {
+			return;
+		}
+
+		if ( class_exists( '\Elementor\Plugin' ) && isset( \Elementor\Plugin::$instance->files_manager )
+			&& method_exists( \Elementor\Plugin::$instance->files_manager, 'clear_cache' ) ) {
+			\Elementor\Plugin::$instance->files_manager->clear_cache();
+		}
+
+		// Breakpoint-adjusted stylesheet copies are versioned; drop old ones.
+		TOAEW_Assets::clear_cache();
+
+		update_option( 'toaew_version', TOAEW_VERSION );
+	}
+
+	/**
+	 * Whether Elementor's nested-elements API (used by Scrollable Tabs) is usable.
+	 *
+	 * Container and Nested Elements started as experiments and later became
+	 * core features. A feature that is no longer registered as an experiment
+	 * is always on, so only an experiment that exists and is switched off
+	 * counts as unsupported.
+	 *
+	 * @return bool
+	 */
+	public static function toaew_nested_elements_supported() {
+		if ( ! class_exists( '\Elementor\Plugin' ) || ! class_exists( '\Elementor\Modules\NestedElements\Base\Widget_Nested_Base' ) ) {
+			return false;
+		}
+
+		$experiments = \Elementor\Plugin::$instance->experiments;
+
+		if ( ! $experiments ) {
+			return false;
+		}
+
+		foreach ( array( 'container', 'nested-elements' ) as $feature ) {
+			if ( method_exists( $experiments, 'get_features' ) && null === $experiments->get_features( $feature ) ) {
+				continue;
+			}
+
+			if ( ! $experiments->is_feature_active( $feature ) ) {
+				return false;
+			}
+		}
+
+		return true;
 	}
 
 	/**
@@ -98,7 +193,7 @@ final class TOAEW_Plugin {
 		$elements_manager->add_category(
 			'techoven-advanced-widgets',
 			array(
-				'title' => esc_html__( 'TechOven Advanced Widgets', 'techoven-aew' ),
+				'title' => esc_html__( 'TOS Design', 'techoven-aew' ),
 				'icon'  => 'fa fa-plug',
 			)
 		);
@@ -111,8 +206,8 @@ final class TOAEW_Plugin {
 	 * dependencies via get_script_depends() / get_style_depends(),
 	 * and/or rely on elementor/frontend/before_render for scoped loads.
 	 *
-	 * Guarded so the same widgets cannot be registered twice when both
-	 * the legacy and modern Elementor hooks fire.
+	 * Guarded so the same widgets cannot be registered twice if the
+	 * registration hook fires more than once.
 	 *
 	 * @param \Elementor\Widgets_Manager $widgets_manager Elementor widgets manager.
 	 * @return void
@@ -139,14 +234,7 @@ final class TOAEW_Plugin {
 	 * @return void
 	 */
 	public function toaew_enqueue_editor_assets() {
-		if ( ! class_exists( '\Elementor\Plugin' ) ) {
-			return;
-		}
-
-		$experiments = \Elementor\Plugin::$instance->experiments;
-
-		if ( ! $experiments->is_feature_active( 'container' )
-			|| ! $experiments->is_feature_active( 'nested-elements' ) ) {
+		if ( ! self::toaew_nested_elements_supported() ) {
 			return;
 		}
 

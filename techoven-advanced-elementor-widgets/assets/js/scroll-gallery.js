@@ -80,6 +80,10 @@
 	 * @param {Element} root Root.
 	 */
 	function prepare( root ) {
+		if ( window.TOAEW && window.TOAEW.ensureSticky ) {
+			window.TOAEW.ensureSticky( root );
+		}
+
 		var visible = readVisible( root, 6 );
 		var total = dataNum( root, 'data-total', 0 );
 		var pages = Math.max( 1, Math.ceil( total / visible ) || 1 );
@@ -312,6 +316,7 @@
 	}
 
 	var listenersBound = false;
+	var lastWidth = window.innerWidth;
 
 	function bindListeners() {
 		if ( listenersBound ) {
@@ -320,6 +325,16 @@
 		listenersBound = true;
 		window.addEventListener( 'scroll', onScroll, { passive: true } );
 		window.addEventListener( 'resize', function () {
+			// Ignore height-only resizes (mobile URL bar) — re-pinning there
+			// changes the section height mid-scroll and makes the page jump.
+			var width = window.innerWidth;
+			if ( width === lastWidth ) {
+				return;
+			}
+			lastWidth = width;
+			roots = roots.filter( function ( root ) {
+				return root.isConnected;
+			} );
 			roots.forEach( prepare );
 			onScroll();
 		}, { passive: true } );
@@ -330,8 +345,6 @@
 		bindListeners();
 		onScroll();
 	}
-
-	window.addEventListener( 'load', boot );
 
 	if ( document.readyState === 'loading' ) {
 		document.addEventListener( 'DOMContentLoaded', boot );

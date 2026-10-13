@@ -790,28 +790,8 @@ class TOAEW_Widget_Vertical_Image_Tabs extends \Elementor\Widget_Base {
 		$uid     = $this->get_id();
 		$pos     = ( 'right' === ( $settings['tabs_position'] ?? 'left' ) ) ? 'right' : 'left';
 
-		$title_c = toaew_resolve_color( $settings, 'title_color' );
-		$sub_c   = toaew_resolve_color( $settings, 'subtitle_color' );
-		$av_bg   = toaew_resolve_color( $settings, 'avatar_bg' );
-		$icon_c  = toaew_resolve_color( $settings, 'avatar_icon_color' );
-		$act_bg  = toaew_resolve_color( $settings, 'active_bg' );
-		$pan_bg  = toaew_resolve_color( $settings, 'panel_bg' );
-
-		$style = array();
-		$map   = array(
-			'--toaew-vit-title'      => $title_c,
-			'--toaew-vit-subtitle'   => $sub_c,
-			'--toaew-vit-avatar-bg'  => $av_bg,
-			'--toaew-vit-icon'       => $icon_c,
-			'--toaew-vit-active-bg'  => $act_bg,
-			'--toaew-vit-panel-bg'   => $pan_bg,
-		);
-
-		foreach ( $map as $var => $val ) {
-			if ( '' !== $val ) {
-				$style[] = $var . ':' . $val;
-			}
-		}
+		// Colors are written by the controls' Elementor selectors; repeating
+		// them inline would override live edits in the editor.
 
 		$this->add_render_attribute(
 			'root',
@@ -821,9 +801,6 @@ class TOAEW_Widget_Vertical_Image_Tabs extends \Elementor\Widget_Base {
 			)
 		);
 
-		if ( ! empty( $style ) ) {
-			$this->add_render_attribute( 'root', 'style', implode( ';', $style ) . ';' );
-		}
 		?>
 		<div <?php $this->print_render_attribute_string( 'root' ); ?>>
 			<div class="toaew-vit__layout">

@@ -73,14 +73,21 @@
 	overflow-x: hidden;
 	overflow-y: visible;
 	align-items: center;
+	padding-inline: var(--toaew-ticker-pad-x, 0);
 }
 
+/*
+ * The track holds two identical sets and slides by exactly -50%. For the
+ * loop to be seamless, -50% must equal one set's width, so the track has no
+ * gap or horizontal padding of its own; spacing lives inside each set
+ * (symmetric padding-inline) instead.
+ */
 .toaew-ticker__track {
 	display: flex;
 	align-items: center;
 	width: max-content;
-	gap: var(--toaew-ticker-set-gap, 1rem);
-	padding: var(--toaew-ticker-pad-y, 0.625rem) var(--toaew-ticker-pad-x, 0);
+	gap: 0;
+	padding: var(--toaew-ticker-pad-y, 0.625rem) 0;
 	animation: toaew-ticker-marquee-ltr var(--toaew-ticker-duration, 40s) linear infinite;
 	will-change: transform;
 }
@@ -97,7 +104,7 @@
 	display: flex;
 	align-items: center;
 	gap: var(--toaew-ticker-item-gap, 2.5rem);
-	padding-inline: var(--toaew-ticker-set-pad, 1rem);
+	padding-inline: calc(var(--toaew-ticker-item-gap, 2.5rem) / 2);
 	white-space: nowrap;
 }
 
@@ -162,6 +169,75 @@
 
 	.toaew-ticker::before,
 	.toaew-ticker::after {
+		display: none;
+	}
+}
+
+/* RTL sites: the loop math uses physical translateX, so keep the track
+   itself LTR and restore RTL inside each item. */
+.toaew-ticker__track {
+	direction: ltr;
+}
+
+[dir="rtl"] .toaew-ticker__item {
+	direction: rtl;
+}
+
+/* ---- Pause button (WCAG 2.2.2) ------------------------------------------ */
+.toaew-ticker {
+	position: relative;
+}
+
+.toaew-ticker.is-paused .toaew-ticker__track {
+	animation-play-state: paused !important;
+}
+
+.toaew-ticker__pause {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	z-index: 5;
+	padding: 0.35rem 0.75rem;
+	border: 1px solid rgba(0, 0, 0, 0.15);
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.92);
+	color: #111827;
+	font-size: 0.75rem;
+	font-weight: 600;
+	line-height: 1.2;
+	font-family: inherit;
+	cursor: pointer;
+}
+
+.toaew-ticker__pause:focus-visible {
+	outline: 2px solid #111827;
+	outline-offset: 2px;
+}
+
+/* "On keyboard focus": invisible until tabbed to. */
+.toaew-ticker__pause--focus:not(:focus-visible) {
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	overflow: hidden;
+	border: 0;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+}
+
+html body .toaew-ticker__pause,
+html body .toaew-ticker__pause:hover,
+html body .toaew-ticker__pause:focus {
+	border: 1px solid rgba(0, 0, 0, 0.15);
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.92);
+	box-shadow: none;
+	color: #111827;
+	text-transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.toaew-ticker__pause {
 		display: none;
 	}
 }

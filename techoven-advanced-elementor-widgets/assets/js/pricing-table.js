@@ -146,14 +146,27 @@
 		}
 	} );
 
+	/**
+	 * The switchable card itself when it has focus — not a link/button
+	 * nested inside it (e.g. the CTA), which must keep its native keys.
+	 *
+	 * @return {Element|null}
+	 */
+	function focusedCardItself() {
+		var el = document.activeElement;
+		if ( ! el || ! el.closest ) {
+			return null;
+		}
+		var card = el.closest( CARD_SELECTOR );
+		return card && card === el ? card : null;
+	}
+
 	document.addEventListener( 'keydown', function ( event ) {
 		var key = event.key;
 
 		// Arrow / Home / End navigation between switchable plan cards.
 		if ( 'ArrowLeft' === key || 'ArrowRight' === key || 'Home' === key || 'End' === key ) {
-			var focusedCard = document.activeElement && document.activeElement.closest
-				? document.activeElement.closest( CARD_SELECTOR )
-				: null;
+			var focusedCard = focusedCardItself();
 			if ( ! focusedCard ) {
 				return;
 			}
@@ -187,9 +200,7 @@
 		}
 
 		if ( 'Enter' === key || ' ' === key || 'Spacebar' === key ) {
-			var cardKey = document.activeElement && document.activeElement.closest
-				? document.activeElement.closest( CARD_SELECTOR )
-				: null;
+			var cardKey = focusedCardItself();
 			if ( cardKey ) {
 				event.preventDefault();
 				var w = cardKey.closest( '.toaew-pct--switchable' );
@@ -216,6 +227,20 @@
 			tipBtn.focus();
 		}
 	} );
+
+	// Sticky plan header: undo theme overflow-x: hidden that blocks sticky.
+	function checkSticky() {
+		var sticky = document.querySelector( '.toaew-pct--sticky-head' );
+		if ( sticky && window.TOAEW && window.TOAEW.ensureSticky ) {
+			window.TOAEW.ensureSticky( sticky );
+		}
+	}
+
+	if ( document.readyState === 'loading' ) {
+		document.addEventListener( 'DOMContentLoaded', checkSticky );
+	} else {
+		checkSticky();
+	}
 
 	document.addEventListener( 'focusin', function ( event ) {
 		if ( ! ( event.target.closest && event.target.closest( TIP_SELECTOR ) ) ) {

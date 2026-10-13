@@ -727,28 +727,8 @@ class TOAEW_Widget_Testimonial_Boxes extends \Elementor\Widget_Base {
 			$fit = 'cover';
 		}
 
-		$glow  = toaew_resolve_color( $settings, 'glow_color' );
-		$bg    = toaew_resolve_color( $settings, 'stage_bg' );
-		$card  = toaew_resolve_color( $settings, 'card_bg' );
-		$quote = toaew_resolve_color( $settings, 'quote_color' );
-		$name  = toaew_resolve_color( $settings, 'name_color' );
-		$role  = toaew_resolve_color( $settings, 'role_color' );
-
-		$style = array( '--toaew-tboxes-fit:' . $fit );
-		$map   = array(
-			'--toaew-tboxes-glow'    => $glow,
-			'--toaew-tboxes-bg'      => $bg,
-			'--toaew-tboxes-card-bg' => $card,
-			'--toaew-tboxes-quote'   => $quote,
-			'--toaew-tboxes-name'    => $name,
-			'--toaew-tboxes-role'    => $role,
-		);
-
-		foreach ( $map as $var => $val ) {
-			if ( '' !== $val ) {
-				$style[] = $var . ':' . $val;
-			}
-		}
+		// Colors and avatar fit are written by the controls' Elementor
+		// selectors; repeating them inline would override live editor edits.
 
 		$columns = isset( $settings['columns'] ) ? (string) $settings['columns'] : '3';
 
@@ -764,7 +744,6 @@ class TOAEW_Widget_Testimonial_Boxes extends \Elementor\Widget_Base {
 			'root',
 			array(
 				'class' => $classes,
-				'style' => implode( ';', $style ) . ';',
 			)
 		);
 		?>

@@ -168,6 +168,17 @@ class TOAEW_Widget_Case_Study_Showcase extends \Elementor\Widget_Base {
 		);
 
 		$this->add_control(
+			'heading_tag',
+			array(
+				'label'   => esc_html__( 'Heading HTML Tag', 'techoven-aew' ),
+				'type'    => \Elementor\Controls_Manager::SELECT,
+				'default' => 'h2',
+				'options' => toaew_heading_tag_options(),
+				'condition' => array( 'show_heading' => 'yes' ),
+			)
+		);
+
+		$this->add_control(
 			'default_slide',
 			array(
 				'label'   => esc_html__( 'Default Active Slide', 'techoven-aew' ),
@@ -214,50 +225,53 @@ class TOAEW_Widget_Case_Study_Showcase extends \Elementor\Widget_Base {
 	 * @return array<int, array<string, mixed>>
 	 */
 	private function toaew_default_slides() {
+		$placeholder = \Elementor\Utils::get_placeholder_image_src();
+
 		return array(
 			array(
-				'tab_label'      => 'Ditto',
-				'logo'           => array( 'url' => 'https://framerusercontent.com/images/KvwdovOsn5zhjdgGech22VblQAY.png?width=320&height=108' ),
-				'description'    => esc_html__( 'Ditto is an iMessage-based matchmaker agent for college students. Learn how we helped them connect 42,000+ users through iMessage.', 'techoven-aew' ),
+				'tab_label'      => 'Acme',
+				'logo'           => array( 'url' => '' ),
+				'logo_text'      => 'Acme',
+				'description'    => esc_html__( 'Acme is a consumer app for students. Describe the challenge, what you built, and the outcome for this client here.', 'techoven-aew' ),
 				'stat_1_value'   => '140k+',
 				'stat_1_label'   => esc_html__( 'active users', 'techoven-aew' ),
 				'stat_2_value'   => '4M+',
 				'stat_2_label'   => esc_html__( 'messages processed', 'techoven-aew' ),
 				'cta_text'       => esc_html__( 'Visit', 'techoven-aew' ),
-				'cta_link'       => array( 'url' => 'https://ditto.ai', 'is_external' => true, 'nofollow' => true ),
-				'feature_image'  => array( 'url' => 'https://framerusercontent.com/images/5xjYJHP099vgbBUA993nySXhB0.png?width=1168&height=2404' ),
+				'cta_link'       => array( 'url' => '#', 'is_external' => false, 'nofollow' => false ),
+				'feature_image'  => array( 'url' => $placeholder ),
 				'accent_color'   => '#CE1696',
 				'media_bg_color' => '#F2CBE6',
 				'content_bg'     => '#0A0A0A',
 			),
 			array(
-				'tab_label'      => 'Fae',
+				'tab_label'      => 'Northwind',
 				'logo'           => array( 'url' => '' ),
-				'logo_text'      => 'Fae',
-				'description'    => esc_html__( 'Fae is Gen Z\'s AI best friend on iMessage — your dating coach, 2am therapist, red-flag detector, and whatever you need right now. Learn how we helped them deliver 85% Week 4 retention across hundreds of thousands of weekly messages.', 'techoven-aew' ),
+				'logo_text'      => 'Northwind',
+				'description'    => esc_html__( 'Northwind is a subscription product. Summarise the project and the measurable results you delivered for this client.', 'techoven-aew' ),
 				'stat_1_value'   => '85%',
 				'stat_1_label'   => esc_html__( 'week 4 retention', 'techoven-aew' ),
 				'stat_2_value'   => '50k+',
 				'stat_2_label'   => esc_html__( 'followers', 'techoven-aew' ),
 				'cta_text'       => esc_html__( 'Visit', 'techoven-aew' ),
-				'cta_link'       => array( 'url' => '#', 'is_external' => true, 'nofollow' => true ),
-				'feature_image'  => array( 'url' => 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80' ),
+				'cta_link'       => array( 'url' => '#', 'is_external' => false, 'nofollow' => false ),
+				'feature_image'  => array( 'url' => $placeholder ),
 				'accent_color'   => '#C8A46E',
 				'media_bg_color' => '#D4B896',
 				'content_bg'     => '#141210',
 			),
 			array(
-				'tab_label'      => 'Flip',
+				'tab_label'      => 'Globex',
 				'logo'           => array( 'url' => '' ),
-				'logo_text'      => 'Flip',
-				'description'    => esc_html__( 'Flip is an AI financial assistant you text in iMessage to help you move money, pay people back, track your portfolio, manage subscriptions, and execute trades across connected accounts. See how we helped Flip integrate into iMessage in just few days.', 'techoven-aew' ),
+				'logo_text'      => 'Globex',
+				'description'    => esc_html__( 'Globex is a fintech assistant. Explain how your team helped them launch and what changed as a result.', 'techoven-aew' ),
 				'stat_1_value'   => '$1.4M',
 				'stat_1_label'   => esc_html__( 'Pre-seed Raised', 'techoven-aew' ),
 				'stat_2_value'   => '',
 				'stat_2_label'   => '',
 				'cta_text'       => esc_html__( 'Visit', 'techoven-aew' ),
-				'cta_link'       => array( 'url' => '#', 'is_external' => true, 'nofollow' => true ),
-				'feature_image'  => array( 'url' => 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80' ),
+				'cta_link'       => array( 'url' => '#', 'is_external' => false, 'nofollow' => false ),
+				'feature_image'  => array( 'url' => $placeholder ),
 				'accent_color'   => '#2563EB',
 				'media_bg_color' => '#BFDBFE',
 				'content_bg'     => '#0A0F1A',
@@ -278,7 +292,7 @@ class TOAEW_Widget_Case_Study_Showcase extends \Elementor\Widget_Base {
 			array(
 				'label'   => esc_html__( 'Tab Label', 'techoven-aew' ),
 				'type'    => \Elementor\Controls_Manager::TEXT,
-				'default' => esc_html__( 'Ditto', 'techoven-aew' ),
+				'default' => esc_html__( 'Client', 'techoven-aew' ),
 			)
 		);
 
@@ -500,7 +514,7 @@ class TOAEW_Widget_Case_Study_Showcase extends \Elementor\Widget_Base {
 				'label'     => esc_html__( 'Heading Color', 'techoven-aew' ),
 				'type'      => \Elementor\Controls_Manager::COLOR,
 				'default'   => '#FFFFFF',
-				'selectors' => toaew_color_var_selectors( '--toaew-cstudy-heading-color', '{{WRAPPER}} .toaew-cstudy' ),
+				'selectors' => toaew_heading_color_selectors( '--toaew-cstudy-heading-color', '{{WRAPPER}} .toaew-cstudy', '{{WRAPPER}} .toaew-cstudy__heading' ),
 			)
 		);
 
@@ -730,41 +744,6 @@ class TOAEW_Widget_Case_Study_Showcase extends \Elementor\Widget_Base {
 	}
 
 	/**
-	 * Format slider value.
-	 *
-	 * @param mixed  $value Slider value.
-	 * @param string $unit  Default unit.
-	 * @return string
-	 */
-	private function toaew_slider( $value, $unit = 'px' ) {
-		if ( ! is_array( $value ) || ! isset( $value['size'] ) || '' === $value['size'] ) {
-			return '';
-		}
-		$u = ( isset( $value['unit'] ) && '' !== $value['unit'] ) ? $value['unit'] : $unit;
-		return $value['size'] . $u;
-	}
-
-	/**
-	 * Build wrapper inline CSS variables.
-	 *
-	 * @param array $settings Widget settings.
-	 * @return string
-	 */
-	private function toaew_build_vars( $settings ) {
-		$vars = array();
-		$add  = static function ( $name, $val ) use ( &$vars ) {
-			if ( '' !== $val && null !== $val ) {
-				$vars[] = $name . ':' . $val;
-			}
-		};
-
-		// Radius also set via Elementor selectors when available; keep inline fallback.
-		$add( '--toaew-cstudy-card-radius', $this->toaew_slider( $settings['card_radius'], 'rem' ) );
-
-		return implode( ';', $vars );
-	}
-
-	/**
 	 * Build per-slide inline style.
 	 *
 	 * @param array $slide Slide settings.
@@ -962,14 +941,11 @@ class TOAEW_Widget_Case_Study_Showcase extends \Elementor\Widget_Base {
 		$this->add_render_attribute( 'wrapper', 'class', 'toaew-cstudy' );
 		$this->add_render_attribute( 'wrapper', 'data-active', (string) $active );
 
-		$style = $this->toaew_build_vars( $settings );
-		if ( '' !== $style ) {
-			$this->add_render_attribute( 'wrapper', 'style', $style );
-		}
 		?>
 		<div <?php echo $this->get_render_attribute_string( 'wrapper' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 			<?php if ( 'yes' === $settings['show_heading'] && ! empty( $settings['heading'] ) ) : ?>
-				<h2 class="toaew-cstudy__heading"><?php echo esc_html( $settings['heading'] ); ?></h2>
+				<?php $heading_tag = toaew_heading_tag( $settings['heading_tag'] ?? 'h2' ); ?>
+				<<?php echo esc_attr( $heading_tag ); ?> class="toaew-cstudy__heading"><?php echo esc_html( $settings['heading'] ); ?></<?php echo esc_attr( $heading_tag ); ?>>
 			<?php endif; ?>
 
 			<div class="toaew-cstudy__stage">

@@ -479,18 +479,7 @@ class TOAEW_Widget_Scroll_Text_Fill extends \Elementor\Widget_Base {
 			$fill_end = max( 0, $fill_start - 10 );
 		}
 
-		$active   = toaew_resolve_color( $settings, 'active_color' );
-		$inactive = toaew_resolve_color( $settings, 'inactive_color' );
-
-		$style_parts = array();
-
-		if ( '' !== $active ) {
-			$style_parts[] = '--toaew-stf-active:' . $active;
-		}
-
-		if ( '' !== $inactive ) {
-			$style_parts[] = '--toaew-stf-inactive:' . $inactive;
-		}
+		// Fill colors are written by the controls' Elementor selectors.
 
 		$this->add_render_attribute(
 			'root',
@@ -501,10 +490,6 @@ class TOAEW_Widget_Scroll_Text_Fill extends \Elementor\Widget_Base {
 				'data-softness'    => (string) $softness,
 			)
 		);
-
-		if ( ! empty( $style_parts ) ) {
-			$this->add_render_attribute( 'root', 'style', implode( ';', $style_parts ) . ';' );
-		}
 
 		$words_html = $this->toaew_wrap_words( $text );
 		?>

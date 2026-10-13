@@ -67,10 +67,15 @@
 	width: 100%;
 }
 
+/*
+ * Seamless loop: the track slides by exactly -50%, so it must contain two
+ * identical sets and no spacing of its own. Each set carries a trailing
+ * gap equal to the card gap instead.
+ */
 .toaew-tmarquee__track {
 	display: flex;
 	width: max-content;
-	gap: var(--toaew-tmarquee-track-gap, 1rem);
+	gap: 0;
 	padding: var(--toaew-tmarquee-row-pad-y, 0.25rem) 0;
 	animation: toaew-tmarquee-ltr var(--toaew-tmarquee-duration, 68s) linear infinite;
 	will-change: transform;
@@ -87,6 +92,7 @@
 .toaew-tmarquee__set {
 	display: flex;
 	gap: var(--toaew-tmarquee-card-gap, 1rem);
+	padding-inline-end: var(--toaew-tmarquee-card-gap, 1rem);
 }
 
 .toaew-tmarquee__card {
@@ -173,6 +179,75 @@
 
 	.toaew-tmarquee::before,
 	.toaew-tmarquee::after {
+		display: none;
+	}
+}
+
+/* RTL sites: the loop math uses physical translateX, so keep the track
+   itself LTR and restore RTL inside each card. */
+.toaew-tmarquee__track {
+	direction: ltr;
+}
+
+[dir="rtl"] .toaew-tmarquee__card {
+	direction: rtl;
+}
+
+/* ---- Pause button (WCAG 2.2.2) ------------------------------------------ */
+.toaew-tmarquee {
+	position: relative;
+}
+
+.toaew-tmarquee.is-paused .toaew-tmarquee__track {
+	animation-play-state: paused !important;
+}
+
+.toaew-tmarquee__pause {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	z-index: 5;
+	padding: 0.35rem 0.75rem;
+	border: 1px solid rgba(0, 0, 0, 0.15);
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.92);
+	color: #111827;
+	font-size: 0.75rem;
+	font-weight: 600;
+	line-height: 1.2;
+	font-family: inherit;
+	cursor: pointer;
+}
+
+.toaew-tmarquee__pause:focus-visible {
+	outline: 2px solid #111827;
+	outline-offset: 2px;
+}
+
+/* "On keyboard focus": invisible until tabbed to. */
+.toaew-tmarquee__pause--focus:not(:focus-visible) {
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	overflow: hidden;
+	border: 0;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+}
+
+html body .toaew-tmarquee__pause,
+html body .toaew-tmarquee__pause:hover,
+html body .toaew-tmarquee__pause:focus {
+	border: 1px solid rgba(0, 0, 0, 0.15);
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.92);
+	box-shadow: none;
+	color: #111827;
+	text-transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.toaew-tmarquee__pause {
 		display: none;
 	}
 }

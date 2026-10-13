@@ -253,25 +253,33 @@
 			return;
 		}
 
-		var originalRun = $e.run.bind( $e );
+		var originalRun = $e.run;
 
 		$e.run = function ( command, args ) {
-			if (
-				args &&
-				args.container &&
-				args.container.model &&
-				WIDGET_TYPE === args.container.model.get( 'widgetType' )
-			) {
-				if ( 'document/repeater/duplicate' === command || 'document/repeater/move' === command ) {
-					syncNestedChildContainers( args.container );
-				}
+			// Our sync must never break Elementor: any error is logged and the
+			// original command still runs with every argument it was given.
+			try {
+				if (
+					args &&
+					args.container &&
+					args.container.model &&
+					WIDGET_TYPE === args.container.model.get( 'widgetType' )
+				) {
+					if ( 'document/repeater/duplicate' === command || 'document/repeater/move' === command ) {
+						syncNestedChildContainers( args.container );
+					}
 
-				if ( 'document/repeater/select' === command && 'number' === typeof args.index ) {
-					syncEditorTabFromRepeater( args.container, args.index );
+					if ( 'document/repeater/select' === command && 'number' === typeof args.index ) {
+						syncEditorTabFromRepeater( args.container, args.index );
+					}
+				}
+			} catch ( error ) {
+				if ( window.console && window.console.warn ) {
+					window.console.warn( '[TOS Design] Scrollable Tabs sync skipped:', error );
 				}
 			}
 
-			return originalRun( command, args );
+			return originalRun.apply( $e, arguments );
 		};
 
 		$e.__toaewStabsRepeaterSync = true;
@@ -340,12 +348,16 @@
 
 				if ( isEditMode() ) {
 					this.$el.addClass( 'toaew-stabs--edit' );
-					this.activateEditorTab( this.getActiveEditorTabIndex() );
+					// Re-renders (e.g. after editing a setting) must only restore
+					// the visible pane, not change the panel selection — selecting
+					// the child container here would yank the user out of the
+					// widget's own settings mid-edit.
+					this.activateEditorTab( this.getActiveEditorTabIndex(), { select: false, syncRepeater: false } );
 				}
 			}
 
 			getActiveEditorTabIndex() {
-				var $active = this.$el.find( '.toaew-stabs__btn.is-active' ).first();
+				var $active = this.$el.find( '.toaew-stabs' ).first().children( '.toaew-stabs__nav' ).children( '.toaew-stabs__btn.is-active' ).first();
 
 				if ( $active.length ) {
 					return parseInt( $active.data( 'tab-index' ), 10 ) || 1;
@@ -361,8 +373,9 @@
 					index = 1;
 				}
 
-				var $buttons = this.$el.find( '.toaew-stabs__btn' );
-				var $panes = this.$el.find( '.toaew-stabs__panes > .e-con, .toaew-stabs__panes > .toaew-stabs__pane' );
+				var $root = this.$el.find( '.toaew-stabs' ).first();
+				var $buttons = $root.children( '.toaew-stabs__nav' ).children( '.toaew-stabs__btn' );
+				var $panes = $root.children( '.toaew-stabs__content' ).children( '.toaew-stabs__panes' ).children( '.e-con, .toaew-stabs__pane' );
 
 				$buttons.removeClass( 'is-active' ).attr( 'aria-selected', 'false' ).attr( 'tabindex', '-1' );
 				$panes.removeClass( 'is-active' ).attr( 'hidden', 'hidden' );
@@ -378,7 +391,7 @@
 
 				var widgetContainer = this.getContainer();
 
-				if ( widgetContainer && widgetContainer.children && widgetContainer.children[ index - 1 ] ) {
+				if ( false !== options.select && widgetContainer && widgetContainer.children && widgetContainer.children[ index - 1 ] ) {
 					$e.run( 'document/elements/select', {
 						container: widgetContainer.children[ index - 1 ],
 						options: { scrollIntoView: true },

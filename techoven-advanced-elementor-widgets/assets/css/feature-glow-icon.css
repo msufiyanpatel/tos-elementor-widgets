@@ -96,3 +96,8 @@
 		filter: blur( calc( var( --toaew-fgi-glow-blur ) * 0.7 ) );
 	}
 }
+
+/* "span" chosen as the heading HTML tag: keep the heading layout. */
+span.toaew-fgi__title {
+	display: block;
+}
