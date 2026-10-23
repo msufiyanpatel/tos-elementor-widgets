@@ -1,0 +1,468 @@
+/**
+ * TOS Interactive Globe.
+ */
+.toaew-globe {
+	--toaew-globe-size: 600px;
+	--toaew-globe-list-w: min(320px, 34%);
+	--toaew-globe-marker: #2A6CF0;
+	--toaew-globe-base: #E8ECF1;
+	--toaew-globe-glow: #FFFFFF;
+	--toaew-globe-arc: #2A6CF0;
+	--toaew-globe-card-bg: #FFFFFF;
+	--toaew-globe-card-text: #1F2937;
+	--toaew-globe-item: #4B5563;
+	--toaew-globe-item-active: #111827;
+	--toaew-globe-item-border: #E5E7EB;
+	display: flex;
+	flex-direction: row-reverse;
+	align-items: center;
+	gap: clamp(20px, 4vw, 56px);
+	min-width: 0;
+}
+
+.toaew-globe *,
+.toaew-globe *::before,
+.toaew-globe *::after {
+	box-sizing: border-box;
+}
+
+.toaew-globe:not(.has-list) {
+	justify-content: center;
+}
+
+.toaew-globe__stage {
+	display: flex;
+	flex: 1 1 auto;
+	justify-content: center;
+	min-width: 0;
+	width: 100%;
+}
+
+.toaew-globe__sphere {
+	position: relative;
+	width: var(--toaew-globe-size);
+	max-width: 100%;
+	aspect-ratio: 1;
+}
+
+.toaew-globe__canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+	cursor: grab;
+	touch-action: pan-y;
+	opacity: 0;
+	transition: opacity 0.8s ease;
+}
+
+.toaew-globe.is-live .toaew-globe__canvas {
+	opacity: 1;
+}
+
+.toaew-globe.is-grabbing .toaew-globe__canvas {
+	cursor: grabbing;
+}
+
+/* No WebGL / static mode. */
+.toaew-globe__fallback {
+	position: absolute;
+	inset: 6%;
+	display: none;
+	overflow: hidden;
+	border-radius: 50%;
+	background:
+		radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.95), transparent 55%),
+		radial-gradient(circle at 50% 50%, var(--toaew-globe-base) 60%, color-mix(in srgb, var(--toaew-globe-base), #000 18%) 100%);
+	box-shadow: 0 0 60px color-mix(in srgb, var(--toaew-globe-glow), transparent 40%);
+}
+
+.toaew-globe__fallback img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+}
+
+.toaew-globe.is-static .toaew-globe__fallback,
+.toaew-globe.no-webgl .toaew-globe__fallback {
+	display: block;
+}
+
+.toaew-globe.is-static .toaew-globe__canvas,
+.toaew-globe.no-webgl .toaew-globe__canvas,
+.toaew-globe.is-static .toaew-globe__markers,
+.toaew-globe.no-webgl .toaew-globe__markers {
+	display: none;
+}
+
+/* ---- Markers -------------------------------------------------------------- */
+.toaew-globe__markers {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.toaew-globe__marker {
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 1;
+	width: 0;
+	height: 0;
+	opacity: 0;
+	transition: opacity 0.25s ease;
+}
+
+.toaew-globe.is-live .toaew-globe__marker.is-front {
+	opacity: 1;
+}
+
+.toaew-globe__marker.is-active {
+	z-index: 3;
+}
+
+.toaew-globe__pin {
+	position: absolute;
+	top: -14px;
+	left: -14px;
+	display: block;
+	width: 28px;
+	height: 28px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	cursor: pointer;
+	pointer-events: none;
+}
+
+.toaew-globe__marker.is-front .toaew-globe__pin {
+	pointer-events: auto;
+}
+
+.toaew-globe__pin::before,
+.toaew-globe__pin::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 10px;
+	height: 10px;
+	margin: -5px 0 0 -5px;
+	border-radius: 50%;
+	background: var(--toaew-globe-marker);
+}
+
+.toaew-globe__pin::before {
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--toaew-globe-marker), transparent 70%);
+}
+
+.toaew-globe.has-pulse .toaew-globe__pin::after {
+	opacity: 0.6;
+	animation: toaew-globe-pulse 2.2s ease-out infinite;
+}
+
+.toaew-globe__marker--s .toaew-globe__pin::before,
+.toaew-globe__marker--s .toaew-globe__pin::after {
+	width: 7px;
+	height: 7px;
+	margin: -3.5px 0 0 -3.5px;
+}
+
+.toaew-globe__marker--l .toaew-globe__pin::before,
+.toaew-globe__marker--l .toaew-globe__pin::after {
+	width: 14px;
+	height: 14px;
+	margin: -7px 0 0 -7px;
+}
+
+@keyframes toaew-globe-pulse {
+	from {
+		transform: scale(1);
+		opacity: 0.6;
+	}
+
+	to {
+		transform: scale(3.4);
+		opacity: 0;
+	}
+}
+
+.toaew-globe__label {
+	position: absolute;
+	top: 50%;
+	left: calc(100% + 2px);
+	display: none;
+	padding: 3px 8px;
+	border-radius: 999px;
+	background: var(--toaew-globe-card-bg);
+	color: var(--toaew-globe-card-text);
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.3;
+	white-space: nowrap;
+	transform: translateY(-50%);
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+.toaew-globe.has-labels .toaew-globe__label {
+	display: block;
+}
+
+/* Visually hidden name for focusable pins without labels. */
+.toaew-globe:not(.has-labels) .toaew-globe__pin .toaew-globe__label {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	display: block;
+}
+
+/* ---- Card ------------------------------------------------------------------ */
+.toaew-globe__card {
+	position: absolute;
+	bottom: 18px;
+	left: 0;
+	width: 230px;
+	padding: 14px 16px;
+	border-radius: 12px;
+	background: var(--toaew-globe-card-bg);
+	color: var(--toaew-globe-card-text);
+	box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.25);
+	opacity: 0;
+	visibility: hidden;
+	transform: translate(-50%, 6px);
+	transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+	pointer-events: none;
+}
+
+.toaew-globe__marker.is-active .toaew-globe__card {
+	opacity: 1;
+	visibility: visible;
+	transform: translate(-50%, 0);
+	transition-delay: 0s;
+	pointer-events: auto;
+}
+
+.toaew-globe__marker[data-align="left"] .toaew-globe__card {
+	transform: translate(-16px, 6px);
+}
+
+.toaew-globe__marker[data-align="left"].is-active .toaew-globe__card {
+	transform: translate(-16px, 0);
+}
+
+.toaew-globe__marker[data-align="right"] .toaew-globe__card {
+	transform: translate(calc(-100% + 16px), 6px);
+}
+
+.toaew-globe__marker[data-align="right"].is-active .toaew-globe__card {
+	transform: translate(calc(-100% + 16px), 0);
+}
+
+.toaew-globe__marker[data-below] .toaew-globe__card {
+	top: 18px;
+	bottom: auto;
+}
+
+.toaew-globe__card p {
+	margin: 0;
+}
+
+.toaew-globe__card-place {
+	margin-bottom: 4px !important;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	opacity: 0.6;
+}
+
+.toaew-globe__card-title {
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.toaew-globe__card-text {
+	margin-top: 4px !important;
+	font-size: 13px;
+	line-height: 1.5;
+	opacity: 0.85;
+}
+
+.toaew-globe__card-link {
+	display: inline-block;
+	margin-top: 8px;
+	color: var(--toaew-globe-marker);
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.toaew-globe__card-link:hover,
+.toaew-globe__card-link:focus-visible {
+	text-decoration: underline;
+}
+
+/* ---- List ------------------------------------------------------------------ */
+.toaew-globe__list {
+	flex: none;
+	width: var(--toaew-globe-list-w);
+	min-width: 0;
+}
+
+.toaew-globe__list-heading {
+	margin: 0 0 14px;
+	color: var(--toaew-globe-heading, inherit);
+}
+
+.toaew-globe__items {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.toaew-globe__items li {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.toaew-globe__items li::before,
+.toaew-globe__items li::marker {
+	content: none;
+}
+
+.toaew-globe__item {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	padding: 12px 0;
+	border-bottom: 1px solid var(--toaew-globe-item-border);
+	color: var(--toaew-globe-item);
+	text-align: left;
+	cursor: pointer;
+	transition: color 0.2s ease;
+}
+
+.toaew-globe__item-dot {
+	flex: none;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--toaew-globe-item-border);
+	transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.toaew-globe__item-text {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.toaew-globe__item-name {
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.toaew-globe__item-sub {
+	font-size: 13px;
+	line-height: 1.35;
+	opacity: 0.75;
+}
+
+.toaew-globe__item:hover,
+.toaew-globe__item:focus-visible,
+.toaew-globe__item.is-active {
+	color: var(--toaew-globe-item-active);
+}
+
+.toaew-globe__item.is-active .toaew-globe__item-dot {
+	background: var(--toaew-globe-marker);
+	box-shadow: 0 0 0 4px color-mix(in srgb, var(--toaew-globe-marker), transparent 75%);
+}
+
+@media (max-width: 767px) {
+	.toaew-globe__list {
+		width: 100%;
+	}
+
+	.toaew-globe__items {
+		display: flex;
+		gap: 8px;
+		margin: 0 -16px;
+		padding: 2px 16px 6px;
+		overflow-x: auto;
+		scroll-snap-type: x proximity;
+		scrollbar-width: none;
+	}
+
+	.toaew-globe__items::-webkit-scrollbar {
+		display: none;
+	}
+
+	.toaew-globe__items li {
+		flex: none;
+		scroll-snap-align: start;
+	}
+
+	html body .toaew-globe .toaew-globe__item {
+		padding: 8px 14px;
+		border: 1px solid var(--toaew-globe-item-border);
+		border-radius: 999px;
+	}
+
+	.toaew-globe__item-sub {
+		display: none;
+	}
+
+	.toaew-globe__item-name {
+		font-size: 14px;
+		white-space: nowrap;
+	}
+
+	.toaew-globe__card {
+		width: 200px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.toaew-globe.has-pulse .toaew-globe__pin::after {
+		animation: none;
+		opacity: 0;
+	}
+}
+
+/* Elementor Site Settings isolation (see button-one.css for rationale). */
+html body .toaew-globe__item,
+html body .toaew-globe__item:hover,
+html body .toaew-globe__item:focus {
+	min-height: 0;
+	margin: 0;
+	border-top: 0;
+	border-right: 0;
+	border-left: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	font: inherit;
+	text-transform: none;
+	text-decoration: none;
+}
+
+html body .toaew-globe__pin,
+html body .toaew-globe__pin:hover,
+html body .toaew-globe__pin:focus {
+	min-height: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+}

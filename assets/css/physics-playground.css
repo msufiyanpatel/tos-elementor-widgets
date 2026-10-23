@@ -1,0 +1,298 @@
+/**
+ * TOS Physics Playground.
+ *
+ * data-mode="static" (default, no JS, reduced motion): a tag cloud resting
+ * at the bottom of the area. "full" / "drop": each item is positioned by
+ * the physics engine (transform on the <li>).
+ */
+.toaew-phys {
+	--toaew-phys-h: 520px;
+	--toaew-phys-c1: #2A4C6F;
+	--toaew-phys-c2: #E4572E;
+	--toaew-phys-c3: #29335C;
+	--toaew-phys-c4: #17BEBB;
+	--toaew-phys-c5: #F2B84B;
+	--toaew-phys-text: #FFFFFF;
+	--toaew-phys-img: 110px;
+	--toaew-phys-icon: 30px;
+	--toaew-phys-outline: #FFFFFF;
+	--toaew-phys-outline-w: 4px;
+	--toaew-phys-btn: #374151;
+	--toaew-phys-fit: 1;
+	min-width: 0;
+}
+
+.toaew-phys *,
+.toaew-phys *::before,
+.toaew-phys *::after {
+	box-sizing: border-box;
+}
+
+.toaew-phys__area {
+	position: relative;
+	height: var(--toaew-phys-h);
+	overflow: hidden;
+	border-radius: 24px;
+	background: #F4F4F1;
+	touch-action: pan-y;
+}
+
+.toaew-phys__heading {
+	position: absolute;
+	top: 8%;
+	right: 6%;
+	left: 6%;
+	z-index: 0;
+	margin: 0;
+	color: var(--toaew-phys-heading, inherit);
+	text-align: center;
+	pointer-events: none;
+}
+
+.toaew-phys--heading-center .toaew-phys__heading {
+	top: 50%;
+	transform: translateY(-50%);
+}
+
+/* ---- Items --------------------------------------------------------------- */
+.toaew-phys__items {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	display: flex;
+	flex-wrap: wrap;
+	align-content: flex-end;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	margin: 0;
+	padding: 24px;
+	list-style: none;
+	font-size: 20px;
+	font-weight: 600;
+}
+
+.toaew-phys__item {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.toaew-phys__item::before,
+.toaew-phys__item::marker {
+	content: none;
+}
+
+.toaew-phys[data-mode="full"] .toaew-phys__item,
+.toaew-phys[data-mode="drop"] .toaew-phys__item {
+	position: absolute;
+	top: 0;
+	left: 0;
+	will-change: transform;
+}
+
+.toaew-phys.is-waiting .toaew-phys__item {
+	visibility: hidden;
+}
+
+.toaew-phys__body {
+	--toaew-phys-auto: var(--toaew-phys-c1);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: calc(1em * var(--toaew-phys-size, 1) * var(--toaew-phys-fit));
+	line-height: 1;
+	text-decoration: none;
+	white-space: nowrap;
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-user-drag: none;
+}
+
+.toaew-phys__c2 {
+	--toaew-phys-auto: var(--toaew-phys-c2);
+}
+
+.toaew-phys__c3 {
+	--toaew-phys-auto: var(--toaew-phys-c3);
+}
+
+.toaew-phys__c4 {
+	--toaew-phys-auto: var(--toaew-phys-c4);
+}
+
+.toaew-phys__c5 {
+	--toaew-phys-auto: var(--toaew-phys-c5);
+}
+
+.toaew-phys__body--pill,
+.toaew-phys__body--circle,
+.toaew-phys__body--icon {
+	padding: 0.75em 1.3em;
+	border: 2px solid var(--toaew-phys-bg, var(--toaew-phys-auto));
+	border-radius: 999px;
+	background: var(--toaew-phys-bg, var(--toaew-phys-auto));
+	color: var(--toaew-phys-fg, var(--toaew-phys-text));
+}
+
+.toaew-phys__body--circle,
+.toaew-phys__body--icon {
+	width: 3.2em;
+	height: 3.2em;
+	padding: 0;
+	border-radius: 50%;
+}
+
+.toaew-phys__body--icon {
+	font-size: calc(var(--toaew-phys-icon) * var(--toaew-phys-size, 1) * var(--toaew-phys-fit) / 1.6);
+}
+
+.toaew-phys__body--icon i,
+.toaew-phys__body--icon svg {
+	width: 1.6em;
+	height: 1.6em;
+	font-size: 1.6em;
+	line-height: 1;
+	fill: currentColor;
+}
+
+.toaew-phys--outline .toaew-phys__body--pill,
+.toaew-phys--outline .toaew-phys__body--circle,
+.toaew-phys--outline .toaew-phys__body--icon {
+	background: transparent;
+	color: var(--toaew-phys-fg, var(--toaew-phys-bg, var(--toaew-phys-auto)));
+}
+
+.toaew-phys__body--image,
+.toaew-phys__body--sticker {
+	width: calc(var(--toaew-phys-img) * var(--toaew-phys-size, 1) * var(--toaew-phys-fit));
+}
+
+.toaew-phys__body--image img,
+.toaew-phys__body--sticker img {
+	display: block;
+	width: 100%;
+	height: auto;
+	max-width: none;
+	pointer-events: none;
+}
+
+.toaew-phys__body--sticker img {
+	filter:
+		drop-shadow(var(--toaew-phys-outline-w) 0 0 var(--toaew-phys-outline))
+		drop-shadow(calc(var(--toaew-phys-outline-w) * -1) 0 0 var(--toaew-phys-outline))
+		drop-shadow(0 var(--toaew-phys-outline-w) 0 var(--toaew-phys-outline))
+		drop-shadow(0 calc(var(--toaew-phys-outline-w) * -1) 0 var(--toaew-phys-outline))
+		drop-shadow(0 6px 10px rgba(0, 0, 0, 0.18));
+}
+
+.toaew-phys.can-grab .toaew-phys__body {
+	cursor: grab;
+	touch-action: none;
+}
+
+.toaew-phys.is-grabbing,
+.toaew-phys.is-grabbing .toaew-phys__body {
+	cursor: grabbing;
+}
+
+.toaew-phys__sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+}
+
+/* ---- Buttons --------------------------------------------------------------- */
+.toaew-phys__reset,
+.toaew-phys__start {
+	position: absolute;
+	z-index: 2;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	cursor: pointer;
+	line-height: 1;
+}
+
+.toaew-phys__reset {
+	top: 14px;
+	right: 14px;
+	padding: 8px 12px;
+	font-size: 12px;
+	opacity: 0;
+	transition: opacity 0.3s ease;
+}
+
+.toaew-phys.is-dropped .toaew-phys__reset {
+	opacity: 0.75;
+}
+
+.toaew-phys.is-dropped .toaew-phys__reset:hover,
+.toaew-phys.is-dropped .toaew-phys__reset:focus-visible {
+	opacity: 1;
+}
+
+.toaew-phys[data-mode="static"] .toaew-phys__reset,
+.toaew-phys:not(.is-waiting) .toaew-phys__start {
+	display: none;
+}
+
+.toaew-phys__reset svg {
+	width: 14px;
+	height: 14px;
+}
+
+.toaew-phys__start {
+	top: 50%;
+	left: 50%;
+	padding: 12px 20px;
+	font-size: 14px;
+	transform: translate(-50%, -50%);
+}
+
+@media (max-width: 767px) {
+	.toaew-phys__item.is-hide-mobile,
+	.toaew-phys__item.is-over-max {
+		display: none !important;
+	}
+
+	.toaew-phys__items {
+		gap: 8px;
+		padding: 16px;
+	}
+}
+
+/* Elementor Site Settings isolation (see button-one.css for rationale). */
+html body .toaew-phys__reset,
+html body .toaew-phys__start {
+	min-height: 0;
+	border: 1px solid currentColor;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.85);
+	box-shadow: none;
+	color: var(--toaew-phys-btn);
+	text-decoration: none;
+	text-transform: none;
+}
+
+html body .toaew-phys__reset:hover,
+html body .toaew-phys__start:hover,
+html body .toaew-phys__reset:focus-visible,
+html body .toaew-phys__start:focus-visible {
+	background: #fff;
+	color: var(--toaew-phys-btn);
+}
+
+html body a.toaew-phys__body,
+html body a.toaew-phys__body:hover {
+	color: var(--toaew-phys-fg, var(--toaew-phys-text));
+	text-decoration: none;
+}
+
+html body .toaew-phys--outline a.toaew-phys__body,
+html body .toaew-phys--outline a.toaew-phys__body:hover {
+	color: var(--toaew-phys-fg, var(--toaew-phys-bg, var(--toaew-phys-auto)));
+}

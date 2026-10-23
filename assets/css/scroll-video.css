@@ -1,0 +1,371 @@
+/**
+ * TOS Scroll Video.
+ *
+ * JS writes one eased progress value (--toaew-svid-e, 0 → 1) and the overlay
+ * fade (--toaew-svid-o). Everything else — the card's clip-path, corner
+ * radius, the headline lifting away and the split words sliding apart — is
+ * computed here from those two numbers, relative to the widget's width
+ * (container query units), so the video never distorts.
+ */
+.toaew-svid {
+	--toaew-svid-start-w: 56;
+	--toaew-svid-ratio: 1.7778;
+	--toaew-svid-radius: 24;
+	--toaew-svid-end-inset: 0;
+	--toaew-svid-pin: 2;
+	--toaew-svid-head-gap: 28px;
+	--toaew-svid-shade: rgba(0, 0, 0, 0.25);
+	--toaew-svid-btn-bg: #111;
+	--toaew-svid-btn-color: #fff;
+	--toaew-svid-chip-bg: rgba(0, 0, 0, 0.45);
+	--toaew-svid-chip-color: #fff;
+	--toaew-svid-e: 0;
+	--toaew-svid-o: 0;
+	position: relative;
+	height: calc((var(--toaew-svid-pin) + 1) * 100vh);
+	height: calc((var(--toaew-svid-pin) + 1) * 100svh);
+}
+
+.toaew-svid *,
+.toaew-svid *::before,
+.toaew-svid *::after {
+	box-sizing: border-box;
+}
+
+.toaew-svid__sticky {
+	/* Current card size, from the start size to the full frame. */
+	--toaew-svid-w0: calc(var(--toaew-svid-start-w) * 1cqw);
+	--toaew-svid-h0: min(calc(var(--toaew-svid-w0) / var(--toaew-svid-ratio)), 78svh);
+	--toaew-svid-cw: calc(var(--toaew-svid-w0) + (100cqw - var(--toaew-svid-end-inset) * 2px - var(--toaew-svid-w0)) * var(--toaew-svid-e));
+	--toaew-svid-ch: calc(var(--toaew-svid-h0) + (100svh - var(--toaew-svid-end-inset) * 2px - var(--toaew-svid-h0)) * var(--toaew-svid-e));
+	position: sticky;
+	top: 0;
+	height: 100vh;
+	height: 100svh;
+	overflow: hidden;
+	container-type: inline-size;
+}
+
+/* ---- Video frame --------------------------------------------------------- */
+.toaew-svid__frame {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	clip-path: inset(calc((100% - var(--toaew-svid-ch)) / 2) calc((100% - var(--toaew-svid-cw)) / 2) round calc(var(--toaew-svid-radius) * (1 - var(--toaew-svid-e)) * 1px));
+	background: #111;
+}
+
+.toaew-svid__media {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	transform: scale(calc(1.12 - 0.12 * var(--toaew-svid-e)));
+}
+
+.toaew-svid__media--empty {
+	background: linear-gradient(135deg, #1f2937, #4b5563);
+}
+
+.toaew-svid__shade {
+	position: absolute;
+	inset: 0;
+	background: var(--toaew-svid-shade);
+	opacity: var(--toaew-svid-o);
+	pointer-events: none;
+}
+
+.toaew-svid--shade-always .toaew-svid__shade {
+	opacity: 1;
+}
+
+.toaew-svid--shade-never .toaew-svid__shade {
+	display: none;
+}
+
+/* ---- Headline above the card ------------------------------------------- */
+.toaew-svid__head {
+	position: absolute;
+	right: 24px;
+	bottom: calc(50% + var(--toaew-svid-ch) / 2 + var(--toaew-svid-head-gap));
+	left: 24px;
+	z-index: 2;
+	text-align: center;
+	opacity: calc(1 - var(--toaew-svid-e) * 2.2);
+	pointer-events: none;
+}
+
+.toaew-svid__heading {
+	margin: 0;
+	color: var(--toaew-svid-heading, inherit);
+}
+
+.toaew-svid__sub {
+	margin: 0 0 10px;
+	opacity: 0.8;
+}
+
+/* ---- Split words beside the card --------------------------------------- */
+.toaew-svid__split {
+	position: absolute;
+	top: 50%;
+	z-index: 2;
+	white-space: nowrap;
+	transform: translateY(-50%);
+	opacity: calc(1 - var(--toaew-svid-e) * 1.6);
+	pointer-events: none;
+}
+
+.toaew-svid__split--left {
+	right: calc(50% + var(--toaew-svid-cw) / 2 + 0.35em);
+}
+
+.toaew-svid__split--right {
+	left: calc(50% + var(--toaew-svid-cw) / 2 + 0.35em);
+}
+
+.toaew-svid__sr {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+}
+
+/* ---- Overlay content --------------------------------------------------- */
+.toaew-svid__overlay {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 8% 6%;
+	color: #fff;
+	text-align: center;
+	opacity: var(--toaew-svid-o);
+	transform: translateY(calc((1 - var(--toaew-svid-o)) * 24px));
+	pointer-events: none;
+}
+
+.toaew-svid.is-overlay-on .toaew-svid__overlay {
+	pointer-events: auto;
+}
+
+.toaew-svid__o-inner {
+	max-width: 720px;
+}
+
+.toaew-svid__o-heading {
+	margin: 0 0 12px;
+	color: inherit;
+}
+
+.toaew-svid__o-text {
+	margin: 0 0 22px;
+	color: inherit;
+}
+
+.toaew-svid__btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 14px 24px;
+	cursor: pointer;
+	line-height: 1;
+}
+
+.toaew-svid__btn svg {
+	width: 14px;
+	height: 14px;
+	fill: currentColor;
+}
+
+/* ---- Chips: play / sound / watch --------------------------------------- */
+.toaew-svid__chips {
+	position: absolute;
+	right: calc((100% - var(--toaew-svid-cw)) / 2 + 16px);
+	bottom: calc((100% - var(--toaew-svid-ch)) / 2 + 16px);
+	z-index: 3;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.toaew-svid__chip {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	cursor: pointer;
+}
+
+.toaew-svid__chip svg {
+	width: 18px;
+	height: 18px;
+	fill: currentColor;
+}
+
+.toaew-svid__i-play,
+.toaew-svid.is-video-paused .toaew-svid__i-pause,
+.toaew-svid__i-on,
+.toaew-svid.is-sound .toaew-svid__i-off {
+	display: none;
+}
+
+.toaew-svid.is-video-paused .toaew-svid__i-play,
+.toaew-svid.is-sound .toaew-svid__i-on {
+	display: inline;
+}
+
+.toaew-svid.is-scrub .toaew-svid__play {
+	display: none;
+}
+
+/* ---- Lightbox ----------------------------------------------------------- */
+.toaew-svid__dialog {
+	width: min(92vw, 1200px);
+	max-width: none;
+	padding: 0;
+	border: 0;
+	background: #000;
+	overflow: visible;
+}
+
+.toaew-svid__dialog::backdrop {
+	background: rgba(0, 0, 0, 0.85);
+}
+
+.toaew-svid__player {
+	position: relative;
+	aspect-ratio: 16 / 9;
+}
+
+.toaew-svid__player iframe,
+.toaew-svid__player video {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+
+.toaew-svid__close {
+	position: absolute;
+	top: -44px;
+	right: 0;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	font-size: 28px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+/* ---- Modes ------------------------------------------------------------- */
+
+/* Simple: no pinning — grows while it scrolls into view. */
+.toaew-svid[data-mode="simple"] {
+	height: 100vh;
+	height: 100svh;
+}
+
+.toaew-svid[data-mode="simple"] .toaew-svid__sticky {
+	position: relative;
+}
+
+/* Static: a plain video card, headline above, overlay on top. */
+.toaew-svid[data-mode="static"] {
+	--toaew-svid-o: 1;
+	height: auto;
+}
+
+.toaew-svid[data-mode="static"] .toaew-svid__sticky {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--toaew-svid-head-gap);
+	height: auto;
+	position: relative;
+	overflow: visible;
+}
+
+.toaew-svid[data-mode="static"] .toaew-svid__head {
+	position: static;
+	opacity: 1;
+}
+
+.toaew-svid[data-mode="static"] .toaew-svid__frame {
+	position: relative;
+	width: calc(var(--toaew-svid-start-w) * 1%);
+	aspect-ratio: var(--toaew-svid-ratio);
+	clip-path: none;
+	border-radius: calc(var(--toaew-svid-radius) * 1px);
+}
+
+.toaew-svid[data-mode="static"] .toaew-svid__media {
+	transform: none;
+}
+
+.toaew-svid[data-mode="static"] .toaew-svid__split {
+	display: none;
+}
+
+.toaew-svid[data-mode="static"] .toaew-svid__chips {
+	right: 16px;
+	bottom: 16px;
+}
+
+@media (max-width: 767px) {
+	.toaew-svid__head {
+		right: 16px;
+		left: 16px;
+	}
+}
+
+/* Elementor Site Settings isolation (see button-one.css for rationale). */
+html body .toaew-svid__btn {
+	min-height: 0;
+	border: 0;
+	border-radius: 999px;
+	background: var(--toaew-svid-btn-bg);
+	box-shadow: none;
+	color: var(--toaew-svid-btn-color);
+	text-decoration: none;
+	text-shadow: none;
+}
+
+html body .toaew-svid__btn:hover,
+html body .toaew-svid__btn:focus-visible {
+	background: var(--toaew-svid-btn-bg);
+	color: var(--toaew-svid-btn-color);
+	filter: brightness(1.1);
+}
+
+html body .toaew-svid__chip,
+html body .toaew-svid__close {
+	min-height: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--toaew-svid-chip-bg);
+	box-shadow: none;
+	color: var(--toaew-svid-chip-color);
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
+}
+
+html body .toaew-svid__chip:hover,
+html body .toaew-svid__chip:focus-visible,
+html body .toaew-svid__close:hover,
+html body .toaew-svid__close:focus-visible {
+	background: var(--toaew-svid-chip-bg);
+	color: var(--toaew-svid-chip-color);
+	filter: brightness(1.25);
+}

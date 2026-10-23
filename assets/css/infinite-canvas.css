@@ -1,0 +1,494 @@
+/**
+ * TOS Infinite Canvas.
+ *
+ * data-mode: drag (virtualised plane; the real list is visually hidden but
+ * stays focusable) | horizontal (the list as a swipe row) | grid (the list
+ * as a grid with "Show more"). Without JS the list shows as the grid.
+ */
+.toaew-icanvas {
+	--toaew-ic-h: 90vh;
+	--toaew-ic-w: 300px;
+	--toaew-ic-gap: 60px;
+	--toaew-ic-ratio: 1.25;
+	--toaew-ic-radius: 10px;
+	--toaew-ic-cols: 3;
+	--toaew-ic-title: #111;
+	--toaew-ic-cat: #6b7280;
+	--toaew-ic-btn-bg: #111;
+	--toaew-ic-btn-color: #fff;
+	--toaew-ic-o-backdrop: rgba(255, 255, 255, 0.82);
+	--toaew-ic-d-bg: #fff;
+	--toaew-ic-d-text: #111;
+	--toaew-ic-d-backdrop: rgba(10, 10, 10, 0.7);
+	--toaew-ic-sx: 0;
+	--toaew-ic-sy: 0;
+	--toaew-ic-speed: 0;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.toaew-icanvas *,
+.toaew-icanvas *::before,
+.toaew-icanvas *::after {
+	box-sizing: border-box;
+}
+
+/* ---- Tile (shared by plane cells and list items) ------------------------ */
+.toaew-icanvas__tile {
+	display: block;
+	width: 100%;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+div.toaew-icanvas__tile {
+	cursor: default;
+}
+
+.toaew-icanvas__img {
+	position: relative;
+	display: block;
+	width: 100%;
+	aspect-ratio: calc(1 / var(--toaew-ic-ratio));
+	overflow: hidden;
+	border-radius: var(--toaew-ic-radius);
+	background: rgba(0, 0, 0, 0.06);
+	transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.4s ease, opacity 0.4s ease;
+}
+
+.toaew-icanvas__img img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+	-webkit-user-drag: none;
+	user-select: none;
+}
+
+.toaew-icanvas__caption {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 10px;
+	padding-top: 10px;
+}
+
+.toaew-icanvas__title {
+	color: var(--toaew-ic-title);
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.toaew-icanvas__cat {
+	flex: none;
+	color: var(--toaew-ic-cat);
+	font-size: 13px;
+	line-height: 1.3;
+}
+
+.toaew-icanvas--caption-none .toaew-icanvas__caption {
+	display: none;
+}
+
+.toaew-icanvas--caption-hover .toaew-icanvas__caption {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	padding: 14px;
+	border-radius: 0 0 var(--toaew-ic-radius) var(--toaew-ic-radius);
+	background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
+	opacity: 0;
+	transition: opacity 0.3s ease;
+}
+
+.toaew-icanvas--caption-hover .toaew-icanvas__title,
+.toaew-icanvas--caption-hover .toaew-icanvas__cat {
+	color: #fff;
+}
+
+.toaew-icanvas--caption-hover .toaew-icanvas__tile,
+.toaew-icanvas--caption-hover .toaew-icanvas__card {
+	position: relative;
+}
+
+.toaew-icanvas--caption-hover .toaew-icanvas__tile:hover .toaew-icanvas__caption,
+.toaew-icanvas--caption-hover .toaew-icanvas__tile:focus-visible .toaew-icanvas__caption,
+.toaew-icanvas--caption-hover .toaew-icanvas__cell:hover .toaew-icanvas__caption,
+.toaew-icanvas--caption-hover .toaew-icanvas__cell.is-tapped .toaew-icanvas__caption {
+	opacity: 1;
+}
+
+.toaew-icanvas.is-gray .toaew-icanvas__img img {
+	filter: grayscale(1);
+	transition: filter 0.4s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.toaew-icanvas.is-gray .toaew-icanvas__tile:hover img,
+.toaew-icanvas.is-gray .toaew-icanvas__cell:hover img,
+.toaew-icanvas.is-gray .toaew-icanvas__cell.is-focused img {
+	filter: none;
+}
+
+/* ---- Drag mode: the plane ---------------------------------------------- */
+.toaew-icanvas__viewport {
+	position: relative;
+	display: none;
+	height: var(--toaew-ic-h);
+	overflow: hidden;
+	cursor: grab;
+	touch-action: none;
+	user-select: none;
+	-webkit-user-select: none;
+}
+
+.toaew-icanvas.is-pan-y .toaew-icanvas__viewport {
+	touch-action: pan-y;
+}
+
+.toaew-icanvas.is-dragging .toaew-icanvas__viewport {
+	cursor: grabbing;
+}
+
+.toaew-icanvas.has-fade .toaew-icanvas__viewport {
+	-webkit-mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, #000 55%, transparent 100%);
+	mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, #000 55%, transparent 100%);
+}
+
+.toaew-icanvas[data-mode="drag"] .toaew-icanvas__viewport {
+	display: block;
+}
+
+.toaew-icanvas__plane {
+	position: absolute;
+	inset: 0;
+}
+
+.toaew-icanvas__cell {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: var(--toaew-ic-w);
+	will-change: transform;
+}
+
+.toaew-icanvas__card {
+	display: block;
+	margin: 0 auto;
+	transform: skew(calc(var(--toaew-ic-sx) * 1deg), calc(var(--toaew-ic-sy) * 1deg)) scale(calc(1 - var(--toaew-ic-speed) * 0.04));
+}
+
+.toaew-icanvas__cell--s .toaew-icanvas__card {
+	width: 72%;
+}
+
+.toaew-icanvas__cell--m .toaew-icanvas__card {
+	width: 86%;
+}
+
+.toaew-icanvas__cell--l .toaew-icanvas__card {
+	width: 100%;
+}
+
+.toaew-icanvas__cell.is-focused .toaew-icanvas__img {
+	outline: 3px solid var(--toaew-ic-btn-bg);
+	outline-offset: 4px;
+}
+
+@media (hover: hover) {
+	.toaew-icanvas--hover-lift-dim:not(.is-dragging) .toaew-icanvas__plane:hover .toaew-icanvas__cell:not(:hover) .toaew-icanvas__img {
+		opacity: 0.55;
+	}
+
+	.toaew-icanvas--hover-lift-dim:not(.is-dragging) .toaew-icanvas__cell:hover .toaew-icanvas__img,
+	.toaew-icanvas--hover-lift:not(.is-dragging) .toaew-icanvas__cell:hover .toaew-icanvas__img,
+	.toaew-icanvas--hover-lift-dim .toaew-icanvas__tile:hover .toaew-icanvas__img,
+	.toaew-icanvas--hover-lift .toaew-icanvas__tile:hover .toaew-icanvas__img {
+		transform: translateY(-6px);
+	}
+
+	.toaew-icanvas--hover-zoom .toaew-icanvas__cell:hover img,
+	.toaew-icanvas--hover-zoom .toaew-icanvas__tile:hover img {
+		transform: scale(1.06);
+	}
+}
+
+/* The real list: hidden in drag mode, still reachable by keyboard and
+   screen readers (focusing an item pans the canvas to it). */
+.toaew-icanvas[data-mode="drag"] .toaew-icanvas__list {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	margin: -1px !important;
+	padding: 0 !important;
+	overflow: hidden !important;
+	clip: rect(0, 0, 0, 0) !important;
+	white-space: nowrap;
+}
+
+/* ---- Grid mode (also the no-JS fallback) -------------------------------- */
+.toaew-icanvas__list {
+	display: grid;
+	grid-template-columns: repeat(var(--toaew-ic-cols), minmax(0, 1fr));
+	gap: clamp(14px, 3vw, 32px);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.toaew-icanvas__item {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.toaew-icanvas__item::before,
+.toaew-icanvas__item::marker {
+	content: none;
+}
+
+.toaew-icanvas__item.is-folded {
+	display: none;
+}
+
+/* ---- Horizontal mode ---------------------------------------------------- */
+.toaew-icanvas[data-mode="horizontal"] .toaew-icanvas__list {
+	display: flex;
+	gap: var(--toaew-ic-gap);
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scroll-padding: 0 16px;
+	padding: 0 16px 8px;
+	scrollbar-width: none;
+}
+
+.toaew-icanvas[data-mode="horizontal"] .toaew-icanvas__list::-webkit-scrollbar {
+	display: none;
+}
+
+.toaew-icanvas[data-mode="horizontal"] .toaew-icanvas__item {
+	flex: none;
+	width: var(--toaew-ic-w);
+	scroll-snap-align: start;
+}
+
+/* ---- Overlay ------------------------------------------------------------ */
+.toaew-icanvas__overlay {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+	text-align: center;
+	pointer-events: none;
+}
+
+.toaew-icanvas[data-mode="drag"] .toaew-icanvas__overlay {
+	display: flex;
+}
+
+.toaew-icanvas:not([data-mode="drag"]) .toaew-icanvas__overlay {
+	position: static;
+	display: flex;
+	margin-bottom: 24px;
+	padding: 0;
+}
+
+.toaew-icanvas:not([data-mode="drag"]) .toaew-icanvas__o-inner {
+	background: none !important;
+	padding: 0;
+}
+
+.toaew-icanvas__overlay {
+	order: -1;
+}
+
+.toaew-icanvas.has-o-backdrop[data-mode="drag"] .toaew-icanvas__o-inner {
+	padding: 48px 72px;
+	background: radial-gradient(closest-side, var(--toaew-ic-o-backdrop), transparent);
+}
+
+.toaew-icanvas__o-heading {
+	margin: 0 0 10px;
+	color: inherit;
+}
+
+.toaew-icanvas__o-text {
+	margin: 0;
+	opacity: 0.8;
+}
+
+.toaew-icanvas__o-btn {
+	display: inline-flex;
+	margin-top: 18px;
+	padding: 13px 22px;
+	line-height: 1;
+	pointer-events: auto;
+}
+
+/* ---- Show more ------------------------------------------------------------ */
+.toaew-icanvas__more {
+	display: none;
+	margin: 24px auto 0;
+	padding: 12px 20px;
+	cursor: pointer;
+	line-height: 1;
+}
+
+.toaew-icanvas.has-more .toaew-icanvas__more {
+	display: flex;
+}
+
+/* ---- Detail dialog ------------------------------------------------------ */
+.toaew-icanvas__dialog {
+	width: min(94vw, 1040px);
+	max-width: none;
+	max-height: 90vh;
+	padding: 0;
+	overflow: auto;
+	border: 0;
+	border-radius: 14px;
+	background: var(--toaew-ic-d-bg);
+	color: var(--toaew-ic-d-text);
+}
+
+.toaew-icanvas__dialog::backdrop {
+	background: var(--toaew-ic-d-backdrop);
+}
+
+.toaew-icanvas__d-content {
+	display: grid;
+	grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+}
+
+.toaew-icanvas__d-img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	max-height: 90vh;
+	object-fit: cover;
+}
+
+.toaew-icanvas__d-body {
+	align-self: center;
+	padding: 40px;
+}
+
+.toaew-icanvas__d-cat {
+	margin: 0 0 8px;
+	font-size: 13px;
+	opacity: 0.6;
+}
+
+.toaew-icanvas__d-title {
+	margin: 0 0 14px;
+	color: inherit;
+}
+
+.toaew-icanvas__d-text {
+	margin: 0 0 22px;
+}
+
+.toaew-icanvas__d-btn {
+	display: inline-flex;
+	padding: 13px 22px;
+	line-height: 1;
+}
+
+.toaew-icanvas__close {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	z-index: 1;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	font-size: 26px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+@media (max-width: 767px) {
+	.toaew-icanvas__d-content {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.toaew-icanvas__d-img {
+		max-height: 50vh;
+	}
+
+	.toaew-icanvas__d-body {
+		padding: 24px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.toaew-icanvas__card {
+		transform: none;
+	}
+}
+
+/* Elementor Site Settings isolation (see button-one.css for rationale). */
+html body .toaew-icanvas__tile,
+html body .toaew-icanvas__tile:hover,
+html body .toaew-icanvas__tile:focus {
+	min-height: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	color: inherit;
+	text-transform: none;
+	text-decoration: none;
+}
+
+html body .toaew-icanvas__o-btn,
+html body .toaew-icanvas__d-btn,
+html body .toaew-icanvas__more {
+	min-height: 0;
+	border: 0;
+	border-radius: 999px;
+	background: var(--toaew-ic-btn-bg);
+	box-shadow: none;
+	color: var(--toaew-ic-btn-color);
+	text-decoration: none;
+	text-shadow: none;
+}
+
+html body .toaew-icanvas__o-btn:hover,
+html body .toaew-icanvas__d-btn:hover,
+html body .toaew-icanvas__more:hover,
+html body .toaew-icanvas__o-btn:focus-visible,
+html body .toaew-icanvas__d-btn:focus-visible,
+html body .toaew-icanvas__more:focus-visible {
+	background: var(--toaew-ic-btn-bg);
+	color: var(--toaew-ic-btn-color);
+	filter: brightness(1.12);
+}
+
+html body .toaew-icanvas__close,
+html body .toaew-icanvas__close:hover {
+	min-height: 0;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.55);
+	box-shadow: none;
+	color: #fff;
+}

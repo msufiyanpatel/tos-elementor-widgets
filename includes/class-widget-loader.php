@@ -59,6 +59,13 @@ class TOAEW_Widget_Loader {
 		'class-review-showcase.php',
 		// 1.23.0.
 		'class-review-carousel.php',
+		// 0.9.1.
+		'class-testimonial-wall.php',
+		'class-scroll-video.php',
+		'class-mask-zoom-hero.php',
+		'class-infinite-canvas.php',
+		'class-interactive-globe.php',
+		'class-physics-playground.php',
 	);
 
 	/**

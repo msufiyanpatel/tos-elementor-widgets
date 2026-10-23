@@ -4,11 +4,11 @@ Tags: elementor, widgets, page builder, pricing table, tabs
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.23.0
+Stable tag: 0.9.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A collection of 35 advanced, style-scoped Elementor widgets by TechOven: scroll-driven storytelling, mega menu, charts, comparison sliders, hotspots, animated backgrounds, pricing, marquees and more.
+A collection of 41 advanced, style-scoped Elementor widgets by TechOven: scroll-driven storytelling, mega menu, charts, comparison sliders, hotspots, animated backgrounds, pricing, marquees and more.
 
 == Description ==
 
@@ -100,6 +100,19 @@ Numbered journey steps with icons plus a row of value highlights.
 **34. TOS Ratings & Reviews** — rating score cards plus a pausable quote marquee or grid.
 **35. TOS Review Carousel** — review cards only: continuous drift or swipe slider (arrows, dots / progress / counter, autoplay, loop, mouse drag), with its own tablet and mobile mode (drift, slider or stacked list with "Show more"), next-card peek, cards per view, line limit and per-device visibility.
 
+**36. TOS Testimonial Wall** — columns of review cards drifting up and down in opposite directions; one column, a sideways marquee or a stacked list on phones.
+**37. TOS Scroll Video** — a video card that grows to full screen while scrolling, with split headline, overlay, sound button, scrub mode and "watch full video" lightbox.
+**38. TOS Mask Zoom Hero** — a giant word, logo or shape as a window onto video or an image; scrolling zooms through it into the full media.
+**39. TOS Infinite Canvas** — an endless, draggable field of project tiles with momentum, idle drift and a detail view; swipe row or grid on phones.
+**40. TOS Interactive Globe** — a dotted WebGL globe with markers, arcs, cards and a synced location list (60 preset cities).
+**41. TOS Physics Playground** — pills, logos, stickers or icons that fall with real gravity and can be grabbed and thrown.
+
+= Site-wide effects (Site Settings → TOS Effects) =
+
+* **Custom Cursor** — dot + ring, dot, ring, blob or crosshair; grows over links; per element (Advanced → TOS Cursor & Magnetic): label, image or hidden cursor, and **Magnetic** elements that lean toward the mouse. Desktop only; phones and tablets keep their normal behaviour.
+* **Grain Overlay** — film grain, paper, digital noise, scanlines or halftone over the whole site, or per container / section (Style → TOS Grain). Pure CSS textures, nothing to download.
+* Page Settings → TOS Effects turns either off for one page.
+
 Titles in several widgets support {curly braces} to highlight words.
 
 = Design principles behind every widget =
@@ -172,6 +185,11 @@ The plugin clears Elementor's generated CSS automatically after each update. If 
 * No dedicated unit/integration test suite ships with the plugin.
 
 == Changelog ==
+
+= 0.9.1 =
+* 6 new widgets: Testimonial Wall, Scroll Video, Mask Zoom Hero, Infinite Canvas, Interactive Globe, Physics Playground.
+* New Site Settings → TOS Effects: custom cursor with magnetic elements, and a grain overlay (site-wide or per section).
+* Bundled libraries (MIT): cobe 2.0.1 (globe), Matter.js 0.20.0 (physics); loaded only on pages that use those widgets.
 
 = 1.23.0 =
 * New TOS Review Carousel: just the review cards, as a continuous drift or a swipe slider, with separate tablet/mobile modes and full card, text, avatar, star and navigation styling.

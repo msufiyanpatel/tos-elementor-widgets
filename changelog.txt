@@ -1,5 +1,51 @@
 == Changelog ==
 
+= 0.9.1 (2026-10-23) =
+
+* New widgets
+  - TOS Testimonial Wall (toaew-testimonial-wall): drifting review columns,
+    alternating directions and speeds, balanced or manual distribution,
+    featured cards, source logos, pause/play; tablet/mobile: drifting
+    columns, sideways marquee (1–2 rows) or stacked list with "Show more",
+    mobile speed and "stop motion on mobile".
+  - TOS Scroll Video (toaew-scroll-video): pinned card → full-screen video
+    via clip-path (never distorts), split headline, overlay content, shade,
+    sound and pause buttons, scroll scrubbing, YouTube / Vimeo / MP4
+    lightbox; per device: full, simple grow (no pin) or static card;
+    separate mobile video or poster-only.
+  - TOS Mask Zoom Hero (toaew-mask-zoom-hero): text / logo / circle /
+    rounded / arch cut-out over video or image, exponential zoom into the
+    mask centre, a letter or a custom point (origin snaps into the nearest
+    stroke so it never zooms into a letter's hole), text auto-shrinks to fit
+    narrow screens, hidden real heading for SEO; per device: full, simple
+    or static.
+  - TOS Infinite Canvas (toaew-infinite-canvas): virtualised, endlessly
+    repeating draggable tile field with momentum, idle drift, velocity
+    tilt, optional wheel, detail dialog or links; keyboard / screen reader
+    list that pans to the focused item; per device: draggable, horizontal
+    swipe row or grid with "Show more"; vertical swipe keeps scrolling the
+    page on touch screens.
+  - TOS Interactive Globe (toaew-interactive-globe): cobe WebGL globe,
+    60 preset cities or custom coordinates, hub / chain / custom arcs,
+    pulsing markers, HTML cards aligned with cobe's projection, synced list
+    (chips on phones), drag with momentum, fly-to; no-WebGL / static
+    fallback; mobile pixel-ratio cap.
+  - TOS Physics Playground (toaew-physics-playground): Matter.js; pills,
+    circles, images, stickers and icons as real DOM elements; drop on view /
+    load / click, grab and throw, mouse push, optional phone tilt gravity,
+    palette from Global Colors, auto-fit, max items on mobile, slow-device
+    fallback to a static tag cloud.
+* New site-wide effects (Site Settings → TOS Effects)
+  - Custom cursor: 5 styles, hover growth, press feedback, invert blend,
+    trail smoothness; per element label / image / hide; Magnetic elements
+    (strength, reach, max movement, layered inner content). Only with a
+    fine pointer that can hover; reduced motion → system cursor.
+  - Grain overlay: 5 textures, strength, scale, blend, tint, film flicker,
+    z-index, hide on mobile; per container / section with its own settings.
+  - Page Settings → TOS Effects: turn the cursor or site grain off per page.
+* Third-party libraries (MIT, bundled in assets/vendor/, see LICENSES.txt):
+  cobe 2.0.1, matter-js 0.20.0.
+
 = 1.23.0 (2026-10-13) =
 
 * New widget: TOS Review Carousel (toaew-review-carousel). The quote carousel

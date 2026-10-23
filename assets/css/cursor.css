@@ -1,0 +1,179 @@
+/**
+ * TOS Cursor — fixed layer that never takes clicks. Active only after
+ * cursor.js confirms a mouse / trackpad (html.toaew-cursor-on).
+ */
+.toaew-cursor {
+	--toaew-cursor-size: var(--toaew-cursor-ring, 38px);
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 2147483000;
+	width: 0;
+	height: 0;
+	pointer-events: none;
+	mix-blend-mode: var(--toaew-cursor-blend, normal);
+	opacity: 0;
+	transition: opacity 0.25s ease;
+}
+
+.toaew-cursor.is-visible {
+	opacity: 1;
+}
+
+.toaew-cursor.is-out,
+.toaew-cursor.is-hidden,
+.toaew-cursor.is-native {
+	opacity: 0;
+}
+
+.toaew-cursor__dot,
+.toaew-cursor__ring {
+	position: absolute;
+	top: 0;
+	left: 0;
+	will-change: transform;
+}
+
+.toaew-cursor__dot {
+	width: var(--toaew-cursor-dot, 8px);
+	height: var(--toaew-cursor-dot, 8px);
+	margin: calc(var(--toaew-cursor-dot, 8px) / -2) 0 0 calc(var(--toaew-cursor-dot, 8px) / -2);
+	border-radius: 50%;
+	background: var(--toaew-cursor-color, #111);
+	transition: opacity 0.2s ease, width 0.2s ease, height 0.2s ease;
+}
+
+.toaew-cursor__ring {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--toaew-cursor-size);
+	height: var(--toaew-cursor-size);
+	margin: calc(var(--toaew-cursor-size) / -2) 0 0 calc(var(--toaew-cursor-size) / -2);
+	overflow: hidden;
+	border: 1.5px solid var(--toaew-cursor-ring-color, #111);
+	border-radius: 50%;
+	background: transparent;
+	transition: width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), height 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), margin 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.3s ease, border-color 0.3s ease, opacity 0.2s ease;
+}
+
+.toaew-cursor__label {
+	padding: 0 8px;
+	color: var(--toaew-cursor-label-color, #fff);
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	line-height: 1.1;
+	text-align: center;
+	white-space: nowrap;
+	opacity: 0;
+	transition: opacity 0.2s ease;
+}
+
+.toaew-cursor__media {
+	position: absolute;
+	inset: 0;
+	background: center / cover no-repeat;
+	opacity: 0;
+	transition: opacity 0.2s ease;
+}
+
+/* States ------------------------------------------------------------------ */
+.toaew-cursor.is-hover .toaew-cursor__ring {
+	--toaew-cursor-size: calc(var(--toaew-cursor-ring, 38px) * var(--toaew-cursor-scale, 1.8));
+	background: var(--toaew-cursor-fill, rgba(0, 0, 0, 0.08));
+}
+
+.toaew-cursor.is-hover .toaew-cursor__dot,
+.toaew-cursor.is-label .toaew-cursor__dot,
+.toaew-cursor.is-image .toaew-cursor__dot {
+	opacity: 0;
+}
+
+.toaew-cursor.is-label .toaew-cursor__ring,
+.toaew-cursor.is-image .toaew-cursor__ring {
+	--toaew-cursor-size: var(--toaew-cursor-state-size, 96px);
+	border-color: transparent;
+	background: var(--toaew-cursor-label-bg, var(--toaew-cursor-color, #111));
+}
+
+.toaew-cursor.is-label .toaew-cursor__label,
+.toaew-cursor.is-image .toaew-cursor__media {
+	opacity: 1;
+}
+
+.toaew-cursor.is-down .toaew-cursor__ring {
+	--toaew-cursor-size: calc(var(--toaew-cursor-ring, 38px) * 0.75);
+}
+
+.toaew-cursor.is-down.is-hover .toaew-cursor__ring {
+	--toaew-cursor-size: calc(var(--toaew-cursor-ring, 38px) * var(--toaew-cursor-scale, 1.8) * 0.85);
+}
+
+/* Presets ----------------------------------------------------------------- */
+.toaew-cursor--dot .toaew-cursor__ring {
+	border-color: transparent;
+}
+
+.toaew-cursor--dot.is-hover .toaew-cursor__ring {
+	background: var(--toaew-cursor-fill, rgba(0, 0, 0, 0.08));
+}
+
+.toaew-cursor--ring .toaew-cursor__dot {
+	display: none;
+}
+
+.toaew-cursor--blob .toaew-cursor__ring {
+	border: 0;
+	background: var(--toaew-cursor-ring-color, #111);
+	transition-property: width, height, margin, background-color, opacity;
+}
+
+.toaew-cursor--blob .toaew-cursor__dot {
+	display: none;
+}
+
+.toaew-cursor--crosshair .toaew-cursor__ring {
+	border-color: transparent;
+}
+
+.toaew-cursor--crosshair .toaew-cursor__dot {
+	width: 22px;
+	height: 22px;
+	margin: -11px 0 0 -11px;
+	border-radius: 0;
+	background:
+		linear-gradient(var(--toaew-cursor-color, #111), var(--toaew-cursor-color, #111)) center / 100% 1.5px no-repeat,
+		linear-gradient(var(--toaew-cursor-color, #111), var(--toaew-cursor-color, #111)) center / 1.5px 100% no-repeat;
+}
+
+/* System cursor: hidden only while active; fields keep theirs. */
+html.toaew-cursor-hide-native,
+html.toaew-cursor-hide-native * {
+	cursor: none !important;
+}
+
+html.toaew-cursor-hide-native input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html.toaew-cursor-hide-native textarea,
+html.toaew-cursor-hide-native select,
+html.toaew-cursor-hide-native [contenteditable="true"],
+html.toaew-cursor-hide-native iframe {
+	cursor: auto !important;
+}
+
+/* Magnetic: transform only on the inner wrapper. */
+.toaew-magnetic-target {
+	will-change: transform;
+}
+
+@media (hover: none), (pointer: coarse) {
+	.toaew-cursor {
+		display: none !important;
+	}
+}
+
+@media print {
+	.toaew-cursor {
+		display: none !important;
+	}
+}

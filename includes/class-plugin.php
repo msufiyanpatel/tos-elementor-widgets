@@ -71,6 +71,7 @@ final class TOAEW_Plugin {
 		require_once TOAEW_PLUGIN_DIR . 'includes/class-color-helper.php';
 		require_once TOAEW_PLUGIN_DIR . 'includes/class-assets.php';
 		require_once TOAEW_PLUGIN_DIR . 'includes/class-widget-loader.php';
+		require_once TOAEW_PLUGIN_DIR . 'includes/class-extensions.php';
 	}
 
 	/**
@@ -89,6 +90,7 @@ final class TOAEW_Plugin {
 		add_action( 'init', array( $this, 'toaew_maybe_upgrade' ), 20 );
 		add_shortcode( 'toaew_switch', array( $this, 'toaew_switch_shortcode' ) );
 		TOAEW_Assets::init();
+		TOAEW_Extensions::init();
 	}
 
 	/**

@@ -1,0 +1,129 @@
+/**
+ * TOS Grain — site-wide layer (.toaew-grain--site, fixed) and per-container
+ * layer (.toaew-grain--host, injected by grain.js into .toaew-grain-host-yes).
+ *
+ * Textures are tiny inline SVG / CSS patterns: nothing is downloaded.
+ */
+:root {
+	--toaew-grain-tex-film: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	--toaew-grain-tex-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.45' numOctaves='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	--toaew-grain-tex-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='turbulence' baseFrequency='1.3' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	--toaew-grain-tex-scanlines: repeating-linear-gradient(0deg, #000 0 1px, transparent 1px 3px);
+	--toaew-grain-tex-halftone: radial-gradient(circle, #000 0 1px, transparent 1.6px);
+	--toaew-grain-w-film: 220px;
+	--toaew-grain-h-film: 220px;
+	--toaew-grain-w-paper: 300px;
+	--toaew-grain-h-paper: 300px;
+	--toaew-grain-w-noise: 160px;
+	--toaew-grain-h-noise: 160px;
+	--toaew-grain-w-scanlines: 8px;
+	--toaew-grain-h-scanlines: 3px;
+	--toaew-grain-w-halftone: 5px;
+	--toaew-grain-h-halftone: 5px;
+}
+
+.toaew-grain {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background-repeat: repeat;
+	background-blend-mode: multiply;
+}
+
+/* ---- Site-wide --------------------------------------------------------- */
+.toaew-grain--site {
+	position: fixed;
+	z-index: var(--toaew-grain-z, 9990);
+	display: var(--toaew-grain-site-display, none);
+	inset: -120px;
+	background-image: var(--toaew-grain-site-img, var(--toaew-grain-tex-film));
+	background-color: var(--toaew-grain-site-tint, transparent);
+	background-size: calc(var(--toaew-grain-site-w, var(--toaew-grain-w-film)) * var(--toaew-grain-site-scale, 1)) calc(var(--toaew-grain-site-h, var(--toaew-grain-h-film)) * var(--toaew-grain-site-scale, 1));
+	opacity: var(--toaew-grain-site-opacity, 0.06);
+	mix-blend-mode: var(--toaew-grain-site-blend, normal);
+}
+
+.toaew-grain--site.is-animated {
+	animation: toaew-grain-jitter 0.9s steps(9) infinite;
+}
+
+/* ---- Per container ----------------------------------------------------- */
+:where(.toaew-grain-host-yes) {
+	position: relative;
+}
+
+.toaew-grain--host {
+	z-index: 5;
+	overflow: hidden;
+	border-radius: inherit;
+	background-image: var(--toaew-grain-el-img, var(--toaew-grain-tex-film));
+	background-color: var(--toaew-grain-el-tint, transparent);
+	background-size: calc(var(--toaew-grain-el-w, var(--toaew-grain-w-film)) * var(--toaew-grain-el-scale, 1)) calc(var(--toaew-grain-el-h, var(--toaew-grain-h-film)) * var(--toaew-grain-el-scale, 1));
+	opacity: var(--toaew-grain-el-opacity, 0.06);
+	mix-blend-mode: var(--toaew-grain-el-blend, normal);
+}
+
+.toaew-grain-layer-under > .toaew-grain--host {
+	z-index: 0;
+}
+
+.toaew-grain-layer-under > :not(.toaew-grain--host) {
+	position: relative;
+	z-index: 1;
+}
+
+.toaew-grain-anim-yes > .toaew-grain--host {
+	animation: toaew-grain-shift 0.9s steps(9) infinite;
+}
+
+/* Grain only where enabled: a host that switched grain off drops its layer. */
+:not(.toaew-grain-host-yes) > .toaew-grain--host {
+	display: none;
+}
+
+@keyframes toaew-grain-jitter {
+	0% { transform: translate(0, 0); }
+	11% { transform: translate(-3%, -5%); }
+	22% { transform: translate(-8%, 2%); }
+	33% { transform: translate(4%, -9%); }
+	44% { transform: translate(-2%, 7%); }
+	55% { transform: translate(-7%, -3%); }
+	66% { transform: translate(6%, 4%); }
+	77% { transform: translate(2%, 8%); }
+	88% { transform: translate(-4%, -6%); }
+	100% { transform: translate(0, 0); }
+}
+
+@keyframes toaew-grain-shift {
+	0% { background-position: 0 0; }
+	20% { background-position: -37px 21px; }
+	40% { background-position: 53px -41px; }
+	60% { background-position: -19px -63px; }
+	80% { background-position: 71px 29px; }
+	100% { background-position: 0 0; }
+}
+
+@media (max-width: 767px) {
+	.toaew-grain--site.is-mobile-off,
+	.toaew-grain-mobile-off-yes > .toaew-grain--host {
+		display: none;
+	}
+
+	.toaew-grain--site.is-animated,
+	.toaew-grain-anim-yes > .toaew-grain--host {
+		animation: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.toaew-grain--site.is-animated,
+	.toaew-grain-anim-yes > .toaew-grain--host {
+		animation: none;
+	}
+}
+
+@media print {
+	.toaew-grain {
+		display: none !important;
+	}
+}

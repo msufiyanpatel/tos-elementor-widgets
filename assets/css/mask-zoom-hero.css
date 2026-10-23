@@ -1,0 +1,281 @@
+/**
+ * TOS Mask Zoom Hero.
+ *
+ * The SVG paints the background colour everywhere except the word / logo /
+ * shape (an SVG mask), so the media behind shows through the letters. JS
+ * writes the zoom (--toaew-mzh-s) and its origin, the background fade, the
+ * media zoom-out and the overlay fade as CSS variables.
+ */
+.toaew-mzh {
+	--toaew-mzh-pin: 2.5;
+	--toaew-mzh-bg: #0E1726;
+	--toaew-mzh-size: 22vw;
+	--toaew-mzh-shape: 40vw;
+	--toaew-mzh-stroke: 0px;
+	--toaew-mzh-stroke-color: #fff;
+	--toaew-mzh-shade: rgba(0, 0, 0, 0.35);
+	--toaew-mzh-btn-bg: #fff;
+	--toaew-mzh-btn-color: #0E1726;
+	--toaew-mzh-s: 1;
+	--toaew-mzh-bgo: 1;
+	--toaew-mzh-m: 1.2;
+	--toaew-mzh-o: 0;
+	--toaew-mzh-hint: 1;
+	position: relative;
+	height: calc((var(--toaew-mzh-pin) + 1) * 100vh);
+	height: calc((var(--toaew-mzh-pin) + 1) * 100svh);
+}
+
+.toaew-mzh *,
+.toaew-mzh *::before,
+.toaew-mzh *::after {
+	box-sizing: border-box;
+}
+
+.toaew-mzh__sticky {
+	position: sticky;
+	top: 0;
+	height: 100vh;
+	height: 100svh;
+	overflow: hidden;
+	background: var(--toaew-mzh-bg);
+}
+
+/* ---- Media -------------------------------------------------------------- */
+.toaew-mzh__media-wrap {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+}
+
+.toaew-mzh__media {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	transform: scale(var(--toaew-mzh-m));
+	transform-origin: var(--toaew-mzh-ox, 50%) var(--toaew-mzh-oy, 50%);
+}
+
+.toaew-mzh__media--empty {
+	background: linear-gradient(135deg, #2a4c6f, #6aa5c4);
+}
+
+.toaew-mzh__shade {
+	position: absolute;
+	inset: 0;
+	background: var(--toaew-mzh-shade);
+	opacity: var(--toaew-mzh-o);
+	pointer-events: none;
+}
+
+/* ---- Mask --------------------------------------------------------------- */
+.toaew-mzh__mask {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	transform: scale(var(--toaew-mzh-s));
+	transform-origin: var(--toaew-mzh-ox, 50%) var(--toaew-mzh-oy, 50%);
+	pointer-events: none;
+}
+
+.toaew-mzh.is-revealed .toaew-mzh__mask {
+	visibility: hidden;
+}
+
+.toaew-mzh__bg {
+	fill: var(--toaew-mzh-bg);
+	opacity: var(--toaew-mzh-bgo);
+}
+
+.toaew-mzh__outline {
+	opacity: var(--toaew-mzh-bgo);
+}
+
+.toaew-mzh__word {
+	font-family: inherit;
+	font-size: var(--toaew-mzh-size);
+	font-weight: 900;
+	letter-spacing: -0.02em;
+	text-transform: none;
+}
+
+.toaew-mzh__shape--outline,
+.toaew-mzh__outline .toaew-mzh__word {
+	fill: none;
+	stroke: var(--toaew-mzh-stroke-color);
+	stroke-width: var(--toaew-mzh-stroke);
+	vector-effect: non-scaling-stroke;
+}
+
+.toaew-mzh__word--mob {
+	display: none;
+}
+
+@media (max-width: 767px) {
+	.toaew-mzh.has-mobile-word .toaew-mzh__word--desk {
+		display: none;
+	}
+
+	.toaew-mzh.has-mobile-word .toaew-mzh__word--mob {
+		display: inline;
+	}
+}
+
+.toaew-mzh__sr {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* ---- Scroll hint -------------------------------------------------------- */
+.toaew-mzh__hint {
+	position: absolute;
+	bottom: 28px;
+	left: 50%;
+	z-index: 2;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	color: rgba(255, 255, 255, 0.75);
+	font-size: 12px;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	transform: translateX(-50%);
+	opacity: var(--toaew-mzh-hint);
+	pointer-events: none;
+}
+
+.toaew-mzh__hint i {
+	position: relative;
+	display: block;
+	width: 1px;
+	height: 36px;
+	overflow: hidden;
+	background: currentColor;
+	opacity: 0.4;
+}
+
+.toaew-mzh__hint i::after {
+	content: "";
+	position: absolute;
+	top: -40%;
+	left: 0;
+	width: 1px;
+	height: 40%;
+	background: currentColor;
+	animation: toaew-mzh-hint 1.8s ease-in-out infinite;
+}
+
+@keyframes toaew-mzh-hint {
+	to {
+		top: 100%;
+	}
+}
+
+/* ---- Overlay content ---------------------------------------------------- */
+.toaew-mzh__overlay {
+	position: absolute;
+	inset: 0;
+	z-index: 3;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 8% 6%;
+	color: #fff;
+	text-align: center;
+	opacity: var(--toaew-mzh-o);
+	transform: translateY(calc((1 - var(--toaew-mzh-o)) * 28px));
+	pointer-events: none;
+}
+
+.toaew-mzh.is-overlay-on .toaew-mzh__overlay {
+	pointer-events: auto;
+}
+
+.toaew-mzh__o-inner {
+	max-width: 760px;
+}
+
+.toaew-mzh__o-heading {
+	margin: 0 0 14px;
+	color: inherit;
+}
+
+.toaew-mzh__o-text {
+	margin: 0 0 24px;
+	color: inherit;
+}
+
+.toaew-mzh__btn {
+	display: inline-flex;
+	align-items: center;
+	padding: 15px 26px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+/* ---- Modes -------------------------------------------------------------- */
+.toaew-mzh[data-mode="simple"] {
+	height: 100vh;
+	height: 100svh;
+}
+
+.toaew-mzh[data-mode="simple"] .toaew-mzh__sticky {
+	position: relative;
+}
+
+.toaew-mzh[data-mode="static"] {
+	--toaew-mzh-o: 1;
+	--toaew-mzh-m: 1;
+	--toaew-mzh-hint: 0;
+	height: 100vh;
+	height: 100svh;
+}
+
+.toaew-mzh[data-mode="static"] .toaew-mzh__sticky {
+	position: relative;
+}
+
+.toaew-mzh[data-mode="static"] .toaew-mzh__mask {
+	display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.toaew-mzh__hint i::after {
+		animation: none;
+	}
+}
+
+/* Elementor Site Settings isolation (see button-one.css for rationale). */
+html body .toaew-mzh__btn {
+	min-height: 0;
+	border: 0;
+	border-radius: 999px;
+	background: var(--toaew-mzh-btn-bg);
+	box-shadow: none;
+	color: var(--toaew-mzh-btn-color);
+	text-decoration: none;
+	text-shadow: none;
+}
+
+html body .toaew-mzh__btn:hover,
+html body .toaew-mzh__btn:focus-visible {
+	background: var(--toaew-mzh-btn-bg);
+	color: var(--toaew-mzh-btn-color);
+	filter: brightness(0.92);
+}

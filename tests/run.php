@@ -194,6 +194,77 @@ check( 'review carousel: side arrows in stage', false !== strpos( $html, 'toaew-
 check( 'review carousel: pause button optional', false === strpos( $html, 'toaew-trc__pause' ) );
 check( 'review carousel: empty list renders nothing', '' === trim( render_widget( 'TOAEW_Widget_Review_Carousel', array( 'reviews' => array() ) ) ) );
 
+// 0.9.1 widgets.
+$html = render_widget( 'TOAEW_Widget_Testimonial_Wall' );
+check( 'testimonial wall: 12 reviews', 12 === substr_count( $html, 'class="toaew-twall__item"' ) );
+$html = render_widget( 'TOAEW_Widget_Testimonial_Wall', array( 'reviews' => array( array( 'text' => '<b>x</b>', 'name' => 'A', 'column' => '2', 'featured' => 'yes' ), array( 'text' => 'y', 'name' => 'B', 'column' => '9' ) ) ) );
+check( 'testimonial wall: escaped + manual column', false === strpos( $html, '<b>x</b>' ) && 1 === substr_count( $html, 'data-column="2"' ) );
+check( 'testimonial wall: featured card', false !== strpos( $html, 'toaew-twall__card is-featured' ) );
+
+check( 'scroll video: youtube embed', 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0' === TOAEW_Widget_Scroll_Video::toaew_embed( 'https://youtu.be/dQw4w9WgXcQ' )[1] );
+check( 'scroll video: vimeo embed', 'iframe' === TOAEW_Widget_Scroll_Video::toaew_embed( 'https://vimeo.com/123456789' )[0] );
+check( 'scroll video: mp4 lightbox', 'video' === TOAEW_Widget_Scroll_Video::toaew_embed( 'https://x.test/a.mp4' )[0] );
+$html = render_widget( 'TOAEW_Widget_Scroll_Video', array( 'heading_tag' => 'script', 'video_url' => array( 'url' => 'https://x.test/v.mp4' ) ) );
+check( 'scroll video: heading tag whitelisted', false === strpos( $html, '<script' ) && false !== strpos( $html, '<h2 class="toaew-svid__heading"' ) );
+check( 'scroll video: video element when source set', false !== strpos( $html, '<video class="toaew-svid__media"' ) );
+
+$html = render_widget( 'TOAEW_Widget_Mask_Zoom_Hero', array( 'text' => 'SEA<i>' ) );
+check( 'mask zoom: word escaped in SVG + hidden heading', false === strpos( $html, 'SEA<i>' ) && false !== strpos( $html, '<h1 class="toaew-mzh__sr">SEA&lt;i&gt;</h1>' ) );
+check( 'mask zoom: mask referenced', 1 === preg_match( '/<mask id="(toaew-mzh-mask-[a-z0-9]+)".*mask="url\(#\1\)"/s', $html ) );
+$html = render_widget( 'TOAEW_Widget_Mask_Zoom_Hero', array( 'mask_type' => 'image' ) );
+check( 'mask zoom: logo without image falls back to circle', false !== strpos( $html, 'toaew-mzh--circle' ) && false !== strpos( $html, '<circle class="toaew-mzh__shape"' ) );
+
+$html = render_widget( 'TOAEW_Widget_Infinite_Canvas' );
+check( 'infinite canvas: 12 items + detail templates', 12 === substr_count( $html, 'toaew-icanvas__item toaew-icanvas__item--' ) && 12 === substr_count( $html, '<template class="toaew-icanvas__detail-tpl">' ) );
+$html = render_widget( 'TOAEW_Widget_Infinite_Canvas', array( 'click' => 'link', 'items' => array( array( 'image' => array( 'url' => 'a.jpg' ), 'title' => 'A', 'link' => array( 'url' => 'https://x.test/' ) ) ) ) );
+check( 'infinite canvas: link mode renders anchors', false !== strpos( $html, '<a class="toaew-icanvas__tile" href="https://x.test/"' ) && false === strpos( $html, '<dialog' ) );
+
+$html = render_widget( 'TOAEW_Widget_Interactive_Globe' );
+check( 'globe: 5 markers, 5 list items', 5 === substr_count( $html, 'class="toaew-globe__marker ' ) && 5 === substr_count( $html, 'class="toaew-globe__item"' ) );
+check( 'globe: hub arcs', false !== strpos( $html, '&quot;arcs&quot;:[[0,1],[0,2],[0,3],[0,4]]' ) );
+$html = render_widget(
+	'TOAEW_Widget_Interactive_Globe',
+	array(
+		'arcs_mode' => 'custom',
+		'arcs'      => array( array( 'from' => 1, 'to' => 2 ), array( 'from' => 2, 'to' => 9 ), array( 'from' => 1, 'to' => 1 ) ),
+		'locations' => array( array( 'city' => 'custom', 'lat' => 120, 'lng' => -200, 'name' => 'Edge' ), array( 'city' => 'tokyo' ), array( 'city' => 'atlantis' ) ),
+	)
+);
+check( 'globe: custom coords clamped, unknown city skipped', false !== strpos( $html, '[90,-180,&quot;m&quot;' ) && 2 === substr_count( $html, 'class="toaew-globe__marker ' ) );
+check( 'globe: invalid arcs dropped', false !== strpos( $html, '&quot;arcs&quot;:[[0,1]]' ) );
+
+$html = render_widget( 'TOAEW_Widget_Physics_Playground', array( 'items' => array( array( 'type' => 'pill', 'text' => '' ), array( 'type' => 'pill', 'text' => 'Go', 'link' => array( 'url' => 'https://x.test/' ) ), array( 'type' => 'circle', 'text' => '<x>' ) ) ) );
+check( 'physics: empty pills skipped, link is <a>', 2 === substr_count( $html, 'class="toaew-phys__item ' ) && false !== strpos( $html, '<a class="toaew-phys__body toaew-phys__body--pill' ) );
+check( 'physics: escaped + circle shape', false === strpos( $html, '<x>' ) && false !== strpos( $html, 'data-shape="circle"' ) );
+
+// Extensions (Cursor + Grain).
+require_once TOAEW_PLUGIN_DIR . 'includes/class-extensions.php';
+$dict = TOAEW_Extensions::grain_dictionary( 'el' );
+check( 'grain: preset dictionary', isset( $dict['film'], $dict['halftone'] ) && false !== strpos( $dict['paper'], '--toaew-grain-el-img: var(--toaew-grain-tex-paper)' ) );
+$cursor_el = new class() {
+	public $attrs = array();
+	public $s     = array();
+	public function get_settings_for_display() { return $this->s; }
+	public function add_render_attribute( $key, $attrs ) { $this->attrs = $attrs; }
+};
+$cursor_el->s = array(
+	'toaew_cursor_state'    => 'label',
+	'toaew_cursor_label'    => '<b>View</b>',
+	'toaew_cursor_bg'       => 'red;background:url(x)',
+	'toaew_magnetic'        => 'yes',
+	'toaew_magnetic_strength' => array( 'size' => 9 ),
+);
+TOAEW_Extensions::before_render( $cursor_el );
+check( 'cursor: label stripped', 'View' === ( $cursor_el->attrs['data-toaew-cursor-label'] ?? '' ) );
+check( 'cursor: colour injection blocked', ! isset( $cursor_el->attrs['data-toaew-cursor-bg'] ) || false === strpos( $cursor_el->attrs['data-toaew-cursor-bg'], ';' ) );
+check( 'magnetic: strength clamped', '1' === ( $cursor_el->attrs['data-toaew-magnetic'] ?? '' ) );
+$cursor_el->s = array( 'toaew_cursor_state' => 'evil' );
+$cursor_el->attrs = array();
+TOAEW_Extensions::before_render( $cursor_el );
+check( 'cursor: unknown state ignored', array() === $cursor_el->attrs );
+$cfg = TOAEW_Extensions::cursor_config();
+check( 'cursor: config defaults', 'dot-ring' === $cfg['preset'] && $cfg['hideNative'] && false !== strpos( $cfg['hover'], 'button' ) );
+
 // ---------------------------------------------------------------------
 // JavaScript syntax (needs node).
 // ---------------------------------------------------------------------

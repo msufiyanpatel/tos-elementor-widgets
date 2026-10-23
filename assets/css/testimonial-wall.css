@@ -1,0 +1,403 @@
+/**
+ * TOS Testimonial Wall.
+ *
+ * Without JS (and in "stack" mode) the reviews are a CSS masonry. With JS
+ * the list is split into drifting columns (wall) or sideways rows (marquee).
+ */
+.toaew-twall {
+	--toaew-twall-cols: 3;
+	--toaew-twall-h: 640px;
+	--toaew-twall-gap: 20px;
+	--toaew-twall-fade: 90px;
+	--toaew-twall-card-w: 340px;
+	--toaew-twall-avatar: 40px;
+	--toaew-twall-star: #F5A524;
+	--toaew-twall-star-empty: #D9D9D9;
+	--toaew-twall-star-size: 15px;
+	--toaew-twall-logo: 18px;
+	--toaew-twall-featured-bg: #1F2937;
+	--toaew-twall-featured-text: #FFFFFF;
+	--toaew-twall-btn: #4B5563;
+	--toaew-twall-btn-border: #D1D5DB;
+	--toaew-twall-btn-hover: #111827;
+	--toaew-twall-btn-align: center;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.toaew-twall *,
+.toaew-twall *::before,
+.toaew-twall *::after {
+	box-sizing: border-box;
+}
+
+.toaew-twall__viewport {
+	position: relative;
+	min-width: 0;
+}
+
+/* ---- Base: masonry list ------------------------------------------------ */
+.toaew-twall__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	columns: var(--toaew-twall-cols);
+	column-gap: var(--toaew-twall-gap);
+}
+
+.toaew-twall__item {
+	margin: 0 0 var(--toaew-twall-gap);
+	padding: 0;
+	list-style: none;
+	break-inside: avoid;
+}
+
+.toaew-twall__item::before,
+.toaew-twall__item::marker {
+	content: none;
+}
+
+.toaew-twall__item.is-folded {
+	display: none;
+}
+
+/* ---- Card -------------------------------------------------------------- */
+.toaew-twall__card {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	margin: 0;
+	padding: 24px 24px 22px;
+	border: 1px solid #ECECEC;
+	border-radius: 16px;
+	background: #FFFFFF;
+}
+
+.toaew-twall__top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.toaew-twall__stars {
+	display: inline-flex;
+	gap: 2px;
+}
+
+.toaew-twall__star {
+	display: block;
+	width: var(--toaew-twall-star-size);
+	height: var(--toaew-twall-star-size);
+	background: linear-gradient(90deg, var(--toaew-twall-star) var(--toaew-twall-fill, 100%), var(--toaew-twall-star-empty) var(--toaew-twall-fill, 100%));
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+[dir="rtl"] .toaew-twall__star {
+	background: linear-gradient(270deg, var(--toaew-twall-star) var(--toaew-twall-fill, 100%), var(--toaew-twall-star-empty) var(--toaew-twall-fill, 100%));
+}
+
+.toaew-twall__logo {
+	display: block;
+	margin-inline-start: auto;
+}
+
+.toaew-twall__logo img {
+	display: block;
+	width: auto;
+	max-width: 110px;
+	height: var(--toaew-twall-logo);
+	object-fit: contain;
+}
+
+.toaew-twall__text {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: #374151;
+	font-size: 16px;
+	font-style: normal;
+	line-height: 1.6;
+	quotes: none;
+}
+
+.toaew-twall__text::before,
+.toaew-twall__text::after {
+	content: none;
+}
+
+.toaew-twall__text p {
+	display: -webkit-box;
+	margin: 0;
+	overflow: hidden;
+	color: inherit;
+	font: inherit;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: var(--toaew-twall-lines, none);
+	line-clamp: var(--toaew-twall-lines, none);
+}
+
+.toaew-twall__who {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0;
+}
+
+.toaew-twall__avatar {
+	flex: none;
+	display: block;
+	width: var(--toaew-twall-avatar);
+	height: var(--toaew-twall-avatar);
+}
+
+.toaew-twall__avatar img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.toaew-twall__meta {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.toaew-twall__name {
+	color: #111827;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.toaew-twall__name a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.toaew-twall__name a:hover,
+.toaew-twall__name a:focus-visible {
+	text-decoration: underline;
+}
+
+.toaew-twall__role {
+	color: #6B7280;
+	font-size: 13px;
+	line-height: 1.35;
+}
+
+.toaew-twall__card.is-featured {
+	border-color: transparent;
+	background: var(--toaew-twall-featured-bg) !important;
+}
+
+.toaew-twall__card.is-featured .toaew-twall__text,
+.toaew-twall__card.is-featured .toaew-twall__name,
+.toaew-twall__card.is-featured .toaew-twall__name a,
+.toaew-twall__card.is-featured .toaew-twall__role {
+	color: var(--toaew-twall-featured-text) !important;
+}
+
+.toaew-twall__card.is-featured .toaew-twall__role {
+	opacity: 0.8;
+}
+
+/* ---- Wall: drifting columns -------------------------------------------- */
+.toaew-twall[data-mode="wall"].is-ready .toaew-twall__viewport,
+.toaew-twall[data-mode="marquee"].is-ready .toaew-twall__viewport {
+	overflow: hidden;
+}
+
+.toaew-twall[data-mode="wall"].is-ready .toaew-twall__viewport {
+	height: var(--toaew-twall-h);
+	-webkit-mask-image: linear-gradient(180deg, transparent 0, #000 var(--toaew-twall-fade), #000 calc(100% - var(--toaew-twall-fade)), transparent 100%);
+	mask-image: linear-gradient(180deg, transparent 0, #000 var(--toaew-twall-fade), #000 calc(100% - var(--toaew-twall-fade)), transparent 100%);
+}
+
+.toaew-twall.is-ready[data-mode="wall"] .toaew-twall__list,
+.toaew-twall.is-ready[data-mode="marquee"] .toaew-twall__list {
+	display: none;
+}
+
+.toaew-twall__lanes {
+	display: grid;
+	grid-template-columns: repeat(var(--toaew-twall-lanes, 3), minmax(0, 1fr));
+	gap: var(--toaew-twall-gap);
+	align-items: start;
+}
+
+.toaew-twall__lane {
+	min-width: 0;
+}
+
+.toaew-twall__track {
+	display: flex;
+	flex-direction: column;
+	gap: var(--toaew-twall-gap);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	will-change: transform;
+}
+
+.toaew-twall__track .toaew-twall__item {
+	margin: 0;
+}
+
+.toaew-twall.is-running .toaew-twall__track {
+	animation: toaew-twall-up var(--toaew-twall-duration, 40s) linear infinite;
+}
+
+.toaew-twall.is-running .toaew-twall__lane.is-down .toaew-twall__track {
+	animation-direction: reverse;
+}
+
+@keyframes toaew-twall-up {
+	from {
+		transform: translate3d(0, 0, 0);
+	}
+
+	to {
+		transform: translate3d(0, calc(-50% - var(--toaew-twall-gap) / 2), 0);
+	}
+}
+
+/* ---- Marquee: sideways rows -------------------------------------------- */
+.toaew-twall[data-mode="marquee"] .toaew-twall__lanes {
+	display: flex;
+	flex-direction: column;
+	-webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+	mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+}
+
+.toaew-twall[data-mode="marquee"] .toaew-twall__track {
+	flex-direction: row;
+	align-items: flex-start;
+	width: max-content;
+	direction: ltr;
+}
+
+.toaew-twall[data-mode="marquee"] .toaew-twall__track .toaew-twall__item {
+	flex: none;
+	width: var(--toaew-twall-card-w);
+	max-width: 92vw;
+}
+
+[dir="rtl"] .toaew-twall[data-mode="marquee"] .toaew-twall__item {
+	direction: rtl;
+}
+
+.toaew-twall.is-running[data-mode="marquee"] .toaew-twall__track {
+	animation-name: toaew-twall-left;
+}
+
+@keyframes toaew-twall-left {
+	from {
+		transform: translate3d(0, 0, 0);
+	}
+
+	to {
+		transform: translate3d(calc(-50% - var(--toaew-twall-gap) / 2), 0, 0);
+	}
+}
+
+/* ---- Static mobile wall: finger scroll instead of motion --------------- */
+.toaew-twall.is-static[data-mode="wall"] .toaew-twall__viewport {
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	-webkit-overflow-scrolling: touch;
+}
+
+.toaew-twall.is-static[data-mode="marquee"] .toaew-twall__lane {
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+
+/* ---- Pausing ------------------------------------------------------------ */
+.toaew-twall--pause-column .toaew-twall__lane:hover .toaew-twall__track,
+.toaew-twall--pause-all .toaew-twall__viewport:hover .toaew-twall__track,
+.toaew-twall__viewport:focus-within .toaew-twall__track,
+.toaew-twall.is-paused .toaew-twall__track,
+.toaew-twall.is-touching .toaew-twall__track,
+.toaew-twall.is-offscreen .toaew-twall__track {
+	animation-play-state: paused;
+}
+
+/* ---- Buttons ------------------------------------------------------------ */
+.toaew-twall__controls {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: var(--toaew-twall-btn-align);
+	gap: 12px;
+	margin-top: 18px;
+}
+
+.toaew-twall__controls.is-empty {
+	display: none;
+}
+
+.toaew-twall__pause,
+.toaew-twall__more {
+	padding: 10px 16px;
+	cursor: pointer;
+	line-height: 1;
+}
+
+.toaew-twall__more {
+	display: none;
+}
+
+.toaew-twall.has-more .toaew-twall__more {
+	display: inline-flex;
+}
+
+.toaew-twall:not(.has-motion) .toaew-twall__pause {
+	display: none;
+}
+
+.toaew-twall__pause--focus:not(:focus) {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	margin: -1px !important;
+	padding: 0 !important;
+	overflow: hidden !important;
+	clip: rect(0, 0, 0, 0) !important;
+	border: 0 !important;
+	white-space: nowrap !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.toaew-twall .toaew-twall__track {
+		animation: none !important;
+	}
+}
+
+/* Elementor Site Settings isolation (see button-one.css for rationale). */
+html body .toaew-twall__pause,
+html body .toaew-twall__more {
+	min-height: 0;
+	border: 1px solid var(--toaew-twall-btn-border);
+	border-radius: 999px;
+	background: none;
+	box-shadow: none;
+	color: var(--toaew-twall-btn);
+	text-decoration: none;
+	text-shadow: none;
+}
+
+html body .toaew-twall__pause:hover,
+html body .toaew-twall__pause:focus-visible,
+html body .toaew-twall__more:hover,
+html body .toaew-twall__more:focus-visible {
+	border-color: var(--toaew-twall-btn-hover);
+	background: none;
+	color: var(--toaew-twall-btn-hover);
+}
