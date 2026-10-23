@@ -1,0 +1,806 @@
+/**
+ * TOS Button Pro — 20 styles on one markup:
+ * .toaew-bp > .toaew-bp__fx (effect layer) + .toaew-bp__inner (icon + label).
+ * button-pro.js adds .is-hover (mouse enter, keyboard focus, or a brief tap
+ * on touch screens), so hover effects also play on phones.
+ */
+@property --toaew-bp-angle {
+	syntax: "<angle>";
+	inherits: false;
+	initial-value: 0deg;
+}
+
+.toaew-bp-wrap {
+	display: flex;
+	justify-content: flex-start;
+}
+
+.toaew-bp {
+	--toaew-bp-bg: #111827;
+	--toaew-bp-bg-h: #2A6CF0;
+	--toaew-bp-text: #FFFFFF;
+	--toaew-bp-text-h: #FFFFFF;
+	--toaew-bp-accent: #2A6CF0;
+	--toaew-bp-accent2: #A855F7;
+	--toaew-bp-accent3: #F5B841;
+	--toaew-bp-py: 16px;
+	--toaew-bp-px: 30px;
+	--toaew-bp-radius: 999px;
+	--toaew-bp-bw: 0px;
+	--toaew-bp-icon: 1em;
+	--toaew-bp-speed: 1;
+	--toaew-bp-depth: 6px;
+	--toaew-bp-press: #111111;
+	--toaew-bp-glass: rgba(255, 255, 255, 0.16);
+	--toaew-bp-glow: 22px;
+	--toaew-bp-x: 50%;
+	--toaew-bp-y: 50%;
+	--toaew-bp-rx: 0deg;
+	--toaew-bp-ry: 0deg;
+	--toaew-bp-t: calc(0.45s * var(--toaew-bp-speed));
+	position: relative;
+	z-index: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: var(--toaew-bp-w, auto);
+	margin: 0;
+	padding: var(--toaew-bp-py) var(--toaew-bp-px);
+	overflow: hidden;
+	border: var(--toaew-bp-bw) solid var(--toaew-bp-border, transparent);
+	border-radius: var(--toaew-bp-radius);
+	background: var(--toaew-bp-bg);
+	color: var(--toaew-bp-text);
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.15;
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+	isolation: isolate;
+	transition: color var(--toaew-bp-t) ease, background-color var(--toaew-bp-t) ease, border-color var(--toaew-bp-t) ease, transform var(--toaew-bp-t) cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow var(--toaew-bp-t) ease, padding var(--toaew-bp-t) cubic-bezier(0.2, 0.8, 0.2, 1);
+	-webkit-tap-highlight-color: transparent;
+	user-select: none;
+}
+
+.toaew-bp *,
+.toaew-bp *::before,
+.toaew-bp *::after {
+	box-sizing: border-box;
+}
+
+.toaew-bp:focus-visible {
+	outline: 2px solid var(--toaew-bp-accent);
+	outline-offset: 3px;
+}
+
+.toaew-bp.is-hover {
+	color: var(--toaew-bp-text-h);
+	border-color: var(--toaew-bp-border-h, var(--toaew-bp-border, transparent));
+}
+
+.toaew-bp__inner {
+	position: relative;
+	z-index: 2;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.55em;
+	pointer-events: none;
+}
+
+.toaew-bp__label {
+	display: inline-block;
+	white-space: nowrap;
+}
+
+.toaew-bp__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: var(--toaew-bp-icon);
+	line-height: 1;
+	transition: transform var(--toaew-bp-t) cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.toaew-bp__icon svg,
+.toaew-bp__icon i {
+	width: 1em;
+	height: 1em;
+	font-size: 1em;
+	fill: currentColor;
+}
+
+.toaew-bp__fx {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	overflow: hidden;
+	border-radius: inherit;
+	pointer-events: none;
+}
+
+.toaew-bp__sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+}
+
+.toaew-bp__filters {
+	position: absolute;
+	width: 0;
+	height: 0;
+}
+
+/* Plain hover fill for the text / motion styles. */
+:is(.toaew-bp--roll, .toaew-bp--scramble, .toaew-bp--typewriter, .toaew-bp--shift, .toaew-bp--morph, .toaew-bp--tilt, .toaew-bp--confetti, .toaew-bp--elastic, .toaew-bp--shimmer).is-hover {
+	background-color: var(--toaew-bp-bg-h);
+}
+
+/* ---- 1. Text roll ----------------------------------------------------------- */
+.toaew-bp__roll {
+	display: inline-flex;
+	white-space: pre;
+}
+
+.toaew-bp__ch {
+	display: inline-block;
+	height: 1.15em;
+	overflow: hidden;
+	line-height: 1.15;
+	vertical-align: top;
+}
+
+.toaew-bp__ch > span {
+	display: block;
+	transition: transform calc(0.5s * var(--toaew-bp-speed)) cubic-bezier(0.7, 0, 0.2, 1);
+	transition-delay: calc(var(--i, 0) * 18ms * var(--toaew-bp-speed));
+}
+
+.toaew-bp--roll.is-hover .toaew-bp__ch > span {
+	transform: translateY(-100%);
+}
+
+/* ---- 2 / 3. Scramble + typewriter (JS) ------------------------------------- */
+.toaew-bp--scramble .toaew-bp__label,
+.toaew-bp--typewriter .toaew-bp__label {
+	font-variant-numeric: tabular-nums;
+}
+
+.toaew-bp--typewriter.is-typing .toaew-bp__label::after {
+	content: "";
+	display: inline-block;
+	width: 2px;
+	height: 1em;
+	margin-left: 2px;
+	vertical-align: -0.12em;
+	background: currentColor;
+	animation: toaew-bp-caret 0.8s steps(1) infinite;
+}
+
+@keyframes toaew-bp-caret {
+	50% {
+		opacity: 0;
+	}
+}
+
+/* ---- 4. Text + icon shift --------------------------------------------------- */
+.toaew-bp--shift .toaew-bp__icon {
+	width: 1.9em;
+	height: 1.9em;
+	margin: -0.4em -0.6em -0.4em 0;
+	border-radius: 50%;
+	background: color-mix(in srgb, currentColor 16%, transparent);
+	overflow: hidden;
+}
+
+.toaew-bp--shift.is-icon-before .toaew-bp__icon {
+	margin: -0.4em 0 -0.4em -0.6em;
+}
+
+.toaew-bp--shift .toaew-bp__label {
+	transition: transform var(--toaew-bp-t) cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.toaew-bp--shift.is-hover .toaew-bp__label {
+	transform: translateX(-0.3em);
+}
+
+.toaew-bp--shift.is-icon-before.is-hover .toaew-bp__label {
+	transform: translateX(0.3em);
+}
+
+.toaew-bp--shift .toaew-bp__icon > * {
+	transition: transform var(--toaew-bp-t) cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.toaew-bp--shift.is-hover .toaew-bp__icon {
+	transform: translateX(0.3em) scale(1.08);
+}
+
+.toaew-bp--shift.is-hover .toaew-bp__icon > * {
+	animation: toaew-bp-arrow calc(0.5s * var(--toaew-bp-speed)) cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+@keyframes toaew-bp-arrow {
+	0% { transform: translateX(0); }
+	45% { transform: translateX(160%); }
+	46% { transform: translateX(-160%); }
+	100% { transform: translateX(0); }
+}
+
+/* ---- 5. Directional fill ---------------------------------------------------- */
+.toaew-bp--directional .toaew-bp__fx::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: var(--toaew-bp-bg-h);
+	transform: translate3d(var(--toaew-bp-dx, -101%), var(--toaew-bp-dy, 0), 0);
+	transition: transform var(--toaew-bp-t) cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.toaew-bp--directional.no-anim .toaew-bp__fx::before {
+	transition: none;
+}
+
+.toaew-bp--directional[data-dir="left"] { --toaew-bp-dx: -101%; --toaew-bp-dy: 0; }
+.toaew-bp--directional[data-dir="right"] { --toaew-bp-dx: 101%; --toaew-bp-dy: 0; }
+.toaew-bp--directional[data-dir="top"] { --toaew-bp-dx: 0; --toaew-bp-dy: -101%; }
+.toaew-bp--directional[data-dir="bottom"] { --toaew-bp-dx: 0; --toaew-bp-dy: 101%; }
+
+.toaew-bp--directional.is-hover .toaew-bp__fx::before {
+	transform: none;
+}
+
+/* ---- 6. Liquid fill --------------------------------------------------------- */
+.toaew-bp__wave {
+	position: absolute;
+	right: 0;
+	bottom: -0.4em;
+	left: 0;
+	height: calc(100% + 0.4em);
+	background: var(--toaew-bp-bg-h);
+	transform: translateY(calc(100% + 0.6em));
+	transition: transform calc(0.75s * var(--toaew-bp-speed)) cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.toaew-bp__wave::before {
+	content: "";
+	position: absolute;
+	bottom: calc(100% - 1px);
+	left: 0;
+	width: 200%;
+	height: 0.6em;
+	background: var(--toaew-bp-bg-h);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M0 6 Q15 0 30 6 T60 6 T90 6 T120 6 V12 H0Z'/%3E%3C/svg%3E") 0 0 / 50% 100% repeat-x;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M0 6 Q15 0 30 6 T60 6 T90 6 T120 6 V12 H0Z'/%3E%3C/svg%3E") 0 0 / 50% 100% repeat-x;
+	animation: toaew-bp-wave calc(1.6s * var(--toaew-bp-speed)) linear infinite;
+}
+
+.toaew-bp--liquid.is-hover .toaew-bp__wave {
+	transform: translateY(0);
+}
+
+@keyframes toaew-bp-wave {
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+/* ---- 7. Gooey blob ---------------------------------------------------------- */
+.toaew-bp--gooey {
+	--toaew-bp-goo: var(--toaew-bp-bg);
+	overflow: visible;
+	background: transparent;
+}
+
+.toaew-bp--gooey .toaew-bp__fx {
+	overflow: visible;
+}
+
+.toaew-bp__goo {
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+}
+
+.toaew-bp__goo i {
+	position: absolute;
+	display: block;
+	background: var(--toaew-bp-goo);
+	transition: background-color var(--toaew-bp-t) ease;
+}
+
+.toaew-bp__goo-base {
+	inset: 0;
+	border-radius: inherit;
+}
+
+.toaew-bp__goo-blob {
+	top: 0;
+	left: 0;
+	width: 2.6em;
+	height: 2.6em;
+	margin: -1.3em 0 0 -1.3em;
+	border-radius: 50%;
+	transform: translate3d(var(--toaew-bp-gx, 50%), var(--toaew-bp-gy, 50%), 0) scale(0);
+	transition: transform calc(0.35s * var(--toaew-bp-speed)) cubic-bezier(0.2, 0.8, 0.2, 1), background-color var(--toaew-bp-t) ease;
+}
+
+.toaew-bp__goo-blob--2 {
+	width: 1.6em;
+	height: 1.6em;
+	margin: -0.8em 0 0 -0.8em;
+	transition-duration: calc(0.6s * var(--toaew-bp-speed)), var(--toaew-bp-t);
+}
+
+.toaew-bp--gooey.is-hover {
+	--toaew-bp-goo: var(--toaew-bp-bg-h);
+}
+
+.toaew-bp--gooey.is-hover .toaew-bp__goo-blob {
+	transform: translate3d(var(--toaew-bp-gx, 50%), var(--toaew-bp-gy, 50%), 0) scale(1);
+}
+
+/* ---- 8. Stagger bars -------------------------------------------------------- */
+.toaew-bp--bars .toaew-bp__fx i {
+	position: absolute;
+	top: -1px;
+	bottom: -1px;
+	left: calc(var(--i) * 100% / var(--n));
+	width: calc(100% / var(--n) + 1px);
+	background: var(--toaew-bp-bg-h);
+	transform: scaleY(0);
+	transform-origin: bottom;
+	transition: transform calc(0.4s * var(--toaew-bp-speed)) cubic-bezier(0.7, 0, 0.2, 1);
+	transition-delay: calc(var(--i) * 45ms * var(--toaew-bp-speed));
+}
+
+.toaew-bp--bars.is-hover .toaew-bp__fx i {
+	transform: scaleY(1);
+	transform-origin: top;
+}
+
+/* ---- 9. Pixel dissolve ------------------------------------------------------ */
+.toaew-bp--pixel .toaew-bp__fx {
+	display: grid;
+	grid-template-columns: repeat(var(--cols, 12), 1fr);
+	grid-auto-rows: 1fr;
+}
+
+.toaew-bp--pixel .toaew-bp__fx i {
+	display: block;
+	margin: -0.5px;
+	background: var(--toaew-bp-bg-h);
+	opacity: 0;
+	transition: opacity calc(0.12s * var(--toaew-bp-speed)) linear;
+	transition-delay: calc(var(--d, 0) * var(--toaew-bp-speed) * 1ms);
+}
+
+.toaew-bp--pixel.is-hover .toaew-bp__fx i {
+	opacity: 1;
+}
+
+/* ---- 10. Morphing pill ------------------------------------------------------ */
+.toaew-bp--morph {
+	padding: var(--toaew-bp-py);
+}
+
+.toaew-bp--morph .toaew-bp__inner {
+	gap: 0;
+}
+
+.toaew-bp--morph .toaew-bp__label {
+	max-width: 0;
+	overflow: hidden;
+	opacity: 0;
+	transition: max-width var(--toaew-bp-t) cubic-bezier(0.2, 0.8, 0.2, 1), opacity var(--toaew-bp-t) ease, margin var(--toaew-bp-t) cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.toaew-bp--morph.is-hover {
+	padding: var(--toaew-bp-py) var(--toaew-bp-px);
+}
+
+.toaew-bp--morph.is-hover .toaew-bp__label {
+	max-width: var(--toaew-bp-lw, 14em);
+	margin: 0 0.55em;
+	opacity: 1;
+}
+
+.toaew-bp--morph.is-hover .toaew-bp__icon {
+	transform: rotate(-45deg);
+}
+
+@media (hover: none) {
+	.toaew-bp--morph.is-morph-open-mobile {
+		padding: var(--toaew-bp-py) var(--toaew-bp-px);
+	}
+
+	.toaew-bp--morph.is-morph-open-mobile .toaew-bp__label {
+		max-width: var(--toaew-bp-lw, 14em);
+		margin: 0 0.55em;
+		opacity: 1;
+	}
+}
+
+/* ---- 11. Border beam -------------------------------------------------------- */
+.toaew-bp--beam::before,
+.toaew-bp--beam::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	padding: 1.5px;
+	border-radius: inherit;
+	background: conic-gradient(from var(--toaew-bp-angle), transparent 0 62%, var(--toaew-bp-accent2) 78%, var(--toaew-bp-accent) 90%, transparent 100%);
+	-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+	animation: toaew-bp-spin calc(3s * var(--toaew-bp-speed)) linear infinite;
+	pointer-events: none;
+}
+
+.toaew-bp--beam::after {
+	padding: 0;
+	opacity: 0.35;
+	filter: blur(calc(var(--toaew-bp-glow) / 2));
+	-webkit-mask: none;
+	mask: none;
+	background: conic-gradient(from var(--toaew-bp-angle), transparent 0 70%, var(--toaew-bp-accent) 88%, transparent 100%);
+	z-index: 0;
+}
+
+.toaew-bp--beam {
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--toaew-bp-text) 14%, transparent);
+}
+
+.toaew-bp--beam.is-hover::before {
+	animation-duration: calc(1.4s * var(--toaew-bp-speed));
+}
+
+@keyframes toaew-bp-spin {
+	to {
+		--toaew-bp-angle: 360deg;
+	}
+}
+
+/* ---- 12. Spotlight glow ----------------------------------------------------- */
+.toaew-bp--spotlight .toaew-bp__fx {
+	background: radial-gradient(calc(var(--toaew-bp-glow) * 5) circle at var(--toaew-bp-x) var(--toaew-bp-y), color-mix(in srgb, var(--toaew-bp-accent) 55%, transparent), transparent 70%);
+	opacity: 0;
+	transition: opacity var(--toaew-bp-t) ease;
+}
+
+.toaew-bp--spotlight::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 3;
+	padding: 1.5px;
+	border-radius: inherit;
+	background: radial-gradient(calc(var(--toaew-bp-glow) * 4) circle at var(--toaew-bp-x) var(--toaew-bp-y), var(--toaew-bp-accent), transparent 75%);
+	-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+	opacity: 0;
+	transition: opacity var(--toaew-bp-t) ease;
+	pointer-events: none;
+}
+
+.toaew-bp--spotlight.is-hover .toaew-bp__fx,
+.toaew-bp--spotlight.is-hover::before {
+	opacity: 1;
+}
+
+/* ---- 13. Shimmer sweep ------------------------------------------------------ */
+.toaew-bp--shimmer .toaew-bp__fx::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	width: 60%;
+	background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.5) 50%, transparent 80%);
+	transform: translateX(-120%) skewX(-12deg);
+	animation: toaew-bp-shimmer calc(3.2s * var(--toaew-bp-speed)) ease-in-out infinite;
+}
+
+.toaew-bp--shimmer.is-shimmer-hover .toaew-bp__fx::after {
+	animation: none;
+	transition: transform calc(0.7s * var(--toaew-bp-speed)) ease;
+}
+
+.toaew-bp--shimmer.is-shimmer-hover.is-hover .toaew-bp__fx::after {
+	transform: translateX(260%) skewX(-12deg);
+}
+
+@keyframes toaew-bp-shimmer {
+	0% { transform: translateX(-120%) skewX(-12deg); }
+	35%, 100% { transform: translateX(260%) skewX(-12deg); }
+}
+
+/* ---- 14. Neon aurora -------------------------------------------------------- */
+.toaew-bp--aurora {
+	overflow: visible;
+	background: transparent;
+}
+
+.toaew-bp--aurora::before,
+.toaew-bp--aurora::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	pointer-events: none;
+}
+
+.toaew-bp--aurora::before {
+	z-index: -2;
+	inset: -3px;
+	background: linear-gradient(90deg, var(--toaew-bp-accent), var(--toaew-bp-accent2), var(--toaew-bp-accent3), var(--toaew-bp-accent));
+	background-size: 300% 100%;
+	filter: blur(var(--toaew-bp-glow));
+	opacity: 0.65;
+	animation: toaew-bp-aurora calc(6s * var(--toaew-bp-speed)) linear infinite, toaew-bp-breathe calc(3s * var(--toaew-bp-speed)) ease-in-out infinite alternate;
+	transition: opacity var(--toaew-bp-t) ease, transform var(--toaew-bp-t) ease;
+}
+
+.toaew-bp--aurora::after {
+	z-index: -1;
+	background: var(--toaew-bp-bg);
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--toaew-bp-accent) 50%, transparent);
+	transition: background-color var(--toaew-bp-t) ease;
+}
+
+.toaew-bp--aurora.is-hover::before {
+	opacity: 1;
+	transform: scale(1.06);
+}
+
+.toaew-bp--aurora.is-hover::after {
+	background: var(--toaew-bp-bg-h);
+}
+
+@keyframes toaew-bp-aurora {
+	to {
+		background-position: 300% 0;
+	}
+}
+
+@keyframes toaew-bp-breathe {
+	to {
+		opacity: 0.9;
+	}
+}
+
+/* ---- 15. Liquid glass ------------------------------------------------------- */
+.toaew-bp--glass {
+	border: 1px solid rgba(255, 255, 255, 0.4);
+	background: var(--toaew-bp-glass);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(255, 255, 255, 0.12), 0 10px 30px -10px rgba(0, 0, 0, 0.35);
+	-webkit-backdrop-filter: blur(14px) saturate(170%);
+	backdrop-filter: blur(14px) saturate(170%);
+	transform: perspective(600px) rotateX(var(--toaew-bp-rx)) rotateY(var(--toaew-bp-ry));
+}
+
+.toaew-bp--glass .toaew-bp__fx {
+	background: radial-gradient(120% 140% at var(--toaew-bp-x) var(--toaew-bp-y), rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 55%);
+	opacity: 0.55;
+	transition: opacity var(--toaew-bp-t) ease;
+}
+
+.toaew-bp--glass.is-hover .toaew-bp__fx {
+	opacity: 1;
+}
+
+.toaew-bp--glass.is-hover {
+	background: color-mix(in srgb, var(--toaew-bp-glass), #fff 10%);
+}
+
+/* ---- 16. 3D press ----------------------------------------------------------- */
+.toaew-bp--press {
+	overflow: visible;
+	border: max(2px, var(--toaew-bp-bw)) solid var(--toaew-bp-press);
+	box-shadow: 0 var(--toaew-bp-depth) 0 var(--toaew-bp-press);
+	transition-duration: calc(0.12s * var(--toaew-bp-speed));
+}
+
+.toaew-bp--press.is-hover {
+	background: var(--toaew-bp-bg-h);
+	transform: translateY(-2px);
+	box-shadow: 0 calc(var(--toaew-bp-depth) + 2px) 0 var(--toaew-bp-press);
+}
+
+.toaew-bp--press.is-down {
+	transform: translateY(var(--toaew-bp-depth));
+	box-shadow: 0 0 0 var(--toaew-bp-press);
+}
+
+/* ---- 17. Tilt + glare ------------------------------------------------------- */
+.toaew-bp--tilt {
+	transform: perspective(500px) rotateX(var(--toaew-bp-rx)) rotateY(var(--toaew-bp-ry));
+	transition-property: color, background-color, border-color, box-shadow;
+}
+
+.toaew-bp--tilt.is-settling {
+	transition-property: color, background-color, border-color, box-shadow, transform;
+}
+
+.toaew-bp--tilt .toaew-bp__fx {
+	background: radial-gradient(circle at var(--toaew-bp-x) var(--toaew-bp-y), rgba(255, 255, 255, 0.38), transparent 55%);
+	opacity: 0;
+	transition: opacity var(--toaew-bp-t) ease;
+}
+
+.toaew-bp--tilt.is-hover .toaew-bp__fx {
+	opacity: 1;
+}
+
+.toaew-bp--tilt .toaew-bp__inner {
+	transform: translateZ(18px);
+}
+
+/* ---- 18. Confetti burst ----------------------------------------------------- */
+.toaew-bp--confetti.is-down {
+	transform: scale(0.95);
+}
+
+.toaew-bp-confetti {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 2147483000;
+	width: 0;
+	height: 0;
+	pointer-events: none;
+}
+
+.toaew-bp-confetti i {
+	position: absolute;
+	top: 0;
+	left: 0;
+	display: block;
+	width: 8px;
+	height: 12px;
+	border-radius: 2px;
+	will-change: transform, opacity;
+}
+
+.toaew-bp-confetti i.is-circle {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+}
+
+.toaew-bp-confetti i.is-star {
+	width: 12px;
+	height: 12px;
+	border-radius: 0;
+	clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.toaew-bp-confetti i.is-spark {
+	width: 2px;
+	height: 14px;
+	border-radius: 2px;
+}
+
+/* ---- 19. Hold to confirm ---------------------------------------------------- */
+.toaew-bp__progress {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	background: var(--toaew-bp-bg-h);
+	transform: scaleX(0);
+	transform-origin: left;
+	border-radius: inherit;
+}
+
+[dir="rtl"] .toaew-bp__progress {
+	transform-origin: right;
+}
+
+.toaew-bp--hold.is-holding .toaew-bp__progress {
+	transform: scaleX(1);
+	transition: transform var(--toaew-bp-hold, 1.2s) linear;
+}
+
+.toaew-bp--hold.is-releasing .toaew-bp__progress {
+	transition: transform calc(0.3s * var(--toaew-bp-speed)) ease;
+}
+
+.toaew-bp--hold.is-done .toaew-bp__progress {
+	transform: scaleX(1);
+}
+
+.toaew-bp--hold.is-holding {
+	transform: scale(0.97);
+}
+
+/* ---- 20. Elastic ------------------------------------------------------------ */
+.toaew-bp--elastic.is-hover {
+	animation: toaew-bp-jelly calc(0.7s * var(--toaew-bp-speed)) both;
+}
+
+.toaew-bp--elastic.is-down {
+	animation: none;
+	transform: scale(0.92, 0.88);
+	transition-duration: 0.1s;
+}
+
+@keyframes toaew-bp-jelly {
+	0% { transform: scale3d(1, 1, 1); }
+	30% { transform: scale3d(1.12, 0.88, 1); }
+	45% { transform: scale3d(0.92, 1.08, 1); }
+	60% { transform: scale3d(1.05, 0.96, 1); }
+	75% { transform: scale3d(0.98, 1.02, 1); }
+	100% { transform: scale3d(1, 1, 1); }
+}
+
+/* ---- Battery / motion ------------------------------------------------------- */
+@media (hover: none) {
+	.toaew-bp.is-mobile-still::before,
+	.toaew-bp.is-mobile-still::after,
+	.toaew-bp.is-mobile-still .toaew-bp__fx::after {
+		animation: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.toaew-bp,
+	.toaew-bp *,
+	.toaew-bp::before,
+	.toaew-bp::after,
+	.toaew-bp *::before,
+	.toaew-bp *::after {
+		animation: none !important;
+		transition-duration: 0.01s !important;
+		transition-delay: 0s !important;
+	}
+
+	.toaew-bp--tilt,
+	.toaew-bp--glass {
+		transform: none;
+	}
+}
+
+/* Elementor Site Settings isolation (see button-one.css for rationale). */
+html body .toaew-bp,
+html body .toaew-bp:hover,
+html body .toaew-bp:focus {
+	min-height: 0;
+	text-decoration: none;
+	text-shadow: none;
+	letter-spacing: inherit;
+}
+
+html body .toaew-bp:where(:not(.toaew-bp--gooey, .toaew-bp--aurora, .toaew-bp--glass)) {
+	background-color: var(--toaew-bp-bg);
+}
+
+html body .toaew-bp:is(.toaew-bp--roll, .toaew-bp--scramble, .toaew-bp--typewriter, .toaew-bp--shift, .toaew-bp--morph, .toaew-bp--tilt, .toaew-bp--confetti, .toaew-bp--elastic, .toaew-bp--shimmer, .toaew-bp--press).is-hover {
+	background-color: var(--toaew-bp-bg-h);
+}
+
+html body .toaew-bp,
+html body .toaew-bp:hover,
+html body .toaew-bp:focus {
+	color: var(--toaew-bp-text);
+}
+
+html body .toaew-bp.is-hover {
+	color: var(--toaew-bp-text-h);
+}
+
+html body .toaew-bp--gooey,
+html body .toaew-bp--aurora {
+	background: transparent;
+}
+
+html body .toaew-bp--glass {
+	background-color: var(--toaew-bp-glass);
+}

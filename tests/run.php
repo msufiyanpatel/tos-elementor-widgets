@@ -237,6 +237,24 @@ $html = render_widget( 'TOAEW_Widget_Physics_Playground', array( 'items' => arra
 check( 'physics: empty pills skipped, link is <a>', 2 === substr_count( $html, 'class="toaew-phys__item ' ) && false !== strpos( $html, '<a class="toaew-phys__body toaew-phys__body--pill' ) );
 check( 'physics: escaped + circle shape', false === strpos( $html, '<x>' ) && false !== strpos( $html, 'data-shape="circle"' ) );
 
+// TOS Button Pro.
+$bp_ok = true;
+foreach ( array_keys( TOAEW_Widget_Button_Pro::toaew_styles() ) as $bp_style ) {
+	$bp_html = render_widget( 'TOAEW_Widget_Button_Pro', array( 'style' => $bp_style ) );
+	$bp_ok   = $bp_ok && false !== strpos( $bp_html, 'toaew-bp--' . $bp_style );
+}
+check( 'button pro: all 20 styles render', $bp_ok && 20 === count( TOAEW_Widget_Button_Pro::toaew_styles() ) );
+$html = render_widget( 'TOAEW_Widget_Button_Pro', array( 'style' => 'evil"><script>', 'text' => '<b>Go</b>' ) );
+check( 'button pro: style whitelisted, text escaped', false !== strpos( $html, 'toaew-bp--roll' ) && false === strpos( $html, '<script' ) && false === strpos( $html, '<b>Go</b>' ) );
+$html = render_widget( 'TOAEW_Widget_Button_Pro', array( 'style' => 'morph', 'link' => array( 'url' => '' ) ) );
+check( 'button pro: <button> without link, morph has aria-label + arrow', false !== strpos( $html, '<button class="toaew-bp' ) && false !== strpos( $html, 'aria-label="Get started"' ) && false !== strpos( $html, 'toaew-bp__arrow' ) );
+$html = render_widget( 'TOAEW_Widget_Button_Pro', array( 'style' => 'hold' ) );
+check( 'button pro: hold instruction linked', 1 === preg_match( '/aria-describedby="(toaew-bp-hint-[a-z0-9]+)".*id="\1"/s', $html ) );
+$html = render_widget( 'TOAEW_Widget_Button_Pro', array( 'style' => 'gooey' ) );
+check( 'button pro: gooey filter referenced', 1 === preg_match( '/filter:url\(#(toaew-bp-goo-[a-z0-9]+)\).*<filter id="\1"/s', $html ) );
+$html = render_widget( 'TOAEW_Widget_Button_Pro', array( 'style' => 'bars', 'bars_count' => 99 ) );
+check( 'button pro: bar count clamped', 10 === substr_count( $html, '--n:10' ) );
+
 // Extensions (Cursor + Grain).
 require_once TOAEW_PLUGIN_DIR . 'includes/class-extensions.php';
 $dict = TOAEW_Extensions::grain_dictionary( 'el' );

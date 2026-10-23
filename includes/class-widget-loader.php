@@ -66,6 +66,8 @@ class TOAEW_Widget_Loader {
 		'class-infinite-canvas.php',
 		'class-interactive-globe.php',
 		'class-physics-playground.php',
+		// 0.9.2.
+		'class-button-pro.php',
 	);
 
 	/**

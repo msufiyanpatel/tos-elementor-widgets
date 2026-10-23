@@ -4,11 +4,11 @@ Tags: elementor, widgets, page builder, pricing table, tabs
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 0.9.1
+Stable tag: 0.9.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A collection of 41 advanced, style-scoped Elementor widgets by TechOven: scroll-driven storytelling, mega menu, charts, comparison sliders, hotspots, animated backgrounds, pricing, marquees and more.
+A collection of 42 advanced, style-scoped Elementor widgets by TechOven: scroll-driven storytelling, mega menu, charts, comparison sliders, hotspots, animated backgrounds, pricing, marquees and more.
 
 == Description ==
 
@@ -106,6 +106,7 @@ Numbered journey steps with icons plus a row of value highlights.
 **39. TOS Infinite Canvas** — an endless, draggable field of project tiles with momentum, idle drift and a detail view; swipe row or grid on phones.
 **40. TOS Interactive Globe** — a dotted WebGL globe with markers, arcs, cards and a synced location list (60 preset cities).
 **41. TOS Physics Playground** — pills, logos, stickers or icons that fall with real gravity and can be grabbed and thrown.
+**42. TOS Button Pro** — one button, 20 styles: text roll, scramble, typewriter, text + icon shift, directional fill, liquid fill, gooey blob, stagger bars, pixel dissolve, morphing pill, border beam, spotlight glow, shimmer, neon aurora, liquid glass, 3D press, tilt, confetti burst, hold to confirm, elastic.
 
 = Site-wide effects (Site Settings → TOS Effects) =
 
@@ -185,6 +186,9 @@ The plugin clears Elementor's generated CSS automatically after each update. If 
 * No dedicated unit/integration test suite ships with the plugin.
 
 == Changelog ==
+
+= 0.9.2 =
+* New TOS Button Pro: one button widget with 20 distinctive hover / click styles.
 
 = 0.9.1 =
 * 6 new widgets: Testimonial Wall, Scroll Video, Mask Zoom Hero, Infinite Canvas, Interactive Globe, Physics Playground.
