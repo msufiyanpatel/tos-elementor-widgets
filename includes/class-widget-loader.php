@@ -70,6 +70,11 @@ class TOAEW_Widget_Loader {
 		'class-button-pro.php',
 		// 0.9.4.
 		'class-smart-header.php',
+		// 0.9.5.
+		'class-posts-grid.php',
+		'class-posts-filter.php',
+		'class-magazine-hero.php',
+		'class-reading-toc.php',
 	);
 
 	/**

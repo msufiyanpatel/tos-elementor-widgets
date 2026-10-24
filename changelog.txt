@@ -1,5 +1,42 @@
 == Changelog ==
 
+= 0.9.5 (2026-10-24) =
+
+* New shared query engine for dynamic widgets: post type, taxonomy terms
+  (include / exclude), authors, hand-picked IDs, related posts (same terms as
+  the current post) or the current archive / search query; order by date,
+  title, modified, comments, menu order, random or a custom field; offset,
+  sticky posts, exclude current post / IDs; "nothing found" message.
+* New widget: TOS Smart Posts Grid (toaew-posts-grid).
+  - Layouts: grid, masonry, list, featured (first post large) and carousel.
+  - Carousel shows 1, 2 or 3 rows per slide, columns and rows per device
+    (e.g. 3 × 3 = 9 cards per slide on desktop, 1 column on phones), arrows,
+    dots, autoplay with pause on hover / focus / touch, loop, next-slide peek.
+  - Cards: classic, overlay, side, minimal, hover reveal or any Elementor
+    template (Loop-style); category badge, title tag, meta (date, author,
+    reading time, comments, updated), excerpt length, custom field, read-more.
+  - Pagination: numbered links (work without JavaScript), load more or
+    infinite scroll, through a REST route that reads the widget settings
+    from the saved page (never from the browser) and a signed archive
+    context.
+* New widget: TOS Posts Filter Bar (toaew-posts-filter): chips (single or
+  multiple), dropdown, checkboxes, search and sort; instant or "Apply"
+  button; updates every grid with the same group ID; filters kept in the URL
+  so results can be shared; phones get a "Filters" button and bottom sheet.
+* New widget: TOS Magazine Hero (toaew-magazine-hero): big story + 2–4
+  smaller in five layouts; height, gap, badge taxonomy and meta; phones:
+  stacked list or swipe carousel. No JavaScript.
+* New widget: TOS Reading Progress + TOC (toaew-reading-toc): headings
+  (choose levels, skip a selector) → table of contents with numbering,
+  current-section marker (bar, dot, pill, colour), collapsible, sticky;
+  progress bar at the top / bottom of the screen or inside the box; reading
+  time with countdown; smooth scroll with offset for sticky headers; phones:
+  floating pill with progress ring opening a bottom sheet.
+* Infinite Canvas, Testimonial Wall and Scroll Timeline: new Content
+  Source → Posts option with field mapping (featured image, title,
+  excerpt / content, category, custom fields for role, rating, date).
+* Test suite: post / query stubs and 57 new checks.
+
 = 0.9.4 (2026-10-25) =
 
 * New widget: TOS Smart Header (toaew-smart-header). A complete site header:

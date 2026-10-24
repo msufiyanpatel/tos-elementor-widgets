@@ -32,11 +32,13 @@ $_SERVER['REQUEST_URI'] = '/services/design/';
 $_SERVER['HTTP_HOST']   = 'example.test';
 
 require __DIR__ . '/bootstrap/wordpress.php';
+require __DIR__ . '/bootstrap/posts.php';
 require __DIR__ . '/bootstrap/elementor.php';
 require TOAEW_PLUGIN_DIR . 'includes/class-color-helper.php';
 require TOAEW_PLUGIN_DIR . 'includes/class-assets.php';
 require TOAEW_PLUGIN_DIR . 'includes/class-widget-base.php';
 require TOAEW_PLUGIN_DIR . 'includes/class-plugin.php';
+require TOAEW_PLUGIN_DIR . 'includes/class-query.php';
 
 $pass = 0;
 $fail = array();
@@ -334,6 +336,131 @@ TOAEW_Extensions::before_render( $cursor_el );
 check( 'cursor: unknown state ignored', array() === $cursor_el->attrs );
 $cfg = TOAEW_Extensions::cursor_config();
 check( 'cursor: config defaults', 'dot-ring' === $cfg['preset'] && $cfg['hideNative'] && false !== strpos( $cfg['hover'], 'button' ) );
+
+// ---------------------------------------------------------------------
+// 0.9.5 — dynamic widgets (query engine, grid, filters, magazine, TOC).
+// ---------------------------------------------------------------------
+$html = render_widget( 'TOAEW_Widget_Posts_Grid' );
+check( 'posts grid: 9 cards by default', 9 === substr_count( $html, 'class="toaew-pg__item"' ) );
+check( 'posts grid: titles escaped', false === strpos( $html, 'Post <1>' ) && false !== strpos( $html, 'toaew-pc__link' ) );
+check( 'posts grid: signed context', 1 === preg_match( '/&quot;ctx&quot;:&quot;[A-Za-z0-9+\/=]+\.[a-f0-9]{64}&quot;/', $html ) );
+
+$html = render_widget( 'TOAEW_Widget_Posts_Grid', array( 'layout' => 'carousel', 'rows' => '3', 'columns' => '3', 'q_per_page' => 12 ) );
+check( 'posts grid: carousel layout class', false !== strpos( $html, 'toaew-pg--carousel' ) );
+check( 'posts grid: carousel renders all cards for slides', 12 === substr_count( $html, 'class="toaew-pg__item"' ) );
+check( 'posts grid: carousel has nav', false !== strpos( $html, 'toaew-pg__nav' ) );
+check( 'posts grid: carousel disables pagination', false === strpos( $html, 'toaew-pg__pages' ) && false === strpos( $html, 'toaew-pg__more' ) );
+
+$html = render_widget( 'TOAEW_Widget_Posts_Grid', array( 'layout' => 'evil"><x', 'pagination' => 'numbers', 'q_per_page' => 5 ) );
+check( 'posts grid: layout whitelisted', false !== strpos( $html, 'toaew-pg--grid' ) && false === strpos( $html, 'evil' ) );
+check( 'posts grid: numbers pagination (3 pages)', 3 === substr_count( $html, 'data-page="' ) - 1 && false !== strpos( $html, 'aria-current="page"' ), substr_count( $html, 'data-page="' ) . '' );
+
+$_GET['pg-pgtest'] = '2';
+$pg_widget = new TOAEW_Widget_Posts_Grid( array( 'id' => 'pgtest', 'settings' => array( 'pagination' => 'numbers', 'q_per_page' => 5 ) ) );
+ob_start();
+$pg_widget->render_public();
+$html = (string) ob_get_clean();
+check( 'posts grid: page from URL', 2 === ( $GLOBALS['toaew_last_query']['paged'] ?? 0 ) );
+$_GET = array();
+
+$_GET = array( 'tf_blog_category' => 'design', 'tf_blog_evil' => 'x', 'ts_blog' => '<b>Post</b>', 'to_blog' => 'az' );
+$html = render_widget( 'TOAEW_Widget_Posts_Grid', array( 'group' => 'blog', 'q_per_page' => 12 ) );
+$q    = $GLOBALS['toaew_last_query'];
+check( 'filters: URL taxonomy applied', 6 === substr_count( $html, 'class="toaew-pg__item"' ) );
+check( 'filters: unknown taxonomy dropped', false === strpos( wp_json_encode( $q ), 'evil' ) );
+check( 'filters: search sanitised', 'Post' === ( $q['s'] ?? '' ) );
+check( 'filters: sort applied', 'title' === ( $q['orderby'] ?? '' ) && 'ASC' === ( $q['order'] ?? '' ) );
+$html = render_widget( 'TOAEW_Widget_Posts_Filter' );
+check( 'filter bar: chip pressed from URL', 1 === preg_match( '/data-slug="design"[^>]*aria-pressed="true"|aria-pressed="true"[^>]*data-slug="design"/', $html ) );
+check( 'filter bar: term names escaped', false !== strpos( $html, 'Design &amp; UX' ) );
+check( 'filter bar: sort selected', false !== strpos( $html, 'value="az" selected="selected"' ) );
+check( 'filter bar: active count', false !== strpos( $html, 'data-count="2"' ) );
+$_GET = array();
+$html = render_widget( 'TOAEW_Widget_Posts_Filter', array( 'group' => '' ) );
+check( 'filter bar: no group renders nothing on the frontend', '' === trim( $html ) );
+
+$ctx = array( 'post' => 5, 'vars' => array( 'cat' => 3 ), 'archive' => 1 );
+$sig = TOAEW_Query::sign( $ctx );
+check( 'query: signed context round-trips', $ctx === TOAEW_Query::verify( $sig ) );
+$parts = explode( '.', $sig );
+check( 'query: tampered context rejected', array() === TOAEW_Query::verify( base64_encode( '{"post":5,"vars":{"post_type":"private"}}' ) . '.' . $parts[1] ) );
+check( 'query: garbage context rejected', array() === TOAEW_Query::verify( 'abc' ) );
+$a = TOAEW_Query::args( array( 'q_source' => 'manual', 'q_ids' => '103, 101,x' ), 'q_', TOAEW_Query::clean_state( array() ), 1, array() );
+check( 'query: manual ids keep order', array( 103, 101 ) === $a['post__in'] && 'post__in' === $a['orderby'] );
+$a = TOAEW_Query::args( array( 'q_post_type' => 'evil', 'q_per_page' => 9999, 'q_orderby' => 'sleep(1)' ), 'q_', TOAEW_Query::clean_state( array() ), 99999, array() );
+check( 'query: post type / per page / page / orderby clamped', 'post' === $a['post_type'] && 100 === $a['posts_per_page'] && 1000 === $a['paged'] && 'date' === $a['orderby'] );
+$a = TOAEW_Query::args( array( 'q_offset' => 2, 'q_per_page' => 4 ), 'q_', TOAEW_Query::clean_state( array() ), 3, array() );
+check( 'query: offset respects paging', 10 === $a['offset'] );
+$a = TOAEW_Query::args( array( 'q_source' => 'related', 'q_taxonomy' => 'category' ), 'q_', TOAEW_Query::clean_state( array() ), 1, array( 'post' => 102 ) );
+check( 'query: related uses current terms, excludes current', array( 102 ) === $a['post__not_in'] && array( 2 ) === $a['tax_query'][0]['terms'] );
+
+// REST route: only published docs, only the grid widget type, settings from the saved document.
+$rest_doc = array(
+	array( 'id' => 'sec1', 'elements' => array(
+		array( 'id' => 'abc123', 'widgetType' => 'toaew-posts-grid', 'settings' => array( 'q_per_page' => 4 ) ),
+		array( 'id' => 'def456', 'widgetType' => 'html', 'settings' => array() ),
+	) ),
+);
+\Elementor\Plugin::$instance = (object) array(
+	'documents'        => new class( $rest_doc ) {
+		private $d;
+		public function __construct( $d ) { $this->d = $d; }
+		public function get( $id ) { $d = $this->d; return new class( $d ) { private $d; public function __construct( $d ) { $this->d = $d; } public function get_elements_data() { return $this->d; } }; }
+		public function get_current() { return null; }
+	},
+	'elements_manager' => new class() {
+		public function create_element_instance( $data ) { return new TOAEW_Widget_Posts_Grid( array( 'id' => $data['id'], 'settings' => $data['settings'] ) ); }
+	},
+);
+$r = TOAEW_Query::rest( array( 'doc' => 101, 'el' => 'abc123', 'page' => 2, 'state' => '{"tax":{"category":["news"]}}', 'ctx' => '' ) );
+check( 'rest: returns a page of cards', is_array( $r ) && 2 === $r['page'] && 2 === substr_count( $r['html'], 'class="toaew-pg__item"' ) && 2 === $r['pages'], is_array( $r ) ? wp_json_encode( array( $r['page'], $r['pages'] ) ) : 'error' );
+check( 'rest: other widget types refused', TOAEW_Query::rest( array( 'doc' => 101, 'el' => 'def456', 'page' => 1, 'state' => '', 'ctx' => '' ) ) instanceof WP_Error );
+check( 'rest: unknown doc refused', TOAEW_Query::rest( array( 'doc' => 999, 'el' => 'abc123', 'page' => 1, 'state' => '', 'ctx' => '' ) ) instanceof WP_Error );
+$GLOBALS['toaew_test_locked'] = true;
+check( 'rest: password-protected doc refused', TOAEW_Query::rest( array( 'doc' => 101, 'el' => 'abc123', 'page' => 1, 'state' => '', 'ctx' => '' ) ) instanceof WP_Error );
+unset( $GLOBALS['toaew_test_locked'] );
+\Elementor\Plugin::$instance = null;
+
+// Magazine Hero.
+foreach ( array( 'big-left' => 3, 'big-left-4' => 5, 'big-center' => 5, 'big-top' => 4, 'three' => 3 ) as $layout => $n ) {
+	$html = render_widget( 'TOAEW_Widget_Magazine_Hero', array( 'layout' => $layout ) );
+	check( "magazine: $layout uses $n posts", $n === substr_count( $html, '<article class="toaew-mag__item' ) );
+	check( "magazine: $layout big story count", ( 'three' === $layout ? 0 : 1 ) === substr_count( $html, ' is-big' ) );
+}
+$html = render_widget( 'TOAEW_Widget_Magazine_Hero', array( 'layout' => 'big-center' ) );
+check( 'magazine: big-center puts the lead story in the middle', 1 === preg_match( '/toaew-mag__item--3 is-big.*?Post &lt;12&gt;/s', $html ) );
+$html = render_widget( 'TOAEW_Widget_Magazine_Hero', array( 'layout' => 'x', 'mobile' => 'swipe' ) );
+check( 'magazine: layout whitelisted + swipe mode', false !== strpos( $html, 'toaew-mag--big-left toaew-mag--m-swipe' ) );
+
+// Reading Progress + TOC.
+$html = render_widget( 'TOAEW_Widget_Reading_Toc' );
+check( 'toc: fixed top bar + box + pill', false !== strpos( $html, 'toaew-toc__bar--top' ) && false !== strpos( $html, 'toaew-toc__list' ) && false !== strpos( $html, 'toaew-toc__pill' ) );
+check( 'toc: sticky by default', false !== strpos( $html, 'is-sticky' ) );
+$GLOBALS['toaew_test_singular'] = true;
+$GLOBALS['toaew_test_queried']  = 101;
+$html = render_widget( 'TOAEW_Widget_Reading_Toc', array( 'levels' => array( 'h2', 'script' ), 'progress' => 'inline', 'mobile' => 'evil', 'marker' => '"><x' ) );
+check( 'toc: reading minutes from the post', false !== strpos( $html, '&quot;minutes&quot;:2' ) );
+check( 'toc: levels whitelisted', false !== strpos( $html, '&quot;levels&quot;:[&quot;h2&quot;]' ) );
+check( 'toc: inline bar, choices whitelisted', false !== strpos( $html, 'toaew-toc__bar--inline' ) && false !== strpos( $html, 'toaew-toc--m-pill' ) && false !== strpos( $html, 'toaew-toc--mark-bar' ) );
+unset( $GLOBALS['toaew_test_singular'], $GLOBALS['toaew_test_queried'] );
+$html = render_widget( 'TOAEW_Widget_Reading_Toc', array( 'show_toc' => '', 'progress' => 'bottom' ) );
+check( 'toc: progress-only mode', false !== strpos( $html, 'toaew-toc__bar--bottom' ) && false === strpos( $html, 'toaew-toc__list' ) && false !== strpos( $html, 'no-toc' ) );
+$html = render_widget( 'TOAEW_Widget_Reading_Toc', array( 'collapsible' => 'yes', 'collapsed' => 'yes' ) );
+check( 'toc: collapsed list hidden + toggle', false !== strpos( $html, 'aria-expanded="false"' ) && false !== strpos( $html, '></ol>' ) && 1 === preg_match( '/<ol[^>]+hidden>/', $html ) );
+
+// Dynamic sources on existing widgets.
+$html = render_widget( 'TOAEW_Widget_Infinite_Canvas', array( 'source' => 'posts', 'q_per_page' => 12 ) );
+check( 'canvas posts: items without featured image skipped', 9 === substr_count( $html, 'class="toaew-icanvas__item' ) );
+check( 'canvas posts: category caption + permalink', false !== strpos( $html, 'toaew-icanvas__cat">News' ) && false !== strpos( $html, '?p=' ) );
+$html = render_widget( 'TOAEW_Widget_Testimonial_Wall', array( 'source' => 'posts', 'q_per_page' => 4, 'd_role_field' => 'role', 'd_rating_field' => 'rating' ) );
+check( 'wall posts: 4 reviews', 4 === substr_count( $html, 'class="toaew-twall__item"' ) );
+check( 'wall posts: role from meta + shortcodes stripped', false !== strpos( $html, 'CEO, Acme' ) && false === strpos( $html, '[gallery]' ) );
+check( 'wall posts: rating from meta', false !== strpos( $html, 'toaew-twall__stars' ) || false !== strpos( $html, 'star' ) );
+$html = render_widget( 'TOAEW_Widget_Scroll_Timeline', array( 'source' => 'posts', 'q_per_page' => 5, 'd_date_format' => 'Y', 'q_order' => 'ASC' ) );
+check( 'timeline posts: 5 milestones, dated', 5 === substr_count( $html, 'class="toaew-stl__item"' ) && false !== strpos( $html, 'toaew-stl__date">2026' ) );
+check( 'timeline posts: manual items not used', false === strpos( $html, 'Founded' ) );
+$html = render_widget( 'TOAEW_Widget_Scroll_Timeline' );
+check( 'timeline: manual still default', false !== strpos( $html, 'Founded' ) );
 
 // ---------------------------------------------------------------------
 // JavaScript syntax (needs node).

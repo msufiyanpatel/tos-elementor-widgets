@@ -73,6 +73,7 @@ final class TOAEW_Plugin {
 		require_once TOAEW_PLUGIN_DIR . 'includes/class-widget-loader.php';
 		require_once TOAEW_PLUGIN_DIR . 'includes/class-extensions.php';
 		require_once TOAEW_PLUGIN_DIR . 'includes/class-widget-manager.php';
+		require_once TOAEW_PLUGIN_DIR . 'includes/class-query.php';
 	}
 
 	/**
@@ -93,6 +94,7 @@ final class TOAEW_Plugin {
 		TOAEW_Assets::init();
 		TOAEW_Extensions::init();
 		TOAEW_Widget_Manager::init();
+		TOAEW_Query::init();
 	}
 
 	/**

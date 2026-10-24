@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: TOS Design for Elementor 0.9.4\n"
+"Project-Id-Version: TOS Design for Elementor 0.9.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-24 13:45+0500\n"
+"POT-Creation-Date: 2026-10-24 21:57+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -117,7 +117,7 @@ msgid "Cursor Over This Element"
 msgstr ""
 
 #: includes/class-extensions.php:350 widgets/class-review-carousel.php:779
-#: widgets/class-testimonial-wall.php:592
+#: widgets/class-testimonial-wall.php:737
 msgid "Default"
 msgstr ""
 
@@ -129,8 +129,8 @@ msgstr ""
 #: widgets/class-journey-insights.php:252 widgets/class-mega-menu.php:205
 #: widgets/class-physics-playground.php:155 widgets/class-pie-chart.php:208
 #: widgets/class-pie-chart.php:841 widgets/class-pinned-split.php:93
-#: widgets/class-pinned-split.php:416 widgets/class-smart-header.php:708
-#: widgets/class-stats-counter.php:145
+#: widgets/class-pinned-split.php:416 widgets/class-posts-filter.php:114
+#: widgets/class-smart-header.php:708 widgets/class-stats-counter.php:145
 msgid "Label"
 msgstr ""
 
@@ -138,10 +138,10 @@ msgstr ""
 #: widgets/class-bento-grid.php:139 widgets/class-feature-explorer.php:124
 #: widgets/class-horizontal-scroll-gallery.php:182
 #: widgets/class-image-hotspots.php:85 widgets/class-image-hotspots.php:92
-#: widgets/class-infinite-canvas.php:131 widgets/class-mask-zoom-hero.php:247
+#: widgets/class-infinite-canvas.php:134 widgets/class-mask-zoom-hero.php:247
 #: widgets/class-mask-zoom-hero.php:262
 #: widgets/class-physics-playground.php:164
-#: widgets/class-scroll-gallery.php:183 widgets/class-scroll-timeline.php:134
+#: widgets/class-scroll-gallery.php:183 widgets/class-scroll-timeline.php:136
 #: widgets/class-smart-header.php:341 widgets/class-stacking-cards.php:122
 msgid "Image"
 msgstr ""
@@ -234,9 +234,11 @@ msgstr ""
 #: includes/class-kit-tab.php:104 widgets/class-animated-gradient.php:82
 #: widgets/class-button-pro.php:122 widgets/class-feature-explorer.php:246
 #: widgets/class-image-sequence.php:340 widgets/class-interactive-globe.php:694
-#: widgets/class-pinned-split.php:334 widgets/class-pricing-toggle.php:151
-#: widgets/class-pricing-toggle.php:192 widgets/class-smart-header.php:617
-#: widgets/class-stats-counter.php:296 widgets/class-text-effects.php:303
+#: widgets/class-magazine-hero.php:205 widgets/class-pinned-split.php:334
+#: widgets/class-posts-filter.php:281 widgets/class-pricing-toggle.php:151
+#: widgets/class-pricing-toggle.php:192 widgets/class-reading-toc.php:372
+#: widgets/class-smart-header.php:617 widgets/class-stats-counter.php:296
+#: widgets/class-text-effects.php:303
 msgid "Style"
 msgstr ""
 
@@ -376,8 +378,390 @@ msgstr ""
 msgid "Unserializing instances of this class is forbidden."
 msgstr ""
 
-#: includes/class-plugin.php:200 includes/class-widget-manager.php:285
+#: includes/class-plugin.php:202 includes/class-widget-manager.php:285
 msgid "TOS Design"
+msgstr ""
+
+#: includes/class-query.php:54
+msgid "Posts"
+msgstr ""
+
+#: includes/class-query.php:55
+msgid "Pages"
+msgstr ""
+
+#: includes/class-query.php:74 widgets/class-smart-header.php:148
+msgid "— None —"
+msgstr ""
+
+#: includes/class-query.php:75
+msgid "Categories"
+msgstr ""
+
+#: includes/class-query.php:76
+msgid "Tags"
+msgstr ""
+
+#: includes/class-query.php:99
+msgid "Query"
+msgstr ""
+
+#: includes/class-query.php:109 widgets/class-case-study-showcase.php:152
+#: widgets/class-pricing-comparison-table.php:218
+#: widgets/class-pricing-comparison-table.php:633
+#: widgets/class-pricing-comparison-table.php:1176
+#: widgets/class-review-carousel.php:573 widgets/class-review-carousel.php:635
+#: widgets/class-scroll-video.php:253 widgets/class-testimonial-marquee.php:313
+#: widgets/class-testimonial-marquee.php:409 widgets/class-text-ticker.php:280
+msgid "Show"
+msgstr ""
+
+#: includes/class-query.php:113
+msgid "Posts of a type"
+msgstr ""
+
+#: includes/class-query.php:114
+msgid "Current archive / search results"
+msgstr ""
+
+#: includes/class-query.php:115
+msgid "Related to the current post"
+msgstr ""
+
+#: includes/class-query.php:116
+msgid "Hand-picked posts"
+msgstr ""
+
+#: includes/class-query.php:124
+msgid "Post Type"
+msgstr ""
+
+#: includes/class-query.php:135
+msgid "Post IDs"
+msgstr ""
+
+#: includes/class-query.php:136
+msgid "Comma separated, in the order to show them."
+msgstr ""
+
+#: includes/class-query.php:146
+msgid "Filter By Taxonomy"
+msgstr ""
+
+#: includes/class-query.php:147
+msgid "Related posts: shares terms in this taxonomy."
+msgstr ""
+
+#: includes/class-query.php:158 widgets/class-posts-filter.php:148
+msgid "Only These Terms"
+msgstr ""
+
+#: includes/class-query.php:159
+msgid "Slugs, comma separated. Empty = all."
+msgstr ""
+
+#: includes/class-query.php:172
+msgid "Exclude Terms"
+msgstr ""
+
+#: includes/class-query.php:184
+msgid "Only These Authors"
+msgstr ""
+
+#: includes/class-query.php:185
+msgid "User IDs, comma separated."
+msgstr ""
+
+#: includes/class-query.php:194
+msgid "Exclude Post IDs"
+msgstr ""
+
+#: includes/class-query.php:203
+msgid "Exclude The Current Post"
+msgstr ""
+
+#: includes/class-query.php:214
+msgid "Order By"
+msgstr ""
+
+#: includes/class-query.php:218 includes/class-query.php:424
+#: widgets/class-magazine-hero.php:173 widgets/class-scroll-timeline.php:405
+msgid "Date"
+msgstr ""
+
+#: includes/class-query.php:219 includes/class-query.php:428
+msgid "Last updated"
+msgstr ""
+
+#: includes/class-query.php:220 widgets/class-bento-grid.php:118
+#: widgets/class-feature-explorer.php:103 widgets/class-image-hotspots.php:169
+#: widgets/class-infinite-canvas.php:144 widgets/class-journey-insights.php:132
+#: widgets/class-journey-insights.php:261
+#: widgets/class-journey-insights.php:391 widgets/class-pie-chart.php:162
+#: widgets/class-pie-chart.php:541 widgets/class-pinned-split.php:103
+#: widgets/class-pinned-split.php:425 widgets/class-posts-grid.php:346
+#: widgets/class-process-flow.php:203 widgets/class-process-flow.php:303
+#: widgets/class-reading-toc.php:157 widgets/class-reading-toc.php:411
+#: widgets/class-review-showcase.php:136 widgets/class-scroll-timeline.php:105
+#: widgets/class-scroll-timeline.php:414 widgets/class-scrollable-tabs.php:354
+#: widgets/class-spotlight-cards.php:102 widgets/class-stacking-cards.php:101
+#: widgets/class-stacking-cards.php:442
+msgid "Title"
+msgstr ""
+
+#: includes/class-query.php:221 includes/class-query.php:520
+msgid "Most commented"
+msgstr ""
+
+#: includes/class-query.php:222
+msgid "Menu order"
+msgstr ""
+
+#: includes/class-query.php:223
+msgid "Random"
+msgstr ""
+
+#: includes/class-query.php:224
+msgid "Custom field (text)"
+msgstr ""
+
+#: includes/class-query.php:225
+msgid "Custom field (number)"
+msgstr ""
+
+#: includes/class-query.php:235
+msgid "Custom Field Key"
+msgstr ""
+
+#: includes/class-query.php:244
+msgid "Order"
+msgstr ""
+
+#: includes/class-query.php:248
+msgid "Newest / highest first"
+msgstr ""
+
+#: includes/class-query.php:249
+msgid "Oldest / lowest first"
+msgstr ""
+
+#: includes/class-query.php:258
+msgid "Posts Per Page"
+msgstr ""
+
+#: includes/class-query.php:259
+msgid "Current archive: empty = the site's setting."
+msgstr ""
+
+#: includes/class-query.php:270
+msgid "Skip First"
+msgstr ""
+
+#: includes/class-query.php:282
+msgid "Sticky Posts First"
+msgstr ""
+
+#: includes/class-query.php:295
+msgid "Nothing Found Message"
+msgstr ""
+
+#: includes/class-query.php:297
+msgid "Nothing found. Try another filter."
+msgstr ""
+
+#: includes/class-query.php:313 widgets/class-case-study-showcase.php:533
+#: widgets/class-posts-grid.php:284 widgets/class-review-carousel.php:801
+#: widgets/class-stacking-cards.php:331 widgets/class-testimonial-boxes.php:389
+#: widgets/class-testimonial-marquee.php:485
+#: widgets/class-testimonial-wall.php:757
+msgid "Card"
+msgstr ""
+
+#: includes/class-query.php:318
+msgid "Card Design"
+msgstr ""
+
+#: includes/class-query.php:322
+msgid "Classic (image, then text)"
+msgstr ""
+
+#: includes/class-query.php:323
+msgid "Overlay (text on the image)"
+msgstr ""
+
+#: includes/class-query.php:324
+msgid "Side (image beside text)"
+msgstr ""
+
+#: includes/class-query.php:325
+msgid "Minimal (no image)"
+msgstr ""
+
+#: includes/class-query.php:326
+msgid "Reveal (details slide up on hover)"
+msgstr ""
+
+#: includes/class-query.php:327
+msgid "My Elementor template"
+msgstr ""
+
+#: includes/class-query.php:335
+msgid "Card Template"
+msgstr ""
+
+#: includes/class-query.php:336
+msgid ""
+"A saved Elementor template; use dynamic tags (post title, image…) in it."
+msgstr ""
+
+#: includes/class-query.php:347 widgets/class-scroll-timeline.php:523
+msgid "Featured Image"
+msgstr ""
+
+#: includes/class-query.php:358 widgets/class-before-after.php:119
+#: widgets/class-physics-playground.php:675
+msgid "Image Size"
+msgstr ""
+
+#: includes/class-query.php:362 widgets/class-infinite-canvas.php:168
+#: widgets/class-interactive-globe.php:284
+#: widgets/class-interactive-globe.php:519
+msgid "Medium"
+msgstr ""
+
+#: includes/class-query.php:363 widgets/class-before-after.php:123
+msgid "Medium large"
+msgstr ""
+
+#: includes/class-query.php:364 widgets/class-before-after.php:124
+#: widgets/class-horizontal-scroll-gallery.php:245
+#: widgets/class-infinite-canvas.php:169 widgets/class-scroll-gallery.php:284
+msgid "Large"
+msgstr ""
+
+#: includes/class-query.php:365 widgets/class-before-after.php:125
+msgid "Full"
+msgstr ""
+
+#: includes/class-query.php:377 widgets/class-infinite-canvas.php:385
+msgid "Image Shape"
+msgstr ""
+
+#: includes/class-query.php:396 widgets/class-magazine-hero.php:156
+msgid "Category Badge From"
+msgstr ""
+
+#: includes/class-query.php:408 widgets/class-magazine-hero.php:193
+msgid "Title Tag"
+msgstr ""
+
+#: includes/class-query.php:419 widgets/class-magazine-hero.php:167
+msgid "Meta"
+msgstr ""
+
+#: includes/class-query.php:425 widgets/class-magazine-hero.php:174
+msgid "Author"
+msgstr ""
+
+#: includes/class-query.php:426 widgets/class-magazine-hero.php:175
+msgid "Reading time"
+msgstr ""
+
+#: includes/class-query.php:427
+msgid "Comments"
+msgstr ""
+
+#: includes/class-query.php:438
+msgid "Excerpt Length (words)"
+msgstr ""
+
+#: includes/class-query.php:439
+msgid "0 = no excerpt."
+msgstr ""
+
+#: includes/class-query.php:451
+msgid "Custom Field To Show"
+msgstr ""
+
+#: includes/class-query.php:452
+msgid ""
+"Meta key, e.g. price or location. Works with ACF / JetEngine / Meta Box "
+"fields."
+msgstr ""
+
+#: includes/class-query.php:461
+msgid "Custom Field Label"
+msgstr ""
+
+#: includes/class-query.php:473
+msgid "\"Read More\" Text"
+msgstr ""
+
+#: includes/class-query.php:474
+msgid "Empty = the whole card is the link."
+msgstr ""
+
+#: includes/class-query.php:476 widgets/class-infinite-canvas.php:283
+msgid "Read more"
+msgstr ""
+
+#: includes/class-query.php:516
+msgid "Newest"
+msgstr ""
+
+#: includes/class-query.php:517
+msgid "Oldest"
+msgstr ""
+
+#: includes/class-query.php:518
+msgid "Title A–Z"
+msgstr ""
+
+#: includes/class-query.php:519
+msgid "Title Z–A"
+msgstr ""
+
+#: includes/class-query.php:521
+msgid "Recently updated"
+msgstr ""
+
+#. translators: %s: date.
+#: includes/class-query.php:868
+#, php-format
+msgid "Updated %s"
+msgstr ""
+
+#. translators: %d: minutes.
+#: includes/class-query.php:875 widgets/class-magazine-hero.php:287
+#: widgets/class-reading-toc.php:462
+#, php-format
+msgid "%d min read"
+msgstr ""
+
+#. translators: %d: comments.
+#: includes/class-query.php:880
+#, php-format
+msgid "%d comment"
+msgid_plural "%d comments"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-query.php:1018
+msgid "Content Source"
+msgstr ""
+
+#: includes/class-query.php:1019
+msgid ""
+"Posts: fill the items from any post type, category, hand-picked posts or the "
+"current archive."
+msgstr ""
+
+#: includes/class-query.php:1023
+msgid "Manual (items below)"
+msgstr ""
+
+#: includes/class-query.php:1024
+msgid "Posts / custom post type"
 msgstr ""
 
 #: includes/class-updater.php:162
@@ -575,9 +959,10 @@ msgstr ""
 #: widgets/class-animated-gradient.php:265
 #: widgets/class-animated-gradient.php:339
 #: widgets/class-case-study-showcase.php:366
-#: widgets/class-infinite-canvas.php:445 widgets/class-infinite-canvas.php:770
+#: widgets/class-infinite-canvas.php:553 widgets/class-infinite-canvas.php:878
 #: widgets/class-mask-zoom-hero.php:375 widgets/class-mask-zoom-hero.php:685
-#: widgets/class-pinned-split.php:134 widgets/class-process-zigzag.php:275
+#: widgets/class-pinned-split.php:134 widgets/class-posts-filter.php:269
+#: widgets/class-posts-grid.php:250 widgets/class-process-zigzag.php:275
 #: widgets/class-scroll-video.php:422 widgets/class-scroll-video.php:735
 #: widgets/class-scrollable-tabs.php:510 widgets/class-smart-header.php:773
 #: widgets/class-stacking-cards.php:132 widgets/class-stacking-cards.php:472
@@ -611,7 +996,7 @@ msgstr ""
 #: widgets/class-animated-button-one.php:185
 #: widgets/class-animated-button-two.php:179 widgets/class-button-pro.php:156
 #: widgets/class-feature-explorer.php:143 widgets/class-image-hotspots.php:208
-#: widgets/class-infinite-canvas.php:174
+#: widgets/class-infinite-canvas.php:177
 #: widgets/class-interactive-globe.php:260 widgets/class-logo-marquee.php:101
 #: widgets/class-mega-menu.php:215 widgets/class-smart-header.php:393
 #: widgets/class-smart-header.php:440 widgets/class-smart-header.php:447
@@ -692,7 +1077,7 @@ msgstr ""
 #: widgets/class-feature-glow-icon.php:317
 #: widgets/class-feature-glow-icon.php:545
 #: widgets/class-feature-glow-icon.php:627 widgets/class-image-hotspots.php:225
-#: widgets/class-infinite-canvas.php:333 widgets/class-mask-zoom-hero.php:322
+#: widgets/class-infinite-canvas.php:441 widgets/class-mask-zoom-hero.php:322
 #: widgets/class-mega-menu.php:430 widgets/class-pie-chart.php:314
 #: widgets/class-pinned-split.php:201
 #: widgets/class-pricing-comparison-table.php:279
@@ -703,7 +1088,7 @@ msgstr ""
 #: widgets/class-scroll-text-fill.php:387 widgets/class-scroll-video.php:142
 #: widgets/class-smart-header.php:798 widgets/class-stacking-cards.php:221
 #: widgets/class-stats-counter.php:263 widgets/class-testimonial-boxes.php:556
-#: widgets/class-testimonial-wall.php:890 widgets/class-text-effects.php:167
+#: widgets/class-testimonial-wall.php:1035 widgets/class-text-effects.php:167
 #: widgets/class-vertical-image-tabs.php:281
 msgid "Left"
 msgstr ""
@@ -719,7 +1104,7 @@ msgstr ""
 #: widgets/class-feature-glow-icon.php:325
 #: widgets/class-feature-glow-icon.php:553
 #: widgets/class-feature-glow-icon.php:635 widgets/class-image-hotspots.php:226
-#: widgets/class-infinite-canvas.php:334 widgets/class-mask-zoom-hero.php:323
+#: widgets/class-infinite-canvas.php:442 widgets/class-mask-zoom-hero.php:323
 #: widgets/class-mega-menu.php:438 widgets/class-pie-chart.php:315
 #: widgets/class-pinned-split.php:205
 #: widgets/class-pricing-comparison-table.php:287
@@ -730,7 +1115,7 @@ msgstr ""
 #: widgets/class-scroll-text-fill.php:395 widgets/class-scroll-video.php:143
 #: widgets/class-stacking-cards.php:220 widgets/class-stats-counter.php:271
 #: widgets/class-testimonial-boxes.php:564
-#: widgets/class-testimonial-wall.php:898 widgets/class-text-effects.php:175
+#: widgets/class-testimonial-wall.php:1043 widgets/class-text-effects.php:175
 #: widgets/class-vertical-image-tabs.php:285
 msgid "Right"
 msgstr ""
@@ -751,13 +1136,15 @@ msgstr ""
 #: widgets/class-animated-button-one.php:269
 #: widgets/class-animated-button-one.php:666
 #: widgets/class-animated-button-two.php:616 widgets/class-bento-grid.php:334
-#: widgets/class-infinite-canvas.php:644
+#: widgets/class-infinite-canvas.php:262 widgets/class-infinite-canvas.php:752
 #: widgets/class-interactive-globe.php:365 widgets/class-logo-marquee.php:190
-#: widgets/class-mask-zoom-hero.php:137 widgets/class-process-flow.php:271
-#: widgets/class-process-flow.php:374 widgets/class-review-carousel.php:370
-#: widgets/class-review-carousel.php:924 widgets/class-smart-header.php:526
-#: widgets/class-testimonial-marquee.php:399
-#: widgets/class-testimonial-wall.php:409 widgets/class-text-ticker.php:269
+#: widgets/class-mask-zoom-hero.php:137 widgets/class-posts-grid.php:214
+#: widgets/class-posts-grid.php:238 widgets/class-process-flow.php:271
+#: widgets/class-process-flow.php:374 widgets/class-reading-toc.php:268
+#: widgets/class-review-carousel.php:370 widgets/class-review-carousel.php:924
+#: widgets/class-scroll-timeline.php:456 widgets/class-scroll-timeline.php:493
+#: widgets/class-smart-header.php:526 widgets/class-testimonial-marquee.php:399
+#: widgets/class-testimonial-wall.php:554 widgets/class-text-ticker.php:269
 msgid "None"
 msgstr ""
 
@@ -775,7 +1162,7 @@ msgstr ""
 #: widgets/class-pricing-comparison-table.php:1223
 #: widgets/class-pricing-toggle.php:164 widgets/class-scroll-text-fill.php:298
 #: widgets/class-stats-counter.php:258 widgets/class-testimonial-boxes.php:552
-#: widgets/class-testimonial-wall.php:885 widgets/class-text-effects.php:163
+#: widgets/class-testimonial-wall.php:1030 widgets/class-text-effects.php:163
 msgid "Alignment"
 msgstr ""
 
@@ -797,7 +1184,7 @@ msgstr ""
 #: widgets/class-scroll-text-fill.php:391 widgets/class-scroll-video.php:139
 #: widgets/class-scroll-video.php:445 widgets/class-smart-header.php:799
 #: widgets/class-stats-counter.php:267 widgets/class-testimonial-boxes.php:560
-#: widgets/class-testimonial-wall.php:894 widgets/class-text-effects.php:171
+#: widgets/class-testimonial-wall.php:1039 widgets/class-text-effects.php:171
 msgid "Center"
 msgstr ""
 
@@ -829,12 +1216,13 @@ msgstr ""
 #: widgets/class-animated-button-two.php:280 widgets/class-before-after.php:332
 #: widgets/class-button-pro.php:431 widgets/class-mask-zoom-hero.php:721
 #: widgets/class-mega-menu.php:458 widgets/class-physics-playground.php:577
-#: widgets/class-process-flow.php:625 widgets/class-process-flow.php:999
-#: widgets/class-review-showcase.php:1006 widgets/class-smart-header.php:1079
-#: widgets/class-smart-header.php:1108 widgets/class-smart-header.php:1127
-#: widgets/class-smart-header.php:1204 widgets/class-stacking-cards.php:424
+#: widgets/class-posts-filter.php:285 widgets/class-process-flow.php:625
+#: widgets/class-process-flow.php:999 widgets/class-review-showcase.php:1006
+#: widgets/class-smart-header.php:1079 widgets/class-smart-header.php:1108
+#: widgets/class-smart-header.php:1127 widgets/class-smart-header.php:1204
+#: widgets/class-stacking-cards.php:424
 #: widgets/class-testimonial-marquee.php:637
-#: widgets/class-testimonial-wall.php:880 widgets/class-text-effects.php:311
+#: widgets/class-testimonial-wall.php:1025 widgets/class-text-effects.php:311
 msgid "Typography"
 msgstr ""
 
@@ -845,16 +1233,16 @@ msgstr ""
 #: widgets/class-animated-gradient.php:323 widgets/class-before-after.php:331
 #: widgets/class-bento-grid.php:201 widgets/class-bento-grid.php:354
 #: widgets/class-feature-explorer.php:254 widgets/class-image-hotspots.php:366
-#: widgets/class-infinite-canvas.php:733 widgets/class-mask-zoom-hero.php:636
+#: widgets/class-infinite-canvas.php:841 widgets/class-mask-zoom-hero.php:636
 #: widgets/class-physics-playground.php:608 widgets/class-pinned-split.php:403
 #: widgets/class-pricing-comparison-table.php:2108
 #: widgets/class-pricing-comparison-table.php:2138
 #: widgets/class-pricing-comparison-table.php:2285
 #: widgets/class-process-flow.php:923 widgets/class-process-flow.php:978
 #: widgets/class-process-zigzag.php:703 widgets/class-review-showcase.php:973
-#: widgets/class-scroll-timeline.php:387 widgets/class-scroll-video.php:670
+#: widgets/class-scroll-timeline.php:392 widgets/class-scroll-video.php:670
 #: widgets/class-scrollable-tabs.php:434 widgets/class-spotlight-cards.php:234
-#: widgets/class-stacking-cards.php:351 widgets/class-testimonial-wall.php:703
+#: widgets/class-stacking-cards.php:351 widgets/class-testimonial-wall.php:848
 #: widgets/class-text-effects.php:308 widgets/class-text-ticker.php:411
 msgid "Text Color"
 msgstr ""
@@ -866,10 +1254,10 @@ msgstr ""
 #: widgets/class-animated-button-two.php:526
 #: widgets/class-animated-button-two.php:662
 #: widgets/class-animated-button-two.php:785 widgets/class-button-pro.php:447
-#: widgets/class-infinite-canvas.php:637
+#: widgets/class-infinite-canvas.php:745
 #: widgets/class-pricing-comparison-table.php:2133
 #: widgets/class-review-carousel.php:1198
-#: widgets/class-testimonial-wall.php:879
+#: widgets/class-testimonial-wall.php:1024
 msgid "Hover"
 msgstr ""
 
@@ -889,13 +1277,13 @@ msgstr ""
 #: widgets/class-process-flow.php:805 widgets/class-process-flow.php:1004
 #: widgets/class-review-carousel.php:857 widgets/class-review-showcase.php:699
 #: widgets/class-review-showcase.php:862 widgets/class-scroll-gallery.php:333
-#: widgets/class-scroll-text-fill.php:371 widgets/class-scroll-timeline.php:353
+#: widgets/class-scroll-text-fill.php:371 widgets/class-scroll-timeline.php:358
 #: widgets/class-scroll-video.php:686 widgets/class-scrollable-tabs.php:453
 #: widgets/class-smart-header.php:1182 widgets/class-spotlight-cards.php:253
 #: widgets/class-stacking-cards.php:380 widgets/class-testimonial-boxes.php:338
 #: widgets/class-testimonial-boxes.php:429
 #: widgets/class-testimonial-marquee.php:523
-#: widgets/class-testimonial-wall.php:650
+#: widgets/class-testimonial-wall.php:795
 #: widgets/class-vertical-image-tabs.php:378
 msgid "Padding"
 msgstr ""
@@ -922,7 +1310,7 @@ msgstr ""
 #: widgets/class-animated-button-one.php:513
 #: widgets/class-animated-button-two.php:416
 #: widgets/class-animated-gradient.php:194 widgets/class-chart.php:289
-#: widgets/class-infinite-canvas.php:234
+#: widgets/class-infinite-canvas.php:342 widgets/class-magazine-hero.php:115
 #: widgets/class-physics-playground.php:297 widgets/class-pie-chart.php:439
 #: widgets/class-smart-header.php:1134 widgets/class-smart-header.php:1205
 msgid "Height"
@@ -949,6 +1337,7 @@ msgstr ""
 #: widgets/class-interactive-globe.php:783
 #: widgets/class-journey-insights.php:666 widgets/class-mega-menu.php:516
 #: widgets/class-mega-menu.php:584 widgets/class-pie-chart.php:499
+#: widgets/class-posts-grid.php:289 widgets/class-posts-grid.php:397
 #: widgets/class-pricing-comparison-table.php:2116
 #: widgets/class-pricing-comparison-table.php:2146
 #: widgets/class-pricing-comparison-table.php:2294
@@ -956,7 +1345,7 @@ msgstr ""
 #: widgets/class-process-zigzag.php:693 widgets/class-review-carousel.php:1195
 #: widgets/class-review-carousel.php:1200 widgets/class-review-showcase.php:649
 #: widgets/class-review-showcase.php:824 widgets/class-scroll-gallery.php:345
-#: widgets/class-scroll-timeline.php:325 widgets/class-scrollable-tabs.php:424
+#: widgets/class-scroll-timeline.php:330 widgets/class-scrollable-tabs.php:424
 #: widgets/class-smart-header.php:966 widgets/class-smart-header.php:1005
 #: widgets/class-smart-header.php:1017 widgets/class-smart-header.php:1102
 #: widgets/class-smart-header.php:1176 widgets/class-smart-header.php:1202
@@ -964,7 +1353,7 @@ msgstr ""
 #: widgets/class-testimonial-boxes.php:397
 #: widgets/class-testimonial-marquee.php:436
 #: widgets/class-testimonial-marquee.php:537
-#: widgets/class-testimonial-wall.php:693 widgets/class-text-ticker.php:307
+#: widgets/class-testimonial-wall.php:838 widgets/class-text-ticker.php:307
 #: widgets/class-vertical-image-tabs.php:469
 #: widgets/class-vertical-image-tabs.php:520
 #: widgets/class-vertical-image-tabs.php:591
@@ -1009,9 +1398,10 @@ msgstr ""
 
 #: widgets/class-animated-button-one.php:654
 #: widgets/class-animated-button-two.php:604 widgets/class-button-pro.php:445
-#: widgets/class-button-pro.php:459 widgets/class-review-carousel.php:1196
+#: widgets/class-button-pro.php:459 widgets/class-posts-grid.php:290
+#: widgets/class-review-carousel.php:1196
 #: widgets/class-review-carousel.php:1201
-#: widgets/class-testimonial-wall.php:878
+#: widgets/class-testimonial-wall.php:1023
 msgid "Border"
 msgstr ""
 
@@ -1300,7 +1690,7 @@ msgstr ""
 msgid "Defaults to the circle size when empty."
 msgstr ""
 
-#: widgets/class-animated-button-two.php:431
+#: widgets/class-animated-button-two.php:431 widgets/class-posts-grid.php:307
 msgid "Text Padding"
 msgstr ""
 
@@ -1328,7 +1718,7 @@ msgstr ""
 #: widgets/class-animated-button-two.php:516
 #: widgets/class-animated-button-two.php:531
 #: widgets/class-animated-gradient.php:338
-#: widgets/class-infinite-canvas.php:759 widgets/class-mask-zoom-hero.php:674
+#: widgets/class-infinite-canvas.php:867 widgets/class-mask-zoom-hero.php:674
 #: widgets/class-scroll-video.php:725 widgets/class-scrollable-tabs.php:500
 #: widgets/class-stacking-cards.php:459
 msgid "Button Background"
@@ -1502,7 +1892,7 @@ msgstr ""
 #: widgets/class-case-study-showcase.php:162
 #: widgets/class-feature-glow-icon.php:144
 #: widgets/class-feature-glow-icon.php:533 widgets/class-image-sequence.php:268
-#: widgets/class-infinite-canvas.php:414
+#: widgets/class-infinite-canvas.php:522
 #: widgets/class-interactive-globe.php:600 widgets/class-mask-zoom-hero.php:343
 #: widgets/class-pricing-comparison-table.php:240
 #: widgets/class-process-zigzag.php:202 widgets/class-process-zigzag.php:514
@@ -1531,19 +1921,21 @@ msgstr ""
 #: widgets/class-animated-gradient.php:255 widgets/class-bento-grid.php:129
 #: widgets/class-button-pro.php:132 widgets/class-button-pro.php:444
 #: widgets/class-button-pro.php:458 widgets/class-image-hotspots.php:180
-#: widgets/class-image-sequence.php:279 widgets/class-infinite-canvas.php:435
-#: widgets/class-interactive-globe.php:784 widgets/class-mask-zoom-hero.php:97
-#: widgets/class-mask-zoom-hero.php:109 widgets/class-mask-zoom-hero.php:364
-#: widgets/class-physics-playground.php:153 widgets/class-process-flow.php:314
-#: widgets/class-process-flow.php:382 widgets/class-process-zigzag.php:506
-#: widgets/class-review-carousel.php:973 widgets/class-scroll-text-fill.php:149
-#: widgets/class-scroll-text-fill.php:262 widgets/class-scroll-timeline.php:114
-#: widgets/class-scroll-timeline.php:418 widgets/class-scroll-video.php:412
-#: widgets/class-smart-header.php:438 widgets/class-smart-header.php:897
-#: widgets/class-smart-header.php:1203 widgets/class-spotlight-cards.php:113
-#: widgets/class-stacking-cards.php:112 widgets/class-stacking-cards.php:451
-#: widgets/class-testimonial-wall.php:722
-#: widgets/class-testimonial-wall.php:877 widgets/class-text-effects.php:84
+#: widgets/class-image-sequence.php:279 widgets/class-infinite-canvas.php:543
+#: widgets/class-interactive-globe.php:784 widgets/class-magazine-hero.php:210
+#: widgets/class-mask-zoom-hero.php:97 widgets/class-mask-zoom-hero.php:109
+#: widgets/class-mask-zoom-hero.php:364
+#: widgets/class-physics-playground.php:153 widgets/class-posts-filter.php:286
+#: widgets/class-process-flow.php:314 widgets/class-process-flow.php:382
+#: widgets/class-process-zigzag.php:506 widgets/class-review-carousel.php:973
+#: widgets/class-scroll-text-fill.php:149
+#: widgets/class-scroll-text-fill.php:262 widgets/class-scroll-timeline.php:116
+#: widgets/class-scroll-timeline.php:423 widgets/class-scroll-timeline.php:487
+#: widgets/class-scroll-video.php:412 widgets/class-smart-header.php:438
+#: widgets/class-smart-header.php:897 widgets/class-smart-header.php:1203
+#: widgets/class-spotlight-cards.php:113 widgets/class-stacking-cards.php:112
+#: widgets/class-stacking-cards.php:451 widgets/class-testimonial-wall.php:867
+#: widgets/class-testimonial-wall.php:1022 widgets/class-text-effects.php:84
 #: widgets/class-text-effects.php:140 widgets/class-text-ticker.php:167
 msgid "Text"
 msgstr ""
@@ -1563,7 +1955,7 @@ msgstr ""
 
 #: widgets/class-animated-gradient.php:274
 #: widgets/class-case-study-showcase.php:375
-#: widgets/class-infinite-canvas.php:454 widgets/class-mask-zoom-hero.php:385
+#: widgets/class-infinite-canvas.php:562 widgets/class-mask-zoom-hero.php:385
 #: widgets/class-pinned-split.php:143 widgets/class-process-zigzag.php:285
 #: widgets/class-scroll-video.php:431 widgets/class-stacking-cards.php:142
 msgid "Button Link"
@@ -1580,7 +1972,7 @@ msgstr ""
 
 #: widgets/class-animated-gradient.php:336
 #: widgets/class-case-study-showcase.php:506
-#: widgets/class-infinite-canvas.php:743
+#: widgets/class-infinite-canvas.php:851
 #: widgets/class-interactive-globe.php:837 widgets/class-mask-zoom-hero.php:646
 #: widgets/class-physics-playground.php:545
 #: widgets/class-pricing-comparison-table.php:1360
@@ -1590,7 +1982,7 @@ msgstr ""
 
 #: widgets/class-animated-gradient.php:337 widgets/class-bento-grid.php:385
 #: widgets/class-feature-explorer.php:273 widgets/class-image-hotspots.php:369
-#: widgets/class-infinite-canvas.php:744 widgets/class-infinite-canvas.php:825
+#: widgets/class-infinite-canvas.php:852 widgets/class-infinite-canvas.php:933
 #: widgets/class-interactive-globe.php:807 widgets/class-mask-zoom-hero.php:563
 #: widgets/class-mask-zoom-hero.php:647 widgets/class-process-flow.php:932
 #: widgets/class-scroll-video.php:681 widgets/class-spotlight-cards.php:263
@@ -1637,24 +2029,6 @@ msgstr ""
 msgid "After"
 msgstr ""
 
-#: widgets/class-before-after.php:119 widgets/class-physics-playground.php:675
-msgid "Image Size"
-msgstr ""
-
-#: widgets/class-before-after.php:123
-msgid "Medium large"
-msgstr ""
-
-#: widgets/class-before-after.php:124
-#: widgets/class-horizontal-scroll-gallery.php:245
-#: widgets/class-infinite-canvas.php:166 widgets/class-scroll-gallery.php:284
-msgid "Large"
-msgstr ""
-
-#: widgets/class-before-after.php:125
-msgid "Full"
-msgstr ""
-
 #: widgets/class-before-after.php:136 widgets/class-image-hotspots.php:263
 #: widgets/class-mega-menu.php:342
 msgid "Behaviour"
@@ -1699,7 +2073,7 @@ msgstr ""
 #: widgets/class-before-after.php:192 widgets/class-logo-marquee.php:189
 #: widgets/class-review-carousel.php:368 widgets/class-smart-header.php:833
 #: widgets/class-testimonial-marquee.php:398
-#: widgets/class-testimonial-wall.php:407 widgets/class-text-ticker.php:268
+#: widgets/class-testimonial-wall.php:552 widgets/class-text-ticker.php:268
 msgid "Always visible"
 msgstr ""
 
@@ -1708,7 +2082,7 @@ msgid "On hover"
 msgstr ""
 
 #: widgets/class-before-after.php:194 widgets/class-chart.php:251
-#: widgets/class-infinite-canvas.php:684
+#: widgets/class-infinite-canvas.php:792
 #: widgets/class-pricing-comparison-table.php:1319
 #: widgets/class-smart-header.php:571 widgets/class-stacking-cards.php:223
 msgid "Hidden"
@@ -1743,7 +2117,7 @@ msgid "Line Color"
 msgstr ""
 
 #: widgets/class-before-after.php:277 widgets/class-chart.php:319
-#: widgets/class-scroll-timeline.php:263
+#: widgets/class-scroll-timeline.php:268
 msgid "Line Width"
 msgstr ""
 
@@ -1781,7 +2155,7 @@ msgstr ""
 
 #: widgets/class-bento-grid.php:83 widgets/class-bento-grid.php:216
 #: widgets/class-bento-grid.php:348 widgets/class-process-flow.php:759
-#: widgets/class-scroll-timeline.php:317 widgets/class-spotlight-cards.php:81
+#: widgets/class-scroll-timeline.php:322 widgets/class-spotlight-cards.php:81
 #: widgets/class-spotlight-cards.php:132 widgets/class-stacking-cards.php:82
 #: widgets/class-stacking-cards.php:174 widgets/class-testimonial-boxes.php:217
 msgid "Cards"
@@ -1797,20 +2171,6 @@ msgstr ""
 
 #: widgets/class-bento-grid.php:100
 msgid "Full image with overlay text"
-msgstr ""
-
-#: widgets/class-bento-grid.php:118 widgets/class-feature-explorer.php:103
-#: widgets/class-image-hotspots.php:169 widgets/class-infinite-canvas.php:141
-#: widgets/class-journey-insights.php:132
-#: widgets/class-journey-insights.php:261
-#: widgets/class-journey-insights.php:391 widgets/class-pie-chart.php:162
-#: widgets/class-pie-chart.php:541 widgets/class-pinned-split.php:103
-#: widgets/class-pinned-split.php:425 widgets/class-process-flow.php:203
-#: widgets/class-process-flow.php:303 widgets/class-review-showcase.php:136
-#: widgets/class-scroll-timeline.php:103 widgets/class-scroll-timeline.php:409
-#: widgets/class-scrollable-tabs.php:354 widgets/class-spotlight-cards.php:102
-#: widgets/class-stacking-cards.php:101 widgets/class-stacking-cards.php:442
-msgid "Title"
 msgstr ""
 
 #: widgets/class-bento-grid.php:121 widgets/class-stacking-cards.php:103
@@ -1830,10 +2190,13 @@ msgid "Makes the whole card clickable."
 msgstr ""
 
 #: widgets/class-bento-grid.php:156 widgets/class-feature-glow-icon.php:185
-#: widgets/class-journey-insights.php:452 widgets/class-pinned-split.php:189
-#: widgets/class-process-zigzag.php:370 widgets/class-review-showcase.php:349
-#: widgets/class-scroll-timeline.php:181 widgets/class-scrollable-tabs.php:304
-#: widgets/class-smart-header.php:279 widgets/class-testimonial-boxes.php:237
+#: widgets/class-journey-insights.php:452 widgets/class-magazine-hero.php:95
+#: widgets/class-magazine-hero.php:104 widgets/class-pinned-split.php:189
+#: widgets/class-posts-filter.php:210 widgets/class-posts-grid.php:87
+#: widgets/class-posts-grid.php:92 widgets/class-process-zigzag.php:370
+#: widgets/class-review-showcase.php:349 widgets/class-scroll-timeline.php:184
+#: widgets/class-scrollable-tabs.php:304 widgets/class-smart-header.php:279
+#: widgets/class-testimonial-boxes.php:237
 #: widgets/class-vertical-image-tabs.php:306
 msgid "Layout"
 msgstr ""
@@ -1864,19 +2227,20 @@ msgstr ""
 
 #: widgets/class-bento-grid.php:247 widgets/class-journey-insights.php:143
 #: widgets/class-pinned-split.php:177 widgets/class-process-flow.php:215
-#: widgets/class-review-showcase.php:148 widgets/class-scroll-timeline.php:171
+#: widgets/class-review-showcase.php:148 widgets/class-scroll-timeline.php:174
 #: widgets/class-spotlight-cards.php:150 widgets/class-stacking-cards.php:206
 msgid "Title HTML Tag"
 msgstr ""
 
-#: widgets/class-bento-grid.php:259
+#: widgets/class-bento-grid.php:259 widgets/class-posts-grid.php:96
 msgid "Grid"
 msgstr ""
 
-#: widgets/class-bento-grid.php:266 widgets/class-process-flow.php:410
-#: widgets/class-review-showcase.php:258 widgets/class-spotlight-cards.php:160
-#: widgets/class-stats-counter.php:236 widgets/class-testimonial-boxes.php:245
-#: widgets/class-testimonial-wall.php:271
+#: widgets/class-bento-grid.php:266 widgets/class-posts-grid.php:108
+#: widgets/class-process-flow.php:410 widgets/class-review-showcase.php:258
+#: widgets/class-spotlight-cards.php:160 widgets/class-stats-counter.php:236
+#: widgets/class-testimonial-boxes.php:245
+#: widgets/class-testimonial-wall.php:416
 msgid "Columns"
 msgstr ""
 
@@ -1887,11 +2251,12 @@ msgstr ""
 
 #: widgets/class-bento-grid.php:303
 #: widgets/class-horizontal-scroll-gallery.php:323
-#: widgets/class-infinite-canvas.php:264 widgets/class-mega-menu.php:478
+#: widgets/class-infinite-canvas.php:372 widgets/class-magazine-hero.php:131
+#: widgets/class-mega-menu.php:478 widgets/class-posts-grid.php:148
 #: widgets/class-process-flow.php:433 widgets/class-review-showcase.php:428
 #: widgets/class-scroll-gallery.php:311 widgets/class-spotlight-cards.php:180
 #: widgets/class-stats-counter.php:311 widgets/class-testimonial-boxes.php:350
-#: widgets/class-testimonial-wall.php:307
+#: widgets/class-testimonial-wall.php:452
 msgid "Gap"
 msgstr ""
 
@@ -1903,8 +2268,8 @@ msgstr ""
 msgid "Hover Effect"
 msgstr ""
 
-#: widgets/class-bento-grid.php:335 widgets/class-infinite-canvas.php:642
-#: widgets/class-review-carousel.php:925
+#: widgets/class-bento-grid.php:335 widgets/class-infinite-canvas.php:750
+#: widgets/class-posts-grid.php:212 widgets/class-review-carousel.php:925
 msgid "Lift"
 msgstr ""
 
@@ -1924,22 +2289,24 @@ msgstr ""
 msgid "Glow / Spotlight Color"
 msgstr ""
 
-#: widgets/class-bento-grid.php:361 widgets/class-infinite-canvas.php:579
+#: widgets/class-bento-grid.php:361 widgets/class-infinite-canvas.php:687
 #: widgets/class-interactive-globe.php:789
 #: widgets/class-journey-insights.php:686 widgets/class-mega-menu.php:492
 #: widgets/class-mega-menu.php:547 widgets/class-physics-playground.php:525
-#: widgets/class-spotlight-cards.php:239 widgets/class-testimonial-wall.php:638
+#: widgets/class-posts-grid.php:295 widgets/class-spotlight-cards.php:239
+#: widgets/class-testimonial-wall.php:783
 msgid "Radius"
 msgstr ""
 
 #: widgets/class-bento-grid.php:384 widgets/class-feature-explorer.php:272
-#: widgets/class-image-hotspots.php:368 widgets/class-infinite-canvas.php:699
-#: widgets/class-infinite-canvas.php:824
+#: widgets/class-image-hotspots.php:368 widgets/class-infinite-canvas.php:807
+#: widgets/class-infinite-canvas.php:932
 #: widgets/class-interactive-globe.php:806
 #: widgets/class-journey-insights.php:631
-#: widgets/class-journey-insights.php:701 widgets/class-process-flow.php:567
-#: widgets/class-process-flow.php:907 widgets/class-review-showcase.php:574
-#: widgets/class-scrollable-tabs.php:445 widgets/class-spotlight-cards.php:262
+#: widgets/class-journey-insights.php:701 widgets/class-posts-grid.php:352
+#: widgets/class-process-flow.php:567 widgets/class-process-flow.php:907
+#: widgets/class-review-showcase.php:574 widgets/class-scrollable-tabs.php:445
+#: widgets/class-spotlight-cards.php:262
 msgid "Title Typography"
 msgstr ""
 
@@ -2101,15 +2468,16 @@ msgstr ""
 msgid "Mixed paper"
 msgstr ""
 
-#: widgets/class-button-pro.php:317 widgets/class-review-carousel.php:631
-#: widgets/class-review-carousel.php:652 widgets/class-smart-header.php:766
+#: widgets/class-button-pro.php:317 widgets/class-posts-grid.php:174
+#: widgets/class-review-carousel.php:631 widgets/class-review-carousel.php:652
+#: widgets/class-smart-header.php:766
 msgid "Dots"
 msgstr ""
 
 #: widgets/class-button-pro.php:318 widgets/class-review-carousel.php:766
-#: widgets/class-testimonial-wall.php:168
-#: widgets/class-testimonial-wall.php:241
-#: widgets/class-testimonial-wall.php:579
+#: widgets/class-testimonial-wall.php:171
+#: widgets/class-testimonial-wall.php:245
+#: widgets/class-testimonial-wall.php:724
 msgid "Stars"
 msgstr ""
 
@@ -2139,11 +2507,11 @@ msgstr ""
 msgid "Scramble Characters"
 msgstr ""
 
-#: widgets/class-button-pro.php:381 widgets/class-infinite-canvas.php:470
+#: widgets/class-button-pro.php:381 widgets/class-infinite-canvas.php:578
 #: widgets/class-interactive-globe.php:627 widgets/class-mask-zoom-hero.php:506
 #: widgets/class-physics-playground.php:435
 #: widgets/class-review-carousel.php:671 widgets/class-scroll-video.php:481
-#: widgets/class-testimonial-wall.php:459
+#: widgets/class-testimonial-wall.php:604
 msgid "Tablet & Mobile"
 msgstr ""
 
@@ -2174,8 +2542,9 @@ msgstr ""
 msgid "The colour that fills in for fill styles."
 msgstr ""
 
-#: widgets/class-button-pro.php:485 widgets/class-smart-header.php:1107
-#: widgets/class-smart-header.php:1132
+#: widgets/class-button-pro.php:485 widgets/class-magazine-hero.php:223
+#: widgets/class-posts-filter.php:301 widgets/class-reading-toc.php:403
+#: widgets/class-smart-header.php:1107 widgets/class-smart-header.php:1132
 msgid "Corner Radius"
 msgstr ""
 
@@ -2227,16 +2596,6 @@ msgstr ""
 msgid "Show Heading"
 msgstr ""
 
-#: widgets/class-case-study-showcase.php:152
-#: widgets/class-pricing-comparison-table.php:218
-#: widgets/class-pricing-comparison-table.php:633
-#: widgets/class-pricing-comparison-table.php:1176
-#: widgets/class-review-carousel.php:573 widgets/class-review-carousel.php:635
-#: widgets/class-scroll-video.php:253 widgets/class-testimonial-marquee.php:313
-#: widgets/class-testimonial-marquee.php:409 widgets/class-text-ticker.php:280
-msgid "Show"
-msgstr ""
-
 #: widgets/class-case-study-showcase.php:153
 #: widgets/class-pricing-comparison-table.php:219
 #: widgets/class-pricing-comparison-table.php:634
@@ -2245,7 +2604,7 @@ msgstr ""
 #: widgets/class-review-carousel.php:780 widgets/class-scroll-video.php:254
 #: widgets/class-testimonial-marquee.php:314
 #: widgets/class-testimonial-marquee.php:410
-#: widgets/class-testimonial-wall.php:593 widgets/class-text-ticker.php:281
+#: widgets/class-testimonial-wall.php:738 widgets/class-text-ticker.php:281
 msgid "Hide"
 msgstr ""
 
@@ -2409,14 +2768,6 @@ msgstr ""
 msgid "Heading Color"
 msgstr ""
 
-#: widgets/class-case-study-showcase.php:533
-#: widgets/class-review-carousel.php:801 widgets/class-stacking-cards.php:331
-#: widgets/class-testimonial-boxes.php:389
-#: widgets/class-testimonial-marquee.php:485
-#: widgets/class-testimonial-wall.php:612
-msgid "Card"
-msgstr ""
-
 #: widgets/class-case-study-showcase.php:565
 #: widgets/class-scrollable-tabs.php:694
 msgid "Content Padding"
@@ -2466,7 +2817,7 @@ msgstr ""
 msgid "Progress Fill"
 msgstr ""
 
-#: widgets/class-case-study-showcase.php:707
+#: widgets/class-case-study-showcase.php:707 widgets/class-reading-toc.php:388
 msgid "Progress Track"
 msgstr ""
 
@@ -2665,7 +3016,8 @@ msgstr ""
 msgid "Media Side"
 msgstr ""
 
-#: widgets/class-feature-explorer.php:191 widgets/class-review-carousel.php:510
+#: widgets/class-feature-explorer.php:191 widgets/class-posts-grid.php:175
+#: widgets/class-review-carousel.php:510
 msgid "Autoplay"
 msgstr ""
 
@@ -2690,10 +3042,10 @@ msgid "Active Item Background"
 msgstr ""
 
 #: widgets/class-feature-explorer.php:253 widgets/class-image-hotspots.php:365
-#: widgets/class-infinite-canvas.php:692 widgets/class-journey-insights.php:503
+#: widgets/class-infinite-canvas.php:800 widgets/class-journey-insights.php:503
 #: widgets/class-pinned-split.php:393 widgets/class-process-flow.php:543
 #: widgets/class-process-flow.php:895 widgets/class-review-showcase.php:550
-#: widgets/class-scroll-timeline.php:377 widgets/class-spotlight-cards.php:233
+#: widgets/class-scroll-timeline.php:382 widgets/class-spotlight-cards.php:233
 msgid "Title Color"
 msgstr ""
 
@@ -2818,7 +3170,7 @@ msgid "Alternate Starts With"
 msgstr ""
 
 #: widgets/class-horizontal-scroll-gallery.php:246
-#: widgets/class-infinite-canvas.php:164
+#: widgets/class-infinite-canvas.php:167
 #: widgets/class-interactive-globe.php:283 widgets/class-scroll-gallery.php:285
 msgid "Small"
 msgstr ""
@@ -2922,7 +3274,7 @@ msgstr ""
 msgid "Number"
 msgstr ""
 
-#: widgets/class-image-hotspots.php:147
+#: widgets/class-image-hotspots.php:147 widgets/class-reading-toc.php:182
 msgid "Dot"
 msgstr ""
 
@@ -3015,7 +3367,7 @@ msgstr ""
 msgid "Link / Button Color"
 msgstr ""
 
-#: widgets/class-image-hotspots.php:434
+#: widgets/class-image-hotspots.php:434 widgets/class-posts-grid.php:533
 msgid "Previous"
 msgstr ""
 
@@ -3023,12 +3375,12 @@ msgstr ""
 msgid "Done"
 msgstr ""
 
-#: widgets/class-image-hotspots.php:436
+#: widgets/class-image-hotspots.php:436 widgets/class-posts-grid.php:534
 msgid "Next"
 msgstr ""
 
-#: widgets/class-image-hotspots.php:439 widgets/class-infinite-canvas.php:995
-#: widgets/class-scroll-video.php:905
+#: widgets/class-image-hotspots.php:439 widgets/class-infinite-canvas.php:1103
+#: widgets/class-reading-toc.php:499 widgets/class-scroll-video.php:905
 msgid "Close"
 msgstr ""
 
@@ -3161,7 +3513,7 @@ msgid "Last frame"
 msgstr ""
 
 #: widgets/class-image-sequence.php:259 widgets/class-image-sequence.php:327
-#: widgets/class-infinite-canvas.php:670
+#: widgets/class-infinite-canvas.php:778
 msgid "Captions"
 msgstr ""
 
@@ -3177,7 +3529,7 @@ msgstr ""
 msgid "Hide After (%)"
 msgstr ""
 
-#: widgets/class-image-sequence.php:309 widgets/class-infinite-canvas.php:678
+#: widgets/class-image-sequence.php:309 widgets/class-infinite-canvas.php:786
 #: widgets/class-interactive-globe.php:578 widgets/class-mask-zoom-hero.php:395
 #: widgets/class-scroll-video.php:441
 msgid "Position"
@@ -3200,12 +3552,12 @@ msgid "Center right"
 msgstr ""
 
 #: widgets/class-image-sequence.php:318 widgets/class-mask-zoom-hero.php:400
-#: widgets/class-scroll-video.php:446
+#: widgets/class-reading-toc.php:359 widgets/class-scroll-video.php:446
 msgid "Bottom left"
 msgstr ""
 
 #: widgets/class-image-sequence.php:319 widgets/class-mask-zoom-hero.php:401
-#: widgets/class-scroll-video.php:447
+#: widgets/class-reading-toc.php:360 widgets/class-scroll-video.php:447
 msgid "Bottom center"
 msgstr ""
 
@@ -3237,282 +3589,319 @@ msgstr ""
 msgid "TOS Infinite Canvas"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:124 widgets/class-infinite-canvas.php:203
+#: widgets/class-infinite-canvas.php:125 widgets/class-infinite-canvas.php:206
 #: widgets/class-mega-menu.php:300 widgets/class-physics-playground.php:130
 #: widgets/class-physics-playground.php:244 widgets/class-text-ticker.php:177
 #: widgets/class-text-ticker.php:395 widgets/class-vertical-image-tabs.php:237
 msgid "Items"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:143
+#: widgets/class-infinite-canvas.php:146
 msgid "Project title"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:151
+#: widgets/class-infinite-canvas.php:154
 msgid "Category"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:160
+#: widgets/class-infinite-canvas.php:163
 msgid "Tile Size"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:165
-#: widgets/class-interactive-globe.php:284
-#: widgets/class-interactive-globe.php:519
-msgid "Medium"
-msgstr ""
-
-#: widgets/class-infinite-canvas.php:175
+#: widgets/class-infinite-canvas.php:178
 msgid ""
 "Used when \"Click Opens\" is set to Link, and as the detail view button."
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:184
+#: widgets/class-infinite-canvas.php:187 widgets/class-infinite-canvas.php:256
 msgid "Detail Text"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:194
+#: widgets/class-infinite-canvas.php:197
 msgid "Detail Button Text"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:214
+#: widgets/class-infinite-canvas.php:218
 #: widgets/class-physics-playground.php:255
-#: widgets/class-testimonial-wall.php:233
+#: widgets/class-testimonial-wall.php:237
 msgid "Label (screen readers)"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:216
+#: widgets/class-infinite-canvas.php:220
 msgid "Projects"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:229 widgets/class-infinite-canvas.php:561
-msgid "Canvas"
+#: widgets/class-infinite-canvas.php:238 widgets/class-scroll-timeline.php:442
+#: widgets/class-testimonial-wall.php:275
+msgid "Post Fields"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:250
-msgid "Tile Width"
+#: widgets/class-infinite-canvas.php:246
+msgid "Category From"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:277
-msgid "Image Shape"
+#: widgets/class-infinite-canvas.php:260 widgets/class-scroll-timeline.php:491
+#: widgets/class-testimonial-wall.php:288
+msgid "Excerpt"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:294
-msgid "Column Offset"
+#: widgets/class-infinite-canvas.php:261 widgets/class-scroll-timeline.php:455
+#: widgets/class-scroll-timeline.php:492 widgets/class-testimonial-wall.php:289
+msgid "Custom field"
+msgstr ""
+
+#: widgets/class-infinite-canvas.php:270 widgets/class-testimonial-wall.php:297
+msgid "Field Key"
+msgstr ""
+
+#: widgets/class-infinite-canvas.php:281
+msgid "Detail Button"
+msgstr ""
+
+#: widgets/class-infinite-canvas.php:291
+msgid "Tile Sizes"
 msgstr ""
 
 #: widgets/class-infinite-canvas.php:295
+msgid "Mixed pattern"
+msgstr ""
+
+#: widgets/class-infinite-canvas.php:296
+msgid "All small"
+msgstr ""
+
+#: widgets/class-infinite-canvas.php:297
+msgid "All medium"
+msgstr ""
+
+#: widgets/class-infinite-canvas.php:298
+msgid "All large"
+msgstr ""
+
+#: widgets/class-infinite-canvas.php:337 widgets/class-infinite-canvas.php:669
+msgid "Canvas"
+msgstr ""
+
+#: widgets/class-infinite-canvas.php:358
+msgid "Tile Width"
+msgstr ""
+
+#: widgets/class-infinite-canvas.php:402
+msgid "Column Offset"
+msgstr ""
+
+#: widgets/class-infinite-canvas.php:403
 msgid "Every other column shifts down, for a scattered look."
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:306
+#: widgets/class-infinite-canvas.php:414
 msgid "Drift When Idle"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:317
+#: widgets/class-infinite-canvas.php:425
 msgid "Drift Speed (px per second)"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:329
+#: widgets/class-infinite-canvas.php:437
 msgid "Drift Direction"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:335
+#: widgets/class-infinite-canvas.php:443
 msgid "Up"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:336
+#: widgets/class-infinite-canvas.php:444
 msgid "Down"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:337
+#: widgets/class-infinite-canvas.php:445
 msgid "Diagonal"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:352
+#: widgets/class-infinite-canvas.php:460
 #: widgets/class-physics-playground.php:395
 msgid "Interaction"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:357
+#: widgets/class-infinite-canvas.php:465
 msgid "Click Opens"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:361
+#: widgets/class-infinite-canvas.php:469
 msgid "Detail view (image, text, button)"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:362
+#: widgets/class-infinite-canvas.php:470
 msgid "The item's link"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:363
+#: widgets/class-infinite-canvas.php:471
 msgid "Nothing"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:371
+#: widgets/class-infinite-canvas.php:479
 msgid "Momentum"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:372
+#: widgets/class-infinite-canvas.php:480
 msgid "How long the canvas glides after a throw."
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:382
+#: widgets/class-infinite-canvas.php:490
 msgid "Tilt While Moving"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:383
+#: widgets/class-infinite-canvas.php:491
 msgid "Tiles lean in the direction of movement. 0 = off."
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:393
+#: widgets/class-infinite-canvas.php:501
 msgid "Mouse Wheel / Trackpad Moves Canvas"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:394
+#: widgets/class-infinite-canvas.php:502
 msgid "Off keeps the wheel scrolling the page, which most visitors expect."
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:409 widgets/class-infinite-canvas.php:725
+#: widgets/class-infinite-canvas.php:517 widgets/class-infinite-canvas.php:833
 msgid "Fixed Overlay"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:417
+#: widgets/class-infinite-canvas.php:525
 msgid "Selected work"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:425
+#: widgets/class-infinite-canvas.php:533
 #: widgets/class-interactive-globe.php:610 widgets/class-mask-zoom-hero.php:354
 #: widgets/class-physics-playground.php:287 widgets/class-scroll-video.php:207
 #: widgets/class-scroll-video.php:402
 msgid "Heading Tag"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:437
+#: widgets/class-infinite-canvas.php:545
 msgid "Drag to explore"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:473 widgets/class-mask-zoom-hero.php:509
+#: widgets/class-infinite-canvas.php:581 widgets/class-mask-zoom-hero.php:509
 #: widgets/class-physics-playground.php:438
 #: widgets/class-review-carousel.php:676 widgets/class-scroll-video.php:484
-#: widgets/class-smart-header.php:103 widgets/class-testimonial-wall.php:462
+#: widgets/class-smart-header.php:103 widgets/class-testimonial-wall.php:607
 msgid "Same as larger screen"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:474
+#: widgets/class-infinite-canvas.php:582
 msgid "Draggable canvas"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:475
+#: widgets/class-infinite-canvas.php:583
 msgid "Horizontal swipe row"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:476
+#: widgets/class-infinite-canvas.php:584
 msgid "Grid with \"Show more\""
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:482 widgets/class-mask-zoom-hero.php:518
+#: widgets/class-infinite-canvas.php:590 widgets/class-mask-zoom-hero.php:518
 #: widgets/class-physics-playground.php:447 widgets/class-scroll-video.php:493
 #: widgets/class-smart-header.php:628 widgets/class-smart-header.php:736
 msgid "Tablet"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:492 widgets/class-mask-zoom-hero.php:528
+#: widgets/class-infinite-canvas.php:600 widgets/class-mask-zoom-hero.php:528
 #: widgets/class-physics-playground.php:457 widgets/class-scroll-video.php:503
 #: widgets/class-smart-header.php:629 widgets/class-smart-header.php:737
 msgid "Mobile"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:502
+#: widgets/class-infinite-canvas.php:610
 msgid "Vertical Swipe Scrolls The Page"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:503
+#: widgets/class-infinite-canvas.php:611
 msgid ""
 "On touch screens the canvas then moves sideways only, so visitors never get "
 "stuck inside it."
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:513 widgets/class-review-showcase.php:363
+#: widgets/class-infinite-canvas.php:621 widgets/class-review-showcase.php:363
 msgid "Grid Columns"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:531
+#: widgets/class-infinite-canvas.php:639
 msgid "Grid: Show First"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:532 widgets/class-testimonial-wall.php:522
+#: widgets/class-infinite-canvas.php:640 widgets/class-testimonial-wall.php:667
 msgid "0 = show all."
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:543 widgets/class-review-carousel.php:718
-#: widgets/class-testimonial-wall.php:533
+#: widgets/class-infinite-canvas.php:651 widgets/class-review-carousel.php:718
+#: widgets/class-testimonial-wall.php:678
 msgid "\"Show More\" Label"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:545
+#: widgets/class-infinite-canvas.php:653
 msgid "Show more"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:590 widgets/class-logo-marquee.php:198
+#: widgets/class-infinite-canvas.php:698 widgets/class-logo-marquee.php:198
 #: widgets/class-review-carousel.php:399 widgets/class-review-showcase.php:442
 msgid "Fade Edges"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:609
+#: widgets/class-infinite-canvas.php:717
 msgid "Tiles"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:617
+#: widgets/class-infinite-canvas.php:725
 msgid "Image Radius"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:641
+#: widgets/class-infinite-canvas.php:749
 msgid "Lift + dim the others"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:643
+#: widgets/class-infinite-canvas.php:751 widgets/class-posts-grid.php:213
 msgid "Zoom image"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:652
+#: widgets/class-infinite-canvas.php:760
 msgid "Black & White Until Hover"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:682
+#: widgets/class-infinite-canvas.php:790
 msgid "Below the image"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:683
+#: widgets/class-infinite-canvas.php:791
 msgid "Over the image, on hover"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:704
+#: widgets/class-infinite-canvas.php:812
 msgid "Category Color"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:711
+#: widgets/class-infinite-canvas.php:819
 msgid "Category Typography"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:749
+#: widgets/class-infinite-canvas.php:857
 msgid "Soft Backdrop Behind Text"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:789
+#: widgets/class-infinite-canvas.php:897
 msgid "Detail View"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:797
+#: widgets/class-infinite-canvas.php:905
 msgid "Panel Background"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:807
+#: widgets/class-infinite-canvas.php:915
 msgid "Panel Text"
 msgstr ""
 
-#: widgets/class-infinite-canvas.php:817
+#: widgets/class-infinite-canvas.php:925
 msgid "Backdrop"
 msgstr ""
 
@@ -3546,7 +3935,7 @@ msgstr ""
 #: widgets/class-testimonial-boxes.php:194
 #: widgets/class-testimonial-boxes.php:635
 #: widgets/class-testimonial-marquee.php:152
-#: widgets/class-testimonial-wall.php:140
+#: widgets/class-testimonial-wall.php:143
 msgid "Name"
 msgstr ""
 
@@ -3558,7 +3947,7 @@ msgstr ""
 msgid "Card Title"
 msgstr ""
 
-#: widgets/class-interactive-globe.php:250
+#: widgets/class-interactive-globe.php:250 widgets/class-posts-grid.php:338
 msgid "Card Text"
 msgstr ""
 
@@ -3567,7 +3956,7 @@ msgid "Learn more"
 msgstr ""
 
 #: widgets/class-interactive-globe.php:279
-#: widgets/class-scroll-timeline.php:277
+#: widgets/class-scroll-timeline.php:282
 msgid "Marker Size"
 msgstr ""
 
@@ -3996,7 +4385,7 @@ msgstr ""
 msgid "Scroll right"
 msgstr ""
 
-#: widgets/class-logo-marquee.php:173 widgets/class-testimonial-wall.php:387
+#: widgets/class-logo-marquee.php:173 widgets/class-testimonial-wall.php:532
 msgid "Pause On Hover"
 msgstr ""
 
@@ -4018,7 +4407,7 @@ msgstr ""
 msgid "On keyboard focus"
 msgstr ""
 
-#: widgets/class-logo-marquee.php:218 widgets/class-testimonial-wall.php:840
+#: widgets/class-logo-marquee.php:218 widgets/class-testimonial-wall.php:985
 msgid "Logo Height"
 msgstr ""
 
@@ -4046,6 +4435,71 @@ msgstr ""
 #: widgets/class-logo-marquee.php:341 widgets/class-testimonial-marquee.php:823
 #: widgets/class-text-ticker.php:585
 msgid "Play animation"
+msgstr ""
+
+#: widgets/class-magazine-hero.php:51
+msgid "TOS Magazine Hero"
+msgstr ""
+
+#: widgets/class-magazine-hero.php:79
+msgid "Big left · 2 stacked right"
+msgstr ""
+
+#: widgets/class-magazine-hero.php:80
+msgid "Big left · 4 small right"
+msgstr ""
+
+#: widgets/class-magazine-hero.php:81
+msgid "Big center · 2 left · 2 right"
+msgstr ""
+
+#: widgets/class-magazine-hero.php:82
+msgid "Big on top · 3 below"
+msgstr ""
+
+#: widgets/class-magazine-hero.php:83
+msgid "Three equal columns"
+msgstr ""
+
+#: widgets/class-magazine-hero.php:105
+msgid "Uses as many posts as the layout needs."
+msgstr ""
+
+#: widgets/class-magazine-hero.php:143
+msgid "On Phones"
+msgstr ""
+
+#: widgets/class-magazine-hero.php:147
+msgid "Big story, then a compact list"
+msgstr ""
+
+#: widgets/class-magazine-hero.php:148
+msgid "Swipe carousel"
+msgstr ""
+
+#: widgets/class-magazine-hero.php:183
+msgid "Excerpt On The Big Story"
+msgstr ""
+
+#: widgets/class-magazine-hero.php:209
+msgid "Image Shade"
+msgstr ""
+
+#: widgets/class-magazine-hero.php:214 widgets/class-mega-menu.php:225
+#: widgets/class-pricing-comparison-table.php:1762
+msgid "Badge"
+msgstr ""
+
+#: widgets/class-magazine-hero.php:231
+msgid "Big Title"
+msgstr ""
+
+#: widgets/class-magazine-hero.php:232
+msgid "Small Titles"
+msgstr ""
+
+#: widgets/class-magazine-hero.php:233
+msgid "Meta & Excerpt"
 msgstr ""
 
 #: widgets/class-mask-zoom-hero.php:45
@@ -4193,7 +4647,8 @@ msgstr ""
 msgid "Discover more"
 msgstr ""
 
-#: widgets/class-mask-zoom-hero.php:402 widgets/class-scroll-video.php:448
+#: widgets/class-mask-zoom-hero.php:402 widgets/class-reading-toc.php:361
+#: widgets/class-scroll-video.php:448
 msgid "Bottom right"
 msgstr ""
 
@@ -4327,11 +4782,6 @@ msgstr ""
 msgid "Optional when the item opens a panel."
 msgstr ""
 
-#: widgets/class-mega-menu.php:225
-#: widgets/class-pricing-comparison-table.php:1762
-msgid "Badge"
-msgstr ""
-
 #: widgets/class-mega-menu.php:234
 msgid "Panel Content"
 msgstr ""
@@ -4362,7 +4812,8 @@ msgid ""
 "with any Elementor or Pro widgets."
 msgstr ""
 
-#: widgets/class-mega-menu.php:262 widgets/class-smart-header.php:499
+#: widgets/class-mega-menu.php:262 widgets/class-reading-toc.php:378
+#: widgets/class-reading-toc.php:412 widgets/class-smart-header.php:499
 #: widgets/class-smart-header.php:1103 widgets/class-smart-header.php:1177
 msgid "Links"
 msgstr ""
@@ -4959,6 +5410,287 @@ msgstr ""
 msgid "Accent"
 msgstr ""
 
+#: widgets/class-posts-filter.php:45
+msgid "TOS Posts Filter Bar"
+msgstr ""
+
+#: widgets/class-posts-filter.php:72 widgets/class-posts-filter.php:167
+#: widgets/class-posts-filter.php:271
+msgid "Filters"
+msgstr ""
+
+#: widgets/class-posts-filter.php:77 widgets/class-posts-grid.php:263
+msgid "Filter Group ID"
+msgstr ""
+
+#: widgets/class-posts-filter.php:78
+msgid "The same ID as the TOS Smart Posts Grid to filter."
+msgstr ""
+
+#: widgets/class-posts-filter.php:88
+msgid "Filter"
+msgstr ""
+
+#: widgets/class-posts-filter.php:92
+msgid "Taxonomy: chips"
+msgstr ""
+
+#: widgets/class-posts-filter.php:93
+msgid "Taxonomy: dropdown"
+msgstr ""
+
+#: widgets/class-posts-filter.php:94
+msgid "Taxonomy: checkboxes"
+msgstr ""
+
+#: widgets/class-posts-filter.php:95 widgets/class-posts-filter.php:446
+#: widgets/class-smart-header.php:653 widgets/class-smart-header.php:1793
+#: widgets/class-smart-header.php:1828
+msgid "Search"
+msgstr ""
+
+#: widgets/class-posts-filter.php:96
+msgid "Sort"
+msgstr ""
+
+#: widgets/class-posts-filter.php:97
+msgid "Reset button"
+msgstr ""
+
+#: widgets/class-posts-filter.php:104
+msgid "Taxonomy"
+msgstr ""
+
+#: widgets/class-posts-filter.php:121
+msgid "\"All\" Text"
+msgstr ""
+
+#: widgets/class-posts-filter.php:123 widgets/class-posts-filter.php:417
+#: widgets/class-posts-filter.php:428
+msgid "All"
+msgstr ""
+
+#: widgets/class-posts-filter.php:130
+msgid "Allow Several"
+msgstr ""
+
+#: widgets/class-posts-filter.php:139
+msgid "Show Counts"
+msgstr ""
+
+#: widgets/class-posts-filter.php:149
+msgid "Slugs, comma separated, in this order. Empty = all."
+msgstr ""
+
+#: widgets/class-posts-filter.php:157
+msgid "Placeholder"
+msgstr ""
+
+#: widgets/class-posts-filter.php:159 widgets/class-smart-header.php:669
+msgid "Search…"
+msgstr ""
+
+#: widgets/class-posts-filter.php:180
+msgid "Search articles…"
+msgstr ""
+
+#: widgets/class-posts-filter.php:193
+msgid "Sort Options"
+msgstr ""
+
+#: widgets/class-posts-filter.php:214
+msgid "In a row"
+msgstr ""
+
+#: widgets/class-posts-filter.php:215
+msgid "Stacked (sidebar)"
+msgstr ""
+
+#: widgets/class-posts-filter.php:224
+msgid "Apply"
+msgstr ""
+
+#: widgets/class-posts-filter.php:228
+msgid "Instantly"
+msgstr ""
+
+#: widgets/class-posts-filter.php:229
+msgid "With an \"Apply\" button"
+msgstr ""
+
+#: widgets/class-posts-filter.php:237
+msgid "Apply Button Text"
+msgstr ""
+
+#: widgets/class-posts-filter.php:239
+msgid "Show results"
+msgstr ""
+
+#: widgets/class-posts-filter.php:247
+msgid "Keep Filters In The URL"
+msgstr ""
+
+#: widgets/class-posts-filter.php:248
+msgid "Filtered views can be shared and the back button works."
+msgstr ""
+
+#: widgets/class-posts-filter.php:258
+msgid "Phones: \"Filters\" Button + Bottom Sheet"
+msgstr ""
+
+#: widgets/class-posts-filter.php:287
+msgid "Chip Background"
+msgstr ""
+
+#: widgets/class-posts-filter.php:291
+msgid "Active Chip / Accent"
+msgstr ""
+
+#: widgets/class-posts-filter.php:297
+msgid "Field Border"
+msgstr ""
+
+#: widgets/class-posts-filter.php:352
+msgid "Set a Filter Group ID (the same as on your TOS Smart Posts Grid)."
+msgstr ""
+
+#: widgets/class-posts-filter.php:376
+msgid "Close filters"
+msgstr ""
+
+#: widgets/class-posts-filter.php:455
+msgid "Sort by"
+msgstr ""
+
+#: widgets/class-posts-filter.php:463
+msgid "Reset"
+msgstr ""
+
+#: widgets/class-posts-grid.php:45
+msgid "TOS Smart Posts Grid"
+msgstr ""
+
+#: widgets/class-posts-grid.php:97
+msgid "Masonry"
+msgstr ""
+
+#: widgets/class-posts-grid.php:98
+msgid "List"
+msgstr ""
+
+#: widgets/class-posts-grid.php:99
+msgid "Featured first (magazine)"
+msgstr ""
+
+#: widgets/class-posts-grid.php:100
+msgid "Carousel (1–3 rows per slide)"
+msgstr ""
+
+#: widgets/class-posts-grid.php:129
+msgid "Rows Per Slide"
+msgstr ""
+
+#: widgets/class-posts-grid.php:130
+msgid "e.g. 3 columns × 3 rows = 9 cards per slide."
+msgstr ""
+
+#: widgets/class-posts-grid.php:161
+msgid "Peek Of Next Slide"
+msgstr ""
+
+#: widgets/class-posts-grid.php:173 widgets/class-review-carousel.php:568
+msgid "Arrows"
+msgstr ""
+
+#: widgets/class-posts-grid.php:176 widgets/class-process-flow.php:101
+#: widgets/class-text-effects.php:221
+msgid "Loop"
+msgstr ""
+
+#: widgets/class-posts-grid.php:193 widgets/class-review-carousel.php:521
+msgid "Autoplay Delay (seconds)"
+msgstr ""
+
+#: widgets/class-posts-grid.php:208
+msgid "Card Hover"
+msgstr ""
+
+#: widgets/class-posts-grid.php:229
+msgid "Pagination & Filters"
+msgstr ""
+
+#: widgets/class-posts-grid.php:234 widgets/class-posts-grid.php:538
+msgid "Pagination"
+msgstr ""
+
+#: widgets/class-posts-grid.php:239
+msgid "Numbers"
+msgstr ""
+
+#: widgets/class-posts-grid.php:240
+msgid "\"Load more\" button"
+msgstr ""
+
+#: widgets/class-posts-grid.php:241
+msgid "Infinite scroll"
+msgstr ""
+
+#: widgets/class-posts-grid.php:252
+msgid "Load more"
+msgstr ""
+
+#: widgets/class-posts-grid.php:264
+msgid ""
+"Give a TOS Posts Filter Bar the same ID to filter this grid. Empty = not "
+"filterable."
+msgstr ""
+
+#: widgets/class-posts-grid.php:324
+msgid "Overlay Shade (overlay / reveal cards)"
+msgstr ""
+
+#: widgets/class-posts-grid.php:357
+msgid "Excerpt & Meta"
+msgstr ""
+
+#: widgets/class-posts-grid.php:364
+msgid "Excerpt Typography"
+msgstr ""
+
+#: widgets/class-posts-grid.php:365
+msgid "Meta Typography"
+msgstr ""
+
+#: widgets/class-posts-grid.php:370
+msgid "Badge & \"Read More\""
+msgstr ""
+
+#: widgets/class-posts-grid.php:377
+#: widgets/class-pricing-comparison-table.php:1772
+#: widgets/class-pricing-toggle.php:219
+msgid "Badge Typography"
+msgstr ""
+
+#: widgets/class-posts-grid.php:391
+msgid "Arrows, Dots & Pagination"
+msgstr ""
+
+#: widgets/class-posts-grid.php:396
+msgid "Colour"
+msgstr ""
+
+#: widgets/class-posts-grid.php:398
+msgid "Active / Hover"
+msgstr ""
+
+#: widgets/class-posts-grid.php:457
+msgid "Previous page"
+msgstr ""
+
+#: widgets/class-posts-grid.php:471
+msgid "Next page"
+msgstr ""
+
 #: widgets/class-pricing-comparison-table.php:102
 msgid "TOS Pricing Comparison Table"
 msgstr ""
@@ -5504,11 +6236,6 @@ msgstr ""
 msgid "Active Card Border Color"
 msgstr ""
 
-#: widgets/class-pricing-comparison-table.php:1772
-#: widgets/class-pricing-toggle.php:219
-msgid "Badge Typography"
-msgstr ""
-
 #: widgets/class-pricing-comparison-table.php:1789
 msgid "Badge Text Color"
 msgstr ""
@@ -5767,10 +6494,6 @@ msgstr ""
 
 #: widgets/class-process-flow.php:100
 msgid "Exit"
-msgstr ""
-
-#: widgets/class-process-flow.php:101 widgets/class-text-effects.php:221
-msgid "Loop"
 msgstr ""
 
 #: widgets/class-process-flow.php:102
@@ -6187,22 +6910,229 @@ msgstr ""
 msgid "Add card image"
 msgstr ""
 
+#: widgets/class-reading-toc.php:46
+msgid "TOS Reading Progress + TOC"
+msgstr ""
+
+#: widgets/class-reading-toc.php:73
+msgid "Article"
+msgstr ""
+
+#: widgets/class-reading-toc.php:78
+msgid "Article Selector"
+msgstr ""
+
+#: widgets/class-reading-toc.php:79
+msgid ""
+"Where the headings and the reading length come from. Default finds the Post "
+"Content widget or the theme's article."
+msgstr ""
+
+#: widgets/class-reading-toc.php:90
+msgid "Headings"
+msgstr ""
+
+#: widgets/class-reading-toc.php:109
+msgid "Skip Headings Matching"
+msgstr ""
+
+#: widgets/class-reading-toc.php:110
+msgid "CSS selector, e.g. .no-toc"
+msgstr ""
+
+#: widgets/class-reading-toc.php:120
+msgid "Hide TOC Below (headings)"
+msgstr ""
+
+#: widgets/class-reading-toc.php:131
+msgid "Scroll Offset (px)"
+msgstr ""
+
+#: widgets/class-reading-toc.php:132
+msgid ""
+"Space kept above a heading after a click — set it to your sticky header "
+"height."
+msgstr ""
+
+#: widgets/class-reading-toc.php:142
+msgid "Table of Contents"
+msgstr ""
+
+#: widgets/class-reading-toc.php:147
+msgid "Show TOC"
+msgstr ""
+
+#: widgets/class-reading-toc.php:159
+msgid "On this page"
+msgstr ""
+
+#: widgets/class-reading-toc.php:167
+msgid "Numbered (1, 1.1, 1.2…)"
+msgstr ""
+
+#: widgets/class-reading-toc.php:177
+msgid "Current Section"
+msgstr ""
+
+#: widgets/class-reading-toc.php:181
+msgid "Side bar"
+msgstr ""
+
+#: widgets/class-reading-toc.php:183
+msgid "Filled pill"
+msgstr ""
+
+#: widgets/class-reading-toc.php:184 widgets/class-smart-header.php:539
+msgid "Colour only"
+msgstr ""
+
+#: widgets/class-reading-toc.php:193
+msgid "Collapsible"
+msgstr ""
+
+#: widgets/class-reading-toc.php:203
+msgid "Start Collapsed"
+msgstr ""
+
+#: widgets/class-reading-toc.php:216 widgets/class-smart-header.php:830
+msgid "Sticky"
+msgstr ""
+
+#: widgets/class-reading-toc.php:217
+msgid ""
+"Put the widget in a sidebar column; it follows while the article scrolls."
+msgstr ""
+
+#: widgets/class-reading-toc.php:228
+msgid "Sticky Top Offset"
+msgstr ""
+
+#: widgets/class-reading-toc.php:244
+msgid "Max List Height (vh)"
+msgstr ""
+
+#: widgets/class-reading-toc.php:245
+msgid "Long lists scroll inside the box and keep the current item in view."
+msgstr ""
+
+#: widgets/class-reading-toc.php:256
+msgid "Progress & Reading Time"
+msgstr ""
+
+#: widgets/class-reading-toc.php:261
+msgid "Progress Bar"
+msgstr ""
+
+#: widgets/class-reading-toc.php:265
+msgid "Top of the screen"
+msgstr ""
+
+#: widgets/class-reading-toc.php:266
+msgid "Bottom of the screen"
+msgstr ""
+
+#: widgets/class-reading-toc.php:267
+msgid "Inside the TOC box"
+msgstr ""
+
+#: widgets/class-reading-toc.php:276
+msgid "Bar Height"
+msgstr ""
+
+#: widgets/class-reading-toc.php:289
+msgid "Bar Offset From Edge"
+msgstr ""
+
+#: widgets/class-reading-toc.php:290
+msgid "Move the bar below a sticky header."
+msgstr ""
+
+#: widgets/class-reading-toc.php:302
+msgid "Reading Time"
+msgstr ""
+
+#: widgets/class-reading-toc.php:313
+msgid "Count Down While Reading"
+msgstr ""
+
+#: widgets/class-reading-toc.php:314
+msgid "\"6 min left\" instead of a fixed \"8 min read\"."
+msgstr ""
+
+#: widgets/class-reading-toc.php:325
+msgid "Words Per Minute"
+msgstr ""
+
+#: widgets/class-reading-toc.php:336
+msgid "Phones"
+msgstr ""
+
+#: widgets/class-reading-toc.php:341
+msgid "TOC On Phones"
+msgstr ""
+
+#: widgets/class-reading-toc.php:345
+msgid "Floating pill → bottom sheet"
+msgstr ""
+
+#: widgets/class-reading-toc.php:346
+msgid "Collapsed box where placed"
+msgstr ""
+
+#: widgets/class-reading-toc.php:347
+msgid "Hide (keep the progress bar)"
+msgstr ""
+
+#: widgets/class-reading-toc.php:355
+msgid "Pill Position"
+msgstr ""
+
+#: widgets/class-reading-toc.php:376
+msgid "Box Background"
+msgstr ""
+
+#: widgets/class-reading-toc.php:377
+msgid "Box Border"
+msgstr ""
+
+#: widgets/class-reading-toc.php:382
+msgid "Current / Progress"
+msgstr ""
+
+#: widgets/class-reading-toc.php:392
+msgid "Box Padding"
+msgstr ""
+
+#. translators: %d: minutes.
+#: widgets/class-reading-toc.php:464
+#, php-format
+msgid "%d min left"
+msgstr ""
+
+#: widgets/class-reading-toc.php:465
+msgid "Finished"
+msgstr ""
+
+#: widgets/class-reading-toc.php:483
+msgid "Table of contents"
+msgstr ""
+
 #: widgets/class-review-carousel.php:45
 msgid "TOS Review Carousel"
 msgstr ""
 
 #: widgets/class-review-carousel.php:121 widgets/class-review-carousel.php:193
-#: widgets/class-testimonial-wall.php:122
-#: widgets/class-testimonial-wall.php:222
+#: widgets/class-testimonial-wall.php:123
+#: widgets/class-testimonial-wall.php:225
 msgid "Reviews"
 msgstr ""
 
-#: widgets/class-review-carousel.php:130 widgets/class-testimonial-wall.php:129
+#: widgets/class-review-carousel.php:130 widgets/class-testimonial-wall.php:132
 msgid "Review"
 msgstr ""
 
 #: widgets/class-review-carousel.php:133 widgets/class-review-showcase.php:300
-#: widgets/class-testimonial-wall.php:132
+#: widgets/class-testimonial-wall.php:135
 msgid "A short, specific line from a real review."
 msgstr ""
 
@@ -6210,7 +7140,7 @@ msgstr ""
 msgid "Name / Source (bold)"
 msgstr ""
 
-#: widgets/class-review-carousel.php:144 widgets/class-testimonial-wall.php:142
+#: widgets/class-review-carousel.php:144 widgets/class-testimonial-wall.php:145
 msgid "Customer"
 msgstr ""
 
@@ -6248,7 +7178,7 @@ msgid "Carousel Label (screen readers)"
 msgstr ""
 
 #: widgets/class-review-carousel.php:207 widgets/class-review-showcase.php:342
-#: widgets/class-testimonial-wall.php:235
+#: widgets/class-testimonial-wall.php:239
 msgid "Customer reviews"
 msgstr ""
 
@@ -6260,7 +7190,7 @@ msgstr ""
 msgid "Star Ratings"
 msgstr ""
 
-#: widgets/class-review-carousel.php:235 widgets/class-testimonial-wall.php:242
+#: widgets/class-review-carousel.php:235 widgets/class-testimonial-wall.php:246
 msgid "Avatars"
 msgstr ""
 
@@ -6284,7 +7214,7 @@ msgstr ""
 msgid "Carousel"
 msgstr ""
 
-#: widgets/class-review-carousel.php:285 widgets/class-testimonial-wall.php:320
+#: widgets/class-review-carousel.php:285 widgets/class-testimonial-wall.php:465
 msgid "Desktop Mode"
 msgstr ""
 
@@ -6305,17 +7235,17 @@ msgid "Continuous Drift"
 msgstr ""
 
 #: widgets/class-review-carousel.php:308 widgets/class-review-showcase.php:384
-#: widgets/class-testimonial-wall.php:348
+#: widgets/class-testimonial-wall.php:493
 msgid "Speed (seconds per card)"
 msgstr ""
 
 #: widgets/class-review-carousel.php:309 widgets/class-review-showcase.php:385
-#: widgets/class-testimonial-wall.php:349
+#: widgets/class-testimonial-wall.php:494
 msgid "Higher = slower."
 msgstr ""
 
 #: widgets/class-review-carousel.php:321 widgets/class-review-showcase.php:398
-#: widgets/class-testimonial-wall.php:333 widgets/class-text-ticker.php:222
+#: widgets/class-testimonial-wall.php:478 widgets/class-text-ticker.php:222
 msgid "Direction"
 msgstr ""
 
@@ -6328,7 +7258,7 @@ msgid "Card Width"
 msgstr ""
 
 #: widgets/class-review-carousel.php:363 widgets/class-review-showcase.php:453
-#: widgets/class-testimonial-wall.php:402
+#: widgets/class-testimonial-wall.php:547
 msgid "Pause / Play Button"
 msgstr ""
 
@@ -6338,27 +7268,27 @@ msgid ""
 "autoplay."
 msgstr ""
 
-#: widgets/class-review-carousel.php:369 widgets/class-testimonial-wall.php:408
+#: widgets/class-review-carousel.php:369 widgets/class-testimonial-wall.php:553
 msgid "On keyboard focus only"
 msgstr ""
 
 #: widgets/class-review-carousel.php:379 widgets/class-review-showcase.php:465
-#: widgets/class-testimonial-wall.php:417
+#: widgets/class-testimonial-wall.php:562
 msgid "Pause Label"
 msgstr ""
 
 #: widgets/class-review-carousel.php:381 widgets/class-review-showcase.php:467
-#: widgets/class-testimonial-wall.php:419
+#: widgets/class-testimonial-wall.php:564
 msgid "Pause"
 msgstr ""
 
 #: widgets/class-review-carousel.php:389 widgets/class-review-showcase.php:478
-#: widgets/class-testimonial-wall.php:427
+#: widgets/class-testimonial-wall.php:572
 msgid "Play Label"
 msgstr ""
 
 #: widgets/class-review-carousel.php:391 widgets/class-review-showcase.php:480
-#: widgets/class-testimonial-wall.php:429
+#: widgets/class-testimonial-wall.php:574
 msgid "Play"
 msgstr ""
 
@@ -6397,10 +7327,6 @@ msgstr ""
 msgid "Shows part of the next card as a \"swipe me\" hint."
 msgstr ""
 
-#: widgets/class-review-carousel.php:521
-msgid "Autoplay Delay (seconds)"
-msgstr ""
-
 #: widgets/class-review-carousel.php:534
 msgid "Loop (rewind at the end)"
 msgstr ""
@@ -6423,10 +7349,6 @@ msgstr ""
 
 #: widgets/class-review-carousel.php:558
 msgid "Touch swipe always works."
-msgstr ""
-
-#: widgets/class-review-carousel.php:568
-msgid "Arrows"
 msgstr ""
 
 #: widgets/class-review-carousel.php:586
@@ -6489,15 +7411,15 @@ msgstr ""
 msgid "Swipe slider"
 msgstr ""
 
-#: widgets/class-review-carousel.php:679 widgets/class-testimonial-wall.php:465
+#: widgets/class-review-carousel.php:679 widgets/class-testimonial-wall.php:610
 msgid "Stacked list"
 msgstr ""
 
-#: widgets/class-review-carousel.php:685 widgets/class-testimonial-wall.php:471
+#: widgets/class-review-carousel.php:685 widgets/class-testimonial-wall.php:616
 msgid "Tablet Mode"
 msgstr ""
 
-#: widgets/class-review-carousel.php:695 widgets/class-testimonial-wall.php:481
+#: widgets/class-review-carousel.php:695 widgets/class-testimonial-wall.php:626
 msgid "Mobile Mode"
 msgstr ""
 
@@ -6507,7 +7429,7 @@ msgid ""
 "momentum."
 msgstr ""
 
-#: widgets/class-review-carousel.php:706 widgets/class-testimonial-wall.php:521
+#: widgets/class-review-carousel.php:706 widgets/class-testimonial-wall.php:666
 msgid "Stacked List: Show First"
 msgstr ""
 
@@ -6515,7 +7437,7 @@ msgstr ""
 msgid "Remaining reviews appear behind a \"Show more\" button. 0 = show all."
 msgstr ""
 
-#: widgets/class-review-carousel.php:720 widgets/class-testimonial-wall.php:535
+#: widgets/class-review-carousel.php:720 widgets/class-testimonial-wall.php:680
 msgid "Show more reviews"
 msgstr ""
 
@@ -6532,7 +7454,7 @@ msgstr ""
 msgid "Slider Autoplay On Mobile"
 msgstr ""
 
-#: widgets/class-review-carousel.php:751 widgets/class-testimonial-wall.php:566
+#: widgets/class-review-carousel.php:751 widgets/class-testimonial-wall.php:711
 msgid "Limit Review To Lines"
 msgstr ""
 
@@ -6544,13 +7466,13 @@ msgstr ""
 #: widgets/class-testimonial-boxes.php:174
 #: widgets/class-testimonial-boxes.php:466
 #: widgets/class-testimonial-marquee.php:141
-#: widgets/class-testimonial-wall.php:159
-#: widgets/class-testimonial-wall.php:578
+#: widgets/class-testimonial-wall.php:162
+#: widgets/class-testimonial-wall.php:723
 msgid "Avatar"
 msgstr ""
 
 #. translators: %s: element name.
-#: widgets/class-review-carousel.php:775 widgets/class-testimonial-wall.php:588
+#: widgets/class-review-carousel.php:775 widgets/class-testimonial-wall.php:733
 #, php-format
 msgid "Show %s"
 msgstr ""
@@ -6585,12 +7507,12 @@ msgid "Quote Mark Font"
 msgstr ""
 
 #: widgets/class-review-carousel.php:1009
-#: widgets/class-testimonial-wall.php:730
+#: widgets/class-testimonial-wall.php:875
 msgid "Review Color"
 msgstr ""
 
 #: widgets/class-review-carousel.php:1019
-#: widgets/class-testimonial-wall.php:737
+#: widgets/class-testimonial-wall.php:882
 msgid "Review Typography"
 msgstr ""
 
@@ -6605,13 +7527,13 @@ msgstr ""
 
 #: widgets/class-review-carousel.php:1051 widgets/class-review-showcase.php:766
 #: widgets/class-testimonial-marquee.php:645
-#: widgets/class-testimonial-wall.php:742
+#: widgets/class-testimonial-wall.php:887
 msgid "Name Color"
 msgstr ""
 
 #: widgets/class-review-carousel.php:1060 widgets/class-review-showcase.php:776
 #: widgets/class-testimonial-marquee.php:656
-#: widgets/class-testimonial-wall.php:750
+#: widgets/class-testimonial-wall.php:895
 msgid "Name Typography"
 msgstr ""
 
@@ -6629,28 +7551,28 @@ msgstr ""
 
 #: widgets/class-review-carousel.php:1096
 #: widgets/class-testimonial-marquee.php:593
-#: widgets/class-testimonial-wall.php:784
+#: widgets/class-testimonial-wall.php:929
 #: widgets/class-vertical-image-tabs.php:489
 msgid "Avatar Size"
 msgstr ""
 
 #: widgets/class-review-carousel.php:1110
-#: widgets/class-testimonial-wall.php:796
+#: widgets/class-testimonial-wall.php:941
 msgid "Avatar Radius"
 msgstr ""
 
 #: widgets/class-review-carousel.php:1124
-#: widgets/class-testimonial-wall.php:807
+#: widgets/class-testimonial-wall.php:952
 msgid "Star Color"
 msgstr ""
 
 #: widgets/class-review-carousel.php:1137
-#: widgets/class-testimonial-wall.php:818
+#: widgets/class-testimonial-wall.php:963
 msgid "Empty Star Color"
 msgstr ""
 
 #: widgets/class-review-carousel.php:1149
-#: widgets/class-testimonial-wall.php:828
+#: widgets/class-testimonial-wall.php:973
 msgid "Star Size"
 msgstr ""
 
@@ -6693,7 +7615,7 @@ msgstr ""
 
 #. translators: %s: rating out of 5.
 #: widgets/class-review-carousel.php:1265
-#: widgets/class-testimonial-wall.php:918
+#: widgets/class-testimonial-wall.php:1063
 #, php-format
 msgid "Rated %s out of 5"
 msgstr ""
@@ -6960,7 +7882,7 @@ msgid ""
 "smoother fade."
 msgstr ""
 
-#: widgets/class-scroll-text-fill.php:270 widgets/class-scroll-timeline.php:239
+#: widgets/class-scroll-text-fill.php:270 widgets/class-scroll-timeline.php:244
 msgid "Fill Color"
 msgstr ""
 
@@ -6972,97 +7894,121 @@ msgstr ""
 msgid "TOS Scroll Timeline"
 msgstr ""
 
-#: widgets/class-scroll-timeline.php:84 widgets/class-scroll-timeline.php:143
+#: widgets/class-scroll-timeline.php:84 widgets/class-scroll-timeline.php:145
 msgid "Milestones"
 msgstr ""
 
-#: widgets/class-scroll-timeline.php:93
+#: widgets/class-scroll-timeline.php:95
 msgid "Date / Label"
 msgstr ""
 
-#: widgets/class-scroll-timeline.php:106
+#: widgets/class-scroll-timeline.php:108
 msgid "Milestone"
 msgstr ""
 
-#: widgets/class-scroll-timeline.php:116
+#: widgets/class-scroll-timeline.php:118
 msgid "What happened at this point and why it mattered."
 msgstr ""
 
-#: widgets/class-scroll-timeline.php:124
+#: widgets/class-scroll-timeline.php:126
 msgid "Marker Icon"
 msgstr ""
 
-#: widgets/class-scroll-timeline.php:150
+#: widgets/class-scroll-timeline.php:153
 msgid "Founded"
 msgstr ""
 
-#: widgets/class-scroll-timeline.php:154
+#: widgets/class-scroll-timeline.php:157
 msgid "First 1,000 customers"
 msgstr ""
 
-#: widgets/class-scroll-timeline.php:158
+#: widgets/class-scroll-timeline.php:161
 msgid "Series A"
 msgstr ""
 
-#: widgets/class-scroll-timeline.php:162
+#: widgets/class-scroll-timeline.php:165
 msgid "Global launch"
 msgstr ""
 
-#: widgets/class-scroll-timeline.php:185
+#: widgets/class-scroll-timeline.php:188
 msgid "Alternating"
 msgstr ""
 
-#: widgets/class-scroll-timeline.php:186
+#: widgets/class-scroll-timeline.php:189
 msgid "Line on left"
 msgstr ""
 
-#: widgets/class-scroll-timeline.php:187
+#: widgets/class-scroll-timeline.php:190
 msgid "Line on right"
 msgstr ""
 
-#: widgets/class-scroll-timeline.php:195
+#: widgets/class-scroll-timeline.php:198
 msgid "Activation Line"
 msgstr ""
 
-#: widgets/class-scroll-timeline.php:196
+#: widgets/class-scroll-timeline.php:199
 msgid ""
 "Viewport position (from top) where the line fill and milestones activate."
 msgstr ""
 
-#: widgets/class-scroll-timeline.php:207
+#: widgets/class-scroll-timeline.php:210
 msgid "Reset When Scrolling Up"
 msgstr ""
 
-#: widgets/class-scroll-timeline.php:219
+#: widgets/class-scroll-timeline.php:224
 msgid "Line & Markers"
 msgstr ""
 
-#: widgets/class-scroll-timeline.php:227
+#: widgets/class-scroll-timeline.php:232
 msgid "Track Color"
 msgstr ""
 
-#: widgets/class-scroll-timeline.php:251
+#: widgets/class-scroll-timeline.php:256
 msgid "Fill Gradient End"
 msgstr ""
 
-#: widgets/class-scroll-timeline.php:252
+#: widgets/class-scroll-timeline.php:257
 msgid "Optional second color for a gradient fill."
 msgstr ""
 
-#: widgets/class-scroll-timeline.php:291
+#: widgets/class-scroll-timeline.php:296
 msgid "Marker Background"
 msgstr ""
 
-#: widgets/class-scroll-timeline.php:303
+#: widgets/class-scroll-timeline.php:308
 msgid "Active Marker Icon Color"
 msgstr ""
 
-#: widgets/class-scroll-timeline.php:365
+#: widgets/class-scroll-timeline.php:370
 msgid "Date Color"
 msgstr ""
 
-#: widgets/class-scroll-timeline.php:400
-msgid "Date"
+#: widgets/class-scroll-timeline.php:450
+msgid "Date Label"
+msgstr ""
+
+#: widgets/class-scroll-timeline.php:454
+msgid "Publish date"
+msgstr ""
+
+#: widgets/class-scroll-timeline.php:464
+msgid "Date Format"
+msgstr ""
+
+#: widgets/class-scroll-timeline.php:465
+msgid "PHP format, e.g. Y or M Y. Empty = site format."
+msgstr ""
+
+#: widgets/class-scroll-timeline.php:476
+msgid "Date Field Key"
+msgstr ""
+
+#: widgets/class-scroll-timeline.php:501
+msgid "Text Field Key"
+msgstr ""
+
+#: widgets/class-scroll-timeline.php:512 widgets/class-testimonial-wall.php:308
+msgid "Max Words"
 msgstr ""
 
 #: widgets/class-scroll-video.php:45
@@ -7474,10 +8420,6 @@ msgstr ""
 msgid "Logo left · Menu button right (no actions)"
 msgstr ""
 
-#: widgets/class-smart-header.php:148
-msgid "— None —"
-msgstr ""
-
 #: widgets/class-smart-header.php:281
 msgid "Desktop Layout"
 msgstr ""
@@ -7652,10 +8594,6 @@ msgstr ""
 msgid "Text rolls up"
 msgstr ""
 
-#: widgets/class-smart-header.php:539
-msgid "Colour only"
-msgstr ""
-
 #: widgets/class-smart-header.php:544
 msgid "Dropdown Arrows"
 msgstr ""
@@ -7700,11 +8638,6 @@ msgstr ""
 msgid "On %s"
 msgstr ""
 
-#: widgets/class-smart-header.php:653 widgets/class-smart-header.php:1793
-#: widgets/class-smart-header.php:1828
-msgid "Search"
-msgstr ""
-
 #: widgets/class-smart-header.php:656
 msgid "Search Opens"
 msgstr ""
@@ -7719,10 +8652,6 @@ msgstr ""
 
 #: widgets/class-smart-header.php:667
 msgid "Search Placeholder"
-msgstr ""
-
-#: widgets/class-smart-header.php:669
-msgid "Search…"
 msgstr ""
 
 #: widgets/class-smart-header.php:676
@@ -7829,10 +8758,6 @@ msgstr ""
 
 #: widgets/class-smart-header.php:826
 msgid "Sticky & Scroll"
-msgstr ""
-
-#: widgets/class-smart-header.php:830
-msgid "Sticky"
 msgstr ""
 
 #: widgets/class-smart-header.php:832
@@ -8338,7 +9263,7 @@ msgid "Gap: Name → Role"
 msgstr ""
 
 #: widgets/class-testimonial-boxes.php:683
-#: widgets/class-testimonial-wall.php:581
+#: widgets/class-testimonial-wall.php:726
 msgid "Role"
 msgstr ""
 
@@ -8489,175 +9414,211 @@ msgstr ""
 msgid "TOS Testimonial Wall"
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:150
+#: widgets/class-testimonial-wall.php:153
 msgid "Role / Company"
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:178
-#: widgets/class-testimonial-wall.php:580
+#: widgets/class-testimonial-wall.php:181
+#: widgets/class-testimonial-wall.php:725
 msgid "Source Logo"
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:179
+#: widgets/class-testimonial-wall.php:182
 msgid "e.g. Google, Trustpilot, G2. Shown in the card corner."
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:187
+#: widgets/class-testimonial-wall.php:190
 msgid "Link To Review"
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:196
+#: widgets/class-testimonial-wall.php:199
 msgid "Featured (accent card)"
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:205
+#: widgets/class-testimonial-wall.php:208
 msgid "Column"
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:209
+#: widgets/class-testimonial-wall.php:212
 msgid "Automatic"
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:243
+#: widgets/class-testimonial-wall.php:247
 msgid "Source Logos"
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:266
-msgid "Wall"
+#: widgets/class-testimonial-wall.php:283
+msgid "Review Text"
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:290
-msgid "Wall Height"
+#: widgets/class-testimonial-wall.php:287
+msgid "Post content"
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:324
-#: widgets/class-testimonial-wall.php:463
-msgid "Drifting columns"
+#: widgets/class-testimonial-wall.php:319
+msgid "Role / Company Field"
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:325
-msgid "Static masonry"
+#: widgets/class-testimonial-wall.php:320
+msgid "Meta key, e.g. company. Name = post title."
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:337
-msgid "Alternate (up, down, up…)"
+#: widgets/class-testimonial-wall.php:330
+msgid "Stars Field"
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:338
-msgid "Alternate (down, up, down…)"
+#: widgets/class-testimonial-wall.php:331
+msgid "Meta key holding 0–5. Empty = the value below."
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:339
-msgid "All up"
+#: widgets/class-testimonial-wall.php:341
+msgid "Default Stars"
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:340
-msgid "All down"
-msgstr ""
-
-#: widgets/class-testimonial-wall.php:361
-msgid "Speed Difference Between Columns"
+#: widgets/class-testimonial-wall.php:352
+msgid "Featured Image As Avatar"
 msgstr ""
 
 #: widgets/class-testimonial-wall.php:362
+msgid "Link Name To The Post"
+msgstr ""
+
+#: widgets/class-testimonial-wall.php:411
+msgid "Wall"
+msgstr ""
+
+#: widgets/class-testimonial-wall.php:435
+msgid "Wall Height"
+msgstr ""
+
+#: widgets/class-testimonial-wall.php:469
+#: widgets/class-testimonial-wall.php:608
+msgid "Drifting columns"
+msgstr ""
+
+#: widgets/class-testimonial-wall.php:470
+msgid "Static masonry"
+msgstr ""
+
+#: widgets/class-testimonial-wall.php:482
+msgid "Alternate (up, down, up…)"
+msgstr ""
+
+#: widgets/class-testimonial-wall.php:483
+msgid "Alternate (down, up, down…)"
+msgstr ""
+
+#: widgets/class-testimonial-wall.php:484
+msgid "All up"
+msgstr ""
+
+#: widgets/class-testimonial-wall.php:485
+msgid "All down"
+msgstr ""
+
+#: widgets/class-testimonial-wall.php:506
+msgid "Speed Difference Between Columns"
+msgstr ""
+
+#: widgets/class-testimonial-wall.php:507
 msgid "Gives depth: every other column runs this much slower."
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:373
+#: widgets/class-testimonial-wall.php:518
 msgid "Card Distribution"
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:377
+#: widgets/class-testimonial-wall.php:522
 msgid "Balanced (by text length)"
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:378
+#: widgets/class-testimonial-wall.php:523
 msgid "Use each review's Column"
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:380
+#: widgets/class-testimonial-wall.php:525
 msgid ""
 "Manual columns apply when that many columns are shown; otherwise cards are "
 "balanced."
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:391
+#: widgets/class-testimonial-wall.php:536
 msgid "That column"
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:392
+#: widgets/class-testimonial-wall.php:537
 msgid "All columns"
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:393
+#: widgets/class-testimonial-wall.php:538
 msgid "Don't pause"
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:403
+#: widgets/class-testimonial-wall.php:548
 msgid "Lets visitors stop the motion (WCAG 2.2.2)."
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:437
+#: widgets/class-testimonial-wall.php:582
 msgid "Top & Bottom Fade"
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:464
+#: widgets/class-testimonial-wall.php:609
 msgid "Sideways marquee"
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:482
+#: widgets/class-testimonial-wall.php:627
 msgid "Drifting columns uses the mobile column count (1 by default)."
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:492
+#: widgets/class-testimonial-wall.php:637
 msgid "Marquee Rows"
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:505
+#: widgets/class-testimonial-wall.php:650
 msgid "Marquee Card Width"
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:542
+#: widgets/class-testimonial-wall.php:687
 msgid "Mobile Speed"
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:543
+#: widgets/class-testimonial-wall.php:688
 msgid "1 = same as desktop, 1.3 = 30% slower."
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:556
+#: widgets/class-testimonial-wall.php:701
 msgid "Stop Motion On Mobile"
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:557
+#: widgets/class-testimonial-wall.php:702
 msgid "Cards stay still; the wall scrolls with a finger instead."
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:567
+#: widgets/class-testimonial-wall.php:712
 msgid "Empty or 0 = no limit."
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:684
+#: widgets/class-testimonial-wall.php:829
 msgid "Featured Cards"
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:755
+#: widgets/class-testimonial-wall.php:900
 msgid "Role Color"
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:762
+#: widgets/class-testimonial-wall.php:907
 msgid "Role Typography"
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:776
+#: widgets/class-testimonial-wall.php:921
 msgid "Avatar, Stars & Logo"
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:853
+#: widgets/class-testimonial-wall.php:998
 msgid "Greyscale Logos"
 msgstr ""
 
-#: widgets/class-testimonial-wall.php:872
+#: widgets/class-testimonial-wall.php:1017
 msgid "Pause & \"Show More\" Buttons"
 msgstr ""
 

@@ -104,6 +104,7 @@ class TOAEW_Widget_Infinite_Canvas extends TOAEW_Widget_Base {
 	 */
 	protected function register_controls() {
 		$this->toaew_content_items();
+		$this->toaew_content_posts();
 		$this->toaew_content_canvas();
 		$this->toaew_content_interaction();
 		$this->toaew_content_overlay();
@@ -122,6 +123,8 @@ class TOAEW_Widget_Infinite_Canvas extends TOAEW_Widget_Base {
 	 */
 	private function toaew_content_items() {
 		$this->start_controls_section( 'section_items', array( 'label' => esc_html__( 'Items', 'techoven-aew' ) ) );
+
+		TOAEW_Query::add_source_control( $this );
 
 		$repeater = new \Elementor\Repeater();
 
@@ -205,6 +208,7 @@ class TOAEW_Widget_Infinite_Canvas extends TOAEW_Widget_Base {
 				'fields'      => $repeater->get_controls(),
 				'title_field' => '{{ title }}',
 				'default'     => $this->toaew_defaults(),
+				'condition'   => array( 'source' => 'manual' ),
 			)
 		);
 
@@ -218,6 +222,110 @@ class TOAEW_Widget_Infinite_Canvas extends TOAEW_Widget_Base {
 		);
 
 		$this->end_controls_section();
+	}
+
+	/**
+	 * Posts source: query + field mapping.
+	 *
+	 * @return void
+	 */
+	private function toaew_content_posts() {
+		TOAEW_Query::add_query_controls( $this, 'q_', array( 'source' => 'posts' ), 12 );
+
+		$this->start_controls_section(
+			'section_post_fields',
+			array(
+				'label'     => esc_html__( 'Post Fields', 'techoven-aew' ),
+				'condition' => array( 'source' => 'posts' ),
+			)
+		);
+
+		$this->add_control(
+			'd_cat_tax',
+			array(
+				'label'   => esc_html__( 'Category From', 'techoven-aew' ),
+				'type'    => \Elementor\Controls_Manager::SELECT,
+				'default' => 'category',
+				'options' => TOAEW_Query::taxonomy_options(),
+			)
+		);
+
+		$this->add_control(
+			'd_text',
+			array(
+				'label'     => esc_html__( 'Detail Text', 'techoven-aew' ),
+				'type'      => \Elementor\Controls_Manager::SELECT,
+				'default'   => 'excerpt',
+				'options'   => array(
+					'excerpt' => esc_html__( 'Excerpt', 'techoven-aew' ),
+					'field' => esc_html__( 'Custom field', 'techoven-aew' ),
+					'none' => esc_html__( 'None', 'techoven-aew' ),
+				),
+			)
+		);
+
+		$this->add_control(
+			'd_text_field',
+			array(
+				'label'     => esc_html__( 'Field Key', 'techoven-aew' ),
+				'type'      => \Elementor\Controls_Manager::TEXT,
+				'default'   => '',
+				'ai'        => array( 'active' => false ),
+				'condition' => array( 'd_text' => 'field' ),
+			)
+		);
+
+		$this->add_control(
+			'd_button',
+			array(
+				'label'     => esc_html__( 'Detail Button', 'techoven-aew' ),
+				'type'      => \Elementor\Controls_Manager::TEXT,
+				'default'   => esc_html__( 'Read more', 'techoven-aew' ),
+				'ai'        => array( 'active' => false ),
+			)
+		);
+
+		$this->add_control(
+			'd_sizes',
+			array(
+				'label'     => esc_html__( 'Tile Sizes', 'techoven-aew' ),
+				'type'      => \Elementor\Controls_Manager::SELECT,
+				'default'   => 'pattern',
+				'options'   => array(
+					'pattern' => esc_html__( 'Mixed pattern', 'techoven-aew' ),
+					's' => esc_html__( 'All small', 'techoven-aew' ),
+					'm' => esc_html__( 'All medium', 'techoven-aew' ),
+					'l' => esc_html__( 'All large', 'techoven-aew' ),
+				),
+			)
+		);
+
+		$this->end_controls_section();
+	}
+
+	/**
+	 * Map posts into the items structure.
+	 *
+	 * @param array $s Settings.
+	 * @return array
+	 */
+	protected function toaew_post_items( array $s ) {
+		$pattern = array( 'l', 'm', 's', 'm', 'l', 's', 'm' );
+		$mode    = toaew_css_choice( $s['d_sizes'] ?? 'pattern', array( 'pattern', 's', 'm', 'l' ), 'pattern' );
+		$items   = array();
+		foreach ( TOAEW_Query::post_ids( $s ) as $i => $id ) {
+			$text = (string) ( $s['d_text'] ?? 'excerpt' );
+			$items[] = array(
+				'image'    => TOAEW_Query::thumb( $id ),
+				'title'    => get_the_title( $id ),
+				'category' => TOAEW_Query::first_term( $id, (string) ( $s['d_cat_tax'] ?? 'category' ) ),
+				'link'     => array( 'url' => get_permalink( $id ) ),
+				'text'     => 'excerpt' === $text ? TOAEW_Query::excerpt( $id, 40 ) : ( 'field' === $text ? TOAEW_Query::field( $id, $s['d_text_field'] ?? '' ) : '' ),
+				'button'   => (string) ( $s['d_button'] ?? '' ),
+				'size'     => 'pattern' === $mode ? $pattern[ $i % 7 ] : $mode,
+			);
+		}
+		return $items;
 	}
 
 	/**
@@ -836,7 +944,7 @@ class TOAEW_Widget_Infinite_Canvas extends TOAEW_Widget_Base {
 		$s     = $this->get_settings_for_display();
 		$items = array_values(
 			array_filter(
-				is_array( $s['items'] ?? null ) ? $s['items'] : array(),
+				'posts' === ( $s['source'] ?? 'manual' ) ? $this->toaew_post_items( $s ) : ( is_array( $s['items'] ?? null ) ? $s['items'] : array() ),
 				function ( $item ) {
 					return '' !== $this->toaew_image_url( $item['image'] ?? array(), 'medium_large' );
 				}

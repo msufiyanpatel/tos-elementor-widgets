@@ -4,11 +4,11 @@ Tags: elementor, widgets, page builder, pricing table, tabs
 Requires at least: 6.3
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 0.9.4
+Stable tag: 0.9.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A collection of 43 advanced, style-scoped Elementor widgets by TechOven: scroll-driven storytelling, mega menu, charts, comparison sliders, hotspots, animated backgrounds, pricing, marquees and more.
+A collection of 47 advanced, style-scoped Elementor widgets by TechOven: dynamic post grids and filters, scroll-driven storytelling, mega menu, charts, comparison sliders, hotspots, animated backgrounds, pricing, marquees and more.
 
 == Description ==
 
@@ -109,6 +109,15 @@ Numbered journey steps with icons plus a row of value highlights.
 **43. TOS Smart Header** — a complete, sticky, responsive site header: 12 layouts per device, dropdowns and mega panels, buttons and icons placed per device, search, cart, drawer, transparent mode, scrolled styles and automatic text colour.
 **42. TOS Button Pro** — one button, 20 styles: text roll, scramble, typewriter, text + icon shift, directional fill, liquid fill, gooey blob, stagger bars, pixel dissolve, morphing pill, border beam, spotlight glow, shimmer, neon aurora, liquid glass, 3D press, tilt, confetti burst, hold to confirm, elastic.
 
+= Dynamic content (posts, custom post types, archives) =
+
+**44. TOS Smart Posts Grid** — posts from any post type, taxonomy, author, hand-picked IDs, related posts or the current archive / search page. Layouts: grid, masonry, list, featured first post and **carousel with 1, 2 or 3 rows per slide** (e.g. 9 cards as a 3 × 3 slide), set per device, with arrows, dots, autoplay, loop and next-slide peek. Card designs: classic, overlay, side, minimal, hover reveal or your own Elementor template. Pagination: numbers (real links), load more or infinite scroll.
+**45. TOS Posts Filter Bar** — category chips, dropdowns, checkboxes, live search and sort that update every Smart Posts Grid with the same group ID without reloading; shareable filter URLs; a "Filters" bottom sheet on phones.
+**46. TOS Magazine Hero** — one lead story plus 2–4 more in five editorial layouts, from any query; stacked list or swipe carousel on phones.
+**47. TOS Reading Progress + TOC** — table of contents built from the article headings with the current section highlighted, reading progress bar and reading time ("6 min left"); sticky in a sidebar; floating pill and bottom sheet on phones.
+
+Infinite Canvas, Testimonial Wall and Scroll Timeline can also take their items from posts (Content Source → Posts): featured image, title, excerpt, terms and custom fields (ACF, JetEngine, Meta Box) are mapped automatically.
+
 = Speed: only what you use loads =
 
 * A widget's CSS and JavaScript only load on pages where it is used (always on).
@@ -192,6 +201,10 @@ The plugin clears Elementor's generated CSS automatically after each update. If 
 * No dedicated unit/integration test suite ships with the plugin.
 
 == Changelog ==
+
+= 0.9.5 =
+* 4 new dynamic widgets: Smart Posts Grid (with 1–3 row carousel), Posts Filter Bar, Magazine Hero, Reading Progress + TOC.
+* Infinite Canvas, Testimonial Wall and Scroll Timeline can be filled from posts / custom post types.
 
 = 0.9.4 =
 * New TOS Smart Header widget.

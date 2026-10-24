@@ -48,7 +48,6 @@ function remove_filter() {}
 function current_user_can() { return true; }
 function get_option( $k, $d = false ) { return $GLOBALS['toaew_test_options'][ $k ] ?? $d; }
 function get_posts() { return array(); }
-function get_the_title( $id ) { return 'Template ' . $id; }
 function get_post_status() { return 'publish'; }
 function absint( $n ) { return abs( (int) $n ); }
 function disabled( $c ) { if ( $c ) { echo ' disabled="disabled"'; } }

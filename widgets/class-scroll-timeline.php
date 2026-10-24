@@ -85,6 +85,8 @@ class TOAEW_Widget_Scroll_Timeline extends TOAEW_Widget_Base {
 			)
 		);
 
+		TOAEW_Query::add_source_control( $this );
+
 		$repeater = new \Elementor\Repeater();
 
 		$repeater->add_control(
@@ -144,6 +146,7 @@ class TOAEW_Widget_Scroll_Timeline extends TOAEW_Widget_Base {
 				'type'        => \Elementor\Controls_Manager::REPEATER,
 				'fields'      => $repeater->get_controls(),
 				'title_field' => '{{ date }} — {{ title }}',
+				'condition'   => array( 'source' => 'manual' ),
 				'default'     => array(
 					array(
 						'date'  => '2021',
@@ -212,6 +215,8 @@ class TOAEW_Widget_Scroll_Timeline extends TOAEW_Widget_Base {
 		);
 
 		$this->end_controls_section();
+
+		$this->toaew_content_posts();
 
 		$this->start_controls_section(
 			'section_style_line',
@@ -424,13 +429,141 @@ class TOAEW_Widget_Scroll_Timeline extends TOAEW_Widget_Base {
 	}
 
 	/**
+	 * Posts source: query + field mapping.
+	 *
+	 * @return void
+	 */
+	private function toaew_content_posts() {
+		TOAEW_Query::add_query_controls( $this, 'q_', array( 'source' => 'posts' ), 6 );
+
+		$this->start_controls_section(
+			'section_post_fields',
+			array(
+				'label'     => esc_html__( 'Post Fields', 'techoven-aew' ),
+				'condition' => array( 'source' => 'posts' ),
+			)
+		);
+
+		$this->add_control(
+			'd_date',
+			array(
+				'label'     => esc_html__( 'Date Label', 'techoven-aew' ),
+				'type'      => \Elementor\Controls_Manager::SELECT,
+				'default'   => 'date',
+				'options'   => array(
+					'date' => esc_html__( 'Publish date', 'techoven-aew' ),
+					'field' => esc_html__( 'Custom field', 'techoven-aew' ),
+					'none' => esc_html__( 'None', 'techoven-aew' ),
+				),
+			)
+		);
+
+		$this->add_control(
+			'd_date_format',
+			array(
+				'label'     => esc_html__( 'Date Format', 'techoven-aew' ),
+				'description' => esc_html__( 'PHP format, e.g. Y or M Y. Empty = site format.', 'techoven-aew' ),
+				'type'      => \Elementor\Controls_Manager::TEXT,
+				'default'   => '',
+				'ai'        => array( 'active' => false ),
+				'condition' => array( 'd_date' => 'date' ),
+			)
+		);
+
+		$this->add_control(
+			'd_date_field',
+			array(
+				'label'     => esc_html__( 'Date Field Key', 'techoven-aew' ),
+				'type'      => \Elementor\Controls_Manager::TEXT,
+				'default'   => '',
+				'ai'        => array( 'active' => false ),
+				'condition' => array( 'd_date' => 'field' ),
+			)
+		);
+
+		$this->add_control(
+			'd_text',
+			array(
+				'label'     => esc_html__( 'Text', 'techoven-aew' ),
+				'type'      => \Elementor\Controls_Manager::SELECT,
+				'default'   => 'excerpt',
+				'options'   => array(
+					'excerpt' => esc_html__( 'Excerpt', 'techoven-aew' ),
+					'field' => esc_html__( 'Custom field', 'techoven-aew' ),
+					'none' => esc_html__( 'None', 'techoven-aew' ),
+				),
+			)
+		);
+
+		$this->add_control(
+			'd_text_field',
+			array(
+				'label'     => esc_html__( 'Text Field Key', 'techoven-aew' ),
+				'type'      => \Elementor\Controls_Manager::TEXT,
+				'default'   => '',
+				'ai'        => array( 'active' => false ),
+				'condition' => array( 'd_text' => 'field' ),
+			)
+		);
+
+		$this->add_control(
+			'd_words',
+			array(
+				'label'   => esc_html__( 'Max Words', 'techoven-aew' ),
+				'type'    => \Elementor\Controls_Manager::NUMBER,
+				'default' => 24,
+				'min'     => 5,
+				'max'     => 120,
+			)
+		);
+
+		$this->add_control(
+			'd_image',
+			array(
+				'label'        => esc_html__( 'Featured Image', 'techoven-aew' ),
+				'type'         => \Elementor\Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => '',
+			)
+		);
+
+		$this->end_controls_section();
+	}
+
+	/**
+	 * Map posts into the milestones structure.
+	 *
+	 * @param array $s Settings.
+	 * @return array
+	 */
+	protected function toaew_post_items( array $s ) {
+		$items = array();
+		foreach ( TOAEW_Query::post_ids( $s ) as $id ) {
+			$date = (string) ( $s['d_date'] ?? 'date' );
+			$text = (string) ( $s['d_text'] ?? 'excerpt' );
+			$items[] = array(
+				'date'  => 'date' === $date ? get_the_date( (string) ( $s['d_date_format'] ?? '' ), $id ) : ( 'field' === $date ? TOAEW_Query::field( $id, $s['d_date_field'] ?? '' ) : '' ),
+				'title' => get_the_title( $id ),
+				'text'  => 'excerpt' === $text ? TOAEW_Query::excerpt( $id, max( 5, (int) ( $s['d_words'] ?? 24 ) ) ) : ( 'field' === $text ? TOAEW_Query::field( $id, $s['d_text_field'] ?? '' ) : '' ),
+				'image' => 'yes' === ( $s['d_image'] ?? '' ) ? TOAEW_Query::thumb( $id ) : array(),
+				'icon'  => array(),
+			);
+		}
+		return $items;
+	}
+
+	/**
 	 * Frontend render.
 	 *
 	 * @return void
 	 */
 	protected function render() {
 		$settings = $this->get_settings_for_display();
-		$items    = ! empty( $settings['items'] ) && is_array( $settings['items'] ) ? $settings['items'] : array();
+		if ( 'posts' === ( $settings['source'] ?? 'manual' ) ) {
+			$items = $this->toaew_post_items( $settings );
+		} else {
+			$items = ! empty( $settings['items'] ) && is_array( $settings['items'] ) ? $settings['items'] : array();
+		}
 
 		if ( empty( $items ) ) {
 			return;

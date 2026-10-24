@@ -105,6 +105,7 @@ class TOAEW_Widget_Testimonial_Wall extends TOAEW_Widget_Base {
 	 */
 	protected function register_controls() {
 		$this->toaew_content_reviews();
+		$this->toaew_content_posts();
 		$this->toaew_content_wall();
 		$this->toaew_content_mobile();
 		$this->toaew_style_card();
@@ -120,6 +121,8 @@ class TOAEW_Widget_Testimonial_Wall extends TOAEW_Widget_Base {
 	 */
 	private function toaew_content_reviews() {
 		$this->start_controls_section( 'section_reviews', array( 'label' => esc_html__( 'Reviews', 'techoven-aew' ) ) );
+
+		TOAEW_Query::add_source_control( $this );
 
 		$repeater = new \Elementor\Repeater();
 
@@ -224,6 +227,7 @@ class TOAEW_Widget_Testimonial_Wall extends TOAEW_Widget_Base {
 				'fields'      => $repeater->get_controls(),
 				'title_field' => '{{ name }}',
 				'default'     => $this->toaew_defaults(),
+				'condition'   => array( 'source' => 'manual' ),
 			)
 		);
 
@@ -255,6 +259,147 @@ class TOAEW_Widget_Testimonial_Wall extends TOAEW_Widget_Base {
 		}
 
 		$this->end_controls_section();
+	}
+
+	/**
+	 * Posts source: query + field mapping.
+	 *
+	 * @return void
+	 */
+	private function toaew_content_posts() {
+		TOAEW_Query::add_query_controls( $this, 'q_', array( 'source' => 'posts' ), 12 );
+
+		$this->start_controls_section(
+			'section_post_fields',
+			array(
+				'label'     => esc_html__( 'Post Fields', 'techoven-aew' ),
+				'condition' => array( 'source' => 'posts' ),
+			)
+		);
+
+		$this->add_control(
+			'd_text',
+			array(
+				'label'     => esc_html__( 'Review Text', 'techoven-aew' ),
+				'type'      => \Elementor\Controls_Manager::SELECT,
+				'default'   => 'content',
+				'options'   => array(
+					'content' => esc_html__( 'Post content', 'techoven-aew' ),
+					'excerpt' => esc_html__( 'Excerpt', 'techoven-aew' ),
+					'field' => esc_html__( 'Custom field', 'techoven-aew' ),
+				),
+			)
+		);
+
+		$this->add_control(
+			'd_text_field',
+			array(
+				'label'     => esc_html__( 'Field Key', 'techoven-aew' ),
+				'type'      => \Elementor\Controls_Manager::TEXT,
+				'default'   => '',
+				'ai'        => array( 'active' => false ),
+				'condition' => array( 'd_text' => 'field' ),
+			)
+		);
+
+		$this->add_control(
+			'd_words',
+			array(
+				'label'   => esc_html__( 'Max Words', 'techoven-aew' ),
+				'type'    => \Elementor\Controls_Manager::NUMBER,
+				'default' => 60,
+				'min'     => 10,
+				'max'     => 300,
+			)
+		);
+
+		$this->add_control(
+			'd_role_field',
+			array(
+				'label'     => esc_html__( 'Role / Company Field', 'techoven-aew' ),
+				'description' => esc_html__( 'Meta key, e.g. company. Name = post title.', 'techoven-aew' ),
+				'type'      => \Elementor\Controls_Manager::TEXT,
+				'default'   => '',
+				'ai'        => array( 'active' => false ),
+			)
+		);
+
+		$this->add_control(
+			'd_rating_field',
+			array(
+				'label'     => esc_html__( 'Stars Field', 'techoven-aew' ),
+				'description' => esc_html__( 'Meta key holding 0–5. Empty = the value below.', 'techoven-aew' ),
+				'type'      => \Elementor\Controls_Manager::TEXT,
+				'default'   => '',
+				'ai'        => array( 'active' => false ),
+			)
+		);
+
+		$this->add_control(
+			'd_rating',
+			array(
+				'label'   => esc_html__( 'Default Stars', 'techoven-aew' ),
+				'type'    => \Elementor\Controls_Manager::NUMBER,
+				'default' => 5,
+				'min'     => 0,
+				'max'     => 5,
+			)
+		);
+
+		$this->add_control(
+			'd_avatar',
+			array(
+				'label'        => esc_html__( 'Featured Image As Avatar', 'techoven-aew' ),
+				'type'         => \Elementor\Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => 'yes',
+			)
+		);
+
+		$this->add_control(
+			'd_link',
+			array(
+				'label'        => esc_html__( 'Link Name To The Post', 'techoven-aew' ),
+				'type'         => \Elementor\Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => '',
+			)
+		);
+
+		$this->end_controls_section();
+	}
+
+	/**
+	 * Map posts into the reviews structure.
+	 *
+	 * @param array $s Settings.
+	 * @return array
+	 */
+	protected function toaew_post_items( array $s ) {
+		$words = max( 10, (int) ( $s['d_words'] ?? 60 ) );
+		$items = array();
+		foreach ( TOAEW_Query::post_ids( $s ) as $id ) {
+			$mode = (string) ( $s['d_text'] ?? 'content' );
+			if ( 'field' === $mode ) {
+				$text = TOAEW_Query::field( $id, $s['d_text_field'] ?? '' );
+			} elseif ( 'excerpt' === $mode ) {
+				$text = TOAEW_Query::excerpt( $id, $words );
+			} else {
+				$text = wp_trim_words( wp_strip_all_tags( strip_shortcodes( (string) get_post_field( 'post_content', $id ) ) ), $words, '…' );
+			}
+			$rating = TOAEW_Query::field( $id, $s['d_rating_field'] ?? '' );
+			$rating = is_numeric( $rating ) ? (float) $rating : (float) ( $s['d_rating'] ?? 5 );
+			$items[] = array(
+				'text'   => $text,
+				'name'   => get_the_title( $id ),
+				'role'   => TOAEW_Query::field( $id, $s['d_role_field'] ?? '' ),
+				'avatar' => 'yes' === ( $s['d_avatar'] ?? 'yes' ) ? TOAEW_Query::thumb( $id ) : array(),
+				'rating' => array( 'size' => max( 0, min( 5, $rating ) ) ),
+				'link'   => 'yes' === ( $s['d_link'] ?? '' ) ? array( 'url' => get_permalink( $id ) ) : array(),
+				'column' => 'auto',
+			);
+		}
+		return $items;
 	}
 
 	/**
@@ -932,7 +1077,7 @@ class TOAEW_Widget_Testimonial_Wall extends TOAEW_Widget_Base {
 		$settings = $this->get_settings_for_display();
 		$reviews  = array_values(
 			array_filter(
-				is_array( $settings['reviews'] ?? null ) ? $settings['reviews'] : array(),
+				'posts' === ( $settings['source'] ?? 'manual' ) ? $this->toaew_post_items( $settings ) : ( is_array( $settings['reviews'] ?? null ) ? $settings['reviews'] : array() ),
 				static function ( $r ) {
 					return ! empty( $r['text'] );
 				}

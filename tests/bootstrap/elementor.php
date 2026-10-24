@@ -21,7 +21,7 @@ class Controls_Manager {
 	const ICONS = 'icons'; const SWITCHER = 'switcher'; const SLIDER = 'slider'; const DIMENSIONS = 'dimensions';
 	const CHOOSE = 'choose'; const COLOR = 'color'; const HEADING = 'heading'; const RAW_HTML = 'raw_html';
 	const NUMBER = 'number'; const REPEATER = 'repeater'; const MEDIA = 'media'; const WYSIWYG = 'wysiwyg';
-	const HIDDEN = 'hidden'; const DIVIDER = 'divider'; const GALLERY = 'gallery'; const POPOVER_TOGGLE = 'popover_toggle';
+	const SELECT2 = 'select2'; const HIDDEN = 'hidden'; const DIVIDER = 'divider'; const GALLERY = 'gallery'; const POPOVER_TOGGLE = 'popover_toggle';
 }
 class Group_Control_Typography { public static function get_type() { return 'typography'; } }
 class Group_Control_Box_Shadow { public static function get_type() { return 'box-shadow'; } }
@@ -60,7 +60,7 @@ abstract class Widget_Base extends Controls_Stack_Stub {
 	private static $n = 0;
 	private $id;
 	public function __construct( $data = array(), $args = null ) {
-		$this->id = dechex( random_int( 0x100000, 0xffffff ) );
+		$this->id = isset( $data['id'] ) ? (string) $data['id'] : dechex( random_int( 0x100000, 0xffffff ) );
 		$this->register_controls();
 		$this->settings_override = $data['settings'] ?? array();
 	}
