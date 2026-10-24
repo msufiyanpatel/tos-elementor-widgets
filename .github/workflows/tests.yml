@@ -51,4 +51,6 @@ jobs:
           composer global config allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
           composer global require --no-interaction wp-coding-standards/wpcs:"^3.1" phpcompatibility/phpcompatibility-wp:"*"
       - name: Run PHPCS
-        run: "$(composer global config home --quiet)/vendor/bin/phpcs" --report=summary --report-width=120
+        run: |
+          PHPCS="$(composer global config home --quiet)/vendor/bin/phpcs"
+          "$PHPCS" --report=summary --report-width=120
