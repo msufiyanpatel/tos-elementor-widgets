@@ -255,6 +255,58 @@ check( 'button pro: gooey filter referenced', 1 === preg_match( '/filter:url\(#(
 $html = render_widget( 'TOAEW_Widget_Button_Pro', array( 'style' => 'bars', 'bars_count' => 99 ) );
 check( 'button pro: bar count clamped', 10 === substr_count( $html, '--n:10' ) );
 
+// Widget Manager: usage scan + switched-off widgets.
+require_once TOAEW_PLUGIN_DIR . 'includes/class-widget-loader.php';
+require_once TOAEW_PLUGIN_DIR . 'includes/class-widget-manager.php';
+$wm_json = '[{"id":"a1","elType":"container","elements":[{"id":"b2","elType":"widget","widgetType":"toaew-button-pro","settings":[]},{"id":"c3","elType":"widget","widgetType":"heading"},{"id":"d4","elType":"widget","widgetType":"toaew-button-pro"},{"id":"e5","elType":"widget","widgetType":"toaew-interactive-globe"}]}]';
+check( 'widget manager: finds TOS widgets in Elementor data', array( 'toaew-button-pro', 'toaew-interactive-globe' ) === TOAEW_Widget_Manager::extract_widgets( $wm_json ) );
+check( 'widget manager: slashed JSON too', array( 'toaew-button-pro' ) === TOAEW_Widget_Manager::extract_widgets( '[{\"widgetType\":\"toaew-button-pro\"}]' ) );
+check( 'widget manager: nothing to find', array() === TOAEW_Widget_Manager::extract_widgets( '[{"widgetType":"heading"}]' ) );
+check( 'loader: key from file', 'button-pro' === TOAEW_Widget_Loader::toaew_key( 'class-button-pro.php' ) );
+
+$wm_registry = new class() {
+	public $names = array();
+	public function register( $w ) { $this->names[] = $w->get_name(); }
+};
+$GLOBALS['toaew_test_options']['toaew_disabled_widgets'] = array( 'button-pro', 'interactive-globe' );
+( new TOAEW_Widget_Loader() )->toaew_register( $wm_registry );
+check( 'loader: switched-off widgets are not registered', ! in_array( 'toaew-button-pro', $wm_registry->names, true ) && ! in_array( 'toaew-interactive-globe', $wm_registry->names, true ) && in_array( 'toaew-review-carousel', $wm_registry->names, true ) );
+check( 'loader: all others still registered', count( TOAEW_Widget_Loader::toaew_widget_files() ) - 2 - 1 === count( $wm_registry->names ) );
+unset( $GLOBALS['toaew_test_options']['toaew_disabled_widgets'] );
+
+// Minified assets + GitHub updater.
+$min_dir = TOAEW_PLUGIN_DIR . 'assets/css/';
+file_put_contents( $min_dir . 'zz-test.min.css', 'a{}' );
+check( 'assets: .min.css used when present', TOAEW_PLUGIN_URL . 'assets/css/zz-test.min.css?ver=1' === TOAEW_Assets::min_src( TOAEW_PLUGIN_URL . 'assets/css/zz-test.css?ver=1', 'css' ) );
+unlink( $min_dir . 'zz-test.min.css' );
+check( 'assets: original kept without a .min copy', TOAEW_PLUGIN_URL . 'assets/css/zz-test.css' === TOAEW_Assets::min_src( TOAEW_PLUGIN_URL . 'assets/css/zz-test.css', 'css' ) );
+check( 'assets: foreign URLs untouched', 'https://cdn.test/x.css' === TOAEW_Assets::min_src( 'https://cdn.test/x.css', 'css' ) );
+
+require_once TOAEW_PLUGIN_DIR . 'includes/class-updater.php';
+$GLOBALS['toaew_test_transients']['toaew_update_release'] = array( 'version' => '9.9.9', 'package' => 'https://example.test/p.zip', 'url' => '', 'notes' => '', 'date' => '' );
+$upd = TOAEW_Updater::inject( (object) array( 'checked' => array( 'x' => '1' ), 'response' => array(), 'no_update' => array() ) );
+check( 'updater: newer release offered', isset( $upd->response[ TOAEW_PLUGIN_BASENAME ] ) && '9.9.9' === $upd->response[ TOAEW_PLUGIN_BASENAME ]->new_version );
+$GLOBALS['toaew_test_transients']['toaew_update_release'] = array( 'version' => '0.0.1', 'package' => 'x', 'url' => '', 'notes' => '', 'date' => '' );
+$upd = TOAEW_Updater::inject( (object) array( 'checked' => array( 'x' => '1' ), 'response' => array(), 'no_update' => array() ) );
+check( 'updater: older release ignored', ! isset( $upd->response[ TOAEW_PLUGIN_BASENAME ] ) && isset( $upd->no_update[ TOAEW_PLUGIN_BASENAME ] ) );
+
+// TOS Smart Header.
+$html = render_widget( 'TOAEW_Widget_Smart_Header' );
+check( 'smart header: default layout vars per device', false !== strpos( $html, '--sh-areas-d:&quot;logo menu actions&quot;' ) && false !== strpos( $html, '--sh-areas-t:&quot;logo actions burger&quot;' ) && false !== strpos( $html, '--sh-areas-m:&quot;logo actions burger&quot;' ) );
+check( 'smart header: drawer + burger when a layout uses it', false !== strpos( $html, 'class="toaew-sh__drawer"' ) && false !== strpos( $html, 'toaew-sh__burger' ) );
+check( 'smart header: dropdown from "Show inside item #"', 1 === substr_count( $html, 'class="toaew-sh__subwrap"' ) && false !== strpos( $html, 'aria-expanded="false" aria-controls="toaew-sh-' ) );
+check( 'smart header: button 1 bar copy hidden on mobile, drawer copy only on mobile', 1 === preg_match( '/toaew-sh__actions.*toaew-sh__btn toaew-sh__btn--solid toaew-sh-hide-m"/s', $html ) && 1 === preg_match( '/toaew-sh__dbuttons.*toaew-sh__btn--solid toaew-sh-hide-d toaew-sh-hide-t"/s', $html ) );
+check( 'smart header: skip link', false !== strpos( $html, 'class="toaew-sh__skip" href="#content"' ) );
+$html = render_widget( 'TOAEW_Widget_Smart_Header', array( 'layout_desktop' => 'lma', 'layout_tablet' => 'inherit', 'layout_mobile' => 'inherit' ) );
+check( 'smart header: no drawer when no layout needs it', false === strpos( $html, 'toaew-sh__drawer' ) && false === strpos( $html, 'toaew-sh__burger' ) );
+$html = render_widget( 'TOAEW_Widget_Smart_Header', array( 'layout_desktop' => 'split' ) );
+check( 'smart header: split menu halves', false !== strpos( $html, 'toaew-sh__area--menul' ) && false !== strpos( $html, 'toaew-sh__area--menur' ) );
+$html = render_widget( 'TOAEW_Widget_Smart_Header', array( 'layout_desktop' => 'evil";}body{', 'sticky' => 'x', 'items' => array( array( 'text' => '<img src=x onerror=1>', 'link' => array( 'url' => 'javascript:alert(1)' ), 'parent' => 0 ) ) ) );
+check( 'smart header: invalid layout / sticky fall back', false !== strpos( $html, '--sh-areas-d:&quot;logo menu actions&quot;' ) && false !== strpos( $html, 'is-sticky-up' ) );
+check( 'smart header: menu text escaped', false === strpos( $html, '<img src=x' ) );
+$html = render_widget( 'TOAEW_Widget_Smart_Header', array( 'transparent' => 'yes', 'topbar' => 'yes' ) );
+check( 'smart header: transparent + top bar', false !== strpos( $html, 'has-transparent is-transparent' ) && false !== strpos( $html, 'toaew-sh__topbar' ) );
+
 // Extensions (Cursor + Grain).
 require_once TOAEW_PLUGIN_DIR . 'includes/class-extensions.php';
 $dict = TOAEW_Extensions::grain_dictionary( 'el' );

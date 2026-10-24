@@ -1,14 +1,14 @@
 <?php
 /**
  * Plugin Name:       TOS Design for Elementor
- * Description:       42 advanced, fully styleable widgets for Elementor — scroll storytelling, mega menu, charts, pricing, marquees and more — grouped under the "TOS Design" category.
- * Version:           0.9.2
+ * Description:       43 advanced, fully styleable widgets for Elementor — scroll storytelling, mega menu, charts, pricing, marquees and more — grouped under the "TOS Design" category.
+ * Version:           0.9.4
  * Author:            TechOven
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       techoven-aew
  * Domain Path:       /languages
- * Requires at least: 5.8
+ * Requires at least: 6.3
  * Requires PHP:      7.4
  * Requires Plugins:  elementor
  *
@@ -19,8 +19,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TOAEW_VERSION', '0.9.2' );
-define( 'TOAEW_MIN_ELEMENTOR_VERSION', '3.5.0' );
+define( 'TOAEW_VERSION', '0.9.4' );
+define( 'TOAEW_MIN_ELEMENTOR_VERSION', '3.20.0' );
 define( 'TOAEW_PLUGIN_FILE', __FILE__ );
 define( 'TOAEW_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TOAEW_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -101,3 +101,10 @@ function toaew_init() {
 	TOAEW_Plugin::instance();
 }
 add_action( 'plugins_loaded', 'toaew_init' );
+
+// Updates from GitHub Releases: loaded independently of Elementor, so an
+// update can still be installed when Elementor is missing or too old.
+if ( is_admin() || wp_doing_cron() ) {
+	require_once TOAEW_PLUGIN_DIR . 'includes/class-updater.php';
+	TOAEW_Updater::init();
+}

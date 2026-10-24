@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: TOS Design for Elementor 0.9.2\n"
+"Project-Id-Version: TOS Design for Elementor 0.9.4\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-24 04:12+0500\n"
+"POT-Creation-Date: 2026-10-24 13:45+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,48 +16,49 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: includes/class-extensions.php:160
+#: includes/class-extensions.php:175
 msgid "Film grain"
 msgstr ""
 
-#: includes/class-extensions.php:161
+#: includes/class-extensions.php:176
 msgid "Paper"
 msgstr ""
 
-#: includes/class-extensions.php:162
+#: includes/class-extensions.php:177
 msgid "Digital noise"
 msgstr ""
 
-#: includes/class-extensions.php:163
+#: includes/class-extensions.php:178
 msgid "Scanlines"
 msgstr ""
 
-#: includes/class-extensions.php:164
+#: includes/class-extensions.php:179
 msgid "Halftone dots"
 msgstr ""
 
-#: includes/class-extensions.php:196
+#: includes/class-extensions.php:211
 msgid "Texture"
 msgstr ""
 
-#: includes/class-extensions.php:209 includes/class-extensions.php:406
+#: includes/class-extensions.php:224 includes/class-extensions.php:421
 msgid "Strength"
 msgstr ""
 
-#: includes/class-extensions.php:222
+#: includes/class-extensions.php:237
 msgid "Grain Scale"
 msgstr ""
 
-#: includes/class-extensions.php:223
+#: includes/class-extensions.php:238
 msgid "1 = default. Phones with dense screens often look better at 1.3–1.6."
 msgstr ""
 
-#: includes/class-extensions.php:235
+#: includes/class-extensions.php:250
 msgid "Blend Mode"
 msgstr ""
 
-#: includes/class-extensions.php:239 widgets/class-animated-button-one.php:385
+#: includes/class-extensions.php:254 widgets/class-animated-button-one.php:385
 #: widgets/class-animated-button-one.php:697
 #: widgets/class-animated-button-one.php:824
 #: widgets/class-animated-button-two.php:297
@@ -69,70 +70,71 @@ msgstr ""
 msgid "Normal"
 msgstr ""
 
-#: includes/class-extensions.php:240
+#: includes/class-extensions.php:255
 msgid "Overlay"
 msgstr ""
 
-#: includes/class-extensions.php:241
+#: includes/class-extensions.php:256
 msgid "Soft light"
 msgstr ""
 
-#: includes/class-extensions.php:242
+#: includes/class-extensions.php:257
 msgid "Multiply (darken)"
 msgstr ""
 
-#: includes/class-extensions.php:243
+#: includes/class-extensions.php:258
 msgid "Screen (lighten)"
 msgstr ""
 
-#: includes/class-extensions.php:253
+#: includes/class-extensions.php:268
 msgid "Tint"
 msgstr ""
 
-#: includes/class-extensions.php:278 includes/class-kit-tab.php:35
+#: includes/class-extensions.php:293 includes/class-kit-tab.php:35
 msgid "TOS Effects"
 msgstr ""
 
-#: includes/class-extensions.php:286
+#: includes/class-extensions.php:301
 msgid "Turn Off Custom Cursor"
 msgstr ""
 
-#: includes/class-extensions.php:295
+#: includes/class-extensions.php:310
 msgid "Turn Off Site Grain"
 msgstr ""
 
-#: includes/class-extensions.php:314
+#: includes/class-extensions.php:329
 msgid "TOS Cursor & Magnetic"
 msgstr ""
 
-#: includes/class-extensions.php:323
+#: includes/class-extensions.php:338
 msgid ""
 "Needs the custom cursor switched on in Site Settings → TOS Effects. Only "
 "works on devices with a mouse or trackpad."
 msgstr ""
 
-#: includes/class-extensions.php:331
+#: includes/class-extensions.php:346
 msgid "Cursor Over This Element"
 msgstr ""
 
-#: includes/class-extensions.php:335 widgets/class-review-carousel.php:779
+#: includes/class-extensions.php:350 widgets/class-review-carousel.php:779
 #: widgets/class-testimonial-wall.php:592
 msgid "Default"
 msgstr ""
 
-#: includes/class-extensions.php:336
+#: includes/class-extensions.php:351
 msgid "Grow (hover)"
 msgstr ""
 
-#: includes/class-extensions.php:337 includes/class-extensions.php:347
+#: includes/class-extensions.php:352 includes/class-extensions.php:362
 #: widgets/class-journey-insights.php:252 widgets/class-mega-menu.php:205
 #: widgets/class-physics-playground.php:155 widgets/class-pie-chart.php:208
 #: widgets/class-pie-chart.php:841 widgets/class-pinned-split.php:93
-#: widgets/class-pinned-split.php:416 widgets/class-stats-counter.php:145
+#: widgets/class-pinned-split.php:416 widgets/class-smart-header.php:708
+#: widgets/class-stats-counter.php:145
 msgid "Label"
 msgstr ""
 
-#: includes/class-extensions.php:338 includes/class-extensions.php:357
+#: includes/class-extensions.php:353 includes/class-extensions.php:372
 #: widgets/class-bento-grid.php:139 widgets/class-feature-explorer.php:124
 #: widgets/class-horizontal-scroll-gallery.php:182
 #: widgets/class-image-hotspots.php:85 widgets/class-image-hotspots.php:92
@@ -140,81 +142,81 @@ msgstr ""
 #: widgets/class-mask-zoom-hero.php:262
 #: widgets/class-physics-playground.php:164
 #: widgets/class-scroll-gallery.php:183 widgets/class-scroll-timeline.php:134
-#: widgets/class-stacking-cards.php:122
+#: widgets/class-smart-header.php:341 widgets/class-stacking-cards.php:122
 msgid "Image"
 msgstr ""
 
-#: includes/class-extensions.php:339
+#: includes/class-extensions.php:354
 msgid "Hide custom cursor"
 msgstr ""
 
-#: includes/class-extensions.php:349
+#: includes/class-extensions.php:364
 msgid "View"
 msgstr ""
 
-#: includes/class-extensions.php:366
+#: includes/class-extensions.php:381
 msgid "Cursor Size Here"
 msgstr ""
 
-#: includes/class-extensions.php:377 widgets/class-pricing-toggle.php:199
+#: includes/class-extensions.php:392 widgets/class-pricing-toggle.php:199
 #: widgets/class-stats-counter.php:303
 msgid "Label Color"
 msgstr ""
 
-#: includes/class-extensions.php:386
+#: includes/class-extensions.php:401
 msgid "Label Background"
 msgstr ""
 
-#: includes/class-extensions.php:395
+#: includes/class-extensions.php:410
 msgid "Magnetic"
 msgstr ""
 
-#: includes/class-extensions.php:396
+#: includes/class-extensions.php:411
 msgid "The element leans toward the mouse when it comes close."
 msgstr ""
 
-#: includes/class-extensions.php:417
+#: includes/class-extensions.php:432
 msgid "Reach Beyond Element"
 msgstr ""
 
-#: includes/class-extensions.php:429
+#: includes/class-extensions.php:444
 msgid "Max Movement"
 msgstr ""
 
-#: includes/class-extensions.php:441
+#: includes/class-extensions.php:456
 msgid "Inner Content Moves Further"
 msgstr ""
 
-#: includes/class-extensions.php:442
+#: includes/class-extensions.php:457
 msgid ""
 "Text / icon inside moves a little more than the element, for a layered feel."
 msgstr ""
 
-#: includes/class-extensions.php:462
+#: includes/class-extensions.php:477
 msgid "TOS Grain"
 msgstr ""
 
-#: includes/class-extensions.php:470
+#: includes/class-extensions.php:485
 msgid "Grain Texture"
 msgstr ""
 
-#: includes/class-extensions.php:484
+#: includes/class-extensions.php:499
 msgid "Layer"
 msgstr ""
 
-#: includes/class-extensions.php:488
+#: includes/class-extensions.php:503
 msgid "Over the content"
 msgstr ""
 
-#: includes/class-extensions.php:489
+#: includes/class-extensions.php:504
 msgid "Under the content (background only)"
 msgstr ""
 
-#: includes/class-extensions.php:499 includes/class-kit-tab.php:317
+#: includes/class-extensions.php:514 includes/class-kit-tab.php:317
 msgid "Animated (film flicker)"
 msgstr ""
 
-#: includes/class-extensions.php:510 includes/class-kit-tab.php:340
+#: includes/class-extensions.php:525 includes/class-kit-tab.php:340
 #: widgets/class-physics-playground.php:235
 msgid "Hide On Mobile"
 msgstr ""
@@ -233,8 +235,8 @@ msgstr ""
 #: widgets/class-button-pro.php:122 widgets/class-feature-explorer.php:246
 #: widgets/class-image-sequence.php:340 widgets/class-interactive-globe.php:694
 #: widgets/class-pinned-split.php:334 widgets/class-pricing-toggle.php:151
-#: widgets/class-pricing-toggle.php:192 widgets/class-stats-counter.php:296
-#: widgets/class-text-effects.php:303
+#: widgets/class-pricing-toggle.php:192 widgets/class-smart-header.php:617
+#: widgets/class-stats-counter.php:296 widgets/class-text-effects.php:303
 msgid "Style"
 msgstr ""
 
@@ -374,8 +376,174 @@ msgstr ""
 msgid "Unserializing instances of this class is forbidden."
 msgstr ""
 
-#: includes/class-plugin.php:198
+#: includes/class-plugin.php:200 includes/class-widget-manager.php:285
 msgid "TOS Design"
+msgstr ""
+
+#: includes/class-updater.php:162
+msgid "See changelog.txt in the plugin for details."
+msgstr ""
+
+#: includes/class-updater.php:175
+msgid "Advanced, fully styleable Elementor widgets by TechOven."
+msgstr ""
+
+#: includes/class-updater.php:211
+msgid ""
+"Could not download the update from GitHub. Check the TOAEW_GITHUB_TOKEN."
+msgstr ""
+
+#: includes/class-updater.php:265
+msgid "Check for updates"
+msgstr ""
+
+#: includes/class-updater.php:268
+msgid "Widgets"
+msgstr ""
+
+#: includes/class-updater.php:280 includes/class-widget-manager.php:311
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/class-widget-manager.php:284 includes/class-widget-manager.php:402
+msgid "TOS Design Widgets"
+msgstr ""
+
+#: includes/class-widget-manager.php:396
+msgid "Widget settings saved."
+msgstr ""
+
+#: includes/class-widget-manager.php:397
+msgid "Usage scan finished."
+msgstr ""
+
+#: includes/class-widget-manager.php:398
+msgid "All widgets that are not used anywhere are now switched off."
+msgstr ""
+
+#. translators: 1: enabled widgets, 2: total widgets, 3: unused widgets.
+#: includes/class-widget-manager.php:412
+#, php-format
+msgid ""
+"%1$d of %2$d widgets are on. %3$d are not used on any page, template, popup, "
+"header or footer."
+msgstr ""
+
+#: includes/class-widget-manager.php:421
+msgid "Already automatic:"
+msgstr ""
+
+#: includes/class-widget-manager.php:421
+msgid ""
+"each widget's CSS and JavaScript only load on pages where that widget is "
+"used."
+msgstr ""
+
+#: includes/class-widget-manager.php:422
+msgid "Switching a widget off"
+msgstr ""
+
+#: includes/class-widget-manager.php:422
+msgid ""
+"stops its code loading at all and removes it from the Elementor panel. "
+"Switch off widgets you do not use; switch them back on any time."
+msgstr ""
+
+#. translators: %s: file size.
+#: includes/class-widget-manager.php:427
+#, php-format
+msgid "Switched-off widgets skip %s of code."
+msgstr ""
+
+#: includes/class-widget-manager.php:438 includes/class-widget-manager.php:514
+msgid "Save changes"
+msgstr ""
+
+#: includes/class-widget-manager.php:439
+msgid ""
+"Switch off every widget that is not used anywhere? You can switch them back "
+"on at any time."
+msgstr ""
+
+#: includes/class-widget-manager.php:439
+msgid "Switch off all unused"
+msgstr ""
+
+#: includes/class-widget-manager.php:440
+msgid "Switch all on"
+msgstr ""
+
+#: includes/class-widget-manager.php:441
+msgid "Rescan usage"
+msgstr ""
+
+#. translators: %s: time since the scan, e.g. "5 minutes".
+#: includes/class-widget-manager.php:446
+#, php-format
+msgid "Usage scanned %s ago, then kept up to date on every Elementor save."
+msgstr ""
+
+#: includes/class-widget-manager.php:455
+msgid "Switch all on / off"
+msgstr ""
+
+#: includes/class-widget-manager.php:456
+msgid "Widget"
+msgstr ""
+
+#: includes/class-widget-manager.php:457
+msgid "Used on"
+msgstr ""
+
+#: includes/class-widget-manager.php:458
+msgid "Code size"
+msgstr ""
+
+#: includes/class-widget-manager.php:478
+#: widgets/class-animated-button-one.php:220
+#: widgets/class-case-study-showcase.php:200 widgets/class-smart-header.php:870
+msgid "Off"
+msgstr ""
+
+#: includes/class-widget-manager.php:483
+msgid "Off but still placed on these pages:"
+msgstr ""
+
+#: includes/class-widget-manager.php:486
+msgid "Not used"
+msgstr ""
+
+#. translators: %d: number of pages / templates.
+#: includes/class-widget-manager.php:490
+#, php-format
+msgid "%d page or template"
+msgid_plural "%d pages or templates"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of further pages.
+#: includes/class-widget-manager.php:502
+#, php-format
+msgid "+%d more"
+msgstr ""
+
+#: includes/class-widget-manager.php:517
+msgid ""
+"Site-wide effects (custom cursor, grain) are switched on in Elementor → Site "
+"Settings → TOS Effects and only load when on."
+msgstr ""
+
+#: includes/class-widget-manager.php:544
+#, php-format
+msgid ""
+"is used on %d page(s) or template(s). Switched off, it will not show there, "
+"and saving those pages in Elementor may remove it. Continue?"
+msgstr ""
+
+#: includes/class-widget-manager.php:550
+msgid ""
+"Some of these widgets are in use. Switched off, they will not show on those "
+"pages. Continue?"
 msgstr ""
 
 #: techoven-advanced-elementor-widgets.php:41
@@ -411,8 +579,8 @@ msgstr ""
 #: widgets/class-mask-zoom-hero.php:375 widgets/class-mask-zoom-hero.php:685
 #: widgets/class-pinned-split.php:134 widgets/class-process-zigzag.php:275
 #: widgets/class-scroll-video.php:422 widgets/class-scroll-video.php:735
-#: widgets/class-scrollable-tabs.php:510 widgets/class-stacking-cards.php:132
-#: widgets/class-stacking-cards.php:472
+#: widgets/class-scrollable-tabs.php:510 widgets/class-smart-header.php:773
+#: widgets/class-stacking-cards.php:132 widgets/class-stacking-cards.php:472
 msgid "Button Text"
 msgstr ""
 
@@ -445,7 +613,10 @@ msgstr ""
 #: widgets/class-feature-explorer.php:143 widgets/class-image-hotspots.php:208
 #: widgets/class-infinite-canvas.php:174
 #: widgets/class-interactive-globe.php:260 widgets/class-logo-marquee.php:101
-#: widgets/class-mega-menu.php:215
+#: widgets/class-mega-menu.php:215 widgets/class-smart-header.php:393
+#: widgets/class-smart-header.php:440 widgets/class-smart-header.php:447
+#: widgets/class-smart-header.php:599 widgets/class-smart-header.php:717
+#: widgets/class-smart-header.php:916
 msgid "Link"
 msgstr ""
 
@@ -467,7 +638,8 @@ msgstr ""
 #: widgets/class-physics-playground.php:145
 #: widgets/class-physics-playground.php:183 widgets/class-process-flow.php:265
 #: widgets/class-process-flow.php:290 widgets/class-process-flow.php:371
-#: widgets/class-scrollable-tabs.php:365 widgets/class-spotlight-cards.php:90
+#: widgets/class-scrollable-tabs.php:365 widgets/class-smart-header.php:609
+#: widgets/class-smart-header.php:697 widgets/class-spotlight-cards.php:90
 #: widgets/class-stats-counter.php:95 widgets/class-vertical-image-tabs.php:194
 msgid "Icon"
 msgstr ""
@@ -486,11 +658,6 @@ msgstr ""
 #: widgets/class-animated-button-one.php:219
 #: widgets/class-case-study-showcase.php:199
 msgid "On"
-msgstr ""
-
-#: widgets/class-animated-button-one.php:220
-#: widgets/class-case-study-showcase.php:200
-msgid "Off"
 msgstr ""
 
 #: widgets/class-animated-button-one.php:229
@@ -534,8 +701,8 @@ msgstr ""
 #: widgets/class-pricing-toggle.php:169 widgets/class-review-carousel.php:938
 #: widgets/class-scroll-text-fill.php:302
 #: widgets/class-scroll-text-fill.php:387 widgets/class-scroll-video.php:142
-#: widgets/class-stacking-cards.php:221 widgets/class-stats-counter.php:263
-#: widgets/class-testimonial-boxes.php:556
+#: widgets/class-smart-header.php:798 widgets/class-stacking-cards.php:221
+#: widgets/class-stats-counter.php:263 widgets/class-testimonial-boxes.php:556
 #: widgets/class-testimonial-wall.php:890 widgets/class-text-effects.php:167
 #: widgets/class-vertical-image-tabs.php:281
 msgid "Left"
@@ -588,7 +755,7 @@ msgstr ""
 #: widgets/class-interactive-globe.php:365 widgets/class-logo-marquee.php:190
 #: widgets/class-mask-zoom-hero.php:137 widgets/class-process-flow.php:271
 #: widgets/class-process-flow.php:374 widgets/class-review-carousel.php:370
-#: widgets/class-review-carousel.php:924
+#: widgets/class-review-carousel.php:924 widgets/class-smart-header.php:526
 #: widgets/class-testimonial-marquee.php:399
 #: widgets/class-testimonial-wall.php:409 widgets/class-text-ticker.php:269
 msgid "None"
@@ -628,8 +795,8 @@ msgstr ""
 #: widgets/class-pricing-toggle.php:173 widgets/class-review-carousel.php:942
 #: widgets/class-scroll-text-fill.php:306
 #: widgets/class-scroll-text-fill.php:391 widgets/class-scroll-video.php:139
-#: widgets/class-scroll-video.php:445 widgets/class-stats-counter.php:267
-#: widgets/class-testimonial-boxes.php:560
+#: widgets/class-scroll-video.php:445 widgets/class-smart-header.php:799
+#: widgets/class-stats-counter.php:267 widgets/class-testimonial-boxes.php:560
 #: widgets/class-testimonial-wall.php:894 widgets/class-text-effects.php:171
 msgid "Center"
 msgstr ""
@@ -663,7 +830,9 @@ msgstr ""
 #: widgets/class-button-pro.php:431 widgets/class-mask-zoom-hero.php:721
 #: widgets/class-mega-menu.php:458 widgets/class-physics-playground.php:577
 #: widgets/class-process-flow.php:625 widgets/class-process-flow.php:999
-#: widgets/class-review-showcase.php:1006 widgets/class-stacking-cards.php:424
+#: widgets/class-review-showcase.php:1006 widgets/class-smart-header.php:1079
+#: widgets/class-smart-header.php:1108 widgets/class-smart-header.php:1127
+#: widgets/class-smart-header.php:1204 widgets/class-stacking-cards.php:424
 #: widgets/class-testimonial-marquee.php:637
 #: widgets/class-testimonial-wall.php:880 widgets/class-text-effects.php:311
 msgid "Typography"
@@ -722,8 +891,8 @@ msgstr ""
 #: widgets/class-review-showcase.php:862 widgets/class-scroll-gallery.php:333
 #: widgets/class-scroll-text-fill.php:371 widgets/class-scroll-timeline.php:353
 #: widgets/class-scroll-video.php:686 widgets/class-scrollable-tabs.php:453
-#: widgets/class-spotlight-cards.php:253 widgets/class-stacking-cards.php:380
-#: widgets/class-testimonial-boxes.php:338
+#: widgets/class-smart-header.php:1182 widgets/class-spotlight-cards.php:253
+#: widgets/class-stacking-cards.php:380 widgets/class-testimonial-boxes.php:338
 #: widgets/class-testimonial-boxes.php:429
 #: widgets/class-testimonial-marquee.php:523
 #: widgets/class-testimonial-wall.php:650
@@ -746,7 +915,7 @@ msgstr ""
 #: widgets/class-animated-button-two.php:400
 #: widgets/class-feature-glow-icon.php:220 widgets/class-pie-chart.php:469
 #: widgets/class-pricing-comparison-table.php:1207
-#: widgets/class-scroll-text-fill.php:324
+#: widgets/class-scroll-text-fill.php:324 widgets/class-smart-header.php:301
 msgid "Max Width"
 msgstr ""
 
@@ -755,6 +924,7 @@ msgstr ""
 #: widgets/class-animated-gradient.php:194 widgets/class-chart.php:289
 #: widgets/class-infinite-canvas.php:234
 #: widgets/class-physics-playground.php:297 widgets/class-pie-chart.php:439
+#: widgets/class-smart-header.php:1134 widgets/class-smart-header.php:1205
 msgid "Height"
 msgstr ""
 
@@ -787,6 +957,9 @@ msgstr ""
 #: widgets/class-review-carousel.php:1200 widgets/class-review-showcase.php:649
 #: widgets/class-review-showcase.php:824 widgets/class-scroll-gallery.php:345
 #: widgets/class-scroll-timeline.php:325 widgets/class-scrollable-tabs.php:424
+#: widgets/class-smart-header.php:966 widgets/class-smart-header.php:1005
+#: widgets/class-smart-header.php:1017 widgets/class-smart-header.php:1102
+#: widgets/class-smart-header.php:1176 widgets/class-smart-header.php:1202
 #: widgets/class-stacking-cards.php:339 widgets/class-testimonial-boxes.php:328
 #: widgets/class-testimonial-boxes.php:397
 #: widgets/class-testimonial-marquee.php:436
@@ -851,6 +1024,7 @@ msgstr ""
 #: widgets/class-animated-button-two.php:617
 #: widgets/class-physics-playground.php:623
 #: widgets/class-pricing-comparison-table.php:1493
+#: widgets/class-smart-header.php:619
 msgid "Solid"
 msgstr ""
 
@@ -915,7 +1089,7 @@ msgstr ""
 #: widgets/class-animated-button-one.php:805
 #: widgets/class-animated-button-two.php:752 widgets/class-button-pro.php:509
 #: widgets/class-physics-playground.php:710 widgets/class-process-flow.php:868
-#: widgets/class-scrollable-tabs.php:611
+#: widgets/class-scrollable-tabs.php:611 widgets/class-smart-header.php:1153
 msgid "Icon Size"
 msgstr ""
 
@@ -956,6 +1130,7 @@ msgstr ""
 #: widgets/class-animated-button-one.php:1027
 #: widgets/class-animated-button-two.php:952
 #: widgets/class-pricing-comparison-table.php:2221
+#: widgets/class-smart-header.php:525
 msgid "Scale"
 msgstr ""
 
@@ -1116,7 +1291,7 @@ msgid "Full Width"
 msgstr ""
 
 #: widgets/class-animated-button-two.php:363
-#: widgets/class-image-hotspots.php:353
+#: widgets/class-image-hotspots.php:353 widgets/class-smart-header.php:1106
 #: widgets/class-testimonial-marquee.php:493
 msgid "Width"
 msgstr ""
@@ -1364,8 +1539,10 @@ msgstr ""
 #: widgets/class-review-carousel.php:973 widgets/class-scroll-text-fill.php:149
 #: widgets/class-scroll-text-fill.php:262 widgets/class-scroll-timeline.php:114
 #: widgets/class-scroll-timeline.php:418 widgets/class-scroll-video.php:412
-#: widgets/class-spotlight-cards.php:113 widgets/class-stacking-cards.php:112
-#: widgets/class-stacking-cards.php:451 widgets/class-testimonial-wall.php:722
+#: widgets/class-smart-header.php:438 widgets/class-smart-header.php:897
+#: widgets/class-smart-header.php:1203 widgets/class-spotlight-cards.php:113
+#: widgets/class-stacking-cards.php:112 widgets/class-stacking-cards.php:451
+#: widgets/class-testimonial-wall.php:722
 #: widgets/class-testimonial-wall.php:877 widgets/class-text-effects.php:84
 #: widgets/class-text-effects.php:140 widgets/class-text-ticker.php:167
 msgid "Text"
@@ -1380,6 +1557,7 @@ msgstr ""
 #: widgets/class-animated-gradient.php:267 widgets/class-button-pro.php:134
 #: widgets/class-pricing-comparison-table.php:410
 #: widgets/class-pricing-comparison-table.php:756
+#: widgets/class-smart-header.php:591
 msgid "Get started"
 msgstr ""
 
@@ -1519,7 +1697,7 @@ msgid "Labels"
 msgstr ""
 
 #: widgets/class-before-after.php:192 widgets/class-logo-marquee.php:189
-#: widgets/class-review-carousel.php:368
+#: widgets/class-review-carousel.php:368 widgets/class-smart-header.php:833
 #: widgets/class-testimonial-marquee.php:398
 #: widgets/class-testimonial-wall.php:407 widgets/class-text-ticker.php:268
 msgid "Always visible"
@@ -1532,7 +1710,7 @@ msgstr ""
 #: widgets/class-before-after.php:194 widgets/class-chart.php:251
 #: widgets/class-infinite-canvas.php:684
 #: widgets/class-pricing-comparison-table.php:1319
-#: widgets/class-stacking-cards.php:223
+#: widgets/class-smart-header.php:571 widgets/class-stacking-cards.php:223
 msgid "Hidden"
 msgstr ""
 
@@ -1655,7 +1833,7 @@ msgstr ""
 #: widgets/class-journey-insights.php:452 widgets/class-pinned-split.php:189
 #: widgets/class-process-zigzag.php:370 widgets/class-review-showcase.php:349
 #: widgets/class-scroll-timeline.php:181 widgets/class-scrollable-tabs.php:304
-#: widgets/class-testimonial-boxes.php:237
+#: widgets/class-smart-header.php:279 widgets/class-testimonial-boxes.php:237
 #: widgets/class-vertical-image-tabs.php:306
 msgid "Layout"
 msgstr ""
@@ -1863,7 +2041,7 @@ msgstr ""
 msgid "Text + icon shift and Morphing pill use an arrow when this is empty."
 msgstr ""
 
-#: widgets/class-button-pro.php:214
+#: widgets/class-button-pro.php:214 widgets/class-smart-header.php:296
 msgid "Full width"
 msgstr ""
 
@@ -1924,7 +2102,7 @@ msgid "Mixed paper"
 msgstr ""
 
 #: widgets/class-button-pro.php:317 widgets/class-review-carousel.php:631
-#: widgets/class-review-carousel.php:652
+#: widgets/class-review-carousel.php:652 widgets/class-smart-header.php:766
 msgid "Dots"
 msgstr ""
 
@@ -1996,7 +2174,8 @@ msgstr ""
 msgid "The colour that fills in for fill styles."
 msgstr ""
 
-#: widgets/class-button-pro.php:485
+#: widgets/class-button-pro.php:485 widgets/class-smart-header.php:1107
+#: widgets/class-smart-header.php:1132
 msgid "Corner Radius"
 msgstr ""
 
@@ -2145,7 +2324,7 @@ msgstr ""
 msgid "Client"
 msgstr ""
 
-#: widgets/class-case-study-showcase.php:302
+#: widgets/class-case-study-showcase.php:302 widgets/class-smart-header.php:351
 msgid "Logo Image"
 msgstr ""
 
@@ -2458,7 +2637,7 @@ msgid "Explain what this feature does and why it matters."
 msgstr ""
 
 #: widgets/class-feature-explorer.php:134 widgets/class-image-hotspots.php:199
-#: widgets/class-interactive-globe.php:269
+#: widgets/class-interactive-globe.php:269 widgets/class-smart-header.php:907
 msgid "Link Text"
 msgstr ""
 
@@ -3217,7 +3396,7 @@ msgstr ""
 #: widgets/class-infinite-canvas.php:473 widgets/class-mask-zoom-hero.php:509
 #: widgets/class-physics-playground.php:438
 #: widgets/class-review-carousel.php:676 widgets/class-scroll-video.php:484
-#: widgets/class-testimonial-wall.php:462
+#: widgets/class-smart-header.php:103 widgets/class-testimonial-wall.php:462
 msgid "Same as larger screen"
 msgstr ""
 
@@ -3235,11 +3414,13 @@ msgstr ""
 
 #: widgets/class-infinite-canvas.php:482 widgets/class-mask-zoom-hero.php:518
 #: widgets/class-physics-playground.php:447 widgets/class-scroll-video.php:493
+#: widgets/class-smart-header.php:628 widgets/class-smart-header.php:736
 msgid "Tablet"
 msgstr ""
 
 #: widgets/class-infinite-canvas.php:492 widgets/class-mask-zoom-hero.php:528
 #: widgets/class-physics-playground.php:457 widgets/class-scroll-video.php:503
+#: widgets/class-smart-header.php:629 widgets/class-smart-header.php:737
 msgid "Mobile"
 msgstr ""
 
@@ -3768,7 +3949,8 @@ msgstr ""
 msgid "Logos"
 msgstr ""
 
-#: widgets/class-logo-marquee.php:82
+#: widgets/class-logo-marquee.php:82 widgets/class-smart-header.php:335
+#: widgets/class-smart-header.php:339 widgets/class-smart-header.php:1053
 msgid "Logo"
 msgstr ""
 
@@ -4103,7 +4285,7 @@ msgstr ""
 msgid "— Select a template —"
 msgstr ""
 
-#: widgets/class-mega-menu.php:138
+#: widgets/class-mega-menu.php:138 widgets/class-smart-header.php:131
 msgid "— Select a menu —"
 msgstr ""
 
@@ -4124,6 +4306,8 @@ msgid "WordPress menu (Appearance → Menus)"
 msgstr ""
 
 #: widgets/class-mega-menu.php:182 widgets/class-mega-menu.php:418
+#: widgets/class-smart-header.php:410 widgets/class-smart-header.php:425
+#: widgets/class-smart-header.php:777 widgets/class-smart-header.php:1738
 msgid "Menu"
 msgstr ""
 
@@ -4178,7 +4362,8 @@ msgid ""
 "with any Elementor or Pro widgets."
 msgstr ""
 
-#: widgets/class-mega-menu.php:262
+#: widgets/class-mega-menu.php:262 widgets/class-smart-header.php:499
+#: widgets/class-smart-header.php:1103 widgets/class-smart-header.php:1177
 msgid "Links"
 msgstr ""
 
@@ -4240,7 +4425,7 @@ msgstr ""
 msgid "Hover (and click)"
 msgstr ""
 
-#: widgets/class-mega-menu.php:354
+#: widgets/class-mega-menu.php:354 widgets/class-smart-header.php:513
 msgid "Click only"
 msgstr ""
 
@@ -4302,13 +4487,13 @@ msgstr ""
 
 #: widgets/class-mega-menu.php:503
 #: widgets/class-pricing-comparison-table.php:1780
-#: widgets/class-pricing-toggle.php:201
+#: widgets/class-pricing-toggle.php:201 widgets/class-smart-header.php:1082
 msgid "Badge Background"
 msgstr ""
 
 #: widgets/class-mega-menu.php:504
 #: widgets/class-pricing-comparison-table.php:733
-#: widgets/class-pricing-toggle.php:202
+#: widgets/class-pricing-toggle.php:202 widgets/class-smart-header.php:1083
 msgid "Badge Text"
 msgstr ""
 
@@ -4336,7 +4521,7 @@ msgstr ""
 msgid "Link Hover Color"
 msgstr ""
 
-#: widgets/class-mega-menu.php:570
+#: widgets/class-mega-menu.php:570 widgets/class-smart-header.php:1181
 msgid "Link Typography"
 msgstr ""
 
@@ -4544,7 +4729,7 @@ msgstr ""
 msgid "Color %d"
 msgstr ""
 
-#: widgets/class-physics-playground.php:624
+#: widgets/class-physics-playground.php:624 widgets/class-smart-header.php:620
 msgid "Outline"
 msgstr ""
 
@@ -4730,7 +4915,7 @@ msgstr ""
 msgid "Fade + zoom"
 msgstr ""
 
-#: widgets/class-pinned-split.php:221
+#: widgets/class-pinned-split.php:221 widgets/class-smart-header.php:524
 msgid "Slide up"
 msgstr ""
 
@@ -5155,6 +5340,7 @@ msgstr ""
 
 #: widgets/class-pricing-comparison-table.php:1115
 #: widgets/class-pricing-comparison-table.php:1928
+#: widgets/class-smart-header.php:651
 msgid "Icons"
 msgstr ""
 
@@ -7101,7 +7287,8 @@ msgstr ""
 msgid "Space Above Video"
 msgstr ""
 
-#: widgets/class-scroll-video.php:717
+#: widgets/class-scroll-video.php:717 widgets/class-smart-header.php:581
+#: widgets/class-smart-header.php:1122
 msgid "Buttons"
 msgstr ""
 
@@ -7193,7 +7380,7 @@ msgstr ""
 msgid "Active Text"
 msgstr ""
 
-#: widgets/class-scrollable-tabs.php:540
+#: widgets/class-scrollable-tabs.php:540 widgets/class-smart-header.php:1105
 msgid "Hover Background"
 msgstr ""
 
@@ -7233,6 +7420,681 @@ msgstr ""
 #: widgets/class-scrollable-tabs.php:818
 #, php-format
 msgid "Tab %d"
+msgstr ""
+
+#: widgets/class-smart-header.php:52
+msgid "TOS Smart Header"
+msgstr ""
+
+#: widgets/class-smart-header.php:80
+msgid "Logo left · Menu center · Actions right"
+msgstr ""
+
+#: widgets/class-smart-header.php:81
+msgid "Logo left · Menu + actions right"
+msgstr ""
+
+#: widgets/class-smart-header.php:82
+msgid "Logo + menu left · Actions right"
+msgstr ""
+
+#: widgets/class-smart-header.php:83
+msgid "Menu left · Logo center · Actions right"
+msgstr ""
+
+#: widgets/class-smart-header.php:84
+msgid "Actions left · Logo center · Menu right"
+msgstr ""
+
+#: widgets/class-smart-header.php:85
+msgid "Split menu around a centered logo"
+msgstr ""
+
+#: widgets/class-smart-header.php:86
+msgid "Logo centered on top · Menu row below"
+msgstr ""
+
+#: widgets/class-smart-header.php:87
+msgid "Logo left · Actions + menu button right"
+msgstr ""
+
+#: widgets/class-smart-header.php:88
+msgid "Menu button left · Logo center · Actions right"
+msgstr ""
+
+#: widgets/class-smart-header.php:89
+msgid "Actions left · Logo center · Menu button right"
+msgstr ""
+
+#: widgets/class-smart-header.php:90
+msgid "Menu button + logo left · Actions right"
+msgstr ""
+
+#: widgets/class-smart-header.php:91
+msgid "Logo left · Menu button right (no actions)"
+msgstr ""
+
+#: widgets/class-smart-header.php:148
+msgid "— None —"
+msgstr ""
+
+#: widgets/class-smart-header.php:281
+msgid "Desktop Layout"
+msgstr ""
+
+#: widgets/class-smart-header.php:282
+msgid "Tablet Layout"
+msgstr ""
+
+#: widgets/class-smart-header.php:285
+msgid "Mobile Layout"
+msgstr ""
+
+#: widgets/class-smart-header.php:288
+msgid ""
+"Layouts with a \"menu button\" show the hamburger and put the menu in the "
+"drawer."
+msgstr ""
+
+#: widgets/class-smart-header.php:293
+msgid "Content Width"
+msgstr ""
+
+#: widgets/class-smart-header.php:295
+msgid "Boxed (max width)"
+msgstr ""
+
+#: widgets/class-smart-header.php:302
+msgid "Header Height"
+msgstr ""
+
+#: widgets/class-smart-header.php:303 widgets/class-smart-header.php:1133
+msgid "Side Padding"
+msgstr ""
+
+#: widgets/class-smart-header.php:304
+msgid "Space Between Areas"
+msgstr ""
+
+#: widgets/class-smart-header.php:309
+msgid "\"Skip To Content\" Target"
+msgstr ""
+
+#: widgets/class-smart-header.php:310
+msgid ""
+"Keyboard users can jump past the header. Usually #content or #main. Empty = "
+"no skip link."
+msgstr ""
+
+#: widgets/class-smart-header.php:320
+msgid "Menu Label (screen readers)"
+msgstr ""
+
+#: widgets/class-smart-header.php:322 widgets/class-smart-header.php:1651
+msgid "Main menu"
+msgstr ""
+
+#: widgets/class-smart-header.php:342
+msgid "Site logo (Customizer)"
+msgstr ""
+
+#: widgets/class-smart-header.php:343
+msgid "Text (site title)"
+msgstr ""
+
+#: widgets/class-smart-header.php:360
+msgid "Logo Text"
+msgstr ""
+
+#: widgets/class-smart-header.php:361
+msgid "Empty = site title."
+msgstr ""
+
+#: widgets/class-smart-header.php:370
+msgid "Alternate Logo"
+msgstr ""
+
+#: widgets/class-smart-header.php:371
+msgid "e.g. a white version for transparent headers or dark backgrounds."
+msgstr ""
+
+#: widgets/class-smart-header.php:380
+msgid "Show Alternate Logo"
+msgstr ""
+
+#: widgets/class-smart-header.php:382
+msgid "While the header is transparent (top of page)"
+msgstr ""
+
+#: widgets/class-smart-header.php:383
+msgid "After scrolling (sticky state)"
+msgstr ""
+
+#: widgets/class-smart-header.php:384
+msgid "Over dark backgrounds (auto contrast)"
+msgstr ""
+
+#: widgets/class-smart-header.php:394
+msgid "Empty = home page."
+msgstr ""
+
+#: widgets/class-smart-header.php:414
+msgid "Source"
+msgstr ""
+
+#: widgets/class-smart-header.php:416
+msgid "WordPress menu"
+msgstr ""
+
+#: widgets/class-smart-header.php:417
+msgid "Custom links"
+msgstr ""
+
+#: widgets/class-smart-header.php:426
+msgid "Sub-items become dropdowns (any depth)."
+msgstr ""
+
+#: widgets/class-smart-header.php:455
+msgid "Show Inside Item #"
+msgstr ""
+
+#: widgets/class-smart-header.php:456
+msgid ""
+"Number of a top-level item above to place this link in its dropdown. 0 = top "
+"level."
+msgstr ""
+
+#: widgets/class-smart-header.php:465
+msgid "Badge (e.g. New)"
+msgstr ""
+
+#: widgets/class-smart-header.php:472
+msgid "Mega Panel Template"
+msgstr ""
+
+#: widgets/class-smart-header.php:473
+msgid "A saved Elementor template shown as a full-width dropdown (desktop)."
+msgstr ""
+
+#: widgets/class-smart-header.php:510
+msgid "Open Dropdowns On"
+msgstr ""
+
+#: widgets/class-smart-header.php:512
+msgid "Hover (and click / keyboard)"
+msgstr ""
+
+#: widgets/class-smart-header.php:521
+msgid "Dropdown Animation"
+msgstr ""
+
+#: widgets/class-smart-header.php:523 widgets/class-text-effects.php:262
+msgid "Fade"
+msgstr ""
+
+#: widgets/class-smart-header.php:533
+msgid "Link Hover / Active Effect"
+msgstr ""
+
+#: widgets/class-smart-header.php:535
+msgid "Underline grows"
+msgstr ""
+
+#: widgets/class-smart-header.php:536
+msgid "Dot below"
+msgstr ""
+
+#: widgets/class-smart-header.php:537
+msgid "Pill background"
+msgstr ""
+
+#: widgets/class-smart-header.php:538
+msgid "Text rolls up"
+msgstr ""
+
+#: widgets/class-smart-header.php:539
+msgid "Colour only"
+msgstr ""
+
+#: widgets/class-smart-header.php:544
+msgid "Dropdown Arrows"
+msgstr ""
+
+#: widgets/class-smart-header.php:549
+msgid "Split Menu: Items On The Left"
+msgstr ""
+
+#: widgets/class-smart-header.php:550
+msgid "For the \"split menu\" layout. 0 = half."
+msgstr ""
+
+#: widgets/class-smart-header.php:568
+msgid "In the header bar"
+msgstr ""
+
+#: widgets/class-smart-header.php:569
+msgid "In the menu drawer"
+msgstr ""
+
+#: widgets/class-smart-header.php:570
+msgid "Both"
+msgstr ""
+
+#. translators: %d: button number.
+#: widgets/class-smart-header.php:589
+#, php-format
+msgid "Button %d Text"
+msgstr ""
+
+#: widgets/class-smart-header.php:621
+msgid "Text link"
+msgstr ""
+
+#: widgets/class-smart-header.php:627 widgets/class-smart-header.php:735
+msgid "Desktop"
+msgstr ""
+
+#. translators: %s: device.
+#: widgets/class-smart-header.php:634
+#, php-format
+msgid "On %s"
+msgstr ""
+
+#: widgets/class-smart-header.php:653 widgets/class-smart-header.php:1793
+#: widgets/class-smart-header.php:1828
+msgid "Search"
+msgstr ""
+
+#: widgets/class-smart-header.php:656
+msgid "Search Opens"
+msgstr ""
+
+#: widgets/class-smart-header.php:658
+msgid "Full-screen overlay"
+msgstr ""
+
+#: widgets/class-smart-header.php:659
+msgid "Bar under the header"
+msgstr ""
+
+#: widgets/class-smart-header.php:667
+msgid "Search Placeholder"
+msgstr ""
+
+#: widgets/class-smart-header.php:669
+msgid "Search…"
+msgstr ""
+
+#: widgets/class-smart-header.php:676
+msgid "Cart (WooCommerce)"
+msgstr ""
+
+#: widgets/class-smart-header.php:679
+msgid "Shows the live item count when WooCommerce is active."
+msgstr ""
+
+#: widgets/class-smart-header.php:683 widgets/class-smart-header.php:1800
+msgid "Account"
+msgstr ""
+
+#: widgets/class-smart-header.php:687
+msgid "Account Link"
+msgstr ""
+
+#: widgets/class-smart-header.php:709
+msgid "For screen readers; also shown as text in the drawer."
+msgstr ""
+
+#: widgets/class-smart-header.php:711
+msgid "Call us"
+msgstr ""
+
+#: widgets/class-smart-header.php:725
+msgid "Extra Icon Links (phone, social…)"
+msgstr ""
+
+#. translators: %s: device.
+#: widgets/class-smart-header.php:742
+#, php-format
+msgid "Extra Icons On %s"
+msgstr ""
+
+#: widgets/class-smart-header.php:757
+msgid "Menu Button & Drawer"
+msgstr ""
+
+#: widgets/class-smart-header.php:761
+msgid "Menu Button Icon"
+msgstr ""
+
+#: widgets/class-smart-header.php:763
+msgid "Three lines"
+msgstr ""
+
+#: widgets/class-smart-header.php:764
+msgid "Two lines"
+msgstr ""
+
+#: widgets/class-smart-header.php:765
+msgid "Uneven lines"
+msgstr ""
+
+#: widgets/class-smart-header.php:774
+msgid "Optional, e.g. \"Menu\". Always used for screen readers."
+msgstr ""
+
+#: widgets/class-smart-header.php:783 widgets/class-smart-header.php:1171
+msgid "Drawer"
+msgstr ""
+
+#: widgets/class-smart-header.php:785
+msgid "Slide in from the right"
+msgstr ""
+
+#: widgets/class-smart-header.php:786
+msgid "Slide in from the left"
+msgstr ""
+
+#: widgets/class-smart-header.php:787
+msgid "Full screen"
+msgstr ""
+
+#: widgets/class-smart-header.php:788
+msgid "Drop down under the header"
+msgstr ""
+
+#: widgets/class-smart-header.php:793
+msgid "Drawer Width"
+msgstr ""
+
+#: widgets/class-smart-header.php:796
+msgid "Drawer Text Alignment"
+msgstr ""
+
+#: widgets/class-smart-header.php:803
+msgid "Logo At The Top Of The Drawer"
+msgstr ""
+
+#: widgets/class-smart-header.php:804
+msgid "Animate Links In One By One"
+msgstr ""
+
+#: widgets/class-smart-header.php:809
+msgid "Extra Text At The Bottom"
+msgstr ""
+
+#: widgets/class-smart-header.php:810
+msgid "e.g. address, email, opening hours. Basic HTML allowed."
+msgstr ""
+
+#: widgets/class-smart-header.php:826
+msgid "Sticky & Scroll"
+msgstr ""
+
+#: widgets/class-smart-header.php:830
+msgid "Sticky"
+msgstr ""
+
+#: widgets/class-smart-header.php:832
+msgid "Not sticky (scrolls away)"
+msgstr ""
+
+#: widgets/class-smart-header.php:834
+msgid "Hide on scroll down, show on scroll up"
+msgstr ""
+
+#: widgets/class-smart-header.php:835
+msgid "Slide in after scrolling"
+msgstr ""
+
+#: widgets/class-smart-header.php:839
+msgid "Sticky On Tablet"
+msgstr ""
+
+#: widgets/class-smart-header.php:840
+msgid "Sticky On Mobile"
+msgstr ""
+
+#: widgets/class-smart-header.php:844
+msgid "Scrolled State Starts After (px)"
+msgstr ""
+
+#: widgets/class-smart-header.php:845
+msgid "Distance before the scrolled styles (and \"slide in\") kick in."
+msgstr ""
+
+#: widgets/class-smart-header.php:852
+msgid "Shrink When Scrolled"
+msgstr ""
+
+#: widgets/class-smart-header.php:853
+msgid "Scrolled Height"
+msgstr ""
+
+#: widgets/class-smart-header.php:857
+msgid "Transparent Over The First Section"
+msgstr ""
+
+#: widgets/class-smart-header.php:860
+msgid ""
+"The header floats over the hero at the top of the page, then gets its "
+"background once scrolled."
+msgstr ""
+
+#: widgets/class-smart-header.php:864
+msgid "Transparent On Mobile Too"
+msgstr ""
+
+#: widgets/class-smart-header.php:868 widgets/class-smart-header.php:1031
+msgid "Automatic Text Colour"
+msgstr ""
+
+#: widgets/class-smart-header.php:871
+msgid "Switch light / dark by the background behind the header"
+msgstr ""
+
+#: widgets/class-smart-header.php:876
+msgid ""
+"Uses the \"On dark\" / \"On light\" colours (Style → Colour States). For "
+"sections with image backgrounds, add the CSS class toaew-sh-dark or toaew-sh-"
+"light to the section."
+msgstr ""
+
+#: widgets/class-smart-header.php:880
+msgid "Preview Sticky In The Editor"
+msgstr ""
+
+#: widgets/class-smart-header.php:891 widgets/class-smart-header.php:893
+#: widgets/class-smart-header.php:1196
+msgid "Top Bar"
+msgstr ""
+
+#: widgets/class-smart-header.php:900
+msgid "Free shipping on all orders this week."
+msgstr ""
+
+#: widgets/class-smart-header.php:909
+msgid "Shop now"
+msgstr ""
+
+#: widgets/class-smart-header.php:921
+msgid "Can Be Closed (remembered)"
+msgstr ""
+
+#: widgets/class-smart-header.php:922
+msgid "Hide When Scrolled"
+msgstr ""
+
+#: widgets/class-smart-header.php:923
+msgid "Show On Mobile"
+msgstr ""
+
+#: widgets/class-smart-header.php:961
+msgid "Header Bar"
+msgstr ""
+
+#: widgets/class-smart-header.php:967 widgets/class-smart-header.php:1006
+#: widgets/class-smart-header.php:1018
+msgid "Text & Links"
+msgstr ""
+
+#: widgets/class-smart-header.php:968 widgets/class-smart-header.php:1007
+#: widgets/class-smart-header.php:1019 widgets/class-smart-header.php:1104
+msgid "Links Hover"
+msgstr ""
+
+#: widgets/class-smart-header.php:969
+msgid "Current Page"
+msgstr ""
+
+#: widgets/class-smart-header.php:970
+msgid "Effect Colour (underline, dot, pill)"
+msgstr ""
+
+#: widgets/class-smart-header.php:971
+msgid "Bottom Border"
+msgstr ""
+
+#: widgets/class-smart-header.php:993
+msgid "Colour States"
+msgstr ""
+
+#: widgets/class-smart-header.php:1001
+msgid "Transparent (top of page)"
+msgstr ""
+
+#: widgets/class-smart-header.php:1012
+msgid "Scrolled (sticky)"
+msgstr ""
+
+#: widgets/class-smart-header.php:1020
+msgid "Background Blur"
+msgstr ""
+
+#: widgets/class-smart-header.php:1023
+msgid "Shadow When Scrolled"
+msgstr ""
+
+#: widgets/class-smart-header.php:1036
+msgid "On Dark Backgrounds"
+msgstr ""
+
+#: widgets/class-smart-header.php:1037
+msgid "On Dark: Hover"
+msgstr ""
+
+#: widgets/class-smart-header.php:1038
+msgid "On Light Backgrounds"
+msgstr ""
+
+#: widgets/class-smart-header.php:1039
+msgid "On Light: Hover"
+msgstr ""
+
+#: widgets/class-smart-header.php:1058
+msgid "Logo Width"
+msgstr ""
+
+#: widgets/class-smart-header.php:1059
+msgid "Logo Width When Scrolled"
+msgstr ""
+
+#: widgets/class-smart-header.php:1060
+msgid "Text Logo Typography"
+msgstr ""
+
+#: widgets/class-smart-header.php:1074
+msgid "Menu Links"
+msgstr ""
+
+#: widgets/class-smart-header.php:1080
+msgid "Space Between Links"
+msgstr ""
+
+#: widgets/class-smart-header.php:1081
+msgid "Link Side Padding"
+msgstr ""
+
+#: widgets/class-smart-header.php:1097
+msgid "Dropdowns"
+msgstr ""
+
+#: widgets/class-smart-header.php:1128
+msgid "Solid: Background"
+msgstr ""
+
+#: widgets/class-smart-header.php:1129
+msgid "Solid: Text"
+msgstr ""
+
+#: widgets/class-smart-header.php:1130
+msgid "Solid: Hover Background"
+msgstr ""
+
+#: widgets/class-smart-header.php:1131
+msgid "Outline: Border & Text"
+msgstr ""
+
+#: widgets/class-smart-header.php:1148
+msgid "Icons & Menu Button"
+msgstr ""
+
+#: widgets/class-smart-header.php:1154
+msgid "Cart Count Background"
+msgstr ""
+
+#: widgets/class-smart-header.php:1155
+msgid "Menu Button Size"
+msgstr ""
+
+#: widgets/class-smart-header.php:1156
+msgid "Line Thickness"
+msgstr ""
+
+#: widgets/class-smart-header.php:1157
+msgid "Menu Button Colour (optional)"
+msgstr ""
+
+#: widgets/class-smart-header.php:1178
+msgid "Links Hover / Current"
+msgstr ""
+
+#: widgets/class-smart-header.php:1179
+msgid "Dividers"
+msgstr ""
+
+#: widgets/class-smart-header.php:1180
+msgid "Page Overlay"
+msgstr ""
+
+#. translators: %s: menu item.
+#: widgets/class-smart-header.php:1372 widgets/class-smart-header.php:1408
+#, php-format
+msgid "Open %s submenu"
+msgstr ""
+
+#: widgets/class-smart-header.php:1706
+msgid "Skip to content"
+msgstr ""
+
+#: widgets/class-smart-header.php:1777
+msgid "Close announcement"
+msgstr ""
+
+#: widgets/class-smart-header.php:1812
+msgid "Cart"
+msgstr ""
+
+#: widgets/class-smart-header.php:1830
+msgid "Search for:"
+msgstr ""
+
+#: widgets/class-smart-header.php:1833
+msgid "Close search"
+msgstr ""
+
+#: widgets/class-smart-header.php:1858
+msgid "Close menu"
 msgstr ""
 
 #: widgets/class-spotlight-cards.php:51
@@ -7881,10 +8743,6 @@ msgstr ""
 
 #: widgets/class-text-effects.php:261
 msgid "Rise up"
-msgstr ""
-
-#: widgets/class-text-effects.php:262
-msgid "Fade"
 msgstr ""
 
 #: widgets/class-text-effects.php:263

@@ -15,7 +15,7 @@ if ( 'cli' !== PHP_SAPI ) {
 }
 
 define( 'ABSPATH', __DIR__ . '/' );
-define( 'TOAEW_VERSION', 'test' );
+define( 'TOAEW_VERSION', '0.9.0' );
 define( 'TOAEW_PLUGIN_DIR', dirname( __DIR__, 2 ) . '/' );
 define( 'TOAEW_PLUGIN_URL', 'https://example.test/wp-content/plugins/tos-design/' );
 define( 'ELEMENTOR_VERSION', '3.30.0' );
@@ -46,7 +46,7 @@ function add_filter() {}
 function add_shortcode() {}
 function remove_filter() {}
 function current_user_can() { return true; }
-function get_option( $k, $d = false ) { return $d; }
+function get_option( $k, $d = false ) { return $GLOBALS['toaew_test_options'][ $k ] ?? $d; }
 function get_posts() { return array(); }
 function get_the_title( $id ) { return 'Template ' . $id; }
 function get_post_status() { return 'publish'; }
@@ -73,3 +73,16 @@ function wp_get_nav_menu_items() {
 		$mk( 6, 0, 'Contact', '/contact/' ),
 	);
 }
+function wp_specialchars_decode( $s, $q = ENT_NOQUOTES ) { return htmlspecialchars_decode( $s, $q ); }
+
+if ( ! defined( 'HOUR_IN_SECONDS' ) ) { define( 'HOUR_IN_SECONDS', 3600 ); }
+if ( ! defined( 'TOAEW_PLUGIN_BASENAME' ) ) { define( 'TOAEW_PLUGIN_BASENAME', 'techoven-advanced-elementor-widgets/techoven-advanced-elementor-widgets.php' ); }
+function get_site_transient( $k ) { return $GLOBALS['toaew_test_transients'][ $k ] ?? false; }
+function set_site_transient( $k, $v ) { $GLOBALS['toaew_test_transients'][ $k ] = $v; return true; }
+function delete_site_transient( $k ) { unset( $GLOBALS['toaew_test_transients'][ $k ] ); return true; }
+function home_url( $p = '' ) { return 'https://example.test' . $p; }
+function get_bloginfo( $k = '' ) { return 'Example Site'; }
+function wp_login_url() { return 'https://example.test/wp-login.php'; }
+function wpautop( $t ) { return '<p>' . $t . '</p>'; }
+function get_theme_mod( $k, $d = false ) { return $d; }
+if ( ! function_exists( 'wp_kses' ) ) { function wp_kses( $t ) { return strip_tags( (string) $t, '<a><strong><em><b><i><br><span>' ); } }

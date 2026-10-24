@@ -1,6 +1,7 @@
 # Builds an installable plugin ZIP (folder: techoven-advanced-elementor-widgets,
-# files listed in .distignore left out) and attaches it to a GitHub Release.
-# Run: push a tag such as v1.23.0, or start it manually from the Actions tab.
+# files listed in .distignore left out, minified .min.css / .min.js added next
+# to every stylesheet / script) and attaches it to a GitHub Release.
+# Run: push a tag such as v0.9.4, or start it manually from the Actions tab.
 name: Release ZIP
 
 on:
@@ -18,12 +19,40 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Test before building
+        run: |
+          php tests/run.php
+          for f in assets/js/*.js; do node --check "$f"; done
+
       - name: Build ZIP
         run: |
           SLUG=techoven-advanced-elementor-widgets
           VERSION=$(sed -n "s/.*define( 'TOAEW_VERSION', '\([^']*\)'.*/\1/p" $SLUG.php)
           mkdir -p build/$SLUG
           rsync -a --exclude-from=.distignore --exclude .git --exclude build ./ build/$SLUG/
+
+          # Minified copies: the plugin loads them automatically (originals
+          # stay for SCRIPT_DEBUG and for anyone reading the code).
+          cd build/$SLUG
+          for f in assets/js/*.js; do
+            case "$f" in *.min.js) continue ;; esac
+            npx --yes terser@5.31.6 "$f" -c -m --comments '/^!/' -o "${f%.js}.min.js"
+          done
+          for f in assets/css/*.css; do
+            case "$f" in *.min.css) continue ;; esac
+            npx --yes clean-css-cli@5.6.3 -O1 -o "${f%.css}.min.css" "$f"
+          done
+          cd ../..
+
           (cd build && zip -qr $SLUG.zip $SLUG)
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
 
@@ -38,3 +67,4 @@ jobs:
         with:
           name: TOS Design for Elementor ${{ env.VERSION }}
           files: build/techoven-advanced-elementor-widgets.zip
+          make_latest: true

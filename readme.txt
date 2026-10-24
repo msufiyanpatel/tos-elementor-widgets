@@ -1,14 +1,14 @@
 === TOS Design for Elementor ===
 Contributors: techoven
 Tags: elementor, widgets, page builder, pricing table, tabs
-Requires at least: 5.8
+Requires at least: 6.3
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 0.9.2
+Stable tag: 0.9.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A collection of 42 advanced, style-scoped Elementor widgets by TechOven: scroll-driven storytelling, mega menu, charts, comparison sliders, hotspots, animated backgrounds, pricing, marquees and more.
+A collection of 43 advanced, style-scoped Elementor widgets by TechOven: scroll-driven storytelling, mega menu, charts, comparison sliders, hotspots, animated backgrounds, pricing, marquees and more.
 
 == Description ==
 
@@ -106,7 +106,13 @@ Numbered journey steps with icons plus a row of value highlights.
 **39. TOS Infinite Canvas** — an endless, draggable field of project tiles with momentum, idle drift and a detail view; swipe row or grid on phones.
 **40. TOS Interactive Globe** — a dotted WebGL globe with markers, arcs, cards and a synced location list (60 preset cities).
 **41. TOS Physics Playground** — pills, logos, stickers or icons that fall with real gravity and can be grabbed and thrown.
+**43. TOS Smart Header** — a complete, sticky, responsive site header: 12 layouts per device, dropdowns and mega panels, buttons and icons placed per device, search, cart, drawer, transparent mode, scrolled styles and automatic text colour.
 **42. TOS Button Pro** — one button, 20 styles: text roll, scramble, typewriter, text + icon shift, directional fill, liquid fill, gooey blob, stagger bars, pixel dissolve, morphing pill, border beam, spotlight glow, shimmer, neon aurora, liquid glass, 3D press, tilt, confetti burst, hold to confirm, elastic.
+
+= Speed: only what you use loads =
+
+* A widget's CSS and JavaScript only load on pages where it is used (always on).
+* **Elementor → TOS Design** lists every widget with where it is used. Switch off widgets you don't need and their code is not loaded at all; "Switch off all unused" does it in one click.
 
 = Site-wide effects (Site Settings → TOS Effects) =
 
@@ -187,6 +193,13 @@ The plugin clears Elementor's generated CSS automatically after each update. If 
 
 == Changelog ==
 
+= 0.9.4 =
+* New TOS Smart Header widget.
+* Scripts load with defer; minified files in the release ZIP; updates from GitHub Releases; requires WordPress 6.3+ and Elementor 3.20+.
+
+= 0.9.3 =
+* New Widget Manager (Elementor → TOS Design): switch off unused widgets so their code never loads; usage scan with edit links.
+
 = 0.9.2 =
 * New TOS Button Pro: one button widget with 20 distinctive hover / click styles.
 
@@ -195,27 +208,5 @@ The plugin clears Elementor's generated CSS automatically after each update. If 
 * New Site Settings → TOS Effects: custom cursor with magnetic elements, and a grain overlay (site-wide or per section).
 * Bundled libraries (MIT): cobe 2.0.1 (globe), Matter.js 0.20.0 (physics); loaded only on pages that use those widgets.
 
-= 1.23.0 =
-* New TOS Review Carousel: just the review cards, as a continuous drift or a swipe slider, with separate tablet/mobile modes and full card, text, avatar, star and navigation styling.
-
-= 1.22.0 =
-* Clearer widget names with a "TOS" prefix (e.g. Animated Button 01 → TOS Arrow Swap Button, Text Effects → TOS Animated Headline) and distinct icons. Widget IDs are unchanged, so existing pages are unaffected.
-
-= 1.21.0 =
-* Renamed to TOS Design for Elementor (category "TOS Design"); slug and data unchanged.
-* Layouts follow custom Elementor breakpoints; sticky widgets work under themes with overflow-x: hidden.
-* Pause button for Text Ticker, Testimonial Marquee and Logo Marquee; Mega Menu supports WordPress menus and highlights the current page; [toaew_switch] shortcode; new widgets default to Global Colors; bundled test suite.
-
-= 1.20.0 =
-* 18 new widgets (see the list above), a shared base class and a shared frontend runtime (toaew-core.js).
-* Pricing Comparison Table: optional yearly price per plan, switched by TOS Pricing Toggle.
-
-= 1.19.0 =
-* Production hardening release — see `changelog.txt` for the full list.
-* Pie Chart no longer depends on the commercial CanvasJS library loaded from a CDN; it now renders with built-in SVG.
-* Fixed responsive (tablet/mobile) values being ignored on 26 controls across the buttons, ticker, marquee, pricing table and case study.
-* Fixed seamless-loop jumps in Text Ticker and Testimonial Marquee, Horizontal Scroll Gallery "Left → Right" mode, and several accessibility/keyboard issues.
-* Security: all values written into inline styles are now sanitized.
-
-= 1.0.0 =
-* Initial release.
+= 0.9.0 and earlier =
+* First collection: 35 widgets (scroll storytelling, mega menu, charts, pricing, marquees, reviews, galleries and more), global colors / fonts support, custom breakpoints, accessibility and security hardening. These builds were numbered 1.0–1.23 internally during development; see changelog.txt for the full history.

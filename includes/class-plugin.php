@@ -72,6 +72,7 @@ final class TOAEW_Plugin {
 		require_once TOAEW_PLUGIN_DIR . 'includes/class-assets.php';
 		require_once TOAEW_PLUGIN_DIR . 'includes/class-widget-loader.php';
 		require_once TOAEW_PLUGIN_DIR . 'includes/class-extensions.php';
+		require_once TOAEW_PLUGIN_DIR . 'includes/class-widget-manager.php';
 	}
 
 	/**
@@ -82,7 +83,7 @@ final class TOAEW_Plugin {
 	private function toaew_hooks() {
 		add_action( 'elementor/elements/categories_registered', array( $this, 'toaew_register_category' ) );
 
-		// Elementor 3.5+ (the minimum supported version) fires
+		// Elementor 3.20+ (the minimum supported version) fires
 		// elementor/widgets/register. The legacy widgets_registered hook is
 		// deprecated and triggers deprecation notices, so it is not used.
 		add_action( 'elementor/widgets/register', array( $this, 'toaew_register_widgets' ) );
@@ -91,6 +92,7 @@ final class TOAEW_Plugin {
 		add_shortcode( 'toaew_switch', array( $this, 'toaew_switch_shortcode' ) );
 		TOAEW_Assets::init();
 		TOAEW_Extensions::init();
+		TOAEW_Widget_Manager::init();
 	}
 
 	/**

@@ -53,6 +53,21 @@ class TOAEW_Extensions {
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'enqueue_site_assets' ), 20 );
 		add_action( 'elementor/preview/enqueue_scripts', array( __CLASS__, 'enqueue_preview_assets' ) );
 		add_action( 'wp_footer', array( __CLASS__, 'print_footer' ), 5 );
+		add_filter( 'woocommerce_add_to_cart_fragments', array( __CLASS__, 'cart_fragment' ) );
+	}
+
+	/**
+	 * WooCommerce: keep the TOS Smart Header cart count live.
+	 *
+	 * @param array $fragments Fragments.
+	 * @return array
+	 */
+	public static function cart_fragment( $fragments ) {
+		if ( function_exists( 'WC' ) && WC()->cart ) {
+			$count = (int) WC()->cart->get_cart_contents_count();
+			$fragments['.toaew-sh__count'] = '<span class="toaew-sh__count" data-count="' . $count . '">' . $count . '</span>';
+		}
+		return $fragments;
 	}
 
 	/* ------------------------------------------------------------------

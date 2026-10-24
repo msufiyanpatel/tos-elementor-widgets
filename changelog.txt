@@ -1,5 +1,50 @@
 == Changelog ==
 
+= 0.9.4 (2026-10-25) =
+
+* New widget: TOS Smart Header (toaew-smart-header). A complete site header:
+  - 12 layout presets, chosen separately for desktop, tablet and mobile:
+    logo / menu / actions in any order, logo centred, split menu around the
+    logo, logo on top with the menu row below, and menu-button layouts
+    (left, right or beside the logo).
+  - Boxed (max width) or full width; height, side padding and spacing per
+    device; scrolled (shrunk) height.
+  - Menu: WordPress menu (dropdowns at any depth) or custom links with
+    dropdowns, badges and Elementor templates as mega panels; hover or
+    click; fade / slide / scale; 5 hover / active effects; keyboard support
+    and automatic flip at the screen edge.
+  - Up to two buttons and extra icon links, each placed per device in the
+    bar, the drawer, both or hidden; search (full-screen or bar);
+    WooCommerce cart with live count; account link.
+  - Drawer: slide from left / right, full screen or drop-down; accordion
+    sub-menus, logo, buttons, icons and extra text; focus trap, Esc, scroll
+    lock; 4 menu-button icons, optional label.
+  - Sticky: not sticky, always, hide on scroll down / show on scroll up, or
+    slide in after scrolling; on/off for tablet and mobile; no layout jump.
+  - Transparent over the first section; scrolled styles (background, blur,
+    shadow, shrink, alternate logo); automatic light / dark text from the
+    background behind the header (sections can force it with the CSS
+    classes toaew-sh-dark / toaew-sh-light).
+  - Top bar with link, remembered close and hide-on-scroll; skip-to-content
+    link; WordPress admin bar offset.
+* Speed: plugin scripts now load with defer; minified copies (built into the
+  release ZIP) are used automatically unless SCRIPT_DEBUG is on.
+* Updates: new versions published on GitHub show up as normal WordPress
+  updates ("Check for updates" link on the Plugins screen). Private
+  repositories: define TOAEW_GITHUB_TOKEN in wp-config.php.
+* Requirements: WordPress 6.3+ and Elementor 3.20+ (tested baseline).
+
+= 0.9.3 (2026-10-24) =
+
+* New: Widget Manager (Elementor → TOS Design). Switch any widget off and
+  its PHP, CSS and JavaScript are not loaded at all; it also disappears
+  from the Elementor panel. A usage scan shows where each widget is used
+  (pages, templates, popups, headers, footers) with edit links, kept up to
+  date on every Elementor save, trash and delete. "Switch off all unused"
+  in one click; confirmation before switching off a widget that is in use.
+* Per-page asset loading is unchanged and always on: a widget's CSS / JS
+  only load on pages that use it.
+
 = 0.9.2 (2026-10-24) =
 
 * New widget: TOS Button Pro (toaew-button-pro).
@@ -58,6 +103,11 @@
   - Page Settings → TOS Effects: turn the cursor or site grain off per page.
 * Third-party libraries (MIT, bundled in assets/vendor/, see LICENSES.txt):
   cobe 2.0.1, matter-js 0.20.0.
+
+--------------------------------------------------------------------------
+Internal development builds (numbered 1.0–1.23 before the public 0.9
+series; kept for reference). Everything below is included in 0.9.0+.
+--------------------------------------------------------------------------
 
 = 1.23.0 (2026-10-13) =
 

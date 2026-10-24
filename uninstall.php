@@ -2,8 +2,8 @@
 /**
  * Uninstall cleanup.
  *
- * The plugin stores a single option (used to flush Elementor's CSS cache
- * after updates) and, only on sites with custom Elementor breakpoints,
+ * The plugin stores a few options (version, switched-off widgets, widget
+ * usage index) and, only on sites with custom Elementor breakpoints,
  * generated stylesheet copies in uploads/toaew-css/. Widget content lives in Elementor's own post data and is
  * intentionally left untouched.
  *
@@ -15,6 +15,10 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 }
 
 delete_option( 'toaew_version' );
+delete_option( 'toaew_disabled_widgets' );
+delete_option( 'toaew_usage_index' );
+delete_option( 'toaew_usage_scanned' );
+delete_site_transient( 'toaew_update_release' );
 
 // Breakpoint-adjusted stylesheet copies (only exist with custom breakpoints).
 $toaew_uploads = wp_upload_dir( null, false );

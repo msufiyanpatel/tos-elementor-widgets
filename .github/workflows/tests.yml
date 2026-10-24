@@ -1,0 +1,54 @@
+# Runs on every push / pull request: the smoke suite on several PHP versions,
+# JavaScript syntax, and the WordPress coding standards (report only for now).
+name: Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  php:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: [ '7.4', '8.1', '8.3', '8.4' ]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: none
+      - name: Lint PHP
+        run: find . -name '*.php' -not -path './build/*' -print0 | xargs -0 -n1 php -l > /dev/null
+      - name: Smoke tests
+        run: php tests/run.php
+
+  js:
+    name: JavaScript syntax
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: for f in assets/js/*.js assets/vendor/*.js; do node --check "$f"; done
+
+  phpcs:
+    name: WordPress coding standards
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: composer
+      - name: Install WPCS
+        run: |
+          composer global config allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer global require --no-interaction wp-coding-standards/wpcs:"^3.1" phpcompatibility/phpcompatibility-wp:"*"
+      - name: Run PHPCS
+        run: "$(composer global config home --quiet)/vendor/bin/phpcs" --report=summary --report-width=120

@@ -21,7 +21,7 @@ class TOAEW_Widget_Loader {
 	 *
 	 * @var string[]
 	 */
-	private $toaew_widgets = array(
+	private static $toaew_widgets = array(
 		'class-animated-button-one.php',
 		'class-animated-button-two.php',
 		'class-pricing-comparison-table.php',
@@ -68,6 +68,8 @@ class TOAEW_Widget_Loader {
 		'class-physics-playground.php',
 		// 0.9.2.
 		'class-button-pro.php',
+		// 0.9.4.
+		'class-smart-header.php',
 	);
 
 	/**
@@ -82,7 +84,14 @@ class TOAEW_Widget_Loader {
 	public function toaew_register( $widgets_manager ) {
 		require_once TOAEW_PLUGIN_DIR . 'includes/class-widget-base.php';
 
-		foreach ( $this->toaew_widgets as $toaew_widget_file ) {
+		$toaew_disabled = self::toaew_disabled();
+
+		foreach ( self::$toaew_widgets as $toaew_widget_file ) {
+			// Switched off in Elementor → TOS Design: not loaded at all.
+			if ( in_array( self::toaew_key( $toaew_widget_file ), $toaew_disabled, true ) ) {
+				continue;
+			}
+
 			$toaew_file_path = TOAEW_PLUGIN_DIR . 'widgets/' . $toaew_widget_file;
 
 			if ( ! file_exists( $toaew_file_path ) ) {
@@ -91,7 +100,7 @@ class TOAEW_Widget_Loader {
 
 			require_once $toaew_file_path;
 
-			$toaew_class_name = $this->toaew_class_from_file( $toaew_widget_file );
+			$toaew_class_name = self::toaew_class_from_file( $toaew_widget_file );
 
 			if ( ! class_exists( $toaew_class_name ) ) {
 				continue;
@@ -109,6 +118,36 @@ class TOAEW_Widget_Loader {
 	}
 
 	/**
+	 * All widget files, in panel order.
+	 *
+	 * @return string[]
+	 */
+	public static function toaew_widget_files() {
+		return self::$toaew_widgets;
+	}
+
+	/**
+	 * Stable key for a widget file: class-button-pro.php → button-pro.
+	 *
+	 * @param string $toaew_filename Widget PHP filename.
+	 * @return string
+	 */
+	public static function toaew_key( $toaew_filename ) {
+		return preg_replace( '/^class-|\.php$/', '', basename( $toaew_filename ) );
+	}
+
+	/**
+	 * Keys of widgets switched off in the Widget Manager.
+	 *
+	 * @return string[]
+	 */
+	public static function toaew_disabled() {
+		$toaew_value = get_option( 'toaew_disabled_widgets', array() );
+
+		return is_array( $toaew_value ) ? array_values( array_filter( $toaew_value, 'is_string' ) ) : array();
+	}
+
+	/**
 	 * Convert a widget filename to its expected class name.
 	 *
 	 * class-hero-banner.php → TOAEW_Widget_Hero_Banner
@@ -116,7 +155,7 @@ class TOAEW_Widget_Loader {
 	 * @param string $toaew_filename Widget PHP filename.
 	 * @return string
 	 */
-	private function toaew_class_from_file( $toaew_filename ) {
+	public static function toaew_class_from_file( $toaew_filename ) {
 		$toaew_basename = basename( $toaew_filename, '.php' );
 		$toaew_basename = preg_replace( '/^class-/', '', $toaew_basename );
 		$toaew_parts    = explode( '-', $toaew_basename );
