@@ -119,6 +119,16 @@ class TOAEW_Widget_Physics_Playground extends TOAEW_Widget_Base {
 		$this->toaew_style_area();
 		$this->toaew_style_pills();
 		$this->toaew_style_images();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'area' => array( 'type' => 'box', 'label' => esc_html__( 'Play Area', 'techoven-aew' ), 'selector' => '.toaew-phys__area', 'height' => true ),
+				'heading' => array( 'type' => 'text', 'label' => esc_html__( 'Heading', 'techoven-aew' ), 'selector' => '.toaew-phys__heading', 'typo' => false, 'align' => true ),
+				'item' => array( 'type' => 'box', 'label' => esc_html__( 'Items', 'techoven-aew' ), 'selector' => '.toaew-phys__item' ),
+				'btn' => array( 'type' => 'button', 'label' => esc_html__( 'Start / Reset Buttons', 'techoven-aew' ), 'selector' => '.toaew-phys__reset, .toaew-phys__start' ),
+			)
+		);
 	}
 
 	/**

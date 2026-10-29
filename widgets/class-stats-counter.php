@@ -324,6 +324,18 @@ class TOAEW_Widget_Stats_Counter extends TOAEW_Widget_Base {
 		$this->toaew_typography( 'desc_typography', esc_html__( 'Description Typography', 'techoven-aew' ), '{{WRAPPER}} .toaew-stats__desc' );
 
 		$this->end_controls_section();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'item' => array( 'type' => 'box', 'label' => esc_html__( 'Stat Boxes', 'techoven-aew' ), 'selector' => '.toaew-stats__item' ),
+				'icon' => array( 'type' => 'icon', 'label' => esc_html__( 'Icon', 'techoven-aew' ), 'selector' => '.toaew-stats__icon', 'hover' => '.toaew-stats__item:hover .toaew-stats__icon' ),
+				'number' => array( 'type' => 'text', 'label' => esc_html__( 'Number', 'techoven-aew' ), 'selector' => '.toaew-stats__number', 'typo' => false, 'align' => true ),
+				'affix' => array( 'type' => 'text', 'label' => esc_html__( 'Prefix / Suffix', 'techoven-aew' ), 'selector' => '.toaew-stats__affix' ),
+				'label' => array( 'type' => 'text', 'label' => esc_html__( 'Label', 'techoven-aew' ), 'selector' => '.toaew-stats__label', 'typo' => false, 'align' => true ),
+				'desc' => array( 'type' => 'text', 'label' => esc_html__( 'Description', 'techoven-aew' ), 'selector' => '.toaew-stats__desc', 'typo' => false, 'align' => true ),
+			)
+		);
 	}
 
 	/**

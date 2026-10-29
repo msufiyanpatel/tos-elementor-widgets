@@ -86,6 +86,7 @@
 		var sphere = root.querySelector( '.toaew-globe__sphere' );
 		var markers = Array.prototype.slice.call( root.querySelectorAll( '.toaew-globe__marker' ) );
 		var listItems = Array.prototype.slice.call( root.querySelectorAll( '.toaew-globe__item' ) );
+		var detailPanels = Array.prototype.slice.call( root.querySelectorAll( '.toaew-globe__details .toaew-globe__detail' ) );
 		var cfg = {};
 
 		try {
@@ -276,6 +277,17 @@
 				btn.classList.toggle( 'is-active', on );
 				btn.setAttribute( 'aria-pressed', on ? 'true' : 'false' );
 			} );
+			// Details panel: show the selected place (keep the last one when cleared).
+			if ( index >= 0 ) {
+				var match = detailPanels.some( function ( el ) {
+					return parseInt( el.getAttribute( 'data-index' ), 10 ) === index;
+				} );
+				if ( match ) {
+					detailPanels.forEach( function ( el ) {
+						el.hidden = parseInt( el.getAttribute( 'data-index' ), 10 ) !== index;
+					} );
+				}
+			}
 			if ( index < 0 ) {
 				pinned = false;
 			}

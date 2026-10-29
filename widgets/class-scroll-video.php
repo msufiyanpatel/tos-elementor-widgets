@@ -78,6 +78,19 @@ class TOAEW_Widget_Scroll_Video extends TOAEW_Widget_Base {
 		$this->toaew_style_headline();
 		$this->toaew_style_overlay();
 		$this->toaew_style_buttons();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'frame' => array( 'type' => 'box', 'label' => esc_html__( 'Video Frame', 'techoven-aew' ), 'selector' => '.toaew-svid__frame' ),
+				'head' => array( 'type' => 'box', 'label' => esc_html__( 'Heading Area', 'techoven-aew' ), 'selector' => '.toaew-svid__head', 'width' => true ),
+				'heading' => array( 'type' => 'text', 'label' => esc_html__( 'Heading', 'techoven-aew' ), 'selector' => '.toaew-svid__heading', 'typo' => false, 'align' => true ),
+				'sub' => array( 'type' => 'text', 'label' => esc_html__( 'Subheading', 'techoven-aew' ), 'selector' => '.toaew-svid__sub', 'typo' => false, 'align' => true ),
+				'overlay' => array( 'type' => 'box', 'label' => esc_html__( 'Overlay Content', 'techoven-aew' ), 'selector' => '.toaew-svid__o-inner', 'width' => true ),
+				'btn' => array( 'type' => 'button', 'label' => esc_html__( 'Buttons', 'techoven-aew' ), 'selector' => '.toaew-svid__btn', 'typo' => false ),
+				'chip' => array( 'type' => 'text', 'label' => esc_html__( 'Chips', 'techoven-aew' ), 'selector' => '.toaew-svid__chip', 'box' => true ),
+			)
+		);
 	}
 
 	/**

@@ -112,6 +112,15 @@ class TOAEW_Widget_Testimonial_Wall extends TOAEW_Widget_Base {
 		$this->toaew_style_text();
 		$this->toaew_style_media();
 		$this->toaew_style_buttons();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'card' => array( 'type' => 'box', 'label' => esc_html__( 'Cards (extra)', 'techoven-aew' ), 'selector' => '.toaew-twall__card' ),
+				'avatar' => array( 'type' => 'image', 'label' => esc_html__( 'Avatars', 'techoven-aew' ), 'selector' => '.toaew-twall__avatar img' ),
+				'stars' => array( 'type' => 'icon', 'label' => esc_html__( 'Stars', 'techoven-aew' ), 'selector' => '.toaew-twall__stars' ),
+			)
+		);
 	}
 
 	/**

@@ -147,9 +147,21 @@
 	white-space: pre;
 }
 
+/*
+ * Each letter: two stacked copies in a window one line tall. The window has
+ * extra room above and below (padding, cancelled by negative margin) so
+ * descenders and accents are never cut at rest, and the copies are a gap
+ * apart so the outgoing copy's descenders (p, y, g…) leave the window
+ * completely instead of peeking in at the top.
+ */
 .toaew-bp__ch {
+	--toaew-bp-roll-room: 0.15em;
+	--toaew-bp-roll-gap: 0.55em;
 	display: inline-block;
+	box-sizing: content-box;
 	height: 1.15em;
+	margin: calc(var(--toaew-bp-roll-room) * -1) 0;
+	padding: var(--toaew-bp-roll-room) 0;
 	overflow: hidden;
 	line-height: 1.15;
 	vertical-align: top;
@@ -161,8 +173,12 @@
 	transition-delay: calc(var(--i, 0) * 18ms * var(--toaew-bp-speed));
 }
 
+.toaew-bp__ch > span + span {
+	margin-top: var(--toaew-bp-roll-gap);
+}
+
 .toaew-bp--roll.is-hover .toaew-bp__ch > span {
-	transform: translateY(-100%);
+	transform: translateY(calc(-100% - var(--toaew-bp-roll-gap)));
 }
 
 /* ---- 2 / 3. Scramble + typewriter (JS) ------------------------------------- */

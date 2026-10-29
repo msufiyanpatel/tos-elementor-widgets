@@ -333,6 +333,15 @@ class TOAEW_Widget_Chart extends TOAEW_Widget_Base {
 		$this->toaew_typography( 'legend_typography', esc_html__( 'Legend Typography', 'techoven-aew' ), '{{WRAPPER}} .toaew-chart__legend' );
 
 		$this->end_controls_section();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'box' => array( 'type' => 'box', 'label' => esc_html__( 'Chart', 'techoven-aew' ), 'selector' => '.toaew-chart' ),
+				'legend' => array( 'type' => 'text', 'label' => esc_html__( 'Legend', 'techoven-aew' ), 'selector' => '.toaew-chart__legend', 'typo' => false, 'align' => true ),
+				'tip' => array( 'type' => 'text', 'label' => esc_html__( 'Tooltip', 'techoven-aew' ), 'selector' => '.toaew-chart__tooltip', 'box' => true ),
+			)
+		);
 	}
 
 	/**

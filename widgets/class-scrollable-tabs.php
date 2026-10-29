@@ -30,6 +30,8 @@ use Elementor\Repeater;
  */
 class TOAEW_Widget_Scrollable_Tabs extends Widget_Nested_Base {
 
+	use TOAEW_Style_Kit;
+
 	/**
 	 * Cached tab metadata for render.
 	 *
@@ -290,6 +292,17 @@ class TOAEW_Widget_Scrollable_Tabs extends Widget_Nested_Base {
 		$this->toaew_style_header();
 		$this->toaew_style_nav();
 		$this->toaew_style_content();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'header' => array( 'type' => 'box', 'label' => esc_html__( 'Header', 'techoven-aew' ), 'selector' => '.toaew-stabs__header' ),
+				'title' => array( 'type' => 'text', 'label' => esc_html__( 'Title', 'techoven-aew' ), 'selector' => '.toaew-stabs__title', 'align' => true ),
+				'tab' => array( 'type' => 'button', 'label' => esc_html__( 'Tabs', 'techoven-aew' ), 'selector' => '.toaew-stabs__btn', 'typo' => false, 'active' => '.toaew-stabs__btn.is-active' ),
+				'icon' => array( 'type' => 'icon', 'label' => esc_html__( 'Tab Icons', 'techoven-aew' ), 'selector' => '.toaew-stabs__btn-icon' ),
+				'content' => array( 'type' => 'box', 'label' => esc_html__( 'Content Area', 'techoven-aew' ), 'selector' => '.toaew-stabs__content' ),
+			)
+		);
 	}
 
 	/**

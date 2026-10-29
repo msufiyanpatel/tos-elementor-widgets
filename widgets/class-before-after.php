@@ -332,6 +332,16 @@ class TOAEW_Widget_Before_After extends TOAEW_Widget_Base {
 		$this->toaew_typography( 'label_typography', esc_html__( 'Typography', 'techoven-aew' ), '{{WRAPPER}} .toaew-ba__label' );
 
 		$this->end_controls_section();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'frame' => array( 'type' => 'box', 'label' => esc_html__( 'Slider', 'techoven-aew' ), 'selector' => '.toaew-ba' ),
+				'img' => array( 'type' => 'image', 'label' => esc_html__( 'Images', 'techoven-aew' ), 'selector' => '.toaew-ba__img', 'size' => false ),
+				'label' => array( 'type' => 'text', 'label' => esc_html__( 'Labels', 'techoven-aew' ), 'selector' => '.toaew-ba__label', 'typo' => false, 'box' => true ),
+				'knob' => array( 'type' => 'icon', 'label' => esc_html__( 'Handle', 'techoven-aew' ), 'selector' => '.toaew-ba__knob' ),
+			)
+		);
 	}
 
 	/**

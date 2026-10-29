@@ -17,6 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class TOAEW_Widget_Scroll_Text_Fill extends \Elementor\Widget_Base {
 
+	use TOAEW_Style_Kit;
+
 	/**
 	 * Constructor.
 	 *
@@ -127,6 +129,13 @@ class TOAEW_Widget_Scroll_Text_Fill extends \Elementor\Widget_Base {
 		$this->toaew_content_scroll();
 		$this->toaew_style_text();
 		$this->toaew_style_wrapper();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'text' => array( 'type' => 'text', 'label' => esc_html__( 'Text', 'techoven-aew' ), 'selector' => '.toaew-stf__text', 'typo' => false, 'align' => true, 'box' => true ),
+			)
+		);
 	}
 
 	/**
@@ -310,10 +319,25 @@ class TOAEW_Widget_Scroll_Text_Fill extends \Elementor\Widget_Base {
 						'title' => esc_html__( 'Right', 'techoven-aew' ),
 						'icon'  => 'eicon-text-align-right',
 					),
+					'justify'     => array(
+						'title' => esc_html__( 'Justify', 'techoven-aew' ),
+						'icon'  => 'eicon-text-align-justify',
+					),
+					'justify-all' => array(
+						'title' => esc_html__( 'Justify (incl. last line)', 'techoven-aew' ),
+						'icon'  => 'eicon-justify-space-between-h',
+					),
 				),
 				'default'   => 'left',
+				'selectors_dictionary' => array(
+					'left'        => 'text-align: left; text-align-last: auto;',
+					'center'      => 'text-align: center; text-align-last: auto;',
+					'right'       => 'text-align: right; text-align-last: auto;',
+					'justify'     => 'text-align: justify; text-align-last: auto;',
+					'justify-all' => 'text-align: justify; text-align-last: justify;',
+				),
 				'selectors' => array(
-					'{{WRAPPER}} .toaew-stf__text' => 'text-align: {{VALUE}};',
+					'{{WRAPPER}} .toaew-stf__text' => '{{VALUE}}',
 				),
 			)
 		);

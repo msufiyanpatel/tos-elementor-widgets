@@ -107,6 +107,14 @@ class TOAEW_Widget_Review_Carousel extends TOAEW_Widget_Base {
 		$this->toaew_style_content();
 		$this->toaew_style_avatar_rating();
 		$this->toaew_style_navigation();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'card' => array( 'type' => 'box', 'label' => esc_html__( 'Cards (extra)', 'techoven-aew' ), 'selector' => '.toaew-trc__card' ),
+				'avatar' => array( 'type' => 'image', 'label' => esc_html__( 'Avatars', 'techoven-aew' ), 'selector' => '.toaew-trc__avatar img' ),
+			)
+		);
 	}
 
 	/**

@@ -105,6 +105,15 @@ class TOAEW_Widget_Review_Showcase extends TOAEW_Widget_Base {
 		$this->toaew_style_scores();
 		$this->toaew_style_quotes();
 		$this->toaew_style_toggle();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'title' => array( 'type' => 'text', 'label' => esc_html__( 'Title', 'techoven-aew' ), 'selector' => '.toaew-rvs__title', 'align' => true ),
+				'score' => array( 'type' => 'box', 'label' => esc_html__( 'Score Cards', 'techoven-aew' ), 'selector' => '.toaew-rvs__score' ),
+				'quote' => array( 'type' => 'box', 'label' => esc_html__( 'Quote Cards', 'techoven-aew' ), 'selector' => '.toaew-rvs__quote' ),
+			)
+		);
 	}
 
 	/**

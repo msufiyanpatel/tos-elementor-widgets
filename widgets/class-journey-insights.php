@@ -16,6 +16,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class TOAEW_Widget_Journey_Insights extends \Elementor\Widget_Base {
 
+	use TOAEW_Style_Kit;
+
 	/**
 	 * Constructor.
 	 *
@@ -110,6 +112,23 @@ class TOAEW_Widget_Journey_Insights extends \Elementor\Widget_Base {
 		$this->toaew_style_header();
 		$this->toaew_style_steps();
 		$this->toaew_style_values();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'title' => array( 'type' => 'text', 'label' => esc_html__( 'Title', 'techoven-aew' ), 'selector' => '.toaew-ji__title', 'typo' => false, 'align' => true ),
+				'subtitle' => array( 'type' => 'text', 'label' => esc_html__( 'Subtitle', 'techoven-aew' ), 'selector' => '.toaew-ji__subtitle', 'typo' => false ),
+				'step' => array( 'type' => 'box', 'label' => esc_html__( 'Steps', 'techoven-aew' ), 'selector' => '.toaew-ji__step' ),
+				'num' => array( 'type' => 'text', 'label' => esc_html__( 'Step Number', 'techoven-aew' ), 'selector' => '.toaew-ji__step-num', 'box' => true ),
+				'stitle' => array( 'type' => 'text', 'label' => esc_html__( 'Step Title', 'techoven-aew' ), 'selector' => '.toaew-ji__step-title' ),
+				'sdesc' => array( 'type' => 'text', 'label' => esc_html__( 'Step Text', 'techoven-aew' ), 'selector' => '.toaew-ji__step-desc' ),
+				'icon' => array( 'type' => 'icon', 'label' => esc_html__( 'Icon', 'techoven-aew' ), 'selector' => '.toaew-ji__icon' ),
+				'value' => array( 'type' => 'box', 'label' => esc_html__( 'Value Cards', 'techoven-aew' ), 'selector' => '.toaew-ji__value' ),
+				'vicon' => array( 'type' => 'icon', 'label' => esc_html__( 'Value Icon', 'techoven-aew' ), 'selector' => '.toaew-ji__value-icon' ),
+				'vtitle' => array( 'type' => 'text', 'label' => esc_html__( 'Value Title', 'techoven-aew' ), 'selector' => '.toaew-ji__value-title' ),
+				'vdesc' => array( 'type' => 'text', 'label' => esc_html__( 'Value Text', 'techoven-aew' ), 'selector' => '.toaew-ji__value-desc' ),
+			)
+		);
 	}
 
 	/**

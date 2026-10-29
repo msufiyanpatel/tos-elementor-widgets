@@ -90,73 +90,20 @@ class TOAEW_Widget_Interactive_Globe extends TOAEW_Widget_Base {
 	}
 
 	/**
-	 * Preset cities: key => [label, lat, lng].
+	 * Preset places: key => [name, lat, lng, country] (400+ cities, see
+	 * includes/data/globe-cities.php).
 	 *
-	 * @return array<string, array{0:string,1:float,2:float}>
+	 * @return array<string, array{0:string,1:float,2:float,3:string}>
 	 */
 	public static function toaew_cities() {
-		return array(
-			'abu-dhabi'     => array( 'Abu Dhabi', 24.4539, 54.3773 ),
-			'amsterdam'     => array( 'Amsterdam', 52.3676, 4.9041 ),
-			'athens'        => array( 'Athens', 37.9838, 23.7275 ),
-			'auckland'      => array( 'Auckland', -36.8485, 174.7633 ),
-			'bangkok'       => array( 'Bangkok', 13.7563, 100.5018 ),
-			'barcelona'     => array( 'Barcelona', 41.3874, 2.1686 ),
-			'beijing'       => array( 'Beijing', 39.9042, 116.4074 ),
-			'berlin'        => array( 'Berlin', 52.52, 13.405 ),
-			'bogota'        => array( 'Bogotá', 4.711, -74.0721 ),
-			'boston'        => array( 'Boston', 42.3601, -71.0589 ),
-			'buenos-aires'  => array( 'Buenos Aires', -34.6037, -58.3816 ),
-			'cairo'         => array( 'Cairo', 30.0444, 31.2357 ),
-			'cape-town'     => array( 'Cape Town', -33.9249, 18.4241 ),
-			'chicago'       => array( 'Chicago', 41.8781, -87.6298 ),
-			'copenhagen'    => array( 'Copenhagen', 55.6761, 12.5683 ),
-			'delhi'         => array( 'Delhi', 28.7041, 77.1025 ),
-			'doha'          => array( 'Doha', 25.2854, 51.531 ),
-			'dubai'         => array( 'Dubai', 25.2048, 55.2708 ),
-			'dublin'        => array( 'Dublin', 53.3498, -6.2603 ),
-			'frankfurt'     => array( 'Frankfurt', 50.1109, 8.6821 ),
-			'hong-kong'     => array( 'Hong Kong', 22.3193, 114.1694 ),
-			'istanbul'      => array( 'Istanbul', 41.0082, 28.9784 ),
-			'jakarta'       => array( 'Jakarta', -6.2088, 106.8456 ),
-			'johannesburg'  => array( 'Johannesburg', -26.2041, 28.0473 ),
-			'karachi'       => array( 'Karachi', 24.8607, 67.0011 ),
-			'kuala-lumpur'  => array( 'Kuala Lumpur', 3.139, 101.6869 ),
-			'lagos'         => array( 'Lagos', 6.5244, 3.3792 ),
-			'lahore'        => array( 'Lahore', 31.5204, 74.3587 ),
-			'lima'          => array( 'Lima', -12.0464, -77.0428 ),
-			'lisbon'        => array( 'Lisbon', 38.7223, -9.1393 ),
-			'london'        => array( 'London', 51.5072, -0.1276 ),
-			'los-angeles'   => array( 'Los Angeles', 34.0522, -118.2437 ),
-			'madrid'        => array( 'Madrid', 40.4168, -3.7038 ),
-			'manila'        => array( 'Manila', 14.5995, 120.9842 ),
-			'melbourne'     => array( 'Melbourne', -37.8136, 144.9631 ),
-			'mexico-city'   => array( 'Mexico City', 19.4326, -99.1332 ),
-			'miami'         => array( 'Miami', 25.7617, -80.1918 ),
-			'milan'         => array( 'Milan', 45.4642, 9.19 ),
-			'montreal'      => array( 'Montreal', 45.5019, -73.5674 ),
-			'moscow'        => array( 'Moscow', 55.7558, 37.6173 ),
-			'mumbai'        => array( 'Mumbai', 19.076, 72.8777 ),
-			'nairobi'       => array( 'Nairobi', -1.2921, 36.8219 ),
-			'new-york'      => array( 'New York', 40.7128, -74.006 ),
-			'oslo'          => array( 'Oslo', 59.9139, 10.7522 ),
-			'paris'         => array( 'Paris', 48.8566, 2.3522 ),
-			'riyadh'        => array( 'Riyadh', 24.7136, 46.6753 ),
-			'rome'          => array( 'Rome', 41.9028, 12.4964 ),
-			'san-francisco' => array( 'San Francisco', 37.7749, -122.4194 ),
-			'santiago'      => array( 'Santiago', -33.4489, -70.6693 ),
-			'sao-paulo'     => array( 'São Paulo', -23.5505, -46.6333 ),
-			'seattle'       => array( 'Seattle', 47.6062, -122.3321 ),
-			'seoul'         => array( 'Seoul', 37.5665, 126.978 ),
-			'shanghai'      => array( 'Shanghai', 31.2304, 121.4737 ),
-			'singapore'     => array( 'Singapore', 1.3521, 103.8198 ),
-			'stockholm'     => array( 'Stockholm', 59.3293, 18.0686 ),
-			'sydney'        => array( 'Sydney', -33.8688, 151.2093 ),
-			'tokyo'         => array( 'Tokyo', 35.6762, 139.6503 ),
-			'toronto'       => array( 'Toronto', 43.6532, -79.3832 ),
-			'vienna'        => array( 'Vienna', 48.2082, 16.3738 ),
-			'zurich'        => array( 'Zurich', 47.3769, 8.5417 ),
-		);
+		static $cities = null;
+		if ( null === $cities ) {
+			$cities = array();
+			foreach ( (array) require TOAEW_PLUGIN_DIR . 'includes/data/globe-cities.php' as $key => $row ) {
+				$cities[ $key ] = array( $row[0], (float) $row[2], (float) $row[3], $row[1] );
+			}
+		}
+		return $cities;
 	}
 
 	/**
@@ -173,7 +120,19 @@ class TOAEW_Widget_Interactive_Globe extends TOAEW_Widget_Base {
 		$this->toaew_style_globe();
 		$this->toaew_style_markers();
 		$this->toaew_style_card();
+		$this->toaew_style_details();
 		$this->toaew_style_list();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'card' => array( 'type' => 'box', 'label' => esc_html__( 'Marker Card', 'techoven-aew' ), 'selector' => '.toaew-globe__card', 'width' => true ),
+				'pin' => array( 'type' => 'icon', 'label' => esc_html__( 'Markers', 'techoven-aew' ), 'selector' => '.toaew-globe__pin' ),
+				'list' => array( 'type' => 'box', 'label' => esc_html__( 'Location List', 'techoven-aew' ), 'selector' => '.toaew-globe__list' ),
+				'item' => array( 'type' => 'box', 'label' => esc_html__( 'List Items', 'techoven-aew' ), 'selector' => '.toaew-globe__item' ),
+				'itemsub' => array( 'type' => 'text', 'label' => esc_html__( 'Item Details', 'techoven-aew' ), 'selector' => '.toaew-globe__item-sub' ),
+			)
+		);
 	}
 
 	/**
@@ -184,20 +143,25 @@ class TOAEW_Widget_Interactive_Globe extends TOAEW_Widget_Base {
 	private function toaew_content_locations() {
 		$this->start_controls_section( 'section_locations', array( 'label' => esc_html__( 'Locations', 'techoven-aew' ) ) );
 
-		$options = array( 'custom' => esc_html__( 'Custom (latitude / longitude)', 'techoven-aew' ) );
+		$places = array();
 		foreach ( self::toaew_cities() as $key => $city ) {
-			$options[ $key ] = $city[0];
+			$places[ $key ] = $city[0] . ', ' . $city[3];
 		}
+		asort( $places, SORT_NATURAL | SORT_FLAG_CASE );
+		$options = array( 'custom' => esc_html__( 'Custom (latitude / longitude)', 'techoven-aew' ) ) + $places;
 
 		$repeater = new \Elementor\Repeater();
 
 		$repeater->add_control(
 			'city',
 			array(
-				'label'   => esc_html__( 'Place', 'techoven-aew' ),
-				'type'    => \Elementor\Controls_Manager::SELECT,
-				'default' => 'london',
-				'options' => $options,
+				'label'       => esc_html__( 'Place', 'techoven-aew' ),
+				'description' => esc_html__( 'Type to search 400+ cities by city or country, or choose Custom for any latitude / longitude.', 'techoven-aew' ),
+				'type'        => \Elementor\Controls_Manager::SELECT2,
+				'multiple'    => false,
+				'label_block' => true,
+				'default'     => 'london',
+				'options'     => $options,
 			)
 		);
 
@@ -250,6 +214,45 @@ class TOAEW_Widget_Interactive_Globe extends TOAEW_Widget_Base {
 				'label'   => esc_html__( 'Card Text', 'techoven-aew' ),
 				'type'    => \Elementor\Controls_Manager::TEXTAREA,
 				'rows'    => 3,
+				'dynamic' => array( 'active' => true ),
+			)
+		);
+
+		$repeater->add_control(
+			'address',
+			array(
+				'label'       => esc_html__( 'Address', 'techoven-aew' ),
+				'description' => esc_html__( 'Full address; line breaks are kept.', 'techoven-aew' ),
+				'type'        => \Elementor\Controls_Manager::TEXTAREA,
+				'rows'        => 3,
+				'separator'   => 'before',
+				'dynamic'     => array( 'active' => true ),
+			)
+		);
+
+		$repeater->add_control(
+			'phone',
+			array(
+				'label'   => esc_html__( 'Phone', 'techoven-aew' ),
+				'type'    => \Elementor\Controls_Manager::TEXT,
+				'dynamic' => array( 'active' => true ),
+			)
+		);
+
+		$repeater->add_control(
+			'email',
+			array(
+				'label'   => esc_html__( 'Email', 'techoven-aew' ),
+				'type'    => \Elementor\Controls_Manager::TEXT,
+				'dynamic' => array( 'active' => true ),
+			)
+		);
+
+		$repeater->add_control(
+			'hours',
+			array(
+				'label'   => esc_html__( 'Opening Hours (optional)', 'techoven-aew' ),
+				'type'    => \Elementor\Controls_Manager::TEXT,
 				'dynamic' => array( 'active' => true ),
 			)
 		);
@@ -615,6 +618,89 @@ class TOAEW_Widget_Interactive_Globe extends TOAEW_Widget_Base {
 			)
 		);
 
+		$this->add_control(
+			'list_details',
+			array(
+				'label'       => esc_html__( 'Contact Details', 'techoven-aew' ),
+				'description' => esc_html__( 'Show each place\'s text, address, phone, email and hours next to the globe.', 'techoven-aew' ),
+				'type'        => \Elementor\Controls_Manager::SELECT,
+				'default'     => 'none',
+				'options'     => array(
+					'none'  => esc_html__( 'Only in the marker card', 'techoven-aew' ),
+					'panel' => esc_html__( 'Panel for the selected place', 'techoven-aew' ),
+					'all'   => esc_html__( 'Under every place in the list', 'techoven-aew' ),
+				),
+				'condition'   => array( 'show_list' => 'yes' ),
+			)
+		);
+
+		$this->add_responsive_control(
+			'list_width',
+			array(
+				'label'      => esc_html__( 'List Width', 'techoven-aew' ),
+				'type'       => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => array( 'px', '%' ),
+				'range'      => array(
+					'px' => array( 'min' => 160, 'max' => 700 ),
+					'%'  => array( 'min' => 15, 'max' => 70 ),
+				),
+				'selectors'  => array( '{{WRAPPER}} .toaew-globe' => '--toaew-globe-list-w: {{SIZE}}{{UNIT}};' ),
+				'condition'  => array( 'show_list' => 'yes' ),
+			)
+		);
+
+		$this->add_responsive_control(
+			'list_align',
+			array(
+				'label'     => esc_html__( 'List Text Alignment', 'techoven-aew' ),
+				'type'      => \Elementor\Controls_Manager::CHOOSE,
+				'options'   => array(
+					'left'   => array(
+						'title' => esc_html__( 'Left', 'techoven-aew' ),
+						'icon'  => 'eicon-text-align-left',
+					),
+					'center' => array(
+						'title' => esc_html__( 'Center', 'techoven-aew' ),
+						'icon'  => 'eicon-text-align-center',
+					),
+					'right'  => array(
+						'title' => esc_html__( 'Right', 'techoven-aew' ),
+						'icon'  => 'eicon-text-align-right',
+					),
+				),
+				'selectors_dictionary' => array(
+					'left'   => '--toaew-globe-ta: left; --toaew-globe-ja: flex-start; --toaew-globe-ja-c: flex-start;',
+					'center' => '--toaew-globe-ta: center; --toaew-globe-ja: center; --toaew-globe-ja-c: center;',
+					'right'  => '--toaew-globe-ta: right; --toaew-globe-ja: flex-end; --toaew-globe-ja-c: flex-end;',
+				),
+				'selectors'            => array( '{{WRAPPER}} .toaew-globe' => '{{VALUE}}' ),
+				'condition' => array( 'show_list' => 'yes' ),
+			)
+		);
+
+		$this->add_control(
+			'list_gap',
+			array(
+				'label'      => esc_html__( 'Space Between Globe And List', 'techoven-aew' ),
+				'type'       => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => array( 'px' ),
+				'range'      => array( 'px' => array( 'min' => 0, 'max' => 160 ) ),
+				'selectors'  => array( '{{WRAPPER}} .toaew-globe' => 'gap: {{SIZE}}{{UNIT}};' ),
+				'condition'  => array( 'show_list' => 'yes' ),
+			)
+		);
+
+		$this->add_control(
+			'detail_icons',
+			array(
+				'label'        => esc_html__( 'Icons Before Address / Phone / Email', 'techoven-aew' ),
+				'type'         => \Elementor\Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => 'yes',
+				'separator'    => 'before',
+			)
+		);
+
 		$this->end_controls_section();
 	}
 
@@ -803,8 +889,85 @@ class TOAEW_Widget_Interactive_Globe extends TOAEW_Widget_Base {
 			)
 		);
 
+		$this->add_responsive_control(
+			'card_width',
+			array(
+				'label'      => esc_html__( 'Width', 'techoven-aew' ),
+				'type'       => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => array( 'px' ),
+				'range'      => array( 'px' => array( 'min' => 140, 'max' => 420 ) ),
+				'selectors'  => array( '{{WRAPPER}} .toaew-globe__card' => 'width: {{SIZE}}{{UNIT}};' ),
+			)
+		);
+
+		$this->add_responsive_control(
+			'card_align',
+			array(
+				'label'     => esc_html__( 'Text Alignment', 'techoven-aew' ),
+				'type'      => \Elementor\Controls_Manager::CHOOSE,
+				'options'   => array(
+					'left'   => array(
+						'title' => esc_html__( 'Left', 'techoven-aew' ),
+						'icon'  => 'eicon-text-align-left',
+					),
+					'center' => array(
+						'title' => esc_html__( 'Center', 'techoven-aew' ),
+						'icon'  => 'eicon-text-align-center',
+					),
+					'right'  => array(
+						'title' => esc_html__( 'Right', 'techoven-aew' ),
+						'icon'  => 'eicon-text-align-right',
+					),
+				),
+				'selectors_dictionary' => array(
+					'left'   => 'text-align: left; --toaew-globe-ja-c: flex-start;',
+					'center' => 'text-align: center; --toaew-globe-ja-c: center;',
+					'right'  => 'text-align: right; --toaew-globe-ja-c: flex-end;',
+				),
+				'selectors'            => array( '{{WRAPPER}} .toaew-globe__card' => '{{VALUE}}' ),
+			)
+		);
+
+		$this->add_control(
+			'card_place_color',
+			array(
+				'label'     => esc_html__( 'Place Name Colour', 'techoven-aew' ),
+				'type'      => \Elementor\Controls_Manager::COLOR,
+				'selectors' => array( '{{WRAPPER}} .toaew-globe__card-place' => 'color: {{VALUE}}; opacity: 1;' ),
+			)
+		);
+
+		$this->add_control(
+			'card_title_color',
+			array(
+				'label'     => esc_html__( 'Title Colour', 'techoven-aew' ),
+				'type'      => \Elementor\Controls_Manager::COLOR,
+				'selectors' => array( '{{WRAPPER}} .toaew-globe__card-title' => 'color: {{VALUE}};' ),
+			)
+		);
+
+		$this->add_control(
+			'card_text_color',
+			array(
+				'label'     => esc_html__( 'Text Colour', 'techoven-aew' ),
+				'type'      => \Elementor\Controls_Manager::COLOR,
+				'selectors' => array( '{{WRAPPER}} .toaew-globe__card-text' => 'color: {{VALUE}}; opacity: 1;' ),
+			)
+		);
+
+		$this->add_control(
+			'card_link_color',
+			array(
+				'label'     => esc_html__( 'Link Colour', 'techoven-aew' ),
+				'type'      => \Elementor\Controls_Manager::COLOR,
+				'selectors' => array( '{{WRAPPER}} .toaew-globe__card-link' => 'color: {{VALUE}};' ),
+			)
+		);
+
+		$this->toaew_typography( 'card_place_typography', esc_html__( 'Place Name Typography', 'techoven-aew' ), '{{WRAPPER}} .toaew-globe__card-place' );
 		$this->toaew_typography( 'card_title_typography', esc_html__( 'Title Typography', 'techoven-aew' ), '{{WRAPPER}} .toaew-globe__card-title', array( 'weight' => '600', 'size' => 15 ) );
 		$this->toaew_typography( 'card_text_typography', esc_html__( 'Text Typography', 'techoven-aew' ), '{{WRAPPER}} .toaew-globe__card-text', array( 'size' => 13, 'line_height' => 1.5 ) );
+		$this->toaew_typography( 'card_link_typography', esc_html__( 'Link Typography', 'techoven-aew' ), '{{WRAPPER}} .toaew-globe__card-link' );
 
 		$this->end_controls_section();
 	}
@@ -841,8 +1004,225 @@ class TOAEW_Widget_Interactive_Globe extends TOAEW_Widget_Base {
 		$this->toaew_color( 'item_border', esc_html__( 'Item Divider / Chip Border', 'techoven-aew' ), '--toaew-globe-item-border', '{{WRAPPER}} .toaew-globe', '#E5E7EB' );
 
 		$this->toaew_typography( 'item_typography', esc_html__( 'Item Typography', 'techoven-aew' ), '{{WRAPPER}} .toaew-globe__item-name', array( 'weight' => '600', 'size' => 16, 'size_mobile' => 14 ) );
+		$this->add_control(
+			'item_sub_color',
+			array(
+				'label'     => esc_html__( 'Item Subtitle Colour', 'techoven-aew' ),
+				'type'      => \Elementor\Controls_Manager::COLOR,
+				'selectors' => array( '{{WRAPPER}} .toaew-globe__item-sub' => 'color: {{VALUE}}; opacity: 1;' ),
+			)
+		);
+		$this->toaew_typography( 'item_sub_typography', esc_html__( 'Item Subtitle Typography', 'techoven-aew' ), '{{WRAPPER}} .toaew-globe__item-sub' );
 
 		$this->end_controls_section();
+	}
+
+	/**
+	 * Contact details (card + list) style.
+	 *
+	 * @return void
+	 */
+	private function toaew_style_details() {
+		$this->start_controls_section(
+			'section_style_details',
+			array(
+				'label' => esc_html__( 'Address, Phone & Email', 'techoven-aew' ),
+				'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+			)
+		);
+
+		$sel = '{{WRAPPER}} .toaew-globe__contact';
+		$this->add_control(
+			'contact_color',
+			array(
+				'label'     => esc_html__( 'Text Colour', 'techoven-aew' ),
+				'type'      => \Elementor\Controls_Manager::COLOR,
+				'selectors' => array( $sel => 'color: {{VALUE}};' ),
+			)
+		);
+		$this->add_control(
+			'contact_link_color',
+			array(
+				'label'     => esc_html__( 'Phone / Email Link Colour', 'techoven-aew' ),
+				'type'      => \Elementor\Controls_Manager::COLOR,
+				'selectors' => array( $sel . ' a' => 'color: {{VALUE}};' ),
+			)
+		);
+		$this->add_control(
+			'contact_link_hover',
+			array(
+				'label'     => esc_html__( 'Link Hover Colour', 'techoven-aew' ),
+				'type'      => \Elementor\Controls_Manager::COLOR,
+				'selectors' => array( $sel . ' a:hover, ' . $sel . ' a:focus-visible' => 'color: {{VALUE}};' ),
+			)
+		);
+		$this->add_control(
+			'contact_icon_color',
+			array(
+				'label'     => esc_html__( 'Icon Colour', 'techoven-aew' ),
+				'type'      => \Elementor\Controls_Manager::COLOR,
+				'selectors' => array( $sel . ' svg' => 'color: {{VALUE}};' ),
+			)
+		);
+		$this->add_responsive_control(
+			'contact_icon_size',
+			array(
+				'label'      => esc_html__( 'Icon Size', 'techoven-aew' ),
+				'type'       => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => array( 'px' ),
+				'range'      => array( 'px' => array( 'min' => 8, 'max' => 32 ) ),
+				'selectors'  => array( $sel . ' svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};' ),
+			)
+		);
+		$this->add_responsive_control(
+			'contact_gap',
+			array(
+				'label'      => esc_html__( 'Space Between Lines', 'techoven-aew' ),
+				'type'       => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => array( 'px' ),
+				'range'      => array( 'px' => array( 'min' => 0, 'max' => 30 ) ),
+				'selectors'  => array( $sel => 'gap: {{SIZE}}{{UNIT}};' ),
+			)
+		);
+		$this->toaew_typography( 'contact_typography', esc_html__( 'Typography', 'techoven-aew' ), $sel );
+
+		$this->add_control(
+			'panel_heading',
+			array(
+				'label'     => esc_html__( 'Details Panel / List Details', 'techoven-aew' ),
+				'type'      => \Elementor\Controls_Manager::HEADING,
+				'separator' => 'before',
+			)
+		);
+		$this->add_control(
+			'panel_bg',
+			array(
+				'label'     => esc_html__( 'Background', 'techoven-aew' ),
+				'type'      => \Elementor\Controls_Manager::COLOR,
+				'selectors' => array( '{{WRAPPER}} .toaew-globe__detail' => 'background-color: {{VALUE}};' ),
+			)
+		);
+		$this->add_control(
+			'panel_title_color',
+			array(
+				'label'     => esc_html__( 'Title Colour', 'techoven-aew' ),
+				'type'      => \Elementor\Controls_Manager::COLOR,
+				'selectors' => array( '{{WRAPPER}} .toaew-globe__detail-title' => 'color: {{VALUE}};' ),
+			)
+		);
+		$this->toaew_typography( 'panel_title_typography', esc_html__( 'Title Typography', 'techoven-aew' ), '{{WRAPPER}} .toaew-globe__detail-title' );
+		$this->add_control(
+			'panel_text_color',
+			array(
+				'label'     => esc_html__( 'Text Colour', 'techoven-aew' ),
+				'type'      => \Elementor\Controls_Manager::COLOR,
+				'selectors' => array( '{{WRAPPER}} .toaew-globe__detail-text' => 'color: {{VALUE}};' ),
+			)
+		);
+		$this->toaew_typography( 'panel_text_typography', esc_html__( 'Text Typography', 'techoven-aew' ), '{{WRAPPER}} .toaew-globe__detail-text' );
+		$this->add_responsive_control(
+			'panel_pad',
+			array(
+				'label'      => esc_html__( 'Padding', 'techoven-aew' ),
+				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units' => array( 'px', 'em' ),
+				'selectors'  => array( '{{WRAPPER}} .toaew-globe__detail' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};' ),
+			)
+		);
+		$this->add_control(
+			'panel_radius',
+			array(
+				'label'      => esc_html__( 'Corner Radius', 'techoven-aew' ),
+				'type'       => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => array( 'px' ),
+				'range'      => array( 'px' => array( 'min' => 0, 'max' => 32 ) ),
+				'selectors'  => array( '{{WRAPPER}} .toaew-globe__detail' => 'border-radius: {{SIZE}}{{UNIT}};' ),
+			)
+		);
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			array(
+				'name'     => 'panel_border',
+				'selector' => '{{WRAPPER}} .toaew-globe__detail',
+			)
+		);
+
+		$this->end_controls_section();
+	}
+
+	/**
+	 * Details block for the list (inline) or the panel.
+	 *
+	 * @param array $p      Place.
+	 * @param bool  $panel  Panel (with title and link) or inline.
+	 * @param bool  $icons  Icons.
+	 * @param int   $index  Place index (panel).
+	 * @param bool  $hidden Start hidden (panel).
+	 * @return string
+	 */
+	private function toaew_detail_html( array $p, $panel, $icons, $index = 0, $hidden = false ) {
+		$row     = $p['row'];
+		$contact = $this->toaew_contact_html( $row, $icons );
+		$text    = trim( (string) ( $row['text'] ?? '' ) );
+		$link    = ! empty( $row['link']['url'] ) ? $row['link'] : null;
+		if ( '' === $contact && '' === $text && ( ! $panel || ( ! $link && empty( $row['title'] ) ) ) ) {
+			return '';
+		}
+		$out = '';
+		if ( $panel ) {
+			$out .= '<p class="toaew-globe__detail-place">' . esc_html( $p['name'] ) . '</p>';
+			if ( ! empty( $row['title'] ) ) {
+				$out .= '<p class="toaew-globe__detail-title">' . esc_html( $row['title'] ) . '</p>';
+			}
+		}
+		if ( '' !== $text ) {
+			$out .= '<p class="toaew-globe__detail-text">' . esc_html( $text ) . '</p>';
+		}
+		$out .= $contact;
+		if ( $panel && $link ) {
+			$target = ! empty( $link['is_external'] ) ? ' target="_blank"' : '';
+			$rel    = trim( ( ! empty( $link['is_external'] ) ? 'noopener ' : '' ) . ( ! empty( $link['nofollow'] ) ? 'nofollow' : '' ) );
+			$out   .= '<a class="toaew-globe__card-link" href="' . esc_url( $link['url'] ) . '"' . $target . ( '' !== $rel ? ' rel="' . esc_attr( $rel ) . '"' : '' ) . '>' . esc_html( (string) ( $row['link_text'] ?? '' ) ) . '</a>';
+		}
+		return '<div class="toaew-globe__detail' . ( $panel ? '' : ' toaew-globe__detail--inline' ) . '"' . ( $panel ? ' data-index="' . (int) $index . '"' : '' ) . ( $hidden ? ' hidden' : '' ) . '>' . $out . '</div>';
+	}
+
+	/**
+	 * Address / phone / email / hours markup for a row.
+	 *
+	 * @param array $row   Repeater row.
+	 * @param bool  $icons Show icons.
+	 * @return string
+	 */
+	private function toaew_contact_html( array $row, $icons ) {
+		$svg  = array(
+			'address' => '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+			'phone'   => '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+			'email'   => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+			'hours'   => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+		);
+		$icon = function ( $key ) use ( $svg, $icons ) {
+			return $icons ? '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' . $svg[ $key ] . '</svg>' : '';
+		};
+		$out = '';
+		$address = trim( (string) ( $row['address'] ?? '' ) );
+		if ( '' !== $address ) {
+			$out .= '<li class="toaew-globe__contact-row toaew-globe__contact-row--address">' . $icon( 'address' ) . '<span class="toaew-globe__address">' . esc_html( $address ) . '</span></li>';
+		}
+		$phone = trim( (string) ( $row['phone'] ?? '' ) );
+		if ( '' !== $phone ) {
+			$tel  = preg_replace( '/[^0-9+]/', '', $phone );
+			$out .= '<li class="toaew-globe__contact-row">' . $icon( 'phone' ) . ( '' !== $tel ? '<a href="' . esc_url( 'tel:' . $tel ) . '">' . esc_html( $phone ) . '</a>' : '<span>' . esc_html( $phone ) . '</span>' ) . '</li>';
+		}
+		$email = sanitize_email( (string) ( $row['email'] ?? '' ) );
+		if ( '' !== $email ) {
+			$out .= '<li class="toaew-globe__contact-row">' . $icon( 'email' ) . '<a href="' . esc_url( 'mailto:' . $email ) . '">' . esc_html( $email ) . '</a></li>';
+		}
+		$hours = trim( (string) ( $row['hours'] ?? '' ) );
+		if ( '' !== $hours ) {
+			$out .= '<li class="toaew-globe__contact-row">' . $icon( 'hours' ) . '<span>' . esc_html( $hours ) . '</span></li>';
+		}
+		return '' !== $out ? '<ul class="toaew-globe__contact">' . $out . '</ul>' : '';
 	}
 
 	/**
@@ -963,7 +1343,9 @@ class TOAEW_Widget_Interactive_Globe extends TOAEW_Widget_Base {
 		$show_list = 'yes' === ( $s['show_list'] ?? 'yes' );
 		$list_tag  = toaew_heading_tag( $s['list_tag'] ?? 'h3', 'h3' );
 		$uid       = 'toaew-globe-' . $this->get_id();
-		$classes   = 'toaew-globe' . ( 'yes' === ( $s['pulse'] ?? 'yes' ) ? ' has-pulse' : '' ) . ( 'yes' === ( $s['labels'] ?? '' ) ? ' has-labels' : '' ) . ( $show_list ? ' has-list' : '' );
+		$details   = $show_list ? toaew_css_choice( $s['list_details'] ?? 'none', array( 'none', 'panel', 'all' ), 'none' ) : 'none';
+		$icons     = 'yes' === ( $s['detail_icons'] ?? 'yes' );
+		$classes   = 'toaew-globe' . ( 'yes' === ( $s['pulse'] ?? 'yes' ) ? ' has-pulse' : '' ) . ( 'yes' === ( $s['labels'] ?? '' ) ? ' has-labels' : '' ) . ( $show_list ? ' has-list' : '' ) . ( 'none' !== $details ? ' has-details-' . $details : '' );
 		?>
 		<div class="<?php echo esc_attr( $classes ); ?>" data-config="<?php echo esc_attr( wp_json_encode( $config ) ); ?>">
 			<div class="toaew-globe__stage">
@@ -982,7 +1364,7 @@ class TOAEW_Widget_Interactive_Globe extends TOAEW_Widget_Base {
 							if ( ! empty( $row['link']['url'] ) ) {
 								$this->add_link_attributes( $link_key, $row['link'] );
 							}
-							$has_card = ! empty( $row['title'] ) || ! empty( $row['text'] ) || ! empty( $row['link']['url'] );
+							$has_card = ! empty( $row['title'] ) || ! empty( $row['text'] ) || ! empty( $row['link']['url'] ) || ! empty( $row['address'] ) || ! empty( $row['phone'] ) || ! empty( $row['email'] ) || ! empty( $row['hours'] );
 							?>
 							<div class="toaew-globe__marker toaew-globe__marker--<?php echo esc_attr( $p['size'] ); ?>" data-index="<?php echo (int) $k; ?>"<?php echo '' !== $p['color'] ? ' style="--toaew-globe-marker:' . esc_attr( $p['color'] ) . '"' : ''; ?>>
 								<button type="button" class="toaew-globe__pin"<?php echo $show_list ? ' tabindex="-1" aria-hidden="true"' : ( $has_card ? ' aria-expanded="false" aria-controls="' . esc_attr( $uid . '-card-' . $k ) . '"' : '' ); ?>><span class="toaew-globe__label"><?php echo esc_html( $p['name'] ); ?></span></button>
@@ -995,6 +1377,7 @@ class TOAEW_Widget_Interactive_Globe extends TOAEW_Widget_Base {
 										<?php if ( ! empty( $row['text'] ) ) : ?>
 											<p class="toaew-globe__card-text"><?php echo esc_html( $row['text'] ); ?></p>
 										<?php endif; ?>
+										<?php echo $this->toaew_contact_html( $row, $icons ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in toaew_contact_html(). ?>
 										<?php if ( ! empty( $row['link']['url'] ) ) : ?>
 											<a class="toaew-globe__card-link" <?php $this->print_render_attribute_string( $link_key ); ?>><?php echo esc_html( $row['link_text'] ?? '' ); ?></a>
 										<?php endif; ?>
@@ -1028,9 +1411,28 @@ class TOAEW_Widget_Interactive_Globe extends TOAEW_Widget_Base {
 										<?php endif; ?>
 									</span>
 								</button>
+								<?php
+								if ( 'all' === $details ) {
+									echo $this->toaew_detail_html( $p, false, $icons ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in toaew_detail_html().
+								}
+								?>
 							</li>
 						<?php endforeach; ?>
 					</ul>
+					<?php if ( 'panel' === $details ) : ?>
+						<div class="toaew-globe__details" aria-live="polite">
+							<?php
+							$first = true;
+							foreach ( $places as $k => $p ) {
+								$html = $this->toaew_detail_html( $p, true, $icons, $k, ! $first );
+								if ( '' !== $html ) {
+									echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in toaew_detail_html().
+									$first = false;
+								}
+							}
+							?>
+						</div>
+					<?php endif; ?>
 				</div>
 			<?php endif; ?>
 		</div>

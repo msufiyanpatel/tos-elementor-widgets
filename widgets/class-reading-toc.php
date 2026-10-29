@@ -411,6 +411,17 @@ class TOAEW_Widget_Reading_Toc extends TOAEW_Widget_Base {
 		$this->toaew_typography( 'title_typography', esc_html__( 'Title', 'techoven-aew' ), '{{WRAPPER}} .toaew-toc__title', array( 'weight' => '700', 'size' => 13 ) );
 		$this->toaew_typography( 'link_typography', esc_html__( 'Links', 'techoven-aew' ), '{{WRAPPER}} .toaew-toc__link', array( 'size' => 15, 'line_height' => 1.4 ) );
 		$this->end_controls_section();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'box' => array( 'type' => 'box', 'label' => esc_html__( 'TOC Box', 'techoven-aew' ), 'selector' => '.toaew-toc__box' ),
+				'title' => array( 'type' => 'text', 'label' => esc_html__( 'Title', 'techoven-aew' ), 'selector' => '.toaew-toc__title', 'typo' => false ),
+				'link' => array( 'type' => 'text', 'label' => esc_html__( 'Links', 'techoven-aew' ), 'selector' => '.toaew-toc__link', 'typo' => false, 'box' => true, 'active' => '.toaew-toc__link[aria-current="true"]' ),
+				'time' => array( 'type' => 'text', 'label' => esc_html__( 'Reading Time', 'techoven-aew' ), 'selector' => '.toaew-toc__time' ),
+				'pill' => array( 'type' => 'box', 'label' => esc_html__( 'Phone Pill', 'techoven-aew' ), 'selector' => '.toaew-toc__pill' ),
+			)
+		);
 	}
 
 	/**

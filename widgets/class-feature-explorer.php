@@ -273,6 +273,18 @@ class TOAEW_Widget_Feature_Explorer extends TOAEW_Widget_Base {
 		$this->toaew_typography( 'text_typography', esc_html__( 'Text Typography', 'techoven-aew' ), '{{WRAPPER}} .toaew-fx__text' );
 
 		$this->end_controls_section();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'item' => array( 'type' => 'box', 'label' => esc_html__( 'Items', 'techoven-aew' ), 'selector' => '.toaew-fx__item', 'active' => '.toaew-fx__item.is-active' ),
+				'icon' => array( 'type' => 'icon', 'label' => esc_html__( 'Item Icon', 'techoven-aew' ), 'selector' => '.toaew-fx__icon', 'hover' => '.toaew-fx__item:hover .toaew-fx__icon' ),
+				'title' => array( 'type' => 'text', 'label' => esc_html__( 'Item Title', 'techoven-aew' ), 'selector' => '.toaew-fx__title', 'typo' => false, 'hover' => '.toaew-fx__item:hover .toaew-fx__title', 'active' => '.toaew-fx__item.is-active .toaew-fx__title' ),
+				'text' => array( 'type' => 'text', 'label' => esc_html__( 'Item Text', 'techoven-aew' ), 'selector' => '.toaew-fx__text', 'typo' => false ),
+				'frame' => array( 'type' => 'box', 'label' => esc_html__( 'Media Frame', 'techoven-aew' ), 'selector' => '.toaew-fx__frame' ),
+				'media' => array( 'type' => 'image', 'label' => esc_html__( 'Media', 'techoven-aew' ), 'selector' => '.toaew-fx__media img, .toaew-fx__inline-media img', 'size' => false ),
+			)
+		);
 	}
 
 	/**

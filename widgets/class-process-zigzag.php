@@ -17,6 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class TOAEW_Widget_Process_Zigzag extends \Elementor\Widget_Base {
 
+	use TOAEW_Style_Kit;
+
 	/**
 	 * Constructor.
 	 *
@@ -131,6 +133,18 @@ class TOAEW_Widget_Process_Zigzag extends \Elementor\Widget_Base {
 		$this->toaew_style_media();
 		$this->toaew_style_button();
 		$this->toaew_style_connector();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'card' => array( 'type' => 'box', 'label' => esc_html__( 'Cards', 'techoven-aew' ), 'selector' => '.toaew-pz__card' ),
+				'img' => array( 'type' => 'image', 'label' => esc_html__( 'Images', 'techoven-aew' ), 'selector' => '.toaew-pz__img', 'size' => false ),
+				'number' => array( 'type' => 'text', 'label' => esc_html__( 'Number', 'techoven-aew' ), 'selector' => '.toaew-pz__number', 'typo' => false, 'box' => true ),
+				'title' => array( 'type' => 'text', 'label' => esc_html__( 'Title', 'techoven-aew' ), 'selector' => '.toaew-pz__title', 'typo' => false, 'align' => true ),
+				'desc' => array( 'type' => 'text', 'label' => esc_html__( 'Description', 'techoven-aew' ), 'selector' => '.toaew-pz__desc', 'typo' => false, 'align' => true ),
+				'btn' => array( 'type' => 'button', 'label' => esc_html__( 'Button', 'techoven-aew' ), 'selector' => '.toaew-pz__btn', 'typo' => false ),
+			)
+		);
 	}
 
 	/**

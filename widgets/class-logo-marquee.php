@@ -280,6 +280,14 @@ class TOAEW_Widget_Logo_Marquee extends TOAEW_Widget_Base {
 		);
 
 		$this->end_controls_section();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'item' => array( 'type' => 'box', 'label' => esc_html__( 'Logo Boxes', 'techoven-aew' ), 'selector' => '.toaew-logos__item', 'height' => true ),
+				'logo' => array( 'type' => 'image', 'label' => esc_html__( 'Logos', 'techoven-aew' ), 'selector' => '.toaew-logos__img', 'hover' => '.toaew-logos__item:hover .toaew-logos__img' ),
+			)
+		);
 	}
 
 	/**

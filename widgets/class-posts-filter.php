@@ -307,6 +307,17 @@ class TOAEW_Widget_Posts_Filter extends TOAEW_Widget_Base {
 			)
 		);
 		$this->end_controls_section();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'chip' => array( 'type' => 'button', 'label' => esc_html__( 'Chips', 'techoven-aew' ), 'selector' => '.toaew-pf__chip', 'typo' => false, 'active' => '.toaew-pf__chip[aria-pressed="true"]' ),
+				'input' => array( 'type' => 'box', 'label' => esc_html__( 'Search & Dropdowns', 'techoven-aew' ), 'selector' => '.toaew-pf__select, .toaew-pf__input' ),
+				'label' => array( 'type' => 'text', 'label' => esc_html__( 'Filter Labels', 'techoven-aew' ), 'selector' => '.toaew-pf__label' ),
+				'btn' => array( 'type' => 'button', 'label' => esc_html__( 'Reset / Apply Buttons', 'techoven-aew' ), 'selector' => '.toaew-pf__reset, .toaew-pf__apply' ),
+				'open' => array( 'type' => 'button', 'label' => esc_html__( 'Phone "Filters" Button', 'techoven-aew' ), 'selector' => '.toaew-pf__open' ),
+			)
+		);
 	}
 
 	/**

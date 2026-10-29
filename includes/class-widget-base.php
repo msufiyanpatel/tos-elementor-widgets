@@ -12,10 +12,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once __DIR__ . '/trait-style-kit.php';
+
 /**
  * Base widget.
  */
 abstract class TOAEW_Widget_Base extends \Elementor\Widget_Base {
+
+	use TOAEW_Style_Kit;
 
 	/**
 	 * Asset slug: assets/css/{slug}.css and assets/js/{slug}.js.

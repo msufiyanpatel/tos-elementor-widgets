@@ -149,8 +149,9 @@ class TOAEW_Widget_Stacking_Cards extends TOAEW_Widget_Base {
 		$repeater->add_control(
 			'card_bg',
 			array(
-				'label'     => esc_html__( 'Card Background', 'techoven-aew' ),
-				'type'      => \Elementor\Controls_Manager::COLOR,
+				'label'       => esc_html__( 'Card Background', 'techoven-aew' ),
+				'description' => esc_html__( 'Overrides Style → Card → Background for this card (unless Card Colours is set to "Same for all cards"). Clear it to use the Style colour.', 'techoven-aew' ),
+				'type'        => \Elementor\Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} {{CURRENT_ITEM}}' => '--toaew-sc-card-bg: {{VALUE}};',
 				),
@@ -334,6 +335,20 @@ class TOAEW_Widget_Stacking_Cards extends TOAEW_Widget_Base {
 		);
 
 		$this->add_control(
+			'card_colors',
+			array(
+				'label'       => esc_html__( 'Card Colours', 'techoven-aew' ),
+				'description' => esc_html__( '"Same for all cards" uses the Background and Text colours below (Global Colors included) on every card and ignores the colours set on each card.', 'techoven-aew' ),
+				'type'        => \Elementor\Controls_Manager::SELECT,
+				'default'     => 'each',
+				'options'     => array(
+					'each' => esc_html__( 'Each card\'s own colours (if set)', 'techoven-aew' ),
+					'all'  => esc_html__( 'Same for all cards', 'techoven-aew' ),
+				),
+			)
+		);
+
+		$this->add_control(
 			'card_bg_default',
 			array(
 				'label'     => esc_html__( 'Background', 'techoven-aew' ),
@@ -353,6 +368,39 @@ class TOAEW_Widget_Stacking_Cards extends TOAEW_Widget_Base {
 				'default'   => '#111827',
 				'selectors' => array(
 					'{{WRAPPER}} .toaew-sc' => '--toaew-sc-color: {{VALUE}};',
+				),
+			)
+		);
+
+		$this->add_control(
+			'title_color',
+			array(
+				'label'     => esc_html__( 'Title Color', 'techoven-aew' ),
+				'type'      => \Elementor\Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .toaew-sc' => '--toaew-sc-title: {{VALUE}};',
+				),
+			)
+		);
+
+		$this->add_control(
+			'eyebrow_color',
+			array(
+				'label'     => esc_html__( 'Eyebrow Color', 'techoven-aew' ),
+				'type'      => \Elementor\Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .toaew-sc' => '--toaew-sc-eyebrow: {{VALUE}};',
+				),
+			)
+		);
+
+		$this->add_control(
+			'body_color',
+			array(
+				'label'     => esc_html__( 'Text Paragraph Color', 'techoven-aew' ),
+				'type'      => \Elementor\Controls_Manager::COLOR,
+				'selectors' => array(
+					'{{WRAPPER}} .toaew-sc' => '--toaew-sc-text: {{VALUE}};',
 				),
 			)
 		);
@@ -479,6 +527,18 @@ class TOAEW_Widget_Stacking_Cards extends TOAEW_Widget_Base {
 		);
 
 		$this->end_controls_section();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'card' => array( 'type' => 'box', 'label' => esc_html__( 'Cards', 'techoven-aew' ), 'selector' => '.toaew-sc__card' ),
+				'body' => array( 'type' => 'box', 'label' => esc_html__( 'Card Text Area', 'techoven-aew' ), 'selector' => '.toaew-sc__body' ),
+				'media' => array( 'type' => 'image', 'label' => esc_html__( 'Card Images', 'techoven-aew' ), 'selector' => '.toaew-sc__media img', 'size' => false ),
+				'eyebrow' => array( 'type' => 'text', 'label' => esc_html__( 'Eyebrow', 'techoven-aew' ), 'selector' => '.toaew-sc__eyebrow', 'box' => true ),
+				'title' => array( 'type' => 'text', 'label' => esc_html__( 'Title', 'techoven-aew' ), 'selector' => '.toaew-sc__title', 'align' => true ),
+				'text' => array( 'type' => 'text', 'label' => esc_html__( 'Text', 'techoven-aew' ), 'selector' => '.toaew-sc__text', 'align' => true ),
+			)
+		);
 	}
 
 	/**
@@ -497,7 +557,7 @@ class TOAEW_Widget_Stacking_Cards extends TOAEW_Widget_Base {
 		$tag   = toaew_heading_tag( $settings['title_tag'] ?? 'h3', 'h3' );
 		$count = count( $cards );
 		?>
-		<div class="toaew-sc" style="<?php echo esc_attr( '--toaew-sc-count:' . $count ); ?>">
+		<div class="toaew-sc<?php echo 'all' === ( $settings['card_colors'] ?? 'each' ) ? ' toaew-sc--uniform' : ''; ?>" style="<?php echo esc_attr( '--toaew-sc-count:' . $count ); ?>">
 			<?php foreach ( $cards as $index => $card ) : ?>
 				<?php
 				$item_class = 'toaew-sc__item elementor-repeater-item-' . sanitize_html_class( $card['_id'] ?? (string) $index );

@@ -85,3 +85,4 @@ function wp_login_url() { return 'https://example.test/wp-login.php'; }
 function wpautop( $t ) { return '<p>' . $t . '</p>'; }
 function get_theme_mod( $k, $d = false ) { return $d; }
 if ( ! function_exists( 'wp_kses' ) ) { function wp_kses( $t ) { return strip_tags( (string) $t, '<a><strong><em><b><i><br><span>' ); } }
+function sanitize_email( $e ) { $e = trim( (string) $e ); return filter_var( $e, FILTER_VALIDATE_EMAIL ) ? $e : ''; }

@@ -16,6 +16,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class TOAEW_Widget_Testimonial_Boxes extends \Elementor\Widget_Base {
 
+	use TOAEW_Style_Kit;
+
 	/**
 	 * Constructor.
 	 *
@@ -110,6 +112,17 @@ class TOAEW_Widget_Testimonial_Boxes extends \Elementor\Widget_Base {
 		$this->toaew_style_avatar();
 		$this->toaew_style_quote();
 		$this->toaew_style_meta();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'card' => array( 'type' => 'box', 'label' => esc_html__( 'Cards', 'techoven-aew' ), 'selector' => '.toaew-tboxes__card' ),
+				'avatar' => array( 'type' => 'image', 'label' => esc_html__( 'Avatar', 'techoven-aew' ), 'selector' => '.toaew-tboxes__avatar-img' ),
+				'quote' => array( 'type' => 'text', 'label' => esc_html__( 'Quote', 'techoven-aew' ), 'selector' => '.toaew-tboxes__quote', 'typo' => false, 'align' => true ),
+				'name' => array( 'type' => 'text', 'label' => esc_html__( 'Name', 'techoven-aew' ), 'selector' => '.toaew-tboxes__name', 'typo' => false ),
+				'role' => array( 'type' => 'text', 'label' => esc_html__( 'Role', 'techoven-aew' ), 'selector' => '.toaew-tboxes__role', 'typo' => false ),
+			)
+		);
 	}
 
 	/**

@@ -1,5 +1,64 @@
 == Changelog ==
 
+= 0.9.6 (2026-10-29) =
+
+* New style kit: every widget (except the three button widgets and the
+  pricing table, which already had full control) gets extra Style sections
+  for its own elements:
+  - Boxes / cards: background (colour or gradient), border, radius, shadow,
+    padding, opacity, max width / min height; Normal, Hover and Active
+    tabs; hover move up / down, scale and speed.
+  - Texts: typography (where the widget had none), colour, hover colour,
+    active colour, text shadow, alignment, max width, margin; badges and
+    labels also get background, padding and radius.
+  - Images: width, height, aspect ratio, fit, focus point, radius, border,
+    CSS filters, opacity, hover zoom.
+  - Icons: size, box size, colours, background, border, radius, rotation,
+    hover move / scale.
+  - Buttons: typography, padding, height, radius, border, Normal / Hover /
+    Active colours and shadow.
+  - Sizes, spacing and alignment per device. All controls start empty, so
+    existing pages look exactly the same until something is set.
+* TOS Button Pro, Text roll: the tops of the outgoing letters' tails
+  (p, y, g, j, q) no longer stay visible at the top edge on hover; tails
+  and accents are also no longer clipped at rest.
+* TOS Interactive Globe:
+  - 400+ preset cities in a searchable picker ("City, Country"), including
+    all UAE emirates, Pakistan, India, Saudi Arabia, Canada (Ottawa…),
+    the US, Europe, Africa, Latin America and Oceania. Saved places keep
+    working.
+  - Per place: address (line breaks kept), phone (tel: link), email
+    (mailto: link) and opening hours, with optional icons; shown in the
+    marker card and, optionally, in a details panel for the selected place
+    or under every place in the list.
+  - Card width and text alignment; colours and typography for place name,
+    title, text and link; list width, text alignment and gap; contact and
+    panel styles. Line breaks typed in Card Text are now kept.
+* TOS Bento Grid:
+  - Per card: badge / bubble ("Urgent", "New"…, inline or in a corner),
+    eyebrow, button with its own link and icon, card style (accent, dark,
+    light, outline, tint), image position (above / below / left / right),
+    image fit (cover / contain) and focus point, content vertical position
+    and alignment.
+  - Whole-card links now work without a title, and a button with its own
+    link stays clickable on a linked card.
+  - Grid: 7 card designs (soft, outline, elevated, dark, glass, gradient,
+    minimal), 6 layout patterns (equal, big card left / right, mosaic,
+    alternating wide, tall rhythm), content position (top, center, bottom,
+    space between / evenly / around), alignment, item spacing, image area
+    size and inset, 4 button styles, full-width buttons.
+  - Fix: titles on full-image cards stayed dark when a global text colour
+    was set.
+* TOS Stacking Cards: new Card Colours option — "Same for all cards" makes
+  the Style colours (and Global Colors) apply to every card instead of the
+  colours stored on each card; new title, eyebrow and paragraph colours;
+  titles no longer pick up the Site Settings heading colour.
+* TOS Scroll Fill Text and TOS Animated Headline: Justify and "Justify
+  (incl. last line)" alignment.
+* Active / current states (chosen filter chip, current page number, active
+  tab, current TOC link, current menu item) have their own colours, so a
+  Normal colour never hides them.
+
 = 0.9.5 (2026-10-24) =
 
 * New shared query engine for dynamic widgets: post type, taxonomy terms

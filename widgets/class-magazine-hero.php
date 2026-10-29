@@ -232,6 +232,19 @@ class TOAEW_Widget_Magazine_Hero extends TOAEW_Widget_Base {
 		$this->toaew_typography( 'small_typography', esc_html__( 'Small Titles', 'techoven-aew' ), '{{WRAPPER}} .toaew-mag__item:not(.is-big) .toaew-mag__title', array( 'weight' => '700', 'size' => 18, 'size_mobile' => 16, 'line_height' => 1.25 ) );
 		$this->toaew_typography( 'meta_typography', esc_html__( 'Meta & Excerpt', 'techoven-aew' ), '{{WRAPPER}} .toaew-mag__meta, {{WRAPPER}} .toaew-mag__excerpt', array( 'size' => 13 ) );
 		$this->end_controls_section();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'item' => array( 'type' => 'box', 'label' => esc_html__( 'Stories', 'techoven-aew' ), 'selector' => '.toaew-mag__item' ),
+				'img' => array( 'type' => 'image', 'label' => esc_html__( 'Story Images', 'techoven-aew' ), 'selector' => '.toaew-mag__img', 'hover' => '.toaew-mag__item:hover .toaew-mag__img', 'size' => false ),
+				'body' => array( 'type' => 'box', 'label' => esc_html__( 'Story Text Area', 'techoven-aew' ), 'selector' => '.toaew-mag__body' ),
+				'badge' => array( 'type' => 'text', 'label' => esc_html__( 'Badge', 'techoven-aew' ), 'selector' => '.toaew-mag__badge', 'box' => true ),
+				'title' => array( 'type' => 'text', 'label' => esc_html__( 'Titles', 'techoven-aew' ), 'selector' => '.toaew-mag__title', 'typo' => false, 'hover' => '.toaew-mag__item:hover .toaew-mag__title' ),
+				'excerpt' => array( 'type' => 'text', 'label' => esc_html__( 'Excerpt', 'techoven-aew' ), 'selector' => '.toaew-mag__excerpt', 'typo' => false ),
+				'meta' => array( 'type' => 'text', 'label' => esc_html__( 'Meta', 'techoven-aew' ), 'selector' => '.toaew-mag__meta', 'typo' => false ),
+			)
+		);
 	}
 
 	/**

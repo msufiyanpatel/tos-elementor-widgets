@@ -585,6 +585,20 @@ class TOAEW_Widget_Mega_Menu extends TOAEW_Widget_Base {
 		$this->toaew_color( 'mobile_bg', esc_html__( 'Mobile Menu Background', 'techoven-aew' ), '--toaew-mm-mobile-bg', '{{WRAPPER}} .toaew-mm', '#ffffff' );
 
 		$this->end_controls_section();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'link' => array( 'type' => 'text', 'label' => esc_html__( 'Top Links', 'techoven-aew' ), 'selector' => '.toaew-mm__link', 'typo' => false, 'box' => true, 'active' => '.toaew-mm__item.is-current .toaew-mm__link, .toaew-mm__link[aria-expanded="true"]' ),
+				'panel' => array( 'type' => 'box', 'label' => esc_html__( 'Dropdown Panel', 'techoven-aew' ), 'selector' => '.toaew-mm__panel-inner', 'width' => true ),
+				'coltitle' => array( 'type' => 'text', 'label' => esc_html__( 'Column Heading', 'techoven-aew' ), 'selector' => '.toaew-mm__col-title', 'typo' => false ),
+				'sub' => array( 'type' => 'box', 'label' => esc_html__( 'Sub-links', 'techoven-aew' ), 'selector' => '.toaew-mm__sublink', 'active' => '.toaew-mm__sublink.is-current' ),
+				'sublabel' => array( 'type' => 'text', 'label' => esc_html__( 'Sub-link Label', 'techoven-aew' ), 'selector' => '.toaew-mm__sublink-label', 'typo' => false, 'hover' => '.toaew-mm__sublink:hover .toaew-mm__sublink-label' ),
+				'subdesc' => array( 'type' => 'text', 'label' => esc_html__( 'Sub-link Description', 'techoven-aew' ), 'selector' => '.toaew-mm__sublink-desc' ),
+				'badge' => array( 'type' => 'text', 'label' => esc_html__( 'Badges', 'techoven-aew' ), 'selector' => '.toaew-mm__badge', 'box' => true ),
+				'burger' => array( 'type' => 'icon', 'label' => esc_html__( 'Menu Button', 'techoven-aew' ), 'selector' => '.toaew-mm__burger' ),
+			)
+		);
 	}
 
 	/**

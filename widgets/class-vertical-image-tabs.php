@@ -17,6 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class TOAEW_Widget_Vertical_Image_Tabs extends \Elementor\Widget_Base {
 
+	use TOAEW_Style_Kit;
+
 	/**
 	 * Constructor.
 	 *
@@ -128,6 +130,18 @@ class TOAEW_Widget_Vertical_Image_Tabs extends \Elementor\Widget_Base {
 		$this->toaew_style_layout();
 		$this->toaew_style_tabs();
 		$this->toaew_style_panel();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'tab' => array( 'type' => 'box', 'label' => esc_html__( 'Tabs', 'techoven-aew' ), 'selector' => '.toaew-vit__tab', 'active' => '.toaew-vit__tab.is-active' ),
+				'title' => array( 'type' => 'text', 'label' => esc_html__( 'Tab Title', 'techoven-aew' ), 'selector' => '.toaew-vit__title', 'typo' => false, 'hover' => '.toaew-vit__tab:hover .toaew-vit__title', 'active' => '.toaew-vit__tab.is-active .toaew-vit__title' ),
+				'subtitle' => array( 'type' => 'text', 'label' => esc_html__( 'Tab Subtitle', 'techoven-aew' ), 'selector' => '.toaew-vit__subtitle', 'typo' => false ),
+				'avatar' => array( 'type' => 'image', 'label' => esc_html__( 'Tab Avatar', 'techoven-aew' ), 'selector' => '.toaew-vit__avatar' ),
+				'img' => array( 'type' => 'image', 'label' => esc_html__( 'Main Image', 'techoven-aew' ), 'selector' => '.toaew-vit__img', 'size' => false ),
+				'stage' => array( 'type' => 'box', 'label' => esc_html__( 'Image Frame', 'techoven-aew' ), 'selector' => '.toaew-vit__stage' ),
+			)
+		);
 	}
 
 	/**

@@ -76,6 +76,22 @@ class TOAEW_Widget_Posts_Grid extends TOAEW_Widget_Base {
 		$this->toaew_style_card();
 		$this->toaew_style_text();
 		$this->toaew_style_nav();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'card' => array( 'type' => 'box', 'label' => esc_html__( 'Cards', 'techoven-aew' ), 'selector' => '.toaew-pc' ),
+				'img' => array( 'type' => 'image', 'label' => esc_html__( 'Card Images', 'techoven-aew' ), 'selector' => '.toaew-pc__img-el', 'hover' => '.toaew-pc:hover .toaew-pc__img-el', 'size' => false ),
+				'body' => array( 'type' => 'box', 'label' => esc_html__( 'Card Text Area', 'techoven-aew' ), 'selector' => '.toaew-pc__body' ),
+				'badge' => array( 'type' => 'text', 'label' => esc_html__( 'Badge', 'techoven-aew' ), 'selector' => '.toaew-pc__badge', 'typo' => false, 'box' => true ),
+				'title' => array( 'type' => 'text', 'label' => esc_html__( 'Title', 'techoven-aew' ), 'selector' => '.toaew-pc__title', 'typo' => false, 'align' => true, 'hover' => '.toaew-pc:hover .toaew-pc__title' ),
+				'excerpt' => array( 'type' => 'text', 'label' => esc_html__( 'Excerpt', 'techoven-aew' ), 'selector' => '.toaew-pc__excerpt', 'typo' => false, 'align' => true ),
+				'meta' => array( 'type' => 'text', 'label' => esc_html__( 'Meta', 'techoven-aew' ), 'selector' => '.toaew-pc__meta', 'typo' => false ),
+				'more' => array( 'type' => 'text', 'label' => esc_html__( 'Read More', 'techoven-aew' ), 'selector' => '.toaew-pc__more', 'hover' => '.toaew-pc:hover .toaew-pc__more' ),
+				'arrow' => array( 'type' => 'icon', 'label' => esc_html__( 'Carousel Arrows', 'techoven-aew' ), 'selector' => '.toaew-pg__arrow' ),
+				'pages' => array( 'type' => 'button', 'label' => esc_html__( 'Pagination / Load More', 'techoven-aew' ), 'selector' => '.toaew-pg__num, .toaew-pg__more', 'active' => '.toaew-pg__num.is-current' ),
+			)
+		);
 	}
 
 	/**

@@ -367,6 +367,16 @@ class TOAEW_Widget_Animated_Gradient extends TOAEW_Widget_Base {
 		);
 
 		$this->end_controls_section();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'content' => array( 'type' => 'box', 'label' => esc_html__( 'Content', 'techoven-aew' ), 'selector' => '.toaew-agrad__content', 'width' => true ),
+				'eyebrow' => array( 'type' => 'text', 'label' => esc_html__( 'Eyebrow', 'techoven-aew' ), 'selector' => '.toaew-agrad__eyebrow', 'typo' => false, 'align' => true, 'box' => true ),
+				'heading' => array( 'type' => 'text', 'label' => esc_html__( 'Heading', 'techoven-aew' ), 'selector' => '.toaew-agrad__heading', 'typo' => false, 'align' => true ),
+				'text' => array( 'type' => 'text', 'label' => esc_html__( 'Text', 'techoven-aew' ), 'selector' => '.toaew-agrad__text', 'typo' => false, 'align' => true ),
+			)
+		);
 	}
 
 	/**

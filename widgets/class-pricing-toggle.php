@@ -219,6 +219,16 @@ class TOAEW_Widget_Pricing_Toggle extends TOAEW_Widget_Base {
 		$this->toaew_typography( 'badge_typography', esc_html__( 'Badge Typography', 'techoven-aew' ), '{{WRAPPER}} .toaew-ptog__badge' );
 
 		$this->end_controls_section();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'switch' => array( 'type' => 'box', 'label' => esc_html__( 'Switch Track', 'techoven-aew' ), 'selector' => '.toaew-ptog__switch, .toaew-ptog__segments', 'active' => '.toaew-ptog__switch[aria-checked="true"]' ),
+				'thumb' => array( 'type' => 'box', 'label' => esc_html__( 'Switch Thumb', 'techoven-aew' ), 'selector' => '.toaew-ptog__thumb' ),
+				'label' => array( 'type' => 'text', 'label' => esc_html__( 'Labels', 'techoven-aew' ), 'selector' => '.toaew-ptog__label, .toaew-ptog__seg', 'typo' => false, 'active' => '.toaew-ptog__seg[aria-checked="true"]' ),
+				'badge' => array( 'type' => 'text', 'label' => esc_html__( 'Badge', 'techoven-aew' ), 'selector' => '.toaew-ptog__badge', 'typo' => false, 'box' => true ),
+			)
+		);
 	}
 
 	/**

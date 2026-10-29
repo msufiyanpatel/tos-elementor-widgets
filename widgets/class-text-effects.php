@@ -175,9 +175,24 @@ class TOAEW_Widget_Text_Effects extends TOAEW_Widget_Base {
 						'title' => esc_html__( 'Right', 'techoven-aew' ),
 						'icon'  => 'eicon-text-align-right',
 					),
+					'justify'     => array(
+						'title' => esc_html__( 'Justify', 'techoven-aew' ),
+						'icon'  => 'eicon-text-align-justify',
+					),
+					'justify-all' => array(
+						'title' => esc_html__( 'Justify (incl. last line)', 'techoven-aew' ),
+						'icon'  => 'eicon-justify-space-between-h',
+					),
+				),
+				'selectors_dictionary' => array(
+					'left'        => 'text-align: left; text-align-last: auto;',
+					'center'      => 'text-align: center; text-align-last: auto;',
+					'right'       => 'text-align: right; text-align-last: auto;',
+					'justify'     => 'text-align: justify; text-align-last: auto;',
+					'justify-all' => 'text-align: justify; text-align-last: justify;',
 				),
 				'selectors' => array(
-					'{{WRAPPER}} .toaew-tfx' => 'text-align: {{VALUE}};',
+					'{{WRAPPER}} .toaew-tfx' => '{{VALUE}}',
 				),
 			)
 		);
@@ -311,6 +326,15 @@ class TOAEW_Widget_Text_Effects extends TOAEW_Widget_Base {
 		$this->toaew_typography( 'typography', esc_html__( 'Typography', 'techoven-aew' ), '{{WRAPPER}} .toaew-tfx' );
 
 		$this->end_controls_section();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'box' => array( 'type' => 'box', 'label' => esc_html__( 'Headline Box', 'techoven-aew' ), 'selector' => '.toaew-tfx', 'width' => true ),
+				'static' => array( 'type' => 'text', 'label' => esc_html__( 'Static Text', 'techoven-aew' ), 'selector' => '.toaew-tfx__static' ),
+				'dynamic' => array( 'type' => 'text', 'label' => esc_html__( 'Animated Words', 'techoven-aew' ), 'selector' => '.toaew-tfx__dynamic', 'box' => true ),
+			)
+		);
 	}
 
 	/**

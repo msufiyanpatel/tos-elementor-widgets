@@ -77,6 +77,17 @@ class TOAEW_Widget_Mask_Zoom_Hero extends TOAEW_Widget_Base {
 		$this->toaew_style_mask();
 		$this->toaew_style_overlay();
 		$this->toaew_style_hint();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'overlay' => array( 'type' => 'box', 'label' => esc_html__( 'Overlay Content', 'techoven-aew' ), 'selector' => '.toaew-mzh__o-inner', 'width' => true ),
+				'heading' => array( 'type' => 'text', 'label' => esc_html__( 'Overlay Heading', 'techoven-aew' ), 'selector' => '.toaew-mzh__o-heading', 'typo' => false, 'align' => true ),
+				'text' => array( 'type' => 'text', 'label' => esc_html__( 'Overlay Text', 'techoven-aew' ), 'selector' => '.toaew-mzh__o-text', 'typo' => false, 'align' => true ),
+				'btn' => array( 'type' => 'button', 'label' => esc_html__( 'Overlay Button', 'techoven-aew' ), 'selector' => '.toaew-mzh__btn', 'typo' => false ),
+				'hint' => array( 'type' => 'text', 'label' => esc_html__( 'Scroll Hint', 'techoven-aew' ), 'selector' => '.toaew-mzh__hint', 'typo' => false ),
+			)
+		);
 	}
 
 	/**

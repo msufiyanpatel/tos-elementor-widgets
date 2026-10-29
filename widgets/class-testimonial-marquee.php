@@ -17,6 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class TOAEW_Widget_Testimonial_Marquee extends \Elementor\Widget_Base {
 
+	use TOAEW_Style_Kit;
+
 	/**
 	 * Constructor.
 	 *
@@ -125,6 +127,17 @@ class TOAEW_Widget_Testimonial_Marquee extends \Elementor\Widget_Base {
 		$this->toaew_style_wrapper();
 		$this->toaew_style_card();
 		$this->toaew_style_typography();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'card' => array( 'type' => 'box', 'label' => esc_html__( 'Cards', 'techoven-aew' ), 'selector' => '.toaew-tmarquee__card' ),
+				'avatar' => array( 'type' => 'image', 'label' => esc_html__( 'Avatar', 'techoven-aew' ), 'selector' => '.toaew-tmarquee__avatar' ),
+				'name' => array( 'type' => 'text', 'label' => esc_html__( 'Name', 'techoven-aew' ), 'selector' => '.toaew-tmarquee__name', 'typo' => false ),
+				'handle' => array( 'type' => 'text', 'label' => esc_html__( 'Handle', 'techoven-aew' ), 'selector' => '.toaew-tmarquee__handle', 'typo' => false ),
+				'quote' => array( 'type' => 'text', 'label' => esc_html__( 'Quote', 'techoven-aew' ), 'selector' => '.toaew-tmarquee__quote', 'typo' => false ),
+			)
+		);
 	}
 
 	/**

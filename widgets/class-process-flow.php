@@ -172,6 +172,17 @@ class TOAEW_Widget_Process_Flow extends TOAEW_Widget_Base {
 		$this->toaew_style_nodes();
 		$this->toaew_style_cards();
 		$this->toaew_style_note();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'title' => array( 'type' => 'text', 'label' => esc_html__( 'Title', 'techoven-aew' ), 'selector' => '.toaew-pflow__title', 'align' => true ),
+				'card' => array( 'type' => 'box', 'label' => esc_html__( 'Cards', 'techoven-aew' ), 'selector' => '.toaew-pflow__card' ),
+				'ctitle' => array( 'type' => 'text', 'label' => esc_html__( 'Card Title', 'techoven-aew' ), 'selector' => '.toaew-pflow__card-title' ),
+				'icon' => array( 'type' => 'icon', 'label' => esc_html__( 'Icons', 'techoven-aew' ), 'selector' => '.toaew-pflow__icon' ),
+				'node' => array( 'type' => 'box', 'label' => esc_html__( 'Nodes', 'techoven-aew' ), 'selector' => '.toaew-pflow__node' ),
+			)
+		);
 	}
 
 	/**

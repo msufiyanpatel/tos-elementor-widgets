@@ -17,6 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class TOAEW_Widget_Feature_Glow_Icon extends \Elementor\Widget_Base {
 
+	use TOAEW_Style_Kit;
+
 	/**
 	 * Constructor.
 	 *
@@ -110,6 +112,17 @@ class TOAEW_Widget_Feature_Glow_Icon extends \Elementor\Widget_Base {
 		$this->toaew_style_glow();
 		$this->toaew_style_heading();
 		$this->toaew_style_description();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'box' => array( 'type' => 'box', 'label' => esc_html__( 'Box', 'techoven-aew' ), 'selector' => '.toaew-fgi', 'width' => true, 'height' => true ),
+				'icon' => array( 'type' => 'icon', 'label' => esc_html__( 'Icon', 'techoven-aew' ), 'selector' => '.toaew-fgi__icon', 'hover' => '.toaew-fgi:hover .toaew-fgi__icon' ),
+				'title' => array( 'type' => 'text', 'label' => esc_html__( 'Title', 'techoven-aew' ), 'selector' => '.toaew-fgi__title', 'typo' => false, 'align' => true, 'hover' => '.toaew-fgi:hover .toaew-fgi__title' ),
+				'desc' => array( 'type' => 'text', 'label' => esc_html__( 'Description', 'techoven-aew' ), 'selector' => '.toaew-fgi__desc', 'typo' => false, 'align' => true ),
+				'media' => array( 'type' => 'image', 'label' => esc_html__( 'Image', 'techoven-aew' ), 'selector' => '.toaew-fgi__media img' ),
+			)
+		);
 	}
 
 	/**

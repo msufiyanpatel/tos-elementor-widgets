@@ -60,6 +60,7 @@
 }
 
 .toaew-sc__eyebrow {
+	color: var(--toaew-sc-eyebrow, inherit);
 	font-size: 0.875rem;
 	font-weight: 600;
 	letter-spacing: 0.08em;
@@ -67,9 +68,11 @@
 	opacity: 0.7;
 }
 
-.toaew-sc__title {
+/* Two classes so the Site Settings heading colour (.elementor-kit-N h3)
+   never wins over the card's own text / title colour. */
+.toaew-sc .toaew-sc__title {
 	margin: 0;
-	color: inherit;
+	color: var(--toaew-sc-title, inherit);
 	font-size: clamp(1.5rem, 3vw, 2.5rem);
 	line-height: 1.15;
 }
@@ -79,6 +82,7 @@ span.toaew-sc__title {
 }
 
 .toaew-sc__text {
+	color: var(--toaew-sc-text, inherit);
 	margin: 0;
 	font-size: 1.0625rem;
 	line-height: 1.6;
@@ -186,4 +190,11 @@ html body .toaew-sc__btn:focus {
 	font-family: inherit;
 	text-decoration: none;
 	text-transform: none;
+}
+
+/* Card Colours → "Same for all cards": the Style colours win over each
+   card's own (the Global Colors picked there then show on every card). */
+.toaew-sc.toaew-sc--uniform .toaew-sc__card {
+	background: var(--toaew-sc-bg);
+	color: var(--toaew-sc-color);
 }

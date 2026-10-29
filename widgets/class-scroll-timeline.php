@@ -426,6 +426,18 @@ class TOAEW_Widget_Scroll_Timeline extends TOAEW_Widget_Base {
 		);
 
 		$this->end_controls_section();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'card' => array( 'type' => 'box', 'label' => esc_html__( 'Cards', 'techoven-aew' ), 'selector' => '.toaew-stl__card' ),
+				'date' => array( 'type' => 'text', 'label' => esc_html__( 'Date', 'techoven-aew' ), 'selector' => '.toaew-stl__date', 'box' => true ),
+				'title' => array( 'type' => 'text', 'label' => esc_html__( 'Title', 'techoven-aew' ), 'selector' => '.toaew-stl__title' ),
+				'text' => array( 'type' => 'text', 'label' => esc_html__( 'Text', 'techoven-aew' ), 'selector' => '.toaew-stl__text' ),
+				'img' => array( 'type' => 'image', 'label' => esc_html__( 'Image', 'techoven-aew' ), 'selector' => '.toaew-stl__img' ),
+				'marker' => array( 'type' => 'icon', 'label' => esc_html__( 'Markers', 'techoven-aew' ), 'selector' => '.toaew-stl__marker' ),
+			)
+		);
 	}
 
 	/**

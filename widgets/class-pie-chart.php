@@ -16,6 +16,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class TOAEW_Widget_Pie_Chart extends \Elementor\Widget_Base {
 
+	use TOAEW_Style_Kit;
+
 	/**
 	 * Constructor.
 	 *
@@ -128,6 +130,16 @@ class TOAEW_Widget_Pie_Chart extends \Elementor\Widget_Base {
 		$this->toaew_style_wrapper();
 		$this->toaew_style_title();
 		$this->toaew_style_legend();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'box' => array( 'type' => 'box', 'label' => esc_html__( 'Chart', 'techoven-aew' ), 'selector' => '.toaew-pie' ),
+				'title' => array( 'type' => 'text', 'label' => esc_html__( 'Title', 'techoven-aew' ), 'selector' => '.toaew-pie__title', 'typo' => false, 'align' => true ),
+				'legend' => array( 'type' => 'text', 'label' => esc_html__( 'Legend Items', 'techoven-aew' ), 'selector' => '.toaew-pie__legend-item', 'typo' => false ),
+				'tip' => array( 'type' => 'text', 'label' => esc_html__( 'Tooltip', 'techoven-aew' ), 'selector' => '.toaew-pie__tooltip', 'box' => true ),
+			)
+		);
 	}
 
 	/**

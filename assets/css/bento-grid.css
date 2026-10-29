@@ -1,5 +1,5 @@
 /**
- * TO Bento Grid — scoped under .toaew-bento / --toaew-bento-*.
+ * TOS Bento Grid — scoped under .toaew-bento / --toaew-bento-*.
  */
 
 .toaew-bento {
@@ -19,6 +19,12 @@
 	gap: var(--toaew-bento-gap);
 }
 
+.toaew-bento *,
+.toaew-bento *::before,
+.toaew-bento *::after {
+	box-sizing: border-box;
+}
+
 .toaew-bento__card {
 	position: relative;
 	display: flex;
@@ -30,13 +36,15 @@
 	border-radius: var(--toaew-bento-radius);
 	background: var(--toaew-bento-card-bg, var(--toaew-bento-bg));
 	color: var(--toaew-bento-card-color, var(--toaew-bento-color));
+	text-align: var(--toaew-bento-ta, left);
 	transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 	isolation: isolate;
 }
 
+/* ---- Media ----------------------------------------------------------------- */
 .toaew-bento__media {
 	position: relative;
-	flex: 1 1 auto;
+	flex: var(--toaew-bento-media-grow, 1) 1 var(--toaew-bento-media, auto);
 	min-height: 120px;
 	overflow: hidden;
 	order: 2;
@@ -49,27 +57,76 @@
 	display: block;
 	width: 100%;
 	height: 100%;
-	object-fit: cover;
+	max-width: none;
+	object-fit: var(--toaew-bento-fit, cover);
+	object-position: var(--toaew-bento-focus, center center);
 	transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+.toaew-bento__card--media-top .toaew-bento__media {
+	order: 0;
+}
+
+/* With an Image Area Size the image stops growing and the text takes the
+   rest (--toaew-bento-media-grow / -content-grow are set by that control). */
+.toaew-bento__card--media-top .toaew-bento__content,
+.toaew-bento__card--media-bottom .toaew-bento__content {
+	flex-grow: var(--toaew-bento-content-grow, 0);
+	justify-content: var(--toaew-bento-justify, flex-start);
+}
+
+.toaew-bento__card--media-left,
+.toaew-bento__card--media-right {
+	flex-direction: row;
+}
+
+.toaew-bento__card--media-left .toaew-bento__media,
+.toaew-bento__card--media-right .toaew-bento__media {
+	flex: 0 0 var(--toaew-bento-media, 45%);
+	min-height: 0;
+	order: 0;
+}
+
+.toaew-bento__card--media-right .toaew-bento__media {
+	order: 2;
+}
+
+/* ---- Content --------------------------------------------------------------- */
+/* No z-index here: the button (z-index 3) must rise above the whole-card
+   link (z-index 2); DOM order already keeps the text above the media. */
 .toaew-bento__content {
 	position: relative;
-	z-index: 1;
 	display: flex;
+	flex: 0 0 auto;
 	flex-direction: column;
-	gap: 0.5rem;
+	gap: 1rem;
+	align-items: stretch;
 	padding: 1.5rem;
 }
 
-.toaew-bento__card:not(.has-image) .toaew-bento__content {
-	flex: 1;
-	justify-content: flex-end;
+.toaew-bento__card:not(.has-image) .toaew-bento__content,
+.toaew-bento__card--media-left .toaew-bento__content,
+.toaew-bento__card--media-right .toaew-bento__content,
+.toaew-bento__card--image .toaew-bento__content {
+	flex: 1 1 auto;
+	justify-content: var(--toaew-bento-justify, flex-end);
+}
+
+.toaew-bento__card--media-left .toaew-bento__content,
+.toaew-bento__card--media-right .toaew-bento__content {
+	min-width: 0;
+}
+
+.toaew-bento__head {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	align-items: var(--toaew-bento-ai, flex-start);
 }
 
 .toaew-bento__icon {
 	display: inline-flex;
-	margin-bottom: 0.5rem;
+	margin-bottom: 0.25rem;
 	color: var(--toaew-bento-accent);
 	font-size: 1.75rem;
 }
@@ -80,47 +137,133 @@
 	fill: currentColor;
 }
 
+.toaew-bento__eyebrow {
+	color: var(--toaew-bento-eyebrow, inherit);
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	line-height: 1.3;
+	opacity: 0.7;
+	text-transform: uppercase;
+}
+
 .toaew-bento__title {
+	width: 100%;
 	margin: 0;
 	color: var(--toaew-bento-card-color, var(--toaew-bento-color));
 	font-size: 1.25rem;
 	line-height: 1.25;
 }
 
-span.toaew-bento__title {
-	display: block;
-}
-
 .toaew-bento__text {
+	width: 100%;
 	margin: 0;
 	font-size: 0.9375rem;
 	line-height: 1.55;
 	opacity: 0.8;
 }
 
-.toaew-bento__link {
-	color: inherit;
-	text-decoration: none;
+/* ---- Badge ----------------------------------------------------------------- */
+.toaew-bento__badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.3em 0.8em;
+	border-radius: 999px;
+	background: var(--toaew-bento-badge-bg, var(--toaew-bento-accent));
+	color: var(--toaew-bento-badge-color, #ffffff);
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	line-height: 1.3;
+	white-space: nowrap;
 }
 
-/* Whole card clickable via the title link. */
-.toaew-bento__link::after {
-	content: "";
+.toaew-bento__badge--corner-right,
+.toaew-bento__badge--corner-left {
+	position: absolute;
+	top: 14px;
+	z-index: 3;
+}
+
+.toaew-bento__badge--corner-right {
+	right: 14px;
+}
+
+.toaew-bento__badge--corner-left {
+	left: 14px;
+}
+
+/* ---- Button ---------------------------------------------------------------- */
+.toaew-bento__actions {
+	position: relative;
+	z-index: 3;
+	display: flex;
+	justify-content: var(--toaew-bento-ai, flex-start);
+}
+
+.toaew-bento__btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5em;
+	padding: 0.7em 1.2em;
+	border: 1.5px solid transparent;
+	border-radius: 999px;
+	font-size: 0.9rem;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.toaew-bento__btn-icon {
+	display: inline-flex;
+}
+
+.toaew-bento__btn-icon svg {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
+
+.toaew-bento__btn-arrow {
+	width: 1.05em;
+	height: 1.05em;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	transition: transform 0.25s ease;
+}
+
+.toaew-bento--btn-full .toaew-bento__actions,
+.toaew-bento--btn-full .toaew-bento__btn {
+	width: 100%;
+}
+
+/* ---- Whole-card link --------------------------------------------------------- */
+.toaew-bento__cover {
 	position: absolute;
 	inset: 0;
 	z-index: 2;
+	border-radius: inherit;
 }
 
-.toaew-bento__link:focus-visible {
+.toaew-bento__cover:focus-visible {
 	outline: none;
 }
 
-.toaew-bento__card:has(.toaew-bento__link:focus-visible) {
+.toaew-bento__card:has(.toaew-bento__cover:focus-visible) {
 	outline: 3px solid var(--toaew-bento-accent);
 	outline-offset: 2px;
 }
 
-/* Full-image cards: image covers the card, text sits on a gradient. */
+.toaew-bento__card.is-linked {
+	cursor: pointer;
+}
+
+/* ---- Full-image cards: image covers the card, text on a gradient ---------- */
 .toaew-bento__card--image .toaew-bento__media {
 	position: absolute;
 	inset: 0;
@@ -128,9 +271,8 @@ span.toaew-bento__title {
 }
 
 .toaew-bento__card--image .toaew-bento__content {
-	margin-top: auto;
 	color: #ffffff;
-	background: linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent);
+	background: linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent 75%);
 	padding-top: 3rem;
 }
 
@@ -138,7 +280,206 @@ span.toaew-bento__title {
 	color: #ffffff;
 }
 
-/* Hover effects. */
+/* ---- Card designs ------------------------------------------------------------ */
+.toaew-bento--d-outline .toaew-bento__card {
+	--toaew-bento-card-bg: transparent;
+	border-width: 1.5px;
+	border-color: color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.toaew-bento--d-elevated .toaew-bento__card {
+	--toaew-bento-card-bg: #ffffff;
+	border-color: transparent;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 12px 32px -12px rgba(15, 23, 42, 0.18);
+}
+
+.toaew-bento--d-dark .toaew-bento__card {
+	--toaew-bento-card-bg: #0f172a;
+	--toaew-bento-card-color: #f8fafc;
+	border-color: rgba(255, 255, 255, 0.08);
+}
+
+.toaew-bento--d-glass .toaew-bento__card {
+	--toaew-bento-card-bg: rgba(255, 255, 255, 0.08);
+	--toaew-bento-card-color: #ffffff;
+	border-color: rgba(255, 255, 255, 0.18);
+	-webkit-backdrop-filter: blur(16px) saturate(140%);
+	backdrop-filter: blur(16px) saturate(140%);
+}
+
+.toaew-bento--d-gradient .toaew-bento__card {
+	--toaew-bento-card-bg: linear-gradient(160deg, color-mix(in srgb, var(--toaew-bento-accent) 16%, #ffffff), #ffffff 70%);
+	border-color: color-mix(in srgb, var(--toaew-bento-accent) 22%, transparent);
+}
+
+.toaew-bento--d-minimal .toaew-bento__card {
+	--toaew-bento-card-bg: transparent;
+	border-color: transparent;
+	border-radius: 0;
+}
+
+.toaew-bento--d-minimal .toaew-bento__content {
+	padding: 1rem 0;
+}
+
+.toaew-bento--d-minimal .toaew-bento__media {
+	border-radius: var(--toaew-bento-radius);
+}
+
+/* Full-image cards read white unless the card sets its own text colour
+   (the global Text Color control writes the title colour through this var). */
+.toaew-bento .toaew-bento__card--image {
+	--toaew-bento-card-color: #ffffff;
+}
+
+/* ---- Per-card styles (beat the design) -------------------------------------- */
+.toaew-bento .toaew-bento__card.toaew-bento__card--s-accent {
+	--toaew-bento-card-bg: var(--toaew-bento-accent);
+	--toaew-bento-card-color: #ffffff;
+	--toaew-bento-badge-bg: #ffffff;
+	--toaew-bento-badge-color: var(--toaew-bento-accent);
+	--toaew-bento-btn-bg: #ffffff;
+	--toaew-bento-btn-color: var(--toaew-bento-accent);
+	border-color: transparent;
+}
+
+.toaew-bento .toaew-bento__card.toaew-bento__card--s-accent .toaew-bento__icon {
+	color: #ffffff;
+}
+
+.toaew-bento .toaew-bento__card.toaew-bento__card--s-dark {
+	--toaew-bento-card-bg: #0f172a;
+	--toaew-bento-card-color: #f8fafc;
+	border-color: rgba(255, 255, 255, 0.08);
+}
+
+.toaew-bento .toaew-bento__card.toaew-bento__card--s-light {
+	--toaew-bento-card-bg: #ffffff;
+	--toaew-bento-card-color: #111827;
+}
+
+.toaew-bento .toaew-bento__card.toaew-bento__card--s-outline {
+	--toaew-bento-card-bg: transparent;
+	border-width: 1.5px;
+	border-color: color-mix(in srgb, currentColor 22%, transparent);
+	box-shadow: none;
+}
+
+.toaew-bento .toaew-bento__card.toaew-bento__card--s-tint {
+	--toaew-bento-card-bg: color-mix(in srgb, var(--toaew-bento-accent) 10%, #ffffff);
+	--toaew-bento-card-color: #111827;
+	border-color: color-mix(in srgb, var(--toaew-bento-accent) 20%, transparent);
+}
+
+/* ---- Button styles --------------------------------------------------------------- */
+.toaew-bento--btn-filled .toaew-bento__btn {
+	background: var(--toaew-bento-btn-bg, var(--toaew-bento-accent));
+	color: var(--toaew-bento-btn-color, #ffffff);
+}
+
+.toaew-bento--btn-filled .toaew-bento__btn:hover {
+	filter: brightness(1.08);
+	transform: translateY(-1px);
+}
+
+.toaew-bento--btn-outline .toaew-bento__btn {
+	border-color: var(--toaew-bento-btn-bg, currentColor);
+	background: transparent;
+	color: var(--toaew-bento-btn-color, inherit);
+}
+
+.toaew-bento--btn-outline .toaew-bento__btn:hover {
+	background: var(--toaew-bento-btn-bg, var(--toaew-bento-card-color, var(--toaew-bento-color)));
+	color: var(--toaew-bento-btn-hover-color, var(--toaew-bento-card-bg, #ffffff));
+}
+
+.toaew-bento--btn-soft .toaew-bento__btn {
+	background: color-mix(in srgb, var(--toaew-bento-btn-bg, var(--toaew-bento-accent)) 14%, transparent);
+	color: var(--toaew-bento-btn-color, var(--toaew-bento-accent));
+}
+
+.toaew-bento--btn-soft .toaew-bento__btn:hover {
+	background: color-mix(in srgb, var(--toaew-bento-btn-bg, var(--toaew-bento-accent)) 24%, transparent);
+}
+
+.toaew-bento--btn-link .toaew-bento__btn {
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	color: var(--toaew-bento-btn-color, var(--toaew-bento-accent));
+}
+
+.toaew-bento__card:hover .toaew-bento__btn-arrow,
+.toaew-bento__btn:hover .toaew-bento__btn-arrow {
+	transform: translateX(4px);
+}
+
+/* ---- Layout patterns (override each card's spans) ----------------------------- */
+.toaew-bento--p-equal .toaew-bento__card {
+	--toaew-bento-span: 1 !important;
+	grid-row: span 1 !important;
+}
+
+.toaew-bento--p-feature-left .toaew-bento__card {
+	--toaew-bento-span: 1 !important;
+	grid-row: span 1 !important;
+}
+
+.toaew-bento--p-feature-left .toaew-bento__card:nth-child(6n+1) {
+	--toaew-bento-span: 2 !important;
+	grid-row: span 2 !important;
+}
+
+.toaew-bento--p-feature-right .toaew-bento__card {
+	--toaew-bento-span: 1 !important;
+	grid-row: span 1 !important;
+}
+
+.toaew-bento--p-feature-right .toaew-bento__card:nth-child(6n+3) {
+	--toaew-bento-span: 2 !important;
+	grid-row: span 2 !important;
+}
+
+.toaew-bento--p-mosaic .toaew-bento__card {
+	--toaew-bento-span: 1 !important;
+	grid-row: span 1 !important;
+}
+
+.toaew-bento--p-mosaic .toaew-bento__card:nth-child(7n+1) {
+	--toaew-bento-span: 2 !important;
+	grid-row: span 2 !important;
+}
+
+.toaew-bento--p-mosaic .toaew-bento__card:nth-child(7n+4) {
+	grid-row: span 2 !important;
+}
+
+.toaew-bento--p-mosaic .toaew-bento__card:nth-child(7n+6) {
+	--toaew-bento-span: 2 !important;
+}
+
+.toaew-bento--p-wide-rows .toaew-bento__card {
+	--toaew-bento-span: 1 !important;
+	grid-row: span 1 !important;
+}
+
+.toaew-bento--p-wide-rows .toaew-bento__card:nth-child(6n+1),
+.toaew-bento--p-wide-rows .toaew-bento__card:nth-child(6n+6) {
+	--toaew-bento-span: 2 !important;
+}
+
+.toaew-bento--p-tall .toaew-bento__card {
+	--toaew-bento-span: 1 !important;
+	grid-row: span 1 !important;
+}
+
+.toaew-bento--p-tall .toaew-bento__card:nth-child(4n+1),
+.toaew-bento--p-tall .toaew-bento__card:nth-child(4n+4) {
+	grid-row: span 2 !important;
+}
+
+/* ---- Hover effects ----------------------------------------------------------- */
 .toaew-bento--lift .toaew-bento__card:hover {
 	box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
 	transform: translateY(-4px);
@@ -168,9 +509,31 @@ span.toaew-bento__title {
 	opacity: 1;
 }
 
+/* ---- Phones: one card per row, side images go on top ------------------------ */
+@media (max-width: 767px) {
+	.toaew-bento:not(.toaew-bento--p-custom) .toaew-bento__card {
+		--toaew-bento-span: 1 !important;
+		grid-row: span 1 !important;
+	}
+
+	.toaew-bento__card--media-left,
+	.toaew-bento__card--media-right {
+		flex-direction: column;
+	}
+
+	.toaew-bento__card--media-left .toaew-bento__media,
+	.toaew-bento__card--media-right .toaew-bento__media {
+		flex: 0 0 auto;
+		min-height: 160px;
+		order: 0;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.toaew-bento__card,
-	.toaew-bento__media img {
+	.toaew-bento__media img,
+	.toaew-bento__btn,
+	.toaew-bento__btn-arrow {
 		transition: none;
 	}
 
@@ -180,9 +543,16 @@ span.toaew-bento__title {
 	}
 }
 
-html body .toaew-bento__link,
-html body .toaew-bento__link:hover {
+/* Elementor Site Settings isolation (see button-one.css for rationale). */
+html body .toaew-bento__cover,
+html body .toaew-bento__cover:hover {
 	color: inherit;
+	text-decoration: none;
+}
+
+html body .toaew-bento__btn,
+html body .toaew-bento__btn:hover,
+html body .toaew-bento__btn:focus {
 	text-decoration: none;
 	text-transform: none;
 }

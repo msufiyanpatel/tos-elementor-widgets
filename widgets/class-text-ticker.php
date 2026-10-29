@@ -17,6 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class TOAEW_Widget_Text_Ticker extends \Elementor\Widget_Base {
 
+	use TOAEW_Style_Kit;
+
 	/**
 	 * Constructor.
 	 *
@@ -123,6 +125,15 @@ class TOAEW_Widget_Text_Ticker extends \Elementor\Widget_Base {
 		$this->toaew_content_behavior();
 		$this->toaew_style_wrapper();
 		$this->toaew_style_items();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'item' => array( 'type' => 'box', 'label' => esc_html__( 'Items', 'techoven-aew' ), 'selector' => '.toaew-ticker__item' ),
+				'text' => array( 'type' => 'text', 'label' => esc_html__( 'Text', 'techoven-aew' ), 'selector' => '.toaew-ticker__text', 'typo' => false ),
+				'media' => array( 'type' => 'icon', 'label' => esc_html__( 'Icon / Emoji', 'techoven-aew' ), 'selector' => '.toaew-ticker__media, .toaew-ticker__emoji' ),
+			)
+		);
 	}
 
 	/**

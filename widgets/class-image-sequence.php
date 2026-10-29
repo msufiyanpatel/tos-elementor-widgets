@@ -396,6 +396,16 @@ class TOAEW_Widget_Image_Sequence extends TOAEW_Widget_Base {
 		);
 
 		$this->end_controls_section();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'stage' => array( 'type' => 'box', 'label' => esc_html__( 'Frame', 'techoven-aew' ), 'selector' => '.toaew-iseq__stage' ),
+				'caption' => array( 'type' => 'box', 'label' => esc_html__( 'Caption Box', 'techoven-aew' ), 'selector' => '.toaew-iseq__caption', 'width' => true ),
+				'heading' => array( 'type' => 'text', 'label' => esc_html__( 'Caption Heading', 'techoven-aew' ), 'selector' => '.toaew-iseq__caption-heading', 'align' => true ),
+				'text' => array( 'type' => 'text', 'label' => esc_html__( 'Caption Text', 'techoven-aew' ), 'selector' => '.toaew-iseq__caption-text', 'align' => true ),
+			)
+		);
 	}
 
 	/**

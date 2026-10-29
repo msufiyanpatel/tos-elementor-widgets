@@ -114,6 +114,20 @@ class TOAEW_Widget_Infinite_Canvas extends TOAEW_Widget_Base {
 		$this->toaew_style_captions();
 		$this->toaew_style_overlay();
 		$this->toaew_style_detail();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'tile' => array( 'type' => 'box', 'label' => esc_html__( 'Tiles', 'techoven-aew' ), 'selector' => '.toaew-icanvas__tile' ),
+				'img' => array( 'type' => 'image', 'label' => esc_html__( 'Tile Images', 'techoven-aew' ), 'selector' => '.toaew-icanvas__img-el', 'hover' => '.toaew-icanvas__tile:hover .toaew-icanvas__img-el', 'size' => false ),
+				'title' => array( 'type' => 'text', 'label' => esc_html__( 'Tile Title', 'techoven-aew' ), 'selector' => '.toaew-icanvas__title', 'typo' => false ),
+				'cat' => array( 'type' => 'text', 'label' => esc_html__( 'Tile Category', 'techoven-aew' ), 'selector' => '.toaew-icanvas__cat', 'typo' => false, 'box' => true ),
+				'overlay' => array( 'type' => 'box', 'label' => esc_html__( 'Overlay Box', 'techoven-aew' ), 'selector' => '.toaew-icanvas__o-inner', 'width' => true ),
+				'obtn' => array( 'type' => 'button', 'label' => esc_html__( 'Overlay Button', 'techoven-aew' ), 'selector' => '.toaew-icanvas__o-btn' ),
+				'dialog' => array( 'type' => 'box', 'label' => esc_html__( 'Detail Window', 'techoven-aew' ), 'selector' => '.toaew-icanvas__dialog', 'width' => true ),
+				'dbtn' => array( 'type' => 'button', 'label' => esc_html__( 'Detail Button', 'techoven-aew' ), 'selector' => '.toaew-icanvas__d-btn' ),
+			)
+		);
 	}
 
 	/**

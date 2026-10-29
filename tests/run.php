@@ -463,6 +463,122 @@ $html = render_widget( 'TOAEW_Widget_Scroll_Timeline' );
 check( 'timeline: manual still default', false !== strpos( $html, 'Founded' ) );
 
 // ---------------------------------------------------------------------
+// Style kit (extra options on every widget).
+// ---------------------------------------------------------------------
+$kit_missing = array();
+foreach ( glob( TOAEW_PLUGIN_DIR . 'widgets/class-*.php' ) as $file ) {
+	$base = basename( $file );
+	if ( in_array( $base, array( 'class-animated-button-one.php', 'class-animated-button-two.php', 'class-button-pro.php', 'class-pricing-comparison-table.php' ), true ) ) {
+		continue; // Already fully optioned.
+	}
+	if ( false === strpos( file_get_contents( $file ), '$this->toaew_kit(' ) ) {
+		$kit_missing[] = $base;
+	}
+}
+check( 'kit: every widget has extra style options', array() === $kit_missing, implode( ',', $kit_missing ) );
+$kw = new TOAEW_Widget_Posts_Grid( array( 'id' => 'kit001' ) );
+$kc = $kw->get_controls();
+check( 'kit: box controls registered', isset( $kc['tk_card_pad'], $kc['tk_card_radius'], $kc['tk_card_lift'], $kc['tk_card_speed'], $kc['tk_card_bc_h'] ) );
+check( 'kit: text controls registered', isset( $kc['tk_title_color'], $kc['tk_title_color_h'], $kc['tk_title_align'], $kc['tk_title_margin'] ) && ! isset( $kc['tk_title_typo'] ) );
+check( 'kit: image + icon + button controls', isset( $kc['tk_img_fit'], $kc['tk_img_zoom'], $kc['tk_arrow_size'], $kc['tk_pages_pad'] ) );
+$css = $kw->get_css();
+check( 'kit: no CSS until set', false === strpos( $css, 'transition-property' ) && false === strpos( $css, '--tk-y' ) );
+$kw  = new TOAEW_Widget_Posts_Grid(
+	array(
+		'id'       => 'kit002',
+		'settings' => array(
+			'tk_card_pad'        => array( 'top' => '10', 'right' => '20', 'bottom' => '10', 'left' => '20', 'unit' => 'px' ),
+			'tk_card_pad_mobile' => array( 'top' => '4', 'right' => '4', 'bottom' => '4', 'left' => '4', 'unit' => 'px' ),
+			'tk_card_lift'       => array( 'size' => -6, 'unit' => 'px' ),
+			'tk_title_color_h'   => '#ff0000',
+			'tk_img_zoom'        => array( 'size' => 1.1, 'unit' => 'px' ),
+		),
+	)
+);
+$css = $kw->get_css();
+check( 'kit: padding per device', false !== strpos( $css, '.elementor-element-kit002 .toaew-pc{padding: 10px 20px 10px 20px;}' ) && 1 === preg_match( '/@media\(max-width:767px\)\{[^@]*\.toaew-pc\{padding: 4px 4px 4px 4px;\}/s', $css ), $css );
+check( 'kit: hover lift', false !== strpos( $css, '.toaew-pc:hover{--tk-y: -6px; transform: translateY(var(--tk-y, 0px)) scale(var(--tk-s, 1));}' ) );
+check( 'kit: parent hover colour', false !== strpos( $css, '.elementor-element-kit002 .toaew-pc:hover .toaew-pc__title{color: #ff0000;}' ) );
+check( 'kit: image zoom on card hover', false !== strpos( $css, '.toaew-pc:hover .toaew-pc__img-el{transform: scale(1.1);}' ) );
+$ids = array();
+foreach ( glob( TOAEW_PLUGIN_DIR . 'widgets/class-*.php' ) as $file ) {
+	preg_match_all( "/^\t\t\t\t'([a-z0-9_]+)' => array\( 'type' => '(?:box|text|image|icon|button)'/m", file_get_contents( $file ), $m );
+	if ( count( $m[1] ) !== count( array_unique( $m[1] ) ) ) {
+		$ids[] = basename( $file );
+	}
+}
+check( 'kit: part keys unique per widget', array() === $ids, implode( ',', $ids ) );
+
+// ---------------------------------------------------------------------
+// Globe cities + contacts, Bento options, stacking colours, justify.
+// ---------------------------------------------------------------------
+$cities = TOAEW_Widget_Interactive_Globe::toaew_cities();
+check( 'globe: 300+ preset cities', count( $cities ) >= 300, (string) count( $cities ) );
+check( 'globe: requested cities present', isset( $cities['ottawa'], $cities['islamabad'], $cities['dubai'], $cities['sharjah'] ) && 'Canada' === $cities['ottawa'][3] );
+$bad = array();
+foreach ( $cities as $key => $c ) {
+	if ( abs( $c[1] ) > 90 || abs( $c[2] ) > 180 || '' === $c[0] ) {
+		$bad[] = $key;
+	}
+}
+check( 'globe: city coordinates valid', array() === $bad, implode( ',', $bad ) );
+$html = render_widget(
+	'TOAEW_Widget_Interactive_Globe',
+	array(
+		'list_details' => 'panel',
+		'locations'    => array(
+			array( 'city' => 'ottawa', 'title' => 'HQ', 'address' => "1 Main St\nOttawa <b>ON</b>", 'phone' => '+1 (613) 555-0142', 'email' => 'hi@example.com', 'in_list' => 'yes' ),
+			array( 'city' => 'sharjah', 'email' => 'not an email', 'phone' => 'call us', 'in_list' => 'yes' ),
+		),
+	)
+);
+check( 'globe: phone becomes tel: link', false !== strpos( $html, 'href="tel:+16135550142"' ) );
+check( 'globe: email becomes mailto: link', false !== strpos( $html, 'href="mailto:hi@example.com"' ) );
+check( 'globe: invalid email dropped', false === strpos( $html, 'not an email' ) );
+check( 'globe: address escaped, line breaks kept', false === strpos( $html, '<b>ON</b>' ) && false !== strpos( $html, "1 Main St\nOttawa" ) );
+check( 'globe: details panel, first place shown', 1 === preg_match( '/<div class="toaew-globe__detail" data-index="0">/', $html ) && 1 === preg_match( '/<div class="toaew-globe__detail" data-index="1" hidden>/', $html ) );
+check( 'globe: has-details class', false !== strpos( $html, 'has-details-panel' ) );
+$gw = new TOAEW_Widget_Interactive_Globe();
+$gc = $gw->get_controls();
+check( 'globe: searchable city picker + alignment controls', 'select2' === ( $gc['locations']['fields']['city']['type'] ?? '' ) && isset( $gc['card_align'], $gc['list_align'], $gc['list_width'] ) );
+
+$html = render_widget(
+	'TOAEW_Widget_Bento_Grid',
+	array(
+		'design'         => 'dark',
+		'pattern'        => 'mosaic',
+		'badge_position' => 'corner-right',
+		'button_style'   => 'link',
+		'cards'          => array(
+			array( '_id' => 'c1', 'title' => '', 'text' => 'No title', 'link' => array( 'url' => 'https://example.test/a' ), 'badge' => 'Urgent' ),
+			array( '_id' => 'c2', 'title' => 'With button', 'eyebrow' => 'Info', 'button_text' => 'Go', 'button_link' => array( 'url' => 'https://example.test/b' ), 'image' => array( 'url' => 'x.jpg' ), 'image_position' => 'left', 'card_style' => 'accent' ),
+			array( '_id' => 'c3', 'title' => 'T', 'image_position' => 'evil"><x', 'card_style' => '"><script>' ),
+		),
+	)
+);
+check( 'bento: whole-card link without a title', 1 === preg_match( '/<a href="https:\/\/example\.test\/a"[^>]*class="toaew-bento__cover"[^>]*aria-label="Open"/', $html ) || 1 === preg_match( '/class="toaew-bento__cover"[^>]*href="https:\/\/example\.test\/a"/', $html ), substr( $html, 0, 600 ) );
+check( 'bento: corner badge + eyebrow + button', false !== strpos( $html, 'toaew-bento__badge--corner-right">Urgent' ) && false !== strpos( $html, 'toaew-bento__eyebrow">Info' ) && false !== strpos( $html, 'href="https://example.test/b"' ) );
+check( 'bento: design / pattern / button classes', false !== strpos( $html, 'toaew-bento--d-dark toaew-bento--p-mosaic toaew-bento--btn-link' ) );
+check( 'bento: image left + card style', false !== strpos( $html, 'toaew-bento__card--media-left' ) && false !== strpos( $html, 'toaew-bento__card--s-accent' ) );
+check( 'bento: per-card choices whitelisted', false === strpos( $html, 'evil' ) && false === strpos( $html, '<script' ) );
+$bw = new TOAEW_Widget_Bento_Grid();
+$bc = $bw->get_controls();
+check( 'bento: content alignment / image fit controls', isset( $bc['content_v_align'], $bc['content_h_align'], $bc['image_fit'], $bc['image_position'] ) && isset( $bc['content_v_align']['options']['space-between'], $bc['content_v_align']['options']['space-evenly'] ) );
+check( 'bento: per-card fit / position / alignment', isset( $bc['cards']['fields']['image_fit'], $bc['cards']['fields']['v_align'], $bc['cards']['fields']['h_align'], $bc['cards']['fields']['badge'], $bc['cards']['fields']['button_text'] ) );
+
+$html = render_widget( 'TOAEW_Widget_Stacking_Cards', array( 'card_colors' => 'all' ) );
+check( 'stacking: "same colours for all cards" mode', false !== strpos( $html, 'toaew-sc toaew-sc--uniform' ) );
+check( 'stacking: default keeps per-card colours', false === strpos( render_widget( 'TOAEW_Widget_Stacking_Cards' ), 'toaew-sc--uniform' ) );
+$css = file_get_contents( TOAEW_PLUGIN_DIR . 'assets/css/stacking-cards.css' );
+check( 'stacking: title colour beats Site Settings heading colour', false !== strpos( $css, '.toaew-sc .toaew-sc__title' ) );
+
+foreach ( array( 'TOAEW_Widget_Scroll_Text_Fill' => 'text_align', 'TOAEW_Widget_Text_Effects' => 'align' ) as $cls => $ctl ) {
+	$w = new $cls();
+	$c = $w->get_controls();
+	check( "justify option: $cls", isset( $c[ $ctl ]['options']['justify'], $c[ $ctl ]['options']['justify-all'] ) && false !== strpos( $c[ $ctl ]['selectors_dictionary']['justify-all'] ?? '', 'text-align-last: justify' ) );
+}
+
+// ---------------------------------------------------------------------
 // JavaScript syntax (needs node).
 // ---------------------------------------------------------------------
 $node = trim( (string) shell_exec( 'command -v node 2>/dev/null' ) );

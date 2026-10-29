@@ -263,6 +263,16 @@ class TOAEW_Widget_Spotlight_Cards extends TOAEW_Widget_Base {
 		$this->toaew_typography( 'text_typography', esc_html__( 'Text Typography', 'techoven-aew' ), '{{WRAPPER}} .toaew-spot__text' );
 
 		$this->end_controls_section();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'card' => array( 'type' => 'box', 'label' => esc_html__( 'Cards', 'techoven-aew' ), 'selector' => '.toaew-spot__card', 'height' => true ),
+				'icon' => array( 'type' => 'icon', 'label' => esc_html__( 'Card Icon', 'techoven-aew' ), 'selector' => '.toaew-spot__icon', 'hover' => '.toaew-spot__card:hover .toaew-spot__icon' ),
+				'title' => array( 'type' => 'text', 'label' => esc_html__( 'Card Title', 'techoven-aew' ), 'selector' => '.toaew-spot__title', 'typo' => false, 'align' => true, 'hover' => '.toaew-spot__card:hover .toaew-spot__title' ),
+				'text' => array( 'type' => 'text', 'label' => esc_html__( 'Card Text', 'techoven-aew' ), 'selector' => '.toaew-spot__text', 'typo' => false, 'align' => true ),
+			)
+		);
 	}
 
 	/**

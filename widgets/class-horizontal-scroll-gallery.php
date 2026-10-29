@@ -17,6 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class TOAEW_Widget_Horizontal_Scroll_Gallery extends \Elementor\Widget_Base {
 
+	use TOAEW_Style_Kit;
+
 	/**
 	 * Constructor.
 	 *
@@ -129,6 +131,15 @@ class TOAEW_Widget_Horizontal_Scroll_Gallery extends \Elementor\Widget_Base {
 		$this->toaew_content_layout();
 		$this->toaew_style_gallery();
 		$this->toaew_style_items();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'frame' => array( 'type' => 'box', 'label' => esc_html__( 'Items', 'techoven-aew' ), 'selector' => '.toaew-hsg__frame' ),
+				'img' => array( 'type' => 'image', 'label' => esc_html__( 'Images', 'techoven-aew' ), 'selector' => '.toaew-hsg__img', 'hover' => '.toaew-hsg__item:hover .toaew-hsg__img', 'size' => false ),
+				'caption' => array( 'type' => 'text', 'label' => esc_html__( 'Captions', 'techoven-aew' ), 'selector' => '.toaew-hsg__caption', 'align' => true, 'box' => true ),
+			)
+		);
 	}
 
 	/**

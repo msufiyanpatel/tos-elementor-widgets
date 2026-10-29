@@ -308,6 +308,130 @@
 	text-decoration: underline;
 }
 
+/* Keep line breaks typed into the editor. */
+.toaew-globe__card-text,
+.toaew-globe__detail-text,
+.toaew-globe__address {
+	white-space: pre-line;
+}
+
+/* ---- Address / phone / email --------------------------------------------- */
+.toaew-globe__contact {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin: 10px 0 0;
+	padding: 0;
+	font-size: 13px;
+	line-height: 1.45;
+	list-style: none;
+	text-align: inherit;
+}
+
+.toaew-globe__contact-row {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+}
+
+.toaew-globe__contact svg {
+	flex: none;
+	width: 15px;
+	height: 15px;
+	margin-top: 0.15em;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	color: var(--toaew-globe-marker);
+}
+
+.toaew-globe__contact a {
+	color: inherit;
+	text-decoration: none;
+	word-break: break-word;
+}
+
+.toaew-globe__contact a:hover,
+.toaew-globe__contact a:focus-visible {
+	text-decoration: underline;
+}
+
+/* ---- Details (panel / under each list item) ------------------------------ */
+.toaew-globe__details {
+	margin-top: 18px;
+}
+
+.toaew-globe__detail {
+	padding: 16px 18px;
+	border: 1px solid var(--toaew-globe-item-border);
+	border-radius: 12px;
+	color: var(--toaew-globe-item-active);
+}
+
+.toaew-globe__detail[hidden] {
+	display: none;
+}
+
+.toaew-globe__detail p {
+	margin: 0;
+}
+
+.toaew-globe__detail-place {
+	margin-bottom: 4px !important;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	opacity: 0.6;
+}
+
+.toaew-globe__detail-title {
+	font-size: 17px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.toaew-globe__detail-text {
+	margin-top: 6px !important;
+	color: var(--toaew-globe-item);
+	font-size: 14px;
+	line-height: 1.55;
+}
+
+.toaew-globe__detail--inline {
+	margin: 0 0 12px 20px;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+}
+
+.toaew-globe__detail--inline .toaew-globe__detail-text {
+	margin-top: 0 !important;
+	font-size: 13px;
+}
+
+/* List alignment (List Text Alignment control). */
+.toaew-globe__list {
+	text-align: var(--toaew-globe-ta, left);
+}
+
+.toaew-globe__item {
+	justify-content: var(--toaew-globe-ja, flex-start);
+}
+
+.toaew-globe__item-text {
+	align-items: var(--toaew-globe-ja, flex-start);
+	text-align: var(--toaew-globe-ta, left);
+}
+
+.toaew-globe__contact-row {
+	justify-content: var(--toaew-globe-ja-c, flex-start);
+}
+
 /* ---- List ------------------------------------------------------------------ */
 .toaew-globe__list {
 	flex: none;
@@ -430,6 +554,24 @@
 
 	.toaew-globe__card {
 		width: 200px;
+	}
+
+	/* Details under every place: a stacked list reads better than chips. */
+	.toaew-globe.has-details-all .toaew-globe__items {
+		display: block;
+		margin: 0;
+		padding: 0;
+		overflow: visible;
+	}
+
+	html body .toaew-globe.has-details-all .toaew-globe__item {
+		padding: 12px 0;
+		border-width: 0 0 1px;
+		border-radius: 0;
+	}
+
+	.toaew-globe.has-details-all .toaew-globe__item-sub {
+		display: block;
 	}
 }
 

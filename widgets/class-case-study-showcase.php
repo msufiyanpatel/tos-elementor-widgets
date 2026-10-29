@@ -17,6 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class TOAEW_Widget_Case_Study_Showcase extends \Elementor\Widget_Base {
 
+	use TOAEW_Style_Kit;
+
 	/**
 	 * Constructor.
 	 *
@@ -128,6 +130,23 @@ class TOAEW_Widget_Case_Study_Showcase extends \Elementor\Widget_Base {
 		$this->toaew_style_wrapper();
 		$this->toaew_style_card();
 		$this->toaew_style_tabs();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'card' => array( 'type' => 'box', 'label' => esc_html__( 'Card', 'techoven-aew' ), 'selector' => '.toaew-cstudy__card' ),
+				'tab' => array( 'type' => 'text', 'label' => esc_html__( 'Tabs', 'techoven-aew' ), 'selector' => '.toaew-cstudy__item-label', 'box' => true ),
+				'logo' => array( 'type' => 'image', 'label' => esc_html__( 'Logo', 'techoven-aew' ), 'selector' => '.toaew-cstudy__logo img' ),
+				'logotext' => array( 'type' => 'text', 'label' => esc_html__( 'Logo Text', 'techoven-aew' ), 'selector' => '.toaew-cstudy__logo-text' ),
+				'heading' => array( 'type' => 'text', 'label' => esc_html__( 'Heading', 'techoven-aew' ), 'selector' => '.toaew-cstudy__heading', 'align' => true ),
+				'desc' => array( 'type' => 'text', 'label' => esc_html__( 'Description', 'techoven-aew' ), 'selector' => '.toaew-cstudy__desc', 'align' => true ),
+				'stat' => array( 'type' => 'box', 'label' => esc_html__( 'Stat Boxes', 'techoven-aew' ), 'selector' => '.toaew-cstudy__stat' ),
+				'statv' => array( 'type' => 'text', 'label' => esc_html__( 'Stat Value', 'techoven-aew' ), 'selector' => '.toaew-cstudy__stat-value' ),
+				'statl' => array( 'type' => 'text', 'label' => esc_html__( 'Stat Label', 'techoven-aew' ), 'selector' => '.toaew-cstudy__stat-label' ),
+				'cta' => array( 'type' => 'button', 'label' => esc_html__( 'Button', 'techoven-aew' ), 'selector' => '.toaew-cstudy__cta-wrap a' ),
+				'media' => array( 'type' => 'image', 'label' => esc_html__( 'Image', 'techoven-aew' ), 'selector' => '.toaew-cstudy__media img', 'size' => false ),
+			)
+		);
 	}
 
 	/**

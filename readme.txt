@@ -4,7 +4,7 @@ Tags: elementor, widgets, page builder, pricing table, tabs
 Requires at least: 6.3
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 0.9.5
+Stable tag: 0.9.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -80,7 +80,7 @@ Numbered journey steps with icons plus a row of value highlights.
 
 = Added in 1.20.0 =
 
-**17. TOS Stacking Cards** — cards pin and stack while scrolling; cards underneath scale down and dim.
+**17. TOS Stacking Cards** — cards pin and stack while scrolling; cards underneath scale down and dim; each card's own colours or the same (Global) colours for all.
 **18. TOS Scroll Image Sequence** — Apple-style frame scrubbing on a canvas with progressive preloading, phone frame-skipping, timed captions.
 **19. TOS Sticky Split Section** — sticky media column that cross-fades as steps scroll past; stacks on tablet/mobile.
 **20. TOS Scroll Timeline** — line fills with scroll, milestones activate; alternating or single-side layout.
@@ -90,7 +90,7 @@ Numbered journey steps with icons plus a row of value highlights.
 **24. TOS Image Hotspots** — positioned pins with popovers (image, text, link) and a guided-tour mode.
 **25. TOS Mega Menu** — panels from saved Elementor templates (any Elementor/Pro content), link columns or text; full/container/custom width; keyboard accessible; mobile accordion.
 **26. TOS Feature Accordion** — accordion feature list with synced media and autoplay progress.
-**27. TOS Bento Grid** — per-card column/row spans per breakpoint, image or content cards, hover effects.
+**27. TOS Bento Grid** — per-card column/row spans per breakpoint or 6 layout patterns, 7 card designs, badge / eyebrow / button per card, whole-card links, image above / below / left / right with cover or contain, content alignment (top, center, bottom, space between / evenly / around), hover effects.
 **28. TOS Spotlight Cards** — cursor-following border and inner glow across a card grid.
 **29. TOS Gradient Background** — mesh / flowing / aurora backgrounds with grain; standalone hero or background of its parent container.
 **30. TOS Animated Headline** — typewriter, scramble/decode, split reveal and animated highlight marks.
@@ -104,7 +104,7 @@ Numbered journey steps with icons plus a row of value highlights.
 **37. TOS Scroll Video** — a video card that grows to full screen while scrolling, with split headline, overlay, sound button, scrub mode and "watch full video" lightbox.
 **38. TOS Mask Zoom Hero** — a giant word, logo or shape as a window onto video or an image; scrolling zooms through it into the full media.
 **39. TOS Infinite Canvas** — an endless, draggable field of project tiles with momentum, idle drift and a detail view; swipe row or grid on phones.
-**40. TOS Interactive Globe** — a dotted WebGL globe with markers, arcs, cards and a synced location list (60 preset cities).
+**40. TOS Interactive Globe** — a dotted WebGL globe with markers, arcs, cards and a synced location list; 400+ searchable preset cities; address, phone, email and opening hours per place, shown in the card, a details panel or under each list item.
 **41. TOS Physics Playground** — pills, logos, stickers or icons that fall with real gravity and can be grabbed and thrown.
 **43. TOS Smart Header** — a complete, sticky, responsive site header: 12 layouts per device, dropdowns and mega panels, buttons and icons placed per device, search, cart, drawer, transparent mode, scrolled styles and automatic text colour.
 **42. TOS Button Pro** — one button, 20 styles: text roll, scramble, typewriter, text + icon shift, directional fill, liquid fill, gooey blob, stagger bars, pixel dissolve, morphing pill, border beam, spotlight glow, shimmer, neon aurora, liquid glass, 3D press, tilt, confetti burst, hold to confirm, elastic.
@@ -117,6 +117,18 @@ Numbered journey steps with icons plus a row of value highlights.
 **47. TOS Reading Progress + TOC** — table of contents built from the article headings with the current section highlighted, reading progress bar and reading time ("6 min left"); sticky in a sidebar; floating pill and bottom sheet on phones.
 
 Infinite Canvas, Testimonial Wall and Scroll Timeline can also take their items from posts (Content Source → Posts): featured image, title, excerpt, terms and custom fields (ACF, JetEngine, Meta Box) are mapped automatically.
+
+= More style options on every widget =
+
+Each widget's Style tab now ends with extra sections for its cards, texts, images, icons and buttons (e.g. "Cards · Box & Hover", "Title · Text", "Card Images · Image"):
+
+* **Boxes / cards:** background (colour or gradient), border, corner radius, shadow, padding, opacity, max width / min height — with Normal, Hover and (where it applies) Active tabs; hover move up / down, scale and speed.
+* **Texts:** typography, colour, hover colour, active colour, text shadow, alignment, max width, margin; badges and labels also get background, padding and radius.
+* **Images:** width, height, aspect ratio, fit, focus point, radius, border, CSS filters, opacity and hover zoom.
+* **Icons:** size, box size, colours, background, border, radius, rotation, hover move / scale.
+* **Buttons:** typography, padding, height, radius, border, Normal / Hover / Active colours and shadow.
+
+Sizes, spacing and alignment can be set separately for desktop, tablet and mobile. Everything starts empty, so existing designs do not change.
 
 = Speed: only what you use loads =
 
@@ -201,6 +213,14 @@ The plugin clears Elementor's generated CSS automatically after each update. If 
 * No dedicated unit/integration test suite ships with the plugin.
 
 == Changelog ==
+
+= 0.9.6 =
+* Many more style options on 43 widgets: box, text, image, icon and button controls with Normal / Hover / Active tabs and per-device sizes.
+* Fix: Button Pro text roll no longer leaves the tails of p / y / g visible at the top on hover.
+* Interactive Globe: 400+ searchable cities (Ottawa, Islamabad, Dubai, Sharjah…), address / phone / email / hours per place, details panel, alignment and text colour controls; line breaks in card text are kept.
+* Bento Grid: badge, eyebrow and button per card, whole-card links without a title, image position and fit, content alignment (incl. space between / evenly), 7 card designs and 6 layout patterns.
+* Stacking Cards: "Same colours for all cards" option so Style / Global colours apply to every card; titles no longer take the Site Settings heading colour.
+* Scroll Fill Text and Animated Headline: Justify alignment (with or without the last line).
 
 = 0.9.5 =
 * 4 new dynamic widgets: Smart Posts Grid (with 1–3 row carousel), Posts Filter Bar, Magazine Hero, Reading Progress + TOC.

@@ -188,6 +188,16 @@ class TOAEW_Widget_Smart_Header extends TOAEW_Widget_Base {
 		$this->toaew_style_icons();
 		$this->toaew_style_drawer();
 		$this->toaew_style_topbar();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'logo' => array( 'type' => 'image', 'label' => esc_html__( 'Logo Image', 'techoven-aew' ), 'selector' => '.toaew-sh__logo img' ),
+				'link' => array( 'type' => 'text', 'label' => esc_html__( 'Menu Links', 'techoven-aew' ), 'selector' => '.toaew-sh__link', 'typo' => false, 'box' => true, 'active' => '.toaew-sh__item.is-current > .toaew-sh__link' ),
+				'icon' => array( 'type' => 'icon', 'label' => esc_html__( 'Header Icons', 'techoven-aew' ), 'selector' => '.toaew-sh__icon' ),
+				'drawer' => array( 'type' => 'box', 'label' => esc_html__( 'Phone Drawer', 'techoven-aew' ), 'selector' => '.toaew-sh__drawer' ),
+			)
+		);
 	}
 
 	/**

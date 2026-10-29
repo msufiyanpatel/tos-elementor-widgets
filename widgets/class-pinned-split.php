@@ -437,6 +437,20 @@ class TOAEW_Widget_Pinned_Split extends TOAEW_Widget_Base {
 		);
 
 		$this->end_controls_section();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'step' => array( 'type' => 'box', 'label' => esc_html__( 'Steps', 'techoven-aew' ), 'selector' => '.toaew-psplit__step', 'active' => '.toaew-psplit__step.is-active' ),
+				'label' => array( 'type' => 'text', 'label' => esc_html__( 'Step Label', 'techoven-aew' ), 'selector' => '.toaew-psplit__label', 'box' => true ),
+				'title' => array( 'type' => 'text', 'label' => esc_html__( 'Step Title', 'techoven-aew' ), 'selector' => '.toaew-psplit__title', 'align' => true, 'active' => '.toaew-psplit__step.is-active .toaew-psplit__title' ),
+				'content' => array( 'type' => 'text', 'label' => esc_html__( 'Step Text', 'techoven-aew' ), 'selector' => '.toaew-psplit__content', 'align' => true ),
+				'btn' => array( 'type' => 'button', 'label' => esc_html__( 'Step Button', 'techoven-aew' ), 'selector' => '.toaew-psplit__btn' ),
+				'frame' => array( 'type' => 'box', 'label' => esc_html__( 'Media Frame', 'techoven-aew' ), 'selector' => '.toaew-psplit__frame' ),
+				'media' => array( 'type' => 'image', 'label' => esc_html__( 'Media', 'techoven-aew' ), 'selector' => '.toaew-psplit__media img, .toaew-psplit__inline-media img', 'size' => false ),
+				'dot' => array( 'type' => 'icon', 'label' => esc_html__( 'Progress Dots', 'techoven-aew' ), 'selector' => '.toaew-psplit__dot' ),
+			)
+		);
 	}
 
 	/**

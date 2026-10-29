@@ -27,6 +27,8 @@ class Group_Control_Typography { public static function get_type() { return 'typ
 class Group_Control_Box_Shadow { public static function get_type() { return 'box-shadow'; } }
 class Group_Control_Border { public static function get_type() { return 'border'; } }
 class Group_Control_Background { public static function get_type() { return 'background'; } }
+class Group_Control_Text_Shadow { public static function get_type() { return 'text-shadow'; } }
+class Group_Control_Css_Filter { public static function get_type() { return 'css-filter'; } }
 class Utils { public static function get_placeholder_image_src() { return 'placeholder.png'; } }
 class Icons_Manager {
 	public static function render_icon( $icon, $attrs = array() ) {

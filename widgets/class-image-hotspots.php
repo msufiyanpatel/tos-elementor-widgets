@@ -369,6 +369,20 @@ class TOAEW_Widget_Image_Hotspots extends TOAEW_Widget_Base {
 		$this->toaew_typography( 'pop_text_typography', esc_html__( 'Text Typography', 'techoven-aew' ), '{{WRAPPER}} .toaew-hs__pop-text' );
 
 		$this->end_controls_section();
+
+		// Extra style options (all start empty: nothing changes until set).
+		$this->toaew_kit(
+			array(
+				'stage' => array( 'type' => 'box', 'label' => esc_html__( 'Image Frame', 'techoven-aew' ), 'selector' => '.toaew-hs__stage' ),
+				'img' => array( 'type' => 'image', 'label' => esc_html__( 'Image', 'techoven-aew' ), 'selector' => '.toaew-hs__img', 'size' => false ),
+				'marker' => array( 'type' => 'icon', 'label' => esc_html__( 'Markers', 'techoven-aew' ), 'selector' => '.toaew-hs__marker' ),
+				'pop' => array( 'type' => 'box', 'label' => esc_html__( 'Popup', 'techoven-aew' ), 'selector' => '.toaew-hs__pop', 'width' => true ),
+				'poptitle' => array( 'type' => 'text', 'label' => esc_html__( 'Popup Title', 'techoven-aew' ), 'selector' => '.toaew-hs__pop-title', 'typo' => false ),
+				'poptext' => array( 'type' => 'text', 'label' => esc_html__( 'Popup Text', 'techoven-aew' ), 'selector' => '.toaew-hs__pop-text', 'typo' => false ),
+				'popimg' => array( 'type' => 'image', 'label' => esc_html__( 'Popup Image', 'techoven-aew' ), 'selector' => '.toaew-hs__pop-img' ),
+				'tour' => array( 'type' => 'button', 'label' => esc_html__( 'Tour Buttons', 'techoven-aew' ), 'selector' => '.toaew-hs__tour-btn, .toaew-hs__tour-start' ),
+			)
+		);
 	}
 
 	/**
