@@ -4,13 +4,16 @@
  * Each card wrapper is position: sticky with a top offset that grows by
  * --toaew-sc-peek per card, so earlier cards stay visible as thin strips.
  * stacking-cards.js writes --toaew-sc-depth (how many cards currently cover
- * a card, fractional) which drives the scale-down and dimming.
+ * a card, fractional) which drives the scale-down and dimming. It also lines
+ * the stack up: equal heights, a pin position for cards taller than the
+ * screen, and margins that make all cards leave together.
  */
 
 .toaew-sc {
 	--toaew-sc-top: 96px;
 	--toaew-sc-peek: 24px;
 	--toaew-sc-space: 20vh;
+	--toaew-sc-hold: 20vh;
 	--toaew-sc-scale-step: 0.05;
 	--toaew-sc-dim-step: 0.08;
 	--toaew-sc-min-h: 420px;
@@ -25,15 +28,42 @@
 	gap: var(--toaew-sc-space);
 }
 
+/* Hold At The End: real content, because sticky items stop at the content box
+   (padding would not keep them pinned). The negative margin cancels the gap. */
+.toaew-sc::after {
+	content: "";
+	flex: none;
+	height: var(--toaew-sc-hold);
+	margin-top: calc(var(--toaew-sc-space) * -1);
+}
+
 .toaew-sc__item {
 	position: sticky;
-	top: calc(var(--toaew-sc-top) + var(--toaew-sc-index, 0) * var(--toaew-sc-peek));
+	top: var(--toaew-sc-fit-top, calc(var(--toaew-sc-top) + var(--toaew-sc-index, 0) * var(--toaew-sc-peek)));
 	z-index: 1;
 }
 
+/*
+ * Link target for a card's ID. A pinned card is already on screen in its stuck
+ * position, so linking to it directly might not scroll. This marker stays in
+ * the flow (the margin cancels its flex gap) and sits above the card by the
+ * card's pin offset, so any link lands exactly when that card is on top.
+ */
+.toaew-sc__anchor {
+	position: relative;
+	top: calc((var(--toaew-sc-top) + var(--toaew-sc-index, 0) * var(--toaew-sc-peek)) * -1);
+	display: block;
+	flex: none;
+	width: 0;
+	height: 0;
+	margin-bottom: calc(var(--toaew-sc-space) * -1);
+}
+
 .toaew-sc__card {
+	position: relative;
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	grid-template-columns: var(--toaew-sc-cols, minmax(0, 1fr) minmax(0, var(--toaew-sc-img-w, 1fr)));
+	grid-template-rows: var(--toaew-sc-rows, none);
 	align-items: center;
 	gap: clamp(1.5rem, 4vw, 3rem);
 	box-sizing: border-box;
@@ -51,12 +81,122 @@
 	will-change: transform;
 }
 
+.toaew-sc--equal .toaew-sc__card {
+	min-height: max(var(--toaew-sc-min-h), var(--toaew-sc-eq-h, 0px));
+}
+
+/* A card without an image uses the full width. */
+.toaew-sc__card:not(.has-media) {
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: none;
+}
+
 .toaew-sc__body {
 	display: flex;
 	flex-direction: column;
-	align-items: flex-start;
+	align-self: stretch;
+	justify-content: var(--toaew-sc-v, center);
 	gap: 0.75rem;
 	min-width: 0;
+	text-align: var(--toaew-sc-ta, left);
+}
+
+.toaew-sc__head {
+	display: flex;
+	flex-direction: column;
+	align-items: var(--toaew-sc-ai, flex-start);
+	gap: 0.75rem;
+}
+
+.toaew-sc__icon {
+	display: inline-flex;
+	color: var(--toaew-sc-icon, inherit);
+	font-size: 1.75rem;
+}
+
+.toaew-sc__icon svg {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
+
+.toaew-sc__badge {
+	display: inline-flex;
+	padding: 0.3em 0.8em;
+	border-radius: 999px;
+	background: var(--toaew-sc-badge-bg, var(--toaew-sc-btn-bg));
+	color: var(--toaew-sc-badge-color, #ffffff);
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	line-height: 1.3;
+	white-space: nowrap;
+}
+
+.toaew-sc__badge--corner-right,
+.toaew-sc__badge--corner-left {
+	position: absolute;
+	top: 16px;
+	z-index: 3;
+}
+
+.toaew-sc__badge--corner-right {
+	right: 16px;
+}
+
+.toaew-sc__badge--corner-left {
+	left: 16px;
+}
+
+.toaew-sc__num {
+	font-variant-numeric: tabular-nums;
+}
+
+.toaew-sc__num:not(:last-child) {
+	margin-right: 0.5em;
+}
+
+.toaew-sc__actions {
+	position: relative;
+	z-index: 3;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: var(--toaew-sc-ai, flex-start);
+	gap: 0.75rem;
+	margin-top: 0.5rem;
+}
+
+/* Whole-card link; the actions and corner badge sit above it. */
+.toaew-sc__cover {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	border-radius: inherit;
+}
+
+.toaew-sc__cover:focus-visible {
+	outline: none;
+}
+
+.toaew-sc__card:has(.toaew-sc__cover:focus-visible) {
+	outline: 3px solid var(--toaew-sc-btn-bg);
+	outline-offset: -3px;
+}
+
+.toaew-sc__template {
+	min-width: 0;
+}
+
+/* Shown in the editor only (see stacking-cards.js). */
+.toaew-sc__notice {
+	margin-bottom: 16px;
+	padding: 10px 14px;
+	border-left: 4px solid #d97706;
+	border-radius: 6px;
+	background: #fffbeb;
+	color: #78350f;
+	font-size: 13px;
+	line-height: 1.45;
 }
 
 .toaew-sc__eyebrow {
@@ -82,6 +222,7 @@ span.toaew-sc__title {
 }
 
 .toaew-sc__text {
+	width: 100%;
 	color: var(--toaew-sc-text, inherit);
 	margin: 0;
 	font-size: 1.0625rem;
@@ -89,10 +230,49 @@ span.toaew-sc__title {
 	opacity: 0.85;
 }
 
+/* Rich text from the editor. */
+.toaew-sc__text > :first-child {
+	margin-top: 0;
+}
+
+.toaew-sc__text > :last-child {
+	margin-bottom: 0;
+}
+
+.toaew-sc__text p,
+.toaew-sc__text ul,
+.toaew-sc__text ol {
+	margin: 0 0 0.75em;
+}
+
+.toaew-sc__text ul,
+.toaew-sc__text ol {
+	padding-left: 1.4em;
+}
+
+.toaew-sc__text ul {
+	list-style: disc;
+}
+
+.toaew-sc__text ol {
+	list-style: decimal;
+}
+
+.toaew-sc__text li {
+	margin: 0 0 0.25em;
+}
+
+/* Links in the text stay clickable on a whole-card link. */
+.toaew-sc__text a {
+	position: relative;
+	z-index: 3;
+	color: inherit;
+	text-decoration: underline;
+}
+
 .toaew-sc__btn {
 	display: inline-flex;
 	align-items: center;
-	margin-top: 0.5rem;
 	padding: 0.75rem 1.4rem;
 	border-radius: 999px;
 	background: var(--toaew-sc-btn-bg);
@@ -106,59 +286,167 @@ span.toaew-sc__title {
 	opacity: 0.88;
 }
 
+/* Second button: outline in the card's text colour unless styled. */
+.toaew-sc .toaew-sc__btn--2 {
+	--toaew-sc-btn-color: var(--toaew-sc-btn2-color, var(--toaew-sc-card-color, var(--toaew-sc-color)));
+	background: var(--toaew-sc-btn2-bg, transparent);
+	box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
+.toaew-sc.toaew-sc--uniform .toaew-sc__btn--2 {
+	--toaew-sc-btn-color: var(--toaew-sc-btn2-color, var(--toaew-sc-color));
+}
+
 .toaew-sc__btn:focus-visible {
 	outline: 2px solid var(--toaew-sc-btn-bg);
 	outline-offset: 3px;
 }
 
 .toaew-sc__media {
+	position: relative;
+	display: var(--toaew-sc-media, block);
 	align-self: stretch;
-	min-height: 220px;
+	order: var(--toaew-sc-order, 0);
+	height: var(--toaew-sc-media-h, auto);
+	min-width: 0;
+	min-height: var(--toaew-sc-media-min, 220px);
 	overflow: hidden;
 	border-radius: calc(var(--toaew-sc-radius) * 0.6);
 }
 
+/* Out of flow: an image fills its area and never sets the card's height. */
 .toaew-sc__media img,
 .toaew-sc__img {
+	position: absolute;
+	inset: 0;
 	display: block;
 	width: 100%;
+	max-width: none;
 	height: 100%;
-	object-fit: cover;
+	object-fit: var(--toaew-sc-fit, cover);
+	object-position: var(--toaew-sc-focus, center center);
 }
 
-/* Image position (prefix_class on the widget wrapper). */
-.toaew-sc-img-left .toaew-sc__media {
-	order: -1;
+/* Image position: classes sit on the widget wrapper (per device). */
+.toaew-sc-img-right {
+	--toaew-sc-cols: minmax(0, 1fr) minmax(0, var(--toaew-sc-img-w, 1fr));
 }
 
-.toaew-sc-img-top .toaew-sc__card {
-	grid-template-columns: minmax(0, 1fr);
-	align-items: start;
+.toaew-sc-img-left {
+	--toaew-sc-cols: minmax(0, var(--toaew-sc-img-w, 1fr)) minmax(0, 1fr);
+	--toaew-sc-order: -1;
 }
 
-.toaew-sc-img-top .toaew-sc__media {
-	order: -1;
-	max-height: 320px;
+.toaew-sc-img-top {
+	--toaew-sc-cols: minmax(0, 1fr);
+	--toaew-sc-rows: auto 1fr;
+	--toaew-sc-order: -1;
+	--toaew-sc-media-h: var(--toaew-sc-img-h, 320px);
+	--toaew-sc-media-min: 0px;
 }
 
-.toaew-sc-img-none .toaew-sc__media {
-	display: none;
+.toaew-sc-img-bottom {
+	--toaew-sc-cols: minmax(0, 1fr);
+	--toaew-sc-rows: 1fr auto;
+	--toaew-sc-order: 1;
+	--toaew-sc-media-h: var(--toaew-sc-img-h, 320px);
+	--toaew-sc-media-min: 0px;
 }
 
-.toaew-sc-img-none .toaew-sc__card {
-	grid-template-columns: minmax(0, 1fr);
+.toaew-sc-img-none {
+	--toaew-sc-cols: minmax(0, 1fr);
+	--toaew-sc-media: none;
+}
+
+.toaew-sc-img-top .toaew-sc__body,
+.toaew-sc-img-bottom .toaew-sc__body {
+	justify-content: var(--toaew-sc-v, flex-start);
+}
+
+@media (max-width: 1024px) {
+	.toaew-sc-img-tablet-right {
+		--toaew-sc-cols: minmax(0, 1fr) minmax(0, var(--toaew-sc-img-w, 1fr));
+		--toaew-sc-rows: none;
+		--toaew-sc-order: 0;
+		--toaew-sc-media: block;
+		--toaew-sc-media-h: auto;
+		--toaew-sc-media-min: 220px;
+	}
+
+	.toaew-sc-img-tablet-left {
+		--toaew-sc-cols: minmax(0, var(--toaew-sc-img-w, 1fr)) minmax(0, 1fr);
+		--toaew-sc-rows: none;
+		--toaew-sc-order: -1;
+		--toaew-sc-media: block;
+		--toaew-sc-media-h: auto;
+		--toaew-sc-media-min: 220px;
+	}
+
+	.toaew-sc-img-tablet-top {
+		--toaew-sc-cols: minmax(0, 1fr);
+		--toaew-sc-rows: auto 1fr;
+		--toaew-sc-order: -1;
+		--toaew-sc-media: block;
+		--toaew-sc-media-h: var(--toaew-sc-img-h, 280px);
+		--toaew-sc-media-min: 0px;
+	}
+
+	.toaew-sc-img-tablet-bottom {
+		--toaew-sc-cols: minmax(0, 1fr);
+		--toaew-sc-rows: 1fr auto;
+		--toaew-sc-order: 1;
+		--toaew-sc-media: block;
+		--toaew-sc-media-h: var(--toaew-sc-img-h, 280px);
+		--toaew-sc-media-min: 0px;
+	}
+
+	.toaew-sc-img-tablet-none {
+		--toaew-sc-cols: minmax(0, 1fr);
+		--toaew-sc-rows: none;
+		--toaew-sc-media: none;
+	}
 }
 
 @media (max-width: 767px) {
-	.toaew-sc__card {
-		grid-template-columns: minmax(0, 1fr);
-		align-items: start;
+	/* Phones: image on top unless another position is chosen. */
+	.elementor-widget-toaew-stacking-cards,
+	.toaew-sc-img-mobile-top {
+		--toaew-sc-cols: minmax(0, 1fr);
+		--toaew-sc-rows: auto 1fr;
+		--toaew-sc-order: -1;
+		--toaew-sc-media: block;
+		--toaew-sc-media-h: var(--toaew-sc-img-h, 220px);
+		--toaew-sc-media-min: 0px;
 	}
 
-	.toaew-sc__media {
-		order: -1;
-		min-height: 180px;
-		max-height: 240px;
+	.toaew-sc-img-mobile-right {
+		--toaew-sc-cols: minmax(0, 1fr) minmax(0, var(--toaew-sc-img-w, 40%));
+		--toaew-sc-rows: none;
+		--toaew-sc-order: 0;
+		--toaew-sc-media-h: auto;
+		--toaew-sc-media-min: 160px;
+	}
+
+	.toaew-sc-img-mobile-left {
+		--toaew-sc-cols: minmax(0, var(--toaew-sc-img-w, 40%)) minmax(0, 1fr);
+		--toaew-sc-rows: none;
+		--toaew-sc-order: -1;
+		--toaew-sc-media-h: auto;
+		--toaew-sc-media-min: 160px;
+	}
+
+	.toaew-sc-img-mobile-bottom {
+		--toaew-sc-rows: 1fr auto;
+		--toaew-sc-order: 1;
+	}
+
+	.toaew-sc-img-mobile-none {
+		--toaew-sc-rows: none;
+		--toaew-sc-media: none;
+	}
+
+	.toaew-sc__body {
+		justify-content: var(--toaew-sc-v, flex-start);
 	}
 
 	.toaew-sc-mobile-plain-yes .toaew-sc__item {
@@ -172,6 +460,15 @@ span.toaew-sc__title {
 
 	.toaew-sc-mobile-plain-yes .toaew-sc {
 		gap: 1.25rem;
+	}
+
+	.toaew-sc-mobile-plain-yes .toaew-sc::after {
+		display: none;
+	}
+
+	.toaew-sc-mobile-plain-yes .toaew-sc__anchor {
+		top: calc(var(--toaew-sc-top) * -1);
+		margin-bottom: -1.25rem;
 	}
 }
 

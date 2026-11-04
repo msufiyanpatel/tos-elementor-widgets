@@ -4,7 +4,7 @@ Tags: elementor, widgets, page builder, pricing table, tabs
 Requires at least: 6.3
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 0.9.6
+Stable tag: 0.9.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -80,7 +80,7 @@ Numbered journey steps with icons plus a row of value highlights.
 
 = Added in 1.20.0 =
 
-**17. TOS Stacking Cards** — cards pin and stack while scrolling; cards underneath scale down and dim; each card's own colours or the same (Global) colours for all.
+**17. TOS Stacking Cards** — cards pin and stack while scrolling; cards underneath scale down and dim; equal heights, hold at the end, image position per device, text position and alignment, whole-card link, icon, badge, two buttons, automatic numbering, or an Elementor template as the card; each card's own colours or the same (Global) colours for all.
 **18. TOS Scroll Image Sequence** — Apple-style frame scrubbing on a canvas with progressive preloading, phone frame-skipping, timed captions.
 **19. TOS Sticky Split Section** — sticky media column that cross-fades as steps scroll past; stacks on tablet/mobile.
 **20. TOS Scroll Timeline** — line fills with scroll, milestones activate; alternating or single-side layout.
@@ -213,6 +213,9 @@ The plugin clears Elementor's generated CSS automatically after each update. If 
 * No dedicated unit/integration test suite ships with the plugin.
 
 == Changelog ==
+
+= 0.9.7 =
+* Stacking Cards: portrait images, uneven heights, cards taller than the screen and the stack's exit are fixed; hold at the end; new layout options (image position per device, width, height, fit, focus; text position and alignment) and content options (whole-card link, icon, badge, second button, automatic numbering, Elementor template as a card); per-card ID (link to a card from the header) and CSS classes; card text uses the rich text editor.
 
 = 0.9.6 =
 * Many more style options on 43 widgets: box, text, image, icon and button controls with Normal / Hover / Active tabs and per-device sizes.

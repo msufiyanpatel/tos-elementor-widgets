@@ -1,5 +1,33 @@
 == Changelog ==
 
+= 0.9.7 (2026-11-04) =
+
+* TOS Stacking Cards, fixes:
+  - An image no longer sets the card's height: a portrait photo made its card
+    taller than the screen and pushed it out of the stack.
+  - New Equal Height Cards option (on by default): all cards take the height
+    of the tallest one that fits the screen, so the stack lines up.
+  - A card taller than the screen scrolls into full view before it pins, so
+    long text on phones can be read.
+  - The stack now leaves as one, with its peek strips intact, instead of the
+    later cards sliding over the earlier ones.
+  - New Hold At The End setting (default 20vh): the finished stack stays
+    pinned for a moment before leaving.
+  - A card without an image uses the full width.
+  - In the editor, a notice appears when a parent's Overflow setting stops
+    the cards from pinning.
+  - Tabbing to a link on a covered card scrolls that card back into view.
+* TOS Stacking Cards, layout: image position per device (now also Bottom),
+  image width and height, fit and focus point (also per card), text position
+  (top, center, bottom, space between) and alignment.
+* TOS Stacking Cards, content: whole-card link, icon, badge (above the text or
+  in a corner, with its own colour), second button, automatic 01 / 02 / 03
+  numbering, and an Elementor template as the card's content.
+* TOS Stacking Cards, per card: Card ID (link to a card from anywhere, e.g. a
+  header link to #pricing; it lands with that card on top, also when the card
+  is covered) and Card CSS Classes. Card text now uses the rich text editor:
+  bold, links, bullet and numbered lists.
+
 = 0.9.6 (2026-10-29) =
 
 * New style kit: every widget (except the three button widgets and the

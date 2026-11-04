@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: TOS Design for Elementor 0.9.6\n"
+"Project-Id-Version: TOS Design for Elementor 0.9.7\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-29 18:51+0500\n"
+"POT-Creation-Date: 2026-11-04 21:31+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -120,7 +120,8 @@ msgstr ""
 
 #: includes/class-extensions.php:350 includes/trait-style-kit.php:381
 #: includes/trait-style-kit.php:402 includes/trait-style-kit.php:417
-#: widgets/class-review-carousel.php:787 widgets/class-testimonial-wall.php:746
+#: widgets/class-review-carousel.php:787 widgets/class-stacking-cards.php:571
+#: widgets/class-testimonial-wall.php:746
 msgid "Default"
 msgstr ""
 
@@ -150,7 +151,7 @@ msgstr ""
 #: widgets/class-physics-playground.php:174
 #: widgets/class-scroll-gallery.php:194 widgets/class-scroll-timeline.php:136
 #: widgets/class-scroll-timeline.php:437 widgets/class-smart-header.php:351
-#: widgets/class-stacking-cards.php:122
+#: widgets/class-stacking-cards.php:235
 msgid "Image"
 msgstr ""
 
@@ -519,8 +520,8 @@ msgstr ""
 #: widgets/class-review-showcase.php:145 widgets/class-scroll-timeline.php:105
 #: widgets/class-scroll-timeline.php:414 widgets/class-scroll-timeline.php:435
 #: widgets/class-scrollable-tabs.php:300 widgets/class-scrollable-tabs.php:367
-#: widgets/class-spotlight-cards.php:102 widgets/class-stacking-cards.php:101
-#: widgets/class-stacking-cards.php:490 widgets/class-stacking-cards.php:538
+#: widgets/class-spotlight-cards.php:102 widgets/class-stacking-cards.php:212
+#: widgets/class-stacking-cards.php:903 widgets/class-stacking-cards.php:957
 msgid "Title"
 msgstr ""
 
@@ -586,7 +587,7 @@ msgstr ""
 
 #: includes/class-query.php:313 widgets/class-case-study-showcase.php:137
 #: widgets/class-case-study-showcase.php:552 widgets/class-posts-grid.php:300
-#: widgets/class-review-carousel.php:809 widgets/class-stacking-cards.php:332
+#: widgets/class-review-carousel.php:809 widgets/class-stacking-cards.php:745
 #: widgets/class-testimonial-boxes.php:402
 #: widgets/class-testimonial-marquee.php:498
 #: widgets/class-testimonial-wall.php:766
@@ -969,8 +970,8 @@ msgstr ""
 #: widgets/class-scroll-timeline.php:499 widgets/class-scroll-video.php:425
 #: widgets/class-smart-header.php:448 widgets/class-smart-header.php:907
 #: widgets/class-smart-header.php:1213 widgets/class-spotlight-cards.php:113
-#: widgets/class-stacking-cards.php:112 widgets/class-stacking-cards.php:499
-#: widgets/class-stacking-cards.php:539 widgets/class-testimonial-wall.php:876
+#: widgets/class-stacking-cards.php:224 widgets/class-stacking-cards.php:912
+#: widgets/class-stacking-cards.php:958 widgets/class-testimonial-wall.php:876
 #: widgets/class-testimonial-wall.php:1031 widgets/class-text-effects.php:84
 #: widgets/class-text-effects.php:140 widgets/class-text-ticker.php:133
 #: widgets/class-text-ticker.php:178
@@ -993,7 +994,9 @@ msgstr ""
 #: widgets/class-process-flow.php:301 widgets/class-process-flow.php:382
 #: widgets/class-scrollable-tabs.php:378 widgets/class-smart-header.php:619
 #: widgets/class-smart-header.php:707 widgets/class-spotlight-cards.php:90
-#: widgets/class-stats-counter.php:95 widgets/class-stats-counter.php:332
+#: widgets/class-stacking-cards.php:180 widgets/class-stacking-cards.php:946
+#: widgets/class-stacking-cards.php:959 widgets/class-stats-counter.php:95
+#: widgets/class-stats-counter.php:332
 #: widgets/class-vertical-image-tabs.php:208
 msgid "Icon"
 msgstr ""
@@ -1037,7 +1040,7 @@ msgid "Max Width"
 msgstr ""
 
 #: includes/trait-style-kit.php:207 includes/trait-style-kit.php:545
-#: widgets/class-review-carousel.php:907 widgets/class-stacking-cards.php:411
+#: widgets/class-review-carousel.php:907 widgets/class-stacking-cards.php:824
 #: widgets/class-vertical-image-tabs.php:637
 msgid "Min Height"
 msgstr ""
@@ -1059,7 +1062,7 @@ msgstr ""
 #: widgets/class-scroll-text-fill.php:395 widgets/class-scroll-timeline.php:358
 #: widgets/class-scroll-video.php:699 widgets/class-scrollable-tabs.php:466
 #: widgets/class-smart-header.php:1192 widgets/class-spotlight-cards.php:253
-#: widgets/class-stacking-cards.php:428 widgets/class-testimonial-boxes.php:351
+#: widgets/class-stacking-cards.php:841 widgets/class-testimonial-boxes.php:351
 #: widgets/class-testimonial-boxes.php:442
 #: widgets/class-testimonial-marquee.php:536
 #: widgets/class-testimonial-wall.php:804
@@ -1165,8 +1168,10 @@ msgstr ""
 #: widgets/class-pricing-toggle.php:169 widgets/class-review-carousel.php:946
 #: widgets/class-scroll-text-fill.php:311
 #: widgets/class-scroll-text-fill.php:411 widgets/class-scroll-video.php:155
-#: widgets/class-smart-header.php:808 widgets/class-stacking-cards.php:222
-#: widgets/class-stats-counter.php:263 widgets/class-testimonial-boxes.php:569
+#: widgets/class-smart-header.php:808 widgets/class-stacking-cards.php:272
+#: widgets/class-stacking-cards.php:488 widgets/class-stacking-cards.php:554
+#: widgets/class-stacking-cards.php:591 widgets/class-stats-counter.php:263
+#: widgets/class-testimonial-boxes.php:569
 #: widgets/class-testimonial-wall.php:1044 widgets/class-text-effects.php:167
 #: widgets/class-vertical-image-tabs.php:295
 msgid "Left"
@@ -1194,6 +1199,8 @@ msgstr ""
 #: widgets/class-scroll-text-fill.php:315
 #: widgets/class-scroll-text-fill.php:415 widgets/class-scroll-video.php:152
 #: widgets/class-scroll-video.php:458 widgets/class-smart-header.php:809
+#: widgets/class-stacking-cards.php:269 widgets/class-stacking-cards.php:551
+#: widgets/class-stacking-cards.php:573 widgets/class-stacking-cards.php:595
 #: widgets/class-stats-counter.php:267 widgets/class-testimonial-boxes.php:573
 #: widgets/class-testimonial-wall.php:1048 widgets/class-text-effects.php:171
 msgid "Center"
@@ -1223,8 +1230,9 @@ msgstr ""
 #: widgets/class-pricing-toggle.php:177 widgets/class-review-carousel.php:954
 #: widgets/class-scroll-text-fill.php:319
 #: widgets/class-scroll-text-fill.php:419 widgets/class-scroll-video.php:156
-#: widgets/class-stacking-cards.php:221 widgets/class-stats-counter.php:271
-#: widgets/class-testimonial-boxes.php:577
+#: widgets/class-stacking-cards.php:273 widgets/class-stacking-cards.php:487
+#: widgets/class-stacking-cards.php:555 widgets/class-stacking-cards.php:599
+#: widgets/class-stats-counter.php:271 widgets/class-testimonial-boxes.php:577
 #: widgets/class-testimonial-wall.php:1052 widgets/class-text-effects.php:175
 #: widgets/class-vertical-image-tabs.php:299
 msgid "Right"
@@ -1260,7 +1268,7 @@ msgstr ""
 #: widgets/class-smart-header.php:976 widgets/class-smart-header.php:1015
 #: widgets/class-smart-header.php:1027 widgets/class-smart-header.php:1112
 #: widgets/class-smart-header.php:1186 widgets/class-smart-header.php:1212
-#: widgets/class-stacking-cards.php:354 widgets/class-testimonial-boxes.php:341
+#: widgets/class-stacking-cards.php:767 widgets/class-testimonial-boxes.php:341
 #: widgets/class-testimonial-boxes.php:410
 #: widgets/class-testimonial-marquee.php:449
 #: widgets/class-testimonial-marquee.php:550
@@ -1335,7 +1343,9 @@ msgstr ""
 #: widgets/class-bento-grid.php:810 widgets/class-chart.php:249
 #: widgets/class-image-hotspots.php:223 widgets/class-mask-zoom-hero.php:331
 #: widgets/class-physics-playground.php:564 widgets/class-pie-chart.php:324
-#: widgets/class-scroll-video.php:153 widgets/class-stacking-cards.php:223
+#: widgets/class-scroll-video.php:153 widgets/class-stacking-cards.php:270
+#: widgets/class-stacking-cards.php:489 widgets/class-stacking-cards.php:552
+#: widgets/class-stacking-cards.php:572
 msgid "Top"
 msgstr ""
 
@@ -1344,6 +1354,8 @@ msgstr ""
 #: widgets/class-bento-grid.php:812 widgets/class-chart.php:250
 #: widgets/class-image-hotspots.php:224 widgets/class-mask-zoom-hero.php:332
 #: widgets/class-pie-chart.php:325 widgets/class-scroll-video.php:154
+#: widgets/class-stacking-cards.php:271 widgets/class-stacking-cards.php:490
+#: widgets/class-stacking-cards.php:553 widgets/class-stacking-cards.php:574
 msgid "Bottom"
 msgstr ""
 
@@ -1407,7 +1419,7 @@ msgstr ""
 #: widgets/class-posts-grid.php:266 widgets/class-process-zigzag.php:289
 #: widgets/class-scroll-video.php:435 widgets/class-scroll-video.php:748
 #: widgets/class-scrollable-tabs.php:523 widgets/class-smart-header.php:783
-#: widgets/class-stacking-cards.php:132 widgets/class-stacking-cards.php:520
+#: widgets/class-stacking-cards.php:285 widgets/class-stacking-cards.php:933
 msgid "Button Text"
 msgstr ""
 
@@ -1500,7 +1512,8 @@ msgstr ""
 #: widgets/class-process-flow.php:385 widgets/class-reading-toc.php:268
 #: widgets/class-review-carousel.php:378 widgets/class-review-carousel.php:932
 #: widgets/class-scroll-timeline.php:468 widgets/class-scroll-timeline.php:505
-#: widgets/class-smart-header.php:536 widgets/class-testimonial-marquee.php:412
+#: widgets/class-smart-header.php:536 widgets/class-stacking-cards.php:449
+#: widgets/class-testimonial-marquee.php:412
 #: widgets/class-testimonial-wall.php:563 widgets/class-text-ticker.php:280
 msgid "None"
 msgstr ""
@@ -1541,7 +1554,7 @@ msgstr ""
 #: widgets/class-process-flow.php:636 widgets/class-process-flow.php:1010
 #: widgets/class-review-showcase.php:1015 widgets/class-smart-header.php:1089
 #: widgets/class-smart-header.php:1118 widgets/class-smart-header.php:1137
-#: widgets/class-smart-header.php:1214 widgets/class-stacking-cards.php:472
+#: widgets/class-smart-header.php:1214 widgets/class-stacking-cards.php:885
 #: widgets/class-testimonial-marquee.php:650
 #: widgets/class-testimonial-wall.php:1034 widgets/class-text-effects.php:326
 msgid "Typography"
@@ -1563,7 +1576,7 @@ msgstr ""
 #: widgets/class-process-zigzag.php:717 widgets/class-review-showcase.php:982
 #: widgets/class-scroll-timeline.php:392 widgets/class-scroll-video.php:683
 #: widgets/class-scrollable-tabs.php:447 widgets/class-spotlight-cards.php:234
-#: widgets/class-stacking-cards.php:366 widgets/class-testimonial-wall.php:857
+#: widgets/class-stacking-cards.php:779 widgets/class-testimonial-wall.php:857
 #: widgets/class-text-effects.php:323 widgets/class-text-ticker.php:422
 msgid "Text Color"
 msgstr ""
@@ -1915,7 +1928,7 @@ msgstr ""
 #: widgets/class-pricing-comparison-table.php:2321
 #: widgets/class-process-flow.php:844 widgets/class-process-zigzag.php:735
 #: widgets/class-review-carousel.php:893 widgets/class-scroll-gallery.php:414
-#: widgets/class-stacking-cards.php:440 widgets/class-testimonial-boxes.php:420
+#: widgets/class-stacking-cards.php:853 widgets/class-testimonial-boxes.php:420
 #: widgets/class-testimonial-marquee.php:584
 #: widgets/class-vertical-image-tabs.php:544
 #: widgets/class-vertical-image-tabs.php:615
@@ -1931,7 +1944,7 @@ msgstr ""
 #: widgets/class-animated-gradient.php:338 widgets/class-bento-grid.php:777
 #: widgets/class-infinite-canvas.php:881 widgets/class-mask-zoom-hero.php:685
 #: widgets/class-scroll-video.php:738 widgets/class-scrollable-tabs.php:513
-#: widgets/class-stacking-cards.php:507
+#: widgets/class-stacking-cards.php:920
 msgid "Button Background"
 msgstr ""
 
@@ -2094,8 +2107,8 @@ msgstr ""
 #: widgets/class-animated-gradient.php:223
 #: widgets/class-animated-gradient.php:375 widgets/class-bento-grid.php:121
 #: widgets/class-bento-grid.php:776 widgets/class-bento-grid.php:793
-#: widgets/class-stacking-cards.php:91 widgets/class-stacking-cards.php:481
-#: widgets/class-stacking-cards.php:537
+#: widgets/class-stacking-cards.php:201 widgets/class-stacking-cards.php:894
+#: widgets/class-stacking-cards.php:956
 msgid "Eyebrow"
 msgstr ""
 
@@ -2154,7 +2167,7 @@ msgstr ""
 #: widgets/class-case-study-showcase.php:394
 #: widgets/class-infinite-canvas.php:576 widgets/class-mask-zoom-hero.php:396
 #: widgets/class-pinned-split.php:143 widgets/class-process-zigzag.php:299
-#: widgets/class-scroll-video.php:444 widgets/class-stacking-cards.php:142
+#: widgets/class-scroll-video.php:444 widgets/class-stacking-cards.php:296
 msgid "Button Link"
 msgstr ""
 
@@ -2287,7 +2300,7 @@ msgstr ""
 #: widgets/class-before-after.php:194 widgets/class-chart.php:251
 #: widgets/class-infinite-canvas.php:806
 #: widgets/class-pricing-comparison-table.php:1319
-#: widgets/class-smart-header.php:581 widgets/class-stacking-cards.php:224
+#: widgets/class-smart-header.php:581 widgets/class-stacking-cards.php:491
 msgid "Hidden"
 msgstr ""
 
@@ -2367,8 +2380,8 @@ msgstr ""
 #: widgets/class-process-flow.php:770 widgets/class-process-zigzag.php:140
 #: widgets/class-scroll-timeline.php:322 widgets/class-scroll-timeline.php:433
 #: widgets/class-spotlight-cards.php:81 widgets/class-spotlight-cards.php:132
-#: widgets/class-spotlight-cards.php:270 widgets/class-stacking-cards.php:82
-#: widgets/class-stacking-cards.php:175 widgets/class-stacking-cards.php:534
+#: widgets/class-spotlight-cards.php:270 widgets/class-stacking-cards.php:144
+#: widgets/class-stacking-cards.php:403 widgets/class-stacking-cards.php:953
 #: widgets/class-testimonial-boxes.php:119
 #: widgets/class-testimonial-boxes.php:230
 #: widgets/class-testimonial-marquee.php:134
@@ -2399,7 +2412,7 @@ msgstr ""
 msgid "Small text above the title."
 msgstr ""
 
-#: widgets/class-bento-grid.php:144 widgets/class-stacking-cards.php:103
+#: widgets/class-bento-grid.php:144 widgets/class-stacking-cards.php:214
 msgid "Card title"
 msgstr ""
 
@@ -2416,6 +2429,7 @@ msgid "Button Icon"
 msgstr ""
 
 #: widgets/class-bento-grid.php:203 widgets/class-spotlight-cards.php:123
+#: widgets/class-stacking-cards.php:333
 msgid "Card Link"
 msgstr ""
 
@@ -2477,16 +2491,17 @@ msgstr ""
 msgid "Accent tint"
 msgstr ""
 
-#: widgets/class-bento-grid.php:286
+#: widgets/class-bento-grid.php:286 widgets/class-stacking-cards.php:368
 msgid "Badge Color"
 msgstr ""
 
 #: widgets/class-bento-grid.php:298 widgets/class-bento-grid.php:603
-#: widgets/class-stacking-cards.php:217
+#: widgets/class-stacking-cards.php:482
 msgid "Image Position"
 msgstr ""
 
 #: widgets/class-bento-grid.php:303 widgets/class-bento-grid.php:607
+#: widgets/class-stacking-cards.php:463
 msgid "Above the text"
 msgstr ""
 
@@ -2505,20 +2520,24 @@ msgstr ""
 #: widgets/class-bento-grid.php:316 widgets/class-bento-grid.php:636
 #: widgets/class-horizontal-scroll-gallery.php:409
 #: widgets/class-process-zigzag.php:358 widgets/class-scroll-gallery.php:397
+#: widgets/class-stacking-cards.php:246 widgets/class-stacking-cards.php:531
 #: widgets/class-testimonial-boxes.php:509
 #: widgets/class-vertical-image-tabs.php:671
 msgid "Image Fit"
 msgstr ""
 
 #: widgets/class-bento-grid.php:321 widgets/class-bento-grid.php:640
+#: widgets/class-stacking-cards.php:251 widgets/class-stacking-cards.php:535
 msgid "Cover (fill, crop)"
 msgstr ""
 
 #: widgets/class-bento-grid.php:322 widgets/class-bento-grid.php:641
+#: widgets/class-stacking-cards.php:252 widgets/class-stacking-cards.php:536
 msgid "Contain (whole image)"
 msgstr ""
 
 #: widgets/class-bento-grid.php:333 widgets/class-bento-grid.php:652
+#: widgets/class-stacking-cards.php:264 widgets/class-stacking-cards.php:547
 msgid "Image Focus Point"
 msgstr ""
 
@@ -2561,7 +2580,7 @@ msgstr ""
 #: widgets/class-bento-grid.php:417 widgets/class-journey-insights.php:162
 #: widgets/class-pinned-split.php:177 widgets/class-process-flow.php:226
 #: widgets/class-review-showcase.php:157 widgets/class-scroll-timeline.php:174
-#: widgets/class-spotlight-cards.php:150 widgets/class-stacking-cards.php:207
+#: widgets/class-spotlight-cards.php:150 widgets/class-stacking-cards.php:435
 msgid "Title HTML Tag"
 msgstr ""
 
@@ -2716,7 +2735,7 @@ msgstr ""
 msgid "Space around the image inside the card (nice with Contain)."
 msgstr ""
 
-#: widgets/class-bento-grid.php:685
+#: widgets/class-bento-grid.php:685 widgets/class-stacking-cards.php:459
 msgid "Badge Position"
 msgstr ""
 
@@ -2724,11 +2743,11 @@ msgstr ""
 msgid "Above the title"
 msgstr ""
 
-#: widgets/class-bento-grid.php:690
+#: widgets/class-bento-grid.php:690 widgets/class-stacking-cards.php:464
 msgid "Top right corner"
 msgstr ""
 
-#: widgets/class-bento-grid.php:691
+#: widgets/class-bento-grid.php:691 widgets/class-stacking-cards.php:465
 msgid "Top left corner"
 msgstr ""
 
@@ -2785,12 +2804,14 @@ msgstr ""
 #: widgets/class-bento-grid.php:774 widgets/class-mega-menu.php:503
 #: widgets/class-pricing-comparison-table.php:1780
 #: widgets/class-pricing-toggle.php:201 widgets/class-smart-header.php:1092
+#: widgets/class-stacking-cards.php:944
 msgid "Badge Background"
 msgstr ""
 
 #: widgets/class-bento-grid.php:775 widgets/class-mega-menu.php:504
 #: widgets/class-pricing-comparison-table.php:733
 #: widgets/class-pricing-toggle.php:202 widgets/class-smart-header.php:1093
+#: widgets/class-stacking-cards.php:945
 msgid "Badge Text"
 msgstr ""
 
@@ -2806,7 +2827,7 @@ msgid "Button Typography"
 msgstr ""
 
 #: widgets/class-bento-grid.php:789 widgets/class-posts-grid.php:84
-#: widgets/class-stacking-cards.php:536
+#: widgets/class-stacking-cards.php:955
 msgid "Card Images"
 msgstr ""
 
@@ -2814,7 +2835,7 @@ msgstr ""
 msgid "Card Icon"
 msgstr ""
 
-#: widgets/class-bento-grid.php:791
+#: widgets/class-bento-grid.php:791 widgets/class-stacking-cards.php:154
 msgid "Card Content"
 msgstr ""
 
@@ -2822,7 +2843,8 @@ msgstr ""
 #: widgets/class-magazine-hero.php:242 widgets/class-mega-menu.php:225
 #: widgets/class-posts-grid.php:86
 #: widgets/class-pricing-comparison-table.php:1762
-#: widgets/class-pricing-toggle.php:229
+#: widgets/class-pricing-toggle.php:229 widgets/class-stacking-cards.php:191
+#: widgets/class-stacking-cards.php:960
 msgid "Badge"
 msgstr ""
 
@@ -2856,7 +2878,7 @@ msgstr ""
 msgid "Space around"
 msgstr ""
 
-#: widgets/class-bento-grid.php:907
+#: widgets/class-bento-grid.php:907 widgets/class-stacking-cards.php:1014
 msgid "Open"
 msgstr ""
 
@@ -3632,7 +3654,7 @@ msgstr ""
 #: widgets/class-pinned-split.php:393 widgets/class-process-flow.php:554
 #: widgets/class-process-flow.php:906 widgets/class-review-showcase.php:559
 #: widgets/class-scroll-timeline.php:382 widgets/class-spotlight-cards.php:233
-#: widgets/class-stacking-cards.php:378
+#: widgets/class-stacking-cards.php:791
 msgid "Title Color"
 msgstr ""
 
@@ -4110,7 +4132,7 @@ msgid "Stage Height"
 msgstr ""
 
 #: widgets/class-image-sequence.php:216 widgets/class-pinned-split.php:298
-#: widgets/class-stacking-cards.php:242
+#: widgets/class-stacking-cards.php:626
 msgid "Sticky Offset From Top"
 msgstr ""
 
@@ -4938,7 +4960,7 @@ msgid "Name Labels On The Globe"
 msgstr ""
 
 #: widgets/class-interactive-globe.php:906
-#: widgets/class-review-carousel.php:942
+#: widgets/class-review-carousel.php:942 widgets/class-stacking-cards.php:587
 msgid "Text Alignment"
 msgstr ""
 
@@ -5542,7 +5564,7 @@ msgstr ""
 msgid "TOS Mega Menu"
 msgstr ""
 
-#: widgets/class-mega-menu.php:96
+#: widgets/class-mega-menu.php:96 widgets/class-stacking-cards.php:95
 msgid "— Select a template —"
 msgstr ""
 
@@ -5608,7 +5630,7 @@ msgstr ""
 msgid "Text editor"
 msgstr ""
 
-#: widgets/class-mega-menu.php:250
+#: widgets/class-mega-menu.php:250 widgets/class-stacking-cards.php:167
 msgid "Template"
 msgstr ""
 
@@ -6429,7 +6451,7 @@ msgstr ""
 msgid "TOS Smart Posts Grid"
 msgstr ""
 
-#: widgets/class-posts-grid.php:85 widgets/class-stacking-cards.php:535
+#: widgets/class-posts-grid.php:85 widgets/class-stacking-cards.php:954
 msgid "Card Text Area"
 msgstr ""
 
@@ -6978,7 +7000,7 @@ msgid "Header Area"
 msgstr ""
 
 #: widgets/class-pricing-comparison-table.php:1350
-#: widgets/class-stacking-cards.php:389
+#: widgets/class-stacking-cards.php:802
 msgid "Eyebrow Color"
 msgstr ""
 
@@ -7516,7 +7538,7 @@ msgstr ""
 msgid "Line Icon"
 msgstr ""
 
-#: widgets/class-process-flow.php:317 widgets/class-stacking-cards.php:93
+#: widgets/class-process-flow.php:317 widgets/class-stacking-cards.php:203
 msgid "Step"
 msgstr ""
 
@@ -7748,7 +7770,7 @@ msgid "Media Card"
 msgstr ""
 
 #: widgets/class-process-zigzag.php:598 widgets/class-spotlight-cards.php:230
-#: widgets/class-stacking-cards.php:152
+#: widgets/class-stacking-cards.php:380
 msgid "Card Background"
 msgstr ""
 
@@ -8197,7 +8219,7 @@ msgstr ""
 msgid "Gap Between Cards"
 msgstr ""
 
-#: widgets/class-review-carousel.php:452
+#: widgets/class-review-carousel.php:452 widgets/class-stacking-cards.php:694
 msgid "Equal Height Cards"
 msgstr ""
 
@@ -9967,92 +9989,221 @@ msgstr ""
 msgid "TOS Stacking Cards"
 msgstr ""
 
-#: widgets/class-stacking-cards.php:114
+#: widgets/class-stacking-cards.php:158
+msgid "Text, image and buttons"
+msgstr ""
+
+#: widgets/class-stacking-cards.php:159
+msgid "Elementor template"
+msgstr ""
+
+#: widgets/class-stacking-cards.php:168
+msgid ""
+"Design the card freely as a saved template (Templates → Saved Templates)."
+msgstr ""
+
+#: widgets/class-stacking-cards.php:192
+msgid "A short pill such as \"New\" or \"Popular\"."
+msgstr ""
+
+#: widgets/class-stacking-cards.php:226
 msgid "Describe this step, feature or benefit in a sentence or two."
 msgstr ""
 
-#: widgets/class-stacking-cards.php:153
+#: widgets/class-stacking-cards.php:250 widgets/class-stacking-cards.php:268
+msgid "Same as all cards"
+msgstr ""
+
+#: widgets/class-stacking-cards.php:309 widgets/class-stacking-cards.php:943
+msgid "Second Button Text"
+msgstr ""
+
+#: widgets/class-stacking-cards.php:320
+msgid "Second Button Link"
+msgstr ""
+
+#: widgets/class-stacking-cards.php:334
+msgid "Makes the whole card clickable. Buttons keep their own links."
+msgstr ""
+
+#: widgets/class-stacking-cards.php:345
+msgid "Card ID"
+msgstr ""
+
+#: widgets/class-stacking-cards.php:346
+msgid ""
+"Link to this card from anywhere, e.g. a header link to #pricing. Letters, "
+"numbers, - and _ only; use each ID once per page."
+msgstr ""
+
+#: widgets/class-stacking-cards.php:357
+msgid "Card CSS Classes"
+msgstr ""
+
+#: widgets/class-stacking-cards.php:358
+msgid "Added to this card for your own CSS. Separate several with spaces."
+msgstr ""
+
+#: widgets/class-stacking-cards.php:381
 msgid ""
 "Overrides Style → Card → Background for this card (unless Card Colours is "
 "set to \"Same for all cards\"). Clear it to use the Style colour."
 msgstr ""
 
-#: widgets/class-stacking-cards.php:164
+#: widgets/class-stacking-cards.php:392
 msgid "Card Text Color"
 msgstr ""
 
-#: widgets/class-stacking-cards.php:182
+#: widgets/class-stacking-cards.php:410
 msgid "Plan the launch"
 msgstr ""
 
-#: widgets/class-stacking-cards.php:187
+#: widgets/class-stacking-cards.php:415
 msgid "Design every screen"
 msgstr ""
 
-#: widgets/class-stacking-cards.php:192
+#: widgets/class-stacking-cards.php:420
 msgid "Build and test"
 msgstr ""
 
-#: widgets/class-stacking-cards.php:197
+#: widgets/class-stacking-cards.php:425
 msgid "Ship with confidence"
 msgstr ""
 
-#: widgets/class-stacking-cards.php:235
+#: widgets/class-stacking-cards.php:445
+msgid "Automatic Numbering"
+msgstr ""
+
+#: widgets/class-stacking-cards.php:450
+msgid "01, 02, 03 instead of the eyebrow"
+msgstr ""
+
+#: widgets/class-stacking-cards.php:451
+msgid "01, 02, 03 before the eyebrow"
+msgstr ""
+
+#: widgets/class-stacking-cards.php:475
+msgid "Card Layout"
+msgstr ""
+
+#: widgets/class-stacking-cards.php:500
+msgid "Image Width"
+msgstr ""
+
+#: widgets/class-stacking-cards.php:501
+msgid "When the image is left or right. The text takes the rest."
+msgstr ""
+
+#: widgets/class-stacking-cards.php:514
+msgid "Image Height"
+msgstr ""
+
+#: widgets/class-stacking-cards.php:515
+msgid "When the image is on top or at the bottom."
+msgstr ""
+
+#: widgets/class-stacking-cards.php:566
+msgid "Text Position"
+msgstr ""
+
+#: widgets/class-stacking-cards.php:567
+msgid ""
+"\"Space between\" keeps the text at the top and the buttons at the bottom."
+msgstr ""
+
+#: widgets/class-stacking-cards.php:575
+msgid "Space between"
+msgstr ""
+
+#: widgets/class-stacking-cards.php:619
 msgid "Stacking"
 msgstr ""
 
-#: widgets/class-stacking-cards.php:243
+#: widgets/class-stacking-cards.php:627
 msgid "Increase this when the site has a sticky header."
 msgstr ""
 
-#: widgets/class-stacking-cards.php:260
+#: widgets/class-stacking-cards.php:644
 msgid "Peek Offset"
 msgstr ""
 
-#: widgets/class-stacking-cards.php:261
+#: widgets/class-stacking-cards.php:645
 msgid "How much of each previous card stays visible above the next one."
 msgstr ""
 
-#: widgets/class-stacking-cards.php:275
+#: widgets/class-stacking-cards.php:659
 msgid "Scroll Space Between Cards"
 msgstr ""
 
-#: widgets/class-stacking-cards.php:292
+#: widgets/class-stacking-cards.php:676
+msgid "Hold At The End"
+msgstr ""
+
+#: widgets/class-stacking-cards.php:677
+msgid ""
+"Extra scrolling while the finished stack stays pinned, before it leaves."
+msgstr ""
+
+#: widgets/class-stacking-cards.php:695
+msgid ""
+"All cards take the height of the tallest one that fits the screen, so the "
+"stack lines up."
+msgstr ""
+
+#: widgets/class-stacking-cards.php:705
 msgid "Scale Down Per Card"
 msgstr ""
 
-#: widgets/class-stacking-cards.php:305
+#: widgets/class-stacking-cards.php:718
 msgid "Dim Per Card"
 msgstr ""
 
-#: widgets/class-stacking-cards.php:318
+#: widgets/class-stacking-cards.php:731
 msgid "Plain List On Mobile"
 msgstr ""
 
-#: widgets/class-stacking-cards.php:319
+#: widgets/class-stacking-cards.php:732
 msgid "Below 768px, show the cards as a normal list without pinning."
 msgstr ""
 
-#: widgets/class-stacking-cards.php:340
+#: widgets/class-stacking-cards.php:753
 msgid "Card Colours"
 msgstr ""
 
-#: widgets/class-stacking-cards.php:341
+#: widgets/class-stacking-cards.php:754
 msgid ""
 "\"Same for all cards\" uses the Background and Text colours below (Global "
 "Colors included) on every card and ignores the colours set on each card."
 msgstr ""
 
-#: widgets/class-stacking-cards.php:345
+#: widgets/class-stacking-cards.php:758
 msgid "Each card's own colours (if set)"
 msgstr ""
 
-#: widgets/class-stacking-cards.php:346
+#: widgets/class-stacking-cards.php:759
 msgid "Same for all cards"
 msgstr ""
 
-#: widgets/class-stacking-cards.php:400
+#: widgets/class-stacking-cards.php:813
 msgid "Text Paragraph Color"
+msgstr ""
+
+#: widgets/class-stacking-cards.php:942
+msgid "Second Button Background"
+msgstr ""
+
+#: widgets/class-stacking-cards.php:961
+msgid "First Button"
+msgstr ""
+
+#: widgets/class-stacking-cards.php:962
+msgid "Second Button"
+msgstr ""
+
+#: widgets/class-stacking-cards.php:991
+msgid ""
+"A parent container has Overflow set to Hidden, Auto or Scroll, which stops "
+"these cards from pinning. Set its Overflow to Default."
 msgstr ""
 
 #: widgets/class-stats-counter.php:56

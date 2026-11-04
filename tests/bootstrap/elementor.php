@@ -188,10 +188,17 @@ abstract class Widget_Base extends Controls_Stack_Stub {
 		$out    = array();
 		$values = $this->defaults();
 		foreach ( $this->controls as $id => $c ) {
-			if ( ! empty( $c['prefix_class'] ) ) {
-				$v = $values[ $id ] ?? '';
-				if ( '' !== $v ) { $out[] = $c['prefix_class'] . $v; }
+			if ( empty( $c['prefix_class'] ) ) { continue; }
+			if ( ! empty( $c['responsive'] ) && false !== strpos( $c['prefix_class'], '%s' ) ) {
+				// As Elementor: one class per device, '%s' = '' / -tablet / -mobile.
+				foreach ( array( '' => '', '-tablet' => '_tablet', '-mobile' => '_mobile' ) as $device => $suffix ) {
+					$v = $values[ $id . $suffix ] ?? ( $c[ ltrim( $suffix, '_' ) . '_default' ] ?? ( '' === $suffix ? ( $c['default'] ?? '' ) : '' ) );
+					if ( '' !== $v ) { $out[] = sprintf( $c['prefix_class'], $device ) . $v; }
+				}
+				continue;
 			}
+			$v = $values[ $id ] ?? '';
+			if ( '' !== $v ) { $out[] = $c['prefix_class'] . $v; }
 		}
 		return implode( ' ', $out );
 	}

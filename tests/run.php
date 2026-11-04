@@ -579,6 +579,45 @@ foreach ( array( 'TOAEW_Widget_Scroll_Text_Fill' => 'text_align', 'TOAEW_Widget_
 }
 
 // ---------------------------------------------------------------------
+// Stacking Cards: layout + content options.
+// ---------------------------------------------------------------------
+$sc_cards = array(
+	array( '_id' => 'a', 'title' => 'One <b>', 'eyebrow' => 'Step', 'text' => 'T', 'image' => array( 'url' => 'x.jpg' ), 'badge' => 'New', 'link' => array( 'url' => 'https://example.test/card' ), 'button_text' => 'A', 'button_link' => array( 'url' => 'https://example.test/a' ), 'button2_text' => 'B', 'button2_link' => array( 'url' => 'https://example.test/b' ), 'icon' => array( 'value' => 'fas fa-star' ) ),
+	array( '_id' => 'b', 'title' => 'No image', 'eyebrow' => 'Step', 'image' => array() ),
+	array( '_id' => 'c', 'card_type' => 'template', 'template_id' => '0', 'title' => 'Hidden title', 'image' => array( 'url' => 'y.jpg' ), 'link' => array( 'url' => 'https://example.test/ignored' ) ),
+);
+$html = render_widget( 'TOAEW_Widget_Stacking_Cards', array( 'cards' => $sc_cards, 'numbering' => 'prefix', 'badge_position' => 'corner-left' ) );
+check( 'stacking: equal height on by default', false !== strpos( $html, 'toaew-sc toaew-sc--equal' ) );
+check( 'stacking: image card marked, no-image card not', 1 === substr_count( $html, 'toaew-sc__card has-media' ) );
+check( 'stacking: whole-card link + two buttons', false !== strpos( $html, 'toaew-sc__cover' ) && false !== strpos( $html, 'https://example.test/card' ) && false !== strpos( $html, 'toaew-sc__btn--1' ) && false !== strpos( $html, 'toaew-sc__btn--2' ) );
+check( 'stacking: numbers + eyebrow', false !== strpos( $html, 'toaew-sc__num">01<' ) && false !== strpos( $html, 'toaew-sc__num">02<' ) && false !== strpos( $html, 'Step' ) );
+check( 'stacking: corner badge + icon', false !== strpos( $html, 'toaew-sc__badge--corner-left">New' ) && false !== strpos( $html, 'toaew-sc__icon' ) );
+check( 'stacking: title escaped', false === strpos( $html, 'One <b>' ) );
+check( 'stacking: template card renders no text, image or link', false !== strpos( $html, 'is-template' ) && false !== strpos( $html, 'toaew-sc__template' ) && false === strpos( $html, 'Hidden title' ) && false === strpos( $html, 'y.jpg' ) && false === strpos( $html, 'example.test/ignored' ) );
+$html = render_widget( 'TOAEW_Widget_Stacking_Cards', array( 'cards' => $sc_cards, 'numbering' => 'replace', 'badge_position' => '"><x', 'equal_height' => '' ) );
+check( 'stacking: numbers replace the eyebrow', false === strpos( $html, 'Step' ) );
+check( 'stacking: badge position whitelisted, equal height off', false !== strpos( $html, 'toaew-sc__badge--inline' ) && false === strpos( $html, '"><x' ) && false === strpos( $html, 'toaew-sc--equal' ) );
+$sw = new TOAEW_Widget_Stacking_Cards( array( 'id' => 'sc001', 'settings' => array( 'image_position' => 'left', 'image_position_tablet' => 'top', 'image_width' => array( 'size' => 35, 'unit' => '%' ) ) ) );
+$sc = $sw->get_controls();
+check( 'stacking: image position per device', ! empty( $sc['image_position']['responsive'] ) && false !== strpos( $sw->get_prefix_classes(), 'toaew-sc-img-left' ) && false !== strpos( $sw->get_prefix_classes(), 'toaew-sc-img-tablet-top' ) && false !== strpos( $sw->get_prefix_classes(), 'toaew-sc-img-mobile-top' ) );
+check( 'stacking: image width writes on the wrapper', false !== strpos( $sw->get_css(), '.elementor-element-sc001{--toaew-sc-img-w: 35%;}' ) );
+check( 'stacking: layout controls', isset( $sc['content_v']['options']['space-between'], $sc['content_h'], $sc['image_fit'], $sc['image_focus'], $sc['image_height'], $sc['end_hold'], $sc['cards']['fields']['template_id'], $sc['cards']['fields']['image_fit'] ) );
+$sc_css = file_get_contents( TOAEW_PLUGIN_DIR . 'assets/css/stacking-cards.css' );
+check( 'stacking: image is out of flow (never sets card height)', 1 === preg_match( '/\.toaew-sc__media img,\s*\.toaew-sc__img \{\s*position: absolute;/', $sc_css ) );
+check( 'stacking: every image position has its CSS', false !== strpos( $sc_css, '.toaew-sc-img-tablet-bottom' ) && false !== strpos( $sc_css, '.toaew-sc-img-mobile-bottom' ) && false !== strpos( $sc_css, '.toaew-sc-img-bottom' ) );
+
+$html = render_widget( 'TOAEW_Widget_Stacking_Cards', array( 'cards' => array(
+	array( '_id' => 'a', 'title' => 'A', 'card_id' => '#Pricing plan"><x', 'card_class' => 'my-card  second"><x', 'text' => "<p>Hi <strong>bold</strong></p><ul><li>Point</li></ul><script>alert(1)</script>" ),
+	array( '_id' => 'b', 'title' => 'B', 'text' => 'Plain' ),
+) ) );
+check( 'stacking: card ID sanitised, on a marker before the card', false !== strpos( $html, '<span class="toaew-sc__anchor" id="Pricingplanx"' ) && false === strpos( $html, '"><x' ) );
+check( 'stacking: marker only when an ID is set', 1 === substr_count( $html, 'toaew-sc__anchor' ) );
+check( 'stacking: card classes sanitised, on the card', false !== strpos( $html, 'toaew-sc__card my-card secondx' ) );
+check( 'stacking: rich text kept, scripts removed', false !== strpos( $html, '<strong>bold</strong>' ) && false !== strpos( $html, '<li>Point</li>' ) && false === strpos( $html, '<script' ) );
+$sc = ( new TOAEW_Widget_Stacking_Cards() )->get_controls();
+check( 'stacking: text uses the rich editor', 'wysiwyg' === ( $sc['cards']['fields']['text']['type'] ?? '' ) && isset( $sc['cards']['fields']['card_id'], $sc['cards']['fields']['card_class'] ) );
+
+// ---------------------------------------------------------------------
 // JavaScript syntax (needs node).
 // ---------------------------------------------------------------------
 $node = trim( (string) shell_exec( 'command -v node 2>/dev/null' ) );
