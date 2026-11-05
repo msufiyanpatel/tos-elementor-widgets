@@ -1,5 +1,29 @@
 == Changelog ==
 
+= 0.9.8 (2026-11-05) =
+
+* New widget, TOS Color Pop Sections: a dot or any of 9 shapes, placed anywhere
+  or as the full stop of a big title, shows the next section's colour; on
+  scroll, tap or mouse over it grows until it fills the screen and the section
+  changes. The old content fades out and the new title slides in line by line.
+  Colour grows with the scroll (with smoothing) or pops by itself; space for a
+  sticky header; scroll hint; shape, colour, size and position per section;
+  text, image or an Elementor template as content; section ID and CSS classes.
+  Also: shape colour, icon and text in the shape, growth on mouse over, rotation
+  while growing, growth curve; progress dots or numbers (click to jump); change
+  by itself in tap mode; plain sections on phones; hold at the end; per section
+  alignment, image position, background fit and overlay; second button.
+* New widget, TOS Hover Color Section: hovering, tapping or tabbing to a button
+  changes the background and text colours of the widget, its container, the
+  outermost section, the whole page or any element by CSS selector, with a fade,
+  a wipe in any direction or colour growing from the button, the mouse or the
+  center. Also: change on mouse over or click, start with a chosen button, swap
+  the title, text and image per button, buttons in their own colours, waits
+  before changing and going back, first tap previews on phones.
+* TOS Bento Grid, per card: Card ID (link to a card from anywhere, e.g. a
+  header link to #pricing) and Card CSS Classes. New Space Above A Linked Card
+  setting (default 24px), so a sticky header does not cover the card.
+
 = 0.9.7 (2026-11-04) =
 
 * TOS Stacking Cards, fixes:

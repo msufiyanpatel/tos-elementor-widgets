@@ -341,6 +341,56 @@ abstract class TOAEW_Widget_Base extends \Elementor\Widget_Base {
 	}
 
 	/**
+	 * Saved Elementor templates, for a template picker control. The list is
+	 * only fetched in the editor / admin, never on a normal page view.
+	 *
+	 * @return array<string, string>
+	 */
+	protected function toaew_saved_template_options() {
+		$options = array( '' => esc_html__( '— Select a template —', 'techoven-aew' ) );
+		if ( ! is_admin() && ! wp_doing_ajax() && ! isset( $_GET['elementor-preview'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only context check.
+			return $options;
+		}
+		$ids = get_posts(
+			array(
+				'post_type'      => 'elementor_library',
+				'post_status'    => 'publish',
+				'posts_per_page' => 200,
+				'orderby'        => 'title',
+				'order'          => 'ASC',
+				'fields'         => 'ids',
+				'no_found_rows'  => true,
+			)
+		);
+		foreach ( $ids as $id ) {
+			$options[ (string) $id ] = get_the_title( $id ) . ' (#' . $id . ')';
+		}
+		return $options;
+	}
+
+	/**
+	 * Print a saved Elementor template, guarding against a template that
+	 * contains the widget showing it.
+	 *
+	 * @param int $template_id Template post ID.
+	 * @return void
+	 */
+	protected function toaew_print_saved_template( $template_id ) {
+		static $depth = 0;
+
+		$template_id = absint( $template_id );
+		if ( ! $template_id || $depth > 1 || ! class_exists( '\Elementor\Plugin' ) || ! isset( \Elementor\Plugin::$instance->frontend ) ) {
+			return;
+		}
+		if ( 'publish' !== get_post_status( $template_id ) && ! current_user_can( 'edit_post', $template_id ) ) {
+			return;
+		}
+		++$depth;
+		echo \Elementor\Plugin::$instance->frontend->get_builder_content_for_display( $template_id, true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor renders and escapes its own content.
+		--$depth;
+	}
+
+	/**
 	 * Whether the widget is being rendered inside the Elementor editor.
 	 *
 	 * @return bool

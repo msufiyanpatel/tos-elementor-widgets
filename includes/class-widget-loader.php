@@ -75,6 +75,9 @@ class TOAEW_Widget_Loader {
 		'class-posts-filter.php',
 		'class-magazine-hero.php',
 		'class-reading-toc.php',
+		// 0.9.8.
+		'class-color-pop.php',
+		'class-hover-color-section.php',
 	);
 
 	/**

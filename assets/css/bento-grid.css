@@ -39,6 +39,7 @@
 	text-align: var(--toaew-bento-ta, left);
 	transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 	isolation: isolate;
+	scroll-margin-top: var(--toaew-bento-anchor, 24px);
 }
 
 /* ---- Media ----------------------------------------------------------------- */

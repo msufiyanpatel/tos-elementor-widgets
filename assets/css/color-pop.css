@@ -1,0 +1,595 @@
+/**
+ * TOS Color Pop Sections — scoped under .toaew-cpop / --toaew-cpop-*.
+ */
+
+.toaew-cpop {
+	--toaew-cpop-h: 100vh;
+	--toaew-cpop-step: 140vh;
+	--toaew-cpop-top: 0px;
+	--toaew-cpop-stop: 0.2em;
+	--toaew-cpop-count: 1;
+	--toaew-cpop-dot-size: 64px;
+	--toaew-cpop-dot-x: 50%;
+	--toaew-cpop-dot-y: 82%;
+	--toaew-cpop-bg: #111827;
+	--toaew-cpop-fg: #ffffff;
+
+	position: relative;
+	width: 100%;
+}
+
+.toaew-cpop *,
+.toaew-cpop *::before,
+.toaew-cpop *::after {
+	box-sizing: border-box;
+}
+
+/* Scrolling: the wrapper is as tall as the scroll distance; the stage pins. */
+.toaew-cpop--scroll {
+	height: calc(var(--toaew-cpop-h) - var(--toaew-cpop-top) + (var(--toaew-cpop-count) - 1) * var(--toaew-cpop-step) + var(--toaew-cpop-end, 0vh));
+}
+
+.toaew-cpop__end {
+	height: var(--toaew-cpop-end, 0vh);
+}
+
+.toaew-cpop__anchor {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 0;
+	height: 0;
+}
+
+.toaew-cpop--scroll .toaew-cpop__anchor {
+	top: calc(var(--toaew-cpop-i, 0) * var(--toaew-cpop-step) - var(--toaew-cpop-top));
+}
+
+.toaew-cpop__stage {
+	position: relative;
+	height: calc(var(--toaew-cpop-h) - var(--toaew-cpop-top));
+	overflow: hidden;
+}
+
+.toaew-cpop--scroll .toaew-cpop__stage {
+	position: sticky;
+	top: var(--toaew-cpop-top);
+}
+
+/* ---- Sections ------------------------------------------------------------- */
+.toaew-cpop__panel {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: var(--toaew-cpop-ai, flex-start);
+	padding: clamp(24px, 4vw, 48px);
+	overflow-y: auto;
+	background-color: var(--toaew-cpop-bg);
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+	color: var(--toaew-cpop-fg);
+	text-align: var(--toaew-cpop-ta, left);
+	visibility: hidden;
+}
+
+/* Overlay over a background image, under the content. */
+.toaew-cpop__panel::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: var(--toaew-cpop-overlay, transparent);
+	pointer-events: none;
+}
+
+.toaew-cpop:not(.is-ready) .toaew-cpop__panel:first-child,
+.toaew-cpop__panel.is-on {
+	visibility: visible;
+}
+
+.toaew-cpop__inner {
+	display: flex;
+	flex: 1 0 auto;
+	flex-direction: column;
+	gap: 1.5rem;
+	width: 100%;
+	max-width: var(--toaew-cpop-w, 100%);
+	position: relative;
+}
+
+.toaew-cpop__panel--img-left .toaew-cpop__inner,
+.toaew-cpop__panel--img-right .toaew-cpop__inner {
+	flex-direction: row;
+	gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+.toaew-cpop__panel--img-right .toaew-cpop__media {
+	order: 2;
+}
+
+.toaew-cpop__media {
+	flex: 0 1 var(--toaew-cpop-img-w, 38%);
+	align-self: center;
+	min-width: 0;
+}
+
+.toaew-cpop__panel--img-top .toaew-cpop__media {
+	flex: none;
+	align-self: var(--toaew-cpop-ai, flex-start);
+	width: var(--toaew-cpop-img-w, min(100%, 320px));
+}
+
+.toaew-cpop__img {
+	display: block;
+	width: 100%;
+	height: auto;
+	max-height: calc(var(--toaew-cpop-h) - var(--toaew-cpop-top) - 96px);
+	border-radius: 16px;
+	object-fit: cover;
+}
+
+/* Vertical position lives here: "space between" sends the eyebrow to the top,
+   the last item to the bottom and leaves the title in the middle. */
+.toaew-cpop__body {
+	display: flex;
+	flex: 1 1 0;
+	flex-direction: column;
+	gap: 1rem;
+	justify-content: var(--toaew-cpop-v, space-between);
+	align-items: var(--toaew-cpop-ai, flex-start);
+	width: 100%;
+	min-width: 0;
+}
+
+.toaew-cpop__panel--img-top .toaew-cpop__body {
+	flex: 1 0 auto;
+}
+
+.toaew-cpop__eyebrow {
+	font-size: 0.8rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	line-height: 1.3;
+	opacity: 0.75;
+	text-transform: uppercase;
+}
+
+.toaew-cpop .toaew-cpop__title {
+	width: 100%;
+	margin: 0;
+	color: inherit;
+	font-size: var(--toaew-cpop-title-size, clamp(2.25rem, 7vw, 6rem));
+	font-weight: 700;
+	letter-spacing: -0.03em;
+	line-height: 1.05;
+}
+
+/* Takes the place of a full stop; the colour shows through here (see script). */
+.toaew-cpop__stop {
+	display: inline-block;
+	width: var(--toaew-cpop-stop);
+	height: var(--toaew-cpop-stop);
+	margin-left: 0.03em;
+}
+
+/* Masks for the line-by-line title. The padding keeps the tails of g, p and y
+   inside the mask once a line has landed. */
+.toaew-cpop__line {
+	display: block;
+	margin: -0.08em 0 -0.22em;
+	padding: 0.08em 0.06em 0.22em 0;
+	overflow: hidden;
+	white-space: nowrap;
+}
+
+.toaew-cpop__slide {
+	display: block;
+	will-change: transform;
+}
+
+.toaew-cpop__hint {
+	position: absolute;
+	right: clamp(24px, 4vw, 48px);
+	bottom: clamp(24px, 4vw, 48px);
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6em;
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.toaew-cpop__hint svg {
+	width: 2em;
+	height: 2em;
+	padding: 0.4em;
+	border: 1px solid currentColor;
+	border-radius: 50%;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.toaew-cpop .toaew-cpop__text {
+	width: 100%;
+	color: inherit;
+	font-size: clamp(1rem, 1.6vw, 1.25rem);
+	line-height: 1.55;
+}
+
+.toaew-cpop__text a {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.toaew-cpop__text > :first-child {
+	margin-top: 0;
+}
+
+.toaew-cpop__text > :last-child {
+	margin-bottom: 0;
+}
+
+.toaew-cpop__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	justify-content: var(--toaew-cpop-ai, flex-start);
+}
+
+.toaew-cpop .toaew-cpop__btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+	padding: 0.8em 1.6em;
+	border: 2px solid var(--toaew-cpop-fg);
+	border-radius: 999px;
+	background: var(--toaew-cpop-fg);
+	color: var(--toaew-cpop-bg);
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.toaew-cpop__btn-icon {
+	display: inline-flex;
+}
+
+.toaew-cpop__btn-icon svg {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
+
+.toaew-cpop--btn-outline .toaew-cpop__btn,
+.toaew-cpop .toaew-cpop__btn--second {
+	background: transparent;
+	color: var(--toaew-cpop-fg);
+}
+
+.toaew-cpop--btn-link .toaew-cpop__btn,
+.toaew-cpop--btn-link .toaew-cpop__btn--second {
+	padding: 0.2em 0;
+	border-width: 0 0 2px;
+	border-radius: 0;
+	background: transparent;
+	color: var(--toaew-cpop-fg);
+}
+
+.toaew-cpop a.toaew-cpop__btn:hover {
+	opacity: 0.88;
+	transform: translateY(-2px);
+}
+
+/* ---- The shape ------------------------------------------------------------ */
+/* The colour you see is the next section, cut to this shape (see the script).
+   This layer is the click target, and draws the pulse and the focus ring. */
+.toaew-cpop__dots {
+	position: absolute;
+	inset: 0;
+	z-index: 3;
+	pointer-events: none;
+}
+
+.toaew-cpop .toaew-cpop__dot {
+	position: absolute;
+	top: var(--toaew-cpop-dot-y);
+	left: var(--toaew-cpop-dot-x);
+	display: block;
+	width: var(--toaew-cpop-dot-size);
+	height: var(--toaew-cpop-dot-size);
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	color: var(--toaew-cpop-dot-ink, #ffffff);
+	font-size: 0.85rem;
+	font-weight: 700;
+	line-height: 1.1;
+	transform: translate(-50%, -50%) scale(var(--toaew-cpop-peek, 1));
+	visibility: hidden;
+}
+
+.toaew-cpop .toaew-cpop__dot:hover,
+.toaew-cpop .toaew-cpop__dot:focus {
+	background: none;
+	box-shadow: none;
+}
+
+.toaew-cpop .toaew-cpop__dot.is-on {
+	visibility: visible;
+}
+
+button.toaew-cpop__dot.is-on {
+	cursor: pointer;
+	pointer-events: auto;
+}
+
+/* A shape can be as small as a full stop: keep it easy to tap. */
+button.toaew-cpop__dot::after {
+	content: "";
+	position: absolute;
+	inset: -16px;
+}
+
+button.toaew-cpop__dot.is-busy {
+	cursor: default;
+	pointer-events: none;
+}
+
+.toaew-cpop__dot:focus-visible {
+	outline: 3px solid var(--toaew-cpop-dot-ring, #ffffff);
+	outline-offset: 6px;
+}
+
+.toaew-cpop__dot::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: var(--toaew-cpop-pulse, var(--toaew-cpop-dot-color, transparent));
+	clip-path: var(--toaew-cpop-shape, circle(50%));
+	opacity: 0;
+	pointer-events: none;
+}
+
+.toaew-cpop--pulse .toaew-cpop__dot.is-on:not(.is-busy, .is-anchored)::before {
+	animation: toaew-cpop-pulse var(--toaew-cpop-pulse-s, 2s) ease-out infinite;
+}
+
+@keyframes toaew-cpop-pulse {
+	from {
+		opacity: 0.55;
+		transform: scale(1);
+	}
+
+	70%,
+	to {
+		opacity: 0;
+		transform: scale(1.9);
+	}
+}
+
+.toaew-cpop__dot-fill,
+.toaew-cpop__dot-in {
+	position: absolute;
+	inset: 0;
+	transition: opacity 0.2s ease;
+}
+
+/* Sits over the next section's colour until the shape starts growing. */
+.toaew-cpop__dot-fill {
+	background: var(--toaew-cpop-dot-fill, transparent);
+	clip-path: var(--toaew-cpop-shape, circle(50%));
+}
+
+.toaew-cpop__dot-in {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25em;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	pointer-events: none;
+}
+
+.toaew-cpop__dot-in svg {
+	width: 1.5em;
+	height: 1.5em;
+	fill: currentColor;
+}
+
+.toaew-cpop__dot.is-busy .toaew-cpop__dot-fill,
+.toaew-cpop__dot.is-busy .toaew-cpop__dot-in {
+	opacity: 0;
+}
+
+/* ---- Scroll hint positions --------------------------------------------------- */
+.toaew-cpop--hint-bottom-center .toaew-cpop__hint {
+	right: auto;
+	left: 50%;
+	transform: translateX(-50%);
+}
+
+.toaew-cpop--hint-bottom-left .toaew-cpop__hint {
+	right: auto;
+	left: clamp(24px, 4vw, 48px);
+}
+
+.toaew-cpop--hint-top-right .toaew-cpop__hint {
+	top: clamp(24px, 4vw, 48px);
+	bottom: auto;
+}
+
+/* ---- Progress indicator ------------------------------------------------------- */
+.toaew-cpop__nav {
+	position: absolute;
+	z-index: 4;
+	display: flex;
+	gap: 10px;
+	color: var(--toaew-cpop-nav-color, var(--toaew-cpop-fg));
+	transition: color 0.25s ease;
+}
+
+.toaew-cpop__nav--right,
+.toaew-cpop__nav--left {
+	top: 50%;
+	flex-direction: column;
+	transform: translateY(-50%);
+}
+
+.toaew-cpop__nav--right {
+	right: 16px;
+}
+
+.toaew-cpop__nav--left {
+	left: 16px;
+}
+
+.toaew-cpop__nav--bottom {
+	bottom: 16px;
+	left: 50%;
+	transform: translateX(-50%);
+}
+
+.toaew-cpop .toaew-cpop__nav-item {
+	display: block;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	font-size: 0.75rem;
+	font-weight: 600;
+	line-height: 1;
+	opacity: 0.5;
+	transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+button.toaew-cpop__nav-item {
+	cursor: pointer;
+}
+
+.toaew-cpop .toaew-cpop__nav-item:hover,
+.toaew-cpop .toaew-cpop__nav-item.is-current {
+	opacity: 1;
+}
+
+.toaew-cpop__nav--dots .toaew-cpop__nav-item {
+	position: relative;
+	width: 10px;
+	height: 10px;
+}
+
+.toaew-cpop__nav--dots .toaew-cpop__nav-item::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	background: currentColor;
+}
+
+.toaew-cpop__nav--dots .toaew-cpop__nav-item.is-current {
+	transform: scale(1.4);
+}
+
+.toaew-cpop__nav-item:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+}
+
+/* ---- Phones ---------------------------------------------------------------- */
+@media (max-width: 767px) {
+	.toaew-cpop__panel--img-left .toaew-cpop__inner,
+	.toaew-cpop__panel--img-right .toaew-cpop__inner {
+		flex-direction: column;
+		align-items: var(--toaew-cpop-ai, center);
+	}
+
+	.toaew-cpop__panel--img-right .toaew-cpop__media {
+		order: 0;
+	}
+
+	.toaew-cpop__panel--img-left .toaew-cpop__media,
+	.toaew-cpop__panel--img-right .toaew-cpop__media {
+		flex: none;
+		width: var(--toaew-cpop-img-w, min(100%, 320px));
+	}
+
+	.toaew-cpop__panel--img-left .toaew-cpop__body,
+	.toaew-cpop__panel--img-right .toaew-cpop__body {
+		flex: none;
+	}
+}
+
+/* ---- Plain sections, one below the other: reduced motion, or the phone option */
+.toaew-cpop.is-stacked,
+.toaew-cpop--scroll.is-stacked {
+	height: auto;
+}
+
+.toaew-cpop.is-stacked .toaew-cpop__stage {
+	position: static;
+	height: auto;
+	overflow: visible;
+}
+
+.toaew-cpop.is-stacked .toaew-cpop__panel {
+	position: relative;
+	min-height: calc(var(--toaew-cpop-h) - var(--toaew-cpop-top));
+	visibility: visible;
+}
+
+.toaew-cpop.is-stacked .toaew-cpop__dots,
+.toaew-cpop.is-stacked .toaew-cpop__nav,
+.toaew-cpop.is-stacked .toaew-cpop__hint,
+.toaew-cpop.is-stacked .toaew-cpop__end {
+	display: none;
+}
+
+.toaew-cpop.is-stacked .toaew-cpop__stop {
+	border-radius: 50%;
+	background: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.toaew-cpop,
+	.toaew-cpop--scroll {
+		height: auto;
+	}
+
+	.toaew-cpop__stage,
+	.toaew-cpop--scroll .toaew-cpop__stage {
+		position: static;
+		height: auto;
+		overflow: visible;
+	}
+
+	.toaew-cpop__panel,
+	.toaew-cpop:not(.is-ready) .toaew-cpop__panel {
+		position: relative;
+		min-height: calc(var(--toaew-cpop-h) - var(--toaew-cpop-top));
+		visibility: visible;
+	}
+
+	.toaew-cpop__dots,
+	.toaew-cpop__nav,
+	.toaew-cpop__hint,
+	.toaew-cpop__end {
+		display: none;
+	}
+
+	.toaew-cpop__stop {
+		border-radius: 50%;
+		background: currentColor;
+	}
+}

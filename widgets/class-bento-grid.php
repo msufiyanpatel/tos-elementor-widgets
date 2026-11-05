@@ -208,6 +208,29 @@ class TOAEW_Widget_Bento_Grid extends TOAEW_Widget_Base {
 			)
 		);
 
+		$repeater->add_control(
+			'card_id',
+			array(
+				'label'       => esc_html__( 'Card ID', 'techoven-aew' ),
+				'description' => esc_html__( 'Link to this card from anywhere, e.g. a header link to #pricing. Letters, numbers, - and _ only; use each ID once per page.', 'techoven-aew' ),
+				'type'        => \Elementor\Controls_Manager::TEXT,
+				'default'     => '',
+				'ai'          => array( 'active' => false ),
+				'separator'   => 'before',
+			)
+		);
+
+		$repeater->add_control(
+			'card_class',
+			array(
+				'label'       => esc_html__( 'Card CSS Classes', 'techoven-aew' ),
+				'description' => esc_html__( 'Added to this card for your own CSS. Separate several with spaces.', 'techoven-aew' ),
+				'type'        => \Elementor\Controls_Manager::TEXT,
+				'default'     => '',
+				'ai'          => array( 'active' => false ),
+			)
+		);
+
 		$repeater->end_controls_tab();
 		$repeater->start_controls_tab( 'card_tab_layout', array( 'label' => esc_html__( 'Layout', 'techoven-aew' ) ) );
 
@@ -418,6 +441,20 @@ class TOAEW_Widget_Bento_Grid extends TOAEW_Widget_Base {
 				'type'    => \Elementor\Controls_Manager::SELECT,
 				'default' => 'h3',
 				'options' => toaew_heading_tag_options(),
+			)
+		);
+
+		$this->add_responsive_control(
+			'anchor_offset',
+			array(
+				'label'       => esc_html__( 'Space Above A Linked Card', 'techoven-aew' ),
+				'description' => esc_html__( 'Used when a link jumps to a Card ID. Set it a little taller than a sticky header, so the header does not cover the card.', 'techoven-aew' ),
+				'type'        => \Elementor\Controls_Manager::SLIDER,
+				'size_units'  => array( 'px' ),
+				'range'       => array( 'px' => array( 'min' => 0, 'max' => 300 ) ),
+				'selectors'   => array(
+					'{{WRAPPER}} .toaew-bento' => '--toaew-bento-anchor: {{SIZE}}{{UNIT}};',
+				),
 			)
 		);
 
@@ -898,6 +935,9 @@ class TOAEW_Widget_Bento_Grid extends TOAEW_Widget_Base {
 				$has_link = ! empty( $card['link']['url'] );
 				$btn_url  = ! empty( $card['button_link']['url'] ) ? $card['button_link'] : ( $has_link ? $card['link'] : null );
 				$item     = 'toaew-bento__card toaew-bento__card--' . $variant . ( '' !== $image ? ' has-image toaew-bento__card--media-' . $pos : '' ) . ( '' !== $style ? ' toaew-bento__card--s-' . $style : '' ) . ( $has_link ? ' is-linked' : '' ) . ' elementor-repeater-item-' . sanitize_html_class( $card['_id'] ?? (string) $index );
+				$extra    = toaew_sanitize_class_list( (string) ( $card['card_class'] ?? '' ) );
+				$item    .= '' !== $extra ? ' ' . $extra : '';
+				$card_id  = preg_replace( '/[^A-Za-z0-9_-]/', '', (string) ( $card['card_id'] ?? '' ) );
 				$link_key = 'card_link_' . $index;
 				$btn_key  = 'card_btn_' . $index;
 
@@ -916,7 +956,7 @@ class TOAEW_Widget_Bento_Grid extends TOAEW_Widget_Base {
 				}
 				$badge_html = '' !== $badge ? '<span class="toaew-bento__badge toaew-bento__badge--' . esc_attr( $badge_pos ) . '">' . esc_html( $badge ) . '</span>' : '';
 				?>
-				<article class="<?php echo esc_attr( $item ); ?>">
+				<article class="<?php echo esc_attr( $item ); ?>"<?php echo '' !== $card_id ? ' id="' . esc_attr( $card_id ) . '"' : ''; ?>>
 					<?php if ( $has_link ) : ?>
 						<a <?php $this->print_render_attribute_string( $link_key ); ?>></a>
 					<?php endif; ?>

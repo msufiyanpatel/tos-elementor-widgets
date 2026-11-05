@@ -71,68 +71,6 @@ class TOAEW_Widget_Stacking_Cards extends TOAEW_Widget_Base {
 	}
 
 	/**
-	 * Recursion guard for templates shown inside cards.
-	 *
-	 * @var int
-	 */
-	private static $toaew_depth = 0;
-
-	/**
-	 * Whether the template list is needed (editor / admin / AJAX only).
-	 *
-	 * @return bool
-	 */
-	private function toaew_needs_options() {
-		return is_admin() || wp_doing_ajax() || isset( $_GET['elementor-preview'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only context check.
-	}
-
-	/**
-	 * Saved Elementor templates for the card picker.
-	 *
-	 * @return array<string, string>
-	 */
-	private function toaew_template_options() {
-		$options = array( '' => esc_html__( '— Select a template —', 'techoven-aew' ) );
-		if ( ! $this->toaew_needs_options() ) {
-			return $options;
-		}
-		$ids = get_posts(
-			array(
-				'post_type'      => 'elementor_library',
-				'post_status'    => 'publish',
-				'posts_per_page' => 200,
-				'orderby'        => 'title',
-				'order'          => 'ASC',
-				'fields'         => 'ids',
-				'no_found_rows'  => true,
-			)
-		);
-		foreach ( $ids as $id ) {
-			$options[ (string) $id ] = get_the_title( $id ) . ' (#' . $id . ')';
-		}
-		return $options;
-	}
-
-	/**
-	 * Render a saved template inside a card, guarding against recursion.
-	 *
-	 * @param int $template_id Template post ID.
-	 * @return void
-	 */
-	private function toaew_render_template( $template_id ) {
-		$template_id = absint( $template_id );
-		if ( ! $template_id || self::$toaew_depth > 1 || ! class_exists( '\Elementor\Plugin' ) || ! isset( \Elementor\Plugin::$instance->frontend ) ) {
-			return;
-		}
-		if ( 'publish' !== get_post_status( $template_id ) && ! current_user_can( 'edit_post', $template_id ) ) {
-			return;
-		}
-		++self::$toaew_depth;
-		echo \Elementor\Plugin::$instance->frontend->get_builder_content_for_display( $template_id, true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor renders and escapes its own content.
-		--self::$toaew_depth;
-	}
-
-	/**
 	 * Register controls.
 	 *
 	 * @return void
@@ -169,7 +107,7 @@ class TOAEW_Widget_Stacking_Cards extends TOAEW_Widget_Base {
 				'type'        => \Elementor\Controls_Manager::SELECT,
 				'default'     => '',
 				'label_block' => true,
-				'options'     => $this->toaew_template_options(),
+				'options'     => $this->toaew_saved_template_options(),
 				'condition'   => array( 'card_type' => 'template' ),
 			)
 		);
@@ -1033,7 +971,7 @@ class TOAEW_Widget_Stacking_Cards extends TOAEW_Widget_Base {
 								if ( 'inline' === $badge_pos ) {
 									echo $badge_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above.
 								}
-								$this->toaew_render_template( $card['template_id'] ?? 0 );
+								$this->toaew_print_saved_template( $card['template_id'] ?? 0 );
 								?>
 							</div>
 						<?php else : ?>

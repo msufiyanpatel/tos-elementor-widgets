@@ -4,11 +4,11 @@ Tags: elementor, widgets, page builder, pricing table, tabs
 Requires at least: 6.3
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 0.9.7
+Stable tag: 0.9.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A collection of 47 advanced, style-scoped Elementor widgets by TechOven: dynamic post grids and filters, scroll-driven storytelling, mega menu, charts, comparison sliders, hotspots, animated backgrounds, pricing, marquees and more.
+A collection of 49 advanced, style-scoped Elementor widgets by TechOven: dynamic post grids and filters, scroll-driven storytelling, mega menu, charts, comparison sliders, hotspots, animated backgrounds, pricing, marquees and more.
 
 == Description ==
 
@@ -116,6 +116,10 @@ Numbered journey steps with icons plus a row of value highlights.
 **46. TOS Magazine Hero** — one lead story plus 2–4 more in five editorial layouts, from any query; stacked list or swipe carousel on phones.
 **47. TOS Reading Progress + TOC** — table of contents built from the article headings with the current section highlighted, reading progress bar and reading time ("6 min left"); sticky in a sidebar; floating pill and bottom sheet on phones.
 
+**48. TOS Color Pop Sections** — a dot or shape (circle, square, diamond, star, heart and more), placed anywhere or as the full stop of a big title, shows the next section's colour; scrolling, tapping or hovering makes it grow until it fills the screen. The old content fades, the new title slides in line by line. Text, image or an Elementor template per section.
+
+**49. TOS Hover Color Section** — hovering, tapping or tabbing to a button changes the background and text colours of the section, a parent container or the whole page, with a fade, a wipe or colour growing out of the button.
+
 Infinite Canvas, Testimonial Wall and Scroll Timeline can also take their items from posts (Content Source → Posts): featured image, title, excerpt, terms and custom fields (ACF, JetEngine, Meta Box) are mapped automatically.
 
 = More style options on every widget =
@@ -213,6 +217,10 @@ The plugin clears Elementor's generated CSS automatically after each update. If 
 * No dedicated unit/integration test suite ships with the plugin.
 
 == Changelog ==
+
+= 0.9.8 =
+* 2 new widgets: Color Pop Sections (a dot or shape grows into the next section on scroll, tap or hover) and Hover Color Section (buttons change the section's background and text colours).
+* Bento Grid: per-card ID (link to a card from the header) and CSS classes, plus a setting for the space above a linked card so a sticky header does not cover it.
 
 = 0.9.7 =
 * Stacking Cards: portrait images, uneven heights, cards taller than the screen and the stack's exit are fixed; hold at the end; new layout options (image position per device, width, height, fit, focus; text position and alignment) and content options (whole-card link, icon, badge, second button, automatic numbering, Elementor template as a card); per-card ID (link to a card from the header) and CSS classes; card text uses the rich text editor.

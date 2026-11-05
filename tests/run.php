@@ -552,7 +552,7 @@ $html = render_widget(
 		'cards'          => array(
 			array( '_id' => 'c1', 'title' => '', 'text' => 'No title', 'link' => array( 'url' => 'https://example.test/a' ), 'badge' => 'Urgent' ),
 			array( '_id' => 'c2', 'title' => 'With button', 'eyebrow' => 'Info', 'button_text' => 'Go', 'button_link' => array( 'url' => 'https://example.test/b' ), 'image' => array( 'url' => 'x.jpg' ), 'image_position' => 'left', 'card_style' => 'accent' ),
-			array( '_id' => 'c3', 'title' => 'T', 'image_position' => 'evil"><x', 'card_style' => '"><script>' ),
+			array( '_id' => 'c3', 'title' => 'T', 'image_position' => 'evil"><x', 'card_style' => '"><script>', 'card_id' => '#Pricing plan"><x', 'card_class' => 'my-card  second"><x' ),
 		),
 	)
 );
@@ -561,10 +561,118 @@ check( 'bento: corner badge + eyebrow + button', false !== strpos( $html, 'toaew
 check( 'bento: design / pattern / button classes', false !== strpos( $html, 'toaew-bento--d-dark toaew-bento--p-mosaic toaew-bento--btn-link' ) );
 check( 'bento: image left + card style', false !== strpos( $html, 'toaew-bento__card--media-left' ) && false !== strpos( $html, 'toaew-bento__card--s-accent' ) );
 check( 'bento: per-card choices whitelisted', false === strpos( $html, 'evil' ) && false === strpos( $html, '<script' ) );
+check( 'bento: card ID on the card, cleaned', 1 === preg_match( '/<article class="[^"]*elementor-repeater-item-c3[^"]*" id="Pricingplanx">/', $html ), substr( $html, 0, 600 ) );
+check( 'bento: card classes added, cleaned', 1 === preg_match( '/<article class="[^"]*elementor-repeater-item-c3 my-card second\s*x?"/', $html ), substr( $html, 0, 600 ) );
+check( 'bento: no empty id on other cards', 1 === substr_count( $html, ' id="' ) );
 $bw = new TOAEW_Widget_Bento_Grid();
 $bc = $bw->get_controls();
 check( 'bento: content alignment / image fit controls', isset( $bc['content_v_align'], $bc['content_h_align'], $bc['image_fit'], $bc['image_position'] ) && isset( $bc['content_v_align']['options']['space-between'], $bc['content_v_align']['options']['space-evenly'] ) );
+check( 'bento: card ID / classes / link offset controls', isset( $bc['cards']['fields']['card_id'], $bc['cards']['fields']['card_class'], $bc['anchor_offset'] ) );
 check( 'bento: per-card fit / position / alignment', isset( $bc['cards']['fields']['image_fit'], $bc['cards']['fields']['v_align'], $bc['cards']['fields']['h_align'], $bc['cards']['fields']['badge'], $bc['cards']['fields']['button_text'] ) );
+
+// Color Pop Sections + Hover Color Section.
+$cp_panels = array(
+	array( '_id' => 'p1', 'title' => 'One', 'text' => '<p>Hi <strong>bold</strong></p><script>alert(1)</script>', 'panel_id' => '#Pricing plan"><x', 'panel_class' => 'mine  two"><x' ),
+	array( '_id' => 'p2', 'title' => 'Two <b>', 'shape' => 'star' ),
+	array( '_id' => 'p3', 'title' => 'Three', 'shape' => '"><script>' ),
+);
+$html = render_widget( 'TOAEW_Widget_Color_Pop', array( 'panels' => $cp_panels ) );
+check( 'color pop: one shape per change, none on the last section', 2 === substr_count( $html, 'toaew-cpop__dot ' ) );
+check( 'color pop: scroll mode by default', false !== strpos( $html, 'toaew-cpop--scroll' ) && false !== strpos( $html, '--toaew-cpop-count:3' ) );
+check( 'color pop: shape can be tapped', 1 === preg_match( '/<button class="toaew-cpop__dot[^>]*type="button"/', $html ) );
+check( 'color pop: section ID and classes cleaned', false !== strpos( $html, 'id="Pricingplanx"' ) && 1 === preg_match( '/toaew-cpop__panel toaew-cpop__panel--img-top elementor-repeater-item-p1 mine two\s*x?"/', $html ) );
+check( 'color pop: text keeps bold, drops scripts', false !== strpos( $html, '<strong>bold</strong>' ) && false === stripos( $html, '<script' ) );
+check( 'color pop: shape whitelisted', false !== strpos( $html, 'data-shape="star"' ) && false !== strpos( $html, 'data-points' ) );
+check( 'color pop: next title in the shape label, escaped', false !== strpos( $html, 'aria-label="Next section: Two &lt;b&gt;"' ) );
+check( 'color pop: full stop on every title that leads on, not the last', 2 === substr_count( $html, 'toaew-cpop__stop' ) && 1 === preg_match( '/Three<\/h2>/', $html ) );
+check( 'color pop: shapes know they are placed on the title', 2 === substr_count( $html, 'data-anchored="1"' ) );
+$cp_manual = render_widget( 'TOAEW_Widget_Color_Pop', array( 'panels' => $cp_panels, 'dot_place' => 'manual' ) );
+check( 'color pop: set position has no full stop', false === strpos( $cp_manual, 'toaew-cpop__stop' ) && false === strpos( $cp_manual, 'data-anchored' ) );
+$cp_mixed = render_widget( 'TOAEW_Widget_Color_Pop', array( 'panels' => array( array( '_id' => 'a', 'title' => 'A', 'dot_place' => 'manual' ), array( '_id' => 'b', 'title' => 'B' ) ) ) );
+check( 'color pop: placement can be set per section', false === strpos( $cp_mixed, 'toaew-cpop__stop' ) );
+$cp_hint = render_widget( 'TOAEW_Widget_Color_Pop', array( 'panels' => $cp_panels, 'hint' => 'Go <b>' ) );
+check( 'color pop: scroll hint escaped, once', 1 === substr_count( $cp_hint, 'toaew-cpop__hint' ) && false !== strpos( $cp_hint, 'Go &lt;b&gt;' ) );
+check( 'color pop: no scroll hint when tapping', false === strpos( render_widget( 'TOAEW_Widget_Color_Pop', array( 'panels' => $cp_panels, 'trigger' => 'tap', 'hint' => 'Go' ) ), 'toaew-cpop__hint' ) );
+$html = render_widget( 'TOAEW_Widget_Color_Pop', array( 'panels' => $cp_panels, 'trigger' => 'scroll' ) );
+check( 'color pop: scroll only has no button', false === strpos( $html, '<button' ) && 2 === substr_count( $html, 'toaew-cpop__dot ' ) );
+$html = render_widget( 'TOAEW_Widget_Color_Pop', array( 'panels' => $cp_panels, 'trigger' => 'tap', 'loop' => 'yes' ) );
+check( 'color pop: tap mode with loop has a shape on every section', false !== strpos( $html, 'toaew-cpop--tap' ) && 3 === substr_count( $html, 'toaew-cpop__dot ' ) );
+foreach ( array( 'circle', 'square', 'rounded', 'diamond', 'triangle', 'hexagon', 'star', 'heart', 'plus' ) as $cp_shape ) {
+	$cp_css = TOAEW_Widget_Color_Pop::toaew_shape_css( $cp_shape );
+	check( "color pop: shape css $cp_shape", '' !== $cp_css && false === strpos( $cp_css, 'polygon()' ) );
+}
+foreach ( array( 'star', 'heart', 'triangle' ) as $cp_shape ) {
+	$cp_in = true;
+	foreach ( TOAEW_Widget_Color_Pop::toaew_shape_points( $cp_shape ) as $cp_point ) {
+		$cp_in = $cp_in && $cp_point[0] >= 0 && $cp_point[0] <= 100 && $cp_point[1] >= 0 && $cp_point[1] <= 100;
+	}
+	check( "color pop: $cp_shape stays inside its box", $cp_in );
+}
+
+$hcs_buttons = array(
+	array( '_id' => 'b1', 'label' => 'Linked', 'link' => array( 'url' => 'https://example.test/x' ), 'bg' => '#f00', 'fg' => '#fff', 'button_id' => 'my btn', 'button_class' => 'cta"><x' ),
+	array( '_id' => 'b2', 'label' => 'Plain <i>', 'bg' => '#00f', 'fg' => '#000' ),
+);
+$html = render_widget( 'TOAEW_Widget_Hover_Color_Section', array( 'buttons' => $hcs_buttons, 'effect' => 'circle', 'target' => 'evil"' ) );
+check( 'hover section: link and plain button', 1 === preg_match( '/<a [^>]*href="https:\/\/example\.test\/x"/', $html ) && 1 === preg_match( '/<button [^>]*type="button"/', $html ) );
+check( 'hover section: one colour layer per button', 2 === substr_count( $html, 'toaew-hcs__layer ' ) );
+check( 'hover section: choices whitelisted', false !== strpos( $html, 'toaew-hcs--circle' ) && false !== strpos( $html, 'toaew-hcs--to-self' ) && false === strpos( $html, 'evil' ) );
+check( 'hover section: label escaped', false !== strpos( $html, 'Plain &lt;i&gt;' ) );
+$hw = new TOAEW_Widget_Hover_Color_Section( array( 'id' => 'hcs01', 'settings' => array( 'buttons' => $hcs_buttons ) ) );
+check( 'hover section: button colours reach the layers', false !== strpos( $hw->get_css(), '--toaew-hcs-item-bg: #f00;' ) && false !== strpos( $hw->get_css(), '--toaew-hcs-item-fg: #000;' ) );
+
+// New options on the two widgets.
+$cp_opt = render_widget(
+	'TOAEW_Widget_Color_Pop',
+	array(
+		'nav'          => 'numbers',
+		'nav_position' => 'left',
+		'button_style' => 'outline',
+		'hint_position' => 'top-right',
+		'curve'        => 'slow',
+		'spin'         => 90,
+		'autoplay'     => 4,
+		'trigger'      => 'tap',
+		'stack_mobile' => 'yes',
+		'panels'       => array(
+			array( '_id' => 'a', 'title' => 'A', 'button_text' => 'One', 'button2_text' => 'Two', 'button2_link' => array( 'url' => 'https://example.test/two' ), 'image' => array( 'url' => 'x.jpg' ), 'image_position' => 'left', 'dot_text' => 'Next <b>', 'dot_place' => 'manual' ),
+			array( '_id' => 'b', 'title' => 'B', 'image_position' => 'evil"' ),
+		),
+	)
+);
+check( 'color pop opts: progress numbers and position', false !== strpos( $cp_opt, 'toaew-cpop__nav--numbers toaew-cpop__nav--left' ) && false !== strpos( $cp_opt, '>01</button>' ) && false !== strpos( $cp_opt, '>02</button>' ) );
+check( 'color pop opts: second button', false !== strpos( $cp_opt, 'toaew-cpop__btn--second' ) && false !== strpos( $cp_opt, 'https://example.test/two' ) );
+check( 'color pop opts: image position per section, whitelisted', false !== strpos( $cp_opt, 'toaew-cpop__panel--img-left' ) && false === strpos( $cp_opt, 'evil' ) );
+check( 'color pop opts: text in the shape escaped', false !== strpos( $cp_opt, 'Next &lt;b&gt;' ) );
+check( 'color pop opts: classes', false !== strpos( $cp_opt, 'toaew-cpop--btn-outline' ) && false !== strpos( $cp_opt, 'toaew-cpop--hint-top-right' ) );
+check( 'color pop opts: settings reach the script', false !== strpos( $cp_opt, '&quot;curve&quot;:2.2' ) && false !== strpos( $cp_opt, '&quot;spin&quot;:90' ) && false !== strpos( $cp_opt, '&quot;autoplay&quot;:4' ) && false !== strpos( $cp_opt, '&quot;stack&quot;:true' ) );
+check( 'color pop opts: no indicator by default', false === strpos( render_widget( 'TOAEW_Widget_Color_Pop' ), 'toaew-cpop__nav' ) );
+check( 'color pop opts: no autoplay when scrolling', false !== strpos( render_widget( 'TOAEW_Widget_Color_Pop', array( 'autoplay' => 5 ) ), '&quot;autoplay&quot;:0' ) );
+
+$hcs_opt = render_widget(
+	'TOAEW_Widget_Hover_Color_Section',
+	array(
+		'effect'        => 'circle-pointer',
+		'trigger'       => 'click',
+		'start_button'  => 2,
+		'target'        => 'custom',
+		'target_selector' => '#my-box',
+		'button_style'  => 'own',
+		'button_hover'  => 'lift',
+		'buttons_place' => 'above',
+		'image'         => array( 'url' => 'base.jpg' ),
+		'buttons'       => array(
+			array( '_id' => 'a', 'label' => 'A', 'hover_title' => 'New "title"', 'hover_text' => 'New <b>text', 'hover_image' => array( 'url' => 'a.jpg' ) ),
+			array( '_id' => 'b', 'label' => 'B' ),
+		),
+	)
+);
+check( 'hover opts: pointer effect uses the circle style', false !== strpos( $hcs_opt, 'toaew-hcs--circle' ) && false !== strpos( $hcs_opt, '&quot;origin&quot;:&quot;pointer&quot;' ) );
+check( 'hover opts: click, start button, selector', false !== strpos( $hcs_opt, '&quot;trigger&quot;:&quot;click&quot;' ) && false !== strpos( $hcs_opt, '&quot;start&quot;:1' ) && false !== strpos( $hcs_opt, '#my-box' ) );
+check( 'hover opts: swap text escaped in attributes', false !== strpos( $hcs_opt, 'data-title="New &quot;title&quot;"' ) && false === strpos( $hcs_opt, 'New <b>text' ) );
+check( 'hover opts: images', 2 === substr_count( $hcs_opt, 'toaew-hcs__img' ) && false !== strpos( $hcs_opt, 'has-media' ) && false !== strpos( $hcs_opt, 'data-index="0"' ) );
+check( 'hover opts: button classes reach the markup', false !== strpos( $hcs_opt, 'toaew-hcs--btn-own' ) && false !== strpos( $hcs_opt, 'toaew-hcs--hover-lift' ) && false !== strpos( $hcs_opt, 'toaew-hcs--buttons-above' ) );
+check( 'hover opts: start button clamped', false !== strpos( render_widget( 'TOAEW_Widget_Hover_Color_Section', array( 'start_button' => 99, 'buttons' => array( array( '_id' => 'a', 'label' => 'A' ) ) ) ), '&quot;start&quot;:0' ) );
 
 $html = render_widget( 'TOAEW_Widget_Stacking_Cards', array( 'card_colors' => 'all' ) );
 check( 'stacking: "same colours for all cards" mode', false !== strpos( $html, 'toaew-sc toaew-sc--uniform' ) );

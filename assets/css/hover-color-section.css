@@ -1,0 +1,345 @@
+/**
+ * TOS Hover Color Section — scoped under .toaew-hcs / --toaew-hcs-*.
+ */
+
+.toaew-hcs {
+	--toaew-hcs-bg: #111827;
+	--toaew-hcs-fg: #ffffff;
+	--toaew-hcs-ms: 500ms;
+
+	position: relative;
+	display: flex;
+	min-height: 70vh;
+	overflow: hidden;
+	background-color: var(--toaew-hcs-bg);
+	color: var(--toaew-hcs-now-fg, var(--toaew-hcs-fg));
+	text-align: var(--toaew-hcs-ta, center);
+	transition: color var(--toaew-hcs-ms) var(--toaew-hcs-ease, ease);
+	isolation: isolate;
+}
+
+.toaew-hcs *,
+.toaew-hcs *::before,
+.toaew-hcs *::after {
+	box-sizing: border-box;
+}
+
+/* ---- Colour layers, one per button ----------------------------------------- */
+.toaew-hcs__layers {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+}
+
+.toaew-hcs__layer {
+	position: absolute;
+	inset: 0;
+	background-color: var(--toaew-hcs-item-bg, transparent);
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+}
+
+.toaew-hcs--fade .toaew-hcs__layer {
+	opacity: 0;
+	transition: opacity var(--toaew-hcs-ms) var(--toaew-hcs-ease, ease);
+}
+
+.toaew-hcs--fade .toaew-hcs__layer.is-on {
+	opacity: 1;
+}
+
+.toaew-hcs--circle .toaew-hcs__layer {
+	clip-path: circle(0 at var(--toaew-hcs-x, 50%) var(--toaew-hcs-y, 50%));
+	transition: clip-path var(--toaew-hcs-ms) var(--toaew-hcs-ease, cubic-bezier(0.4, 0, 0.2, 1));
+}
+
+.toaew-hcs--circle .toaew-hcs__layer.is-on {
+	clip-path: circle(var(--toaew-hcs-r, 150%) at var(--toaew-hcs-x, 50%) var(--toaew-hcs-y, 50%));
+}
+
+.toaew-hcs--wipe .toaew-hcs__layer {
+	clip-path: inset(100% 0 0 0);
+	transition: clip-path var(--toaew-hcs-ms) var(--toaew-hcs-ease, cubic-bezier(0.4, 0, 0.2, 1));
+}
+
+.toaew-hcs--wipe .toaew-hcs__layer.is-on {
+	clip-path: inset(0 0 0 0);
+}
+
+.toaew-hcs--wipe-down .toaew-hcs__layer,
+.toaew-hcs--wipe-left .toaew-hcs__layer,
+.toaew-hcs--wipe-right .toaew-hcs__layer {
+	transition: clip-path var(--toaew-hcs-ms) var(--toaew-hcs-ease, cubic-bezier(0.4, 0, 0.2, 1));
+}
+
+.toaew-hcs--wipe-down .toaew-hcs__layer {
+	clip-path: inset(0 0 100% 0);
+}
+
+.toaew-hcs--wipe-left .toaew-hcs__layer {
+	clip-path: inset(0 0 0 100%);
+}
+
+.toaew-hcs--wipe-right .toaew-hcs__layer {
+	clip-path: inset(0 100% 0 0);
+}
+
+.toaew-hcs--wipe-down .toaew-hcs__layer.is-on,
+.toaew-hcs--wipe-left .toaew-hcs__layer.is-on,
+.toaew-hcs--wipe-right .toaew-hcs__layer.is-on {
+	clip-path: inset(0 0 0 0);
+}
+
+/* The colours go on a parent or the page: this widget is see-through. */
+.toaew-hcs--to-parent,
+.toaew-hcs--to-top,
+.toaew-hcs--to-page,
+.toaew-hcs--to-custom {
+	background: none;
+	color: inherit;
+}
+
+.toaew-hcs--to-parent .toaew-hcs__layers,
+.toaew-hcs--to-top .toaew-hcs__layers,
+.toaew-hcs--to-page .toaew-hcs__layers,
+.toaew-hcs--to-custom .toaew-hcs__layers {
+	visibility: hidden;
+}
+
+.toaew-hcs__layer.is-instant {
+	transition: none;
+}
+
+/* ---- Content --------------------------------------------------------------- */
+.toaew-hcs__content {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	align-items: var(--toaew-hcs-ai, center);
+	min-width: 0;
+	padding: clamp(32px, 6vw, 80px) clamp(20px, 5vw, 64px);
+}
+
+.toaew-hcs__inner {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: 1.25rem;
+	justify-content: var(--toaew-hcs-v, center);
+	align-items: var(--toaew-hcs-ai, center);
+	width: 100%;
+	max-width: var(--toaew-hcs-w, 800px);
+	min-width: 0;
+}
+
+.toaew-hcs--buttons-above .toaew-hcs__buttons {
+	order: -1;
+	margin-top: 0;
+	margin-bottom: 0.75rem;
+}
+
+/* ---- Image beside the text ------------------------------------------------- */
+.toaew-hcs.has-media .toaew-hcs__content {
+	flex-direction: row;
+	gap: clamp(1.5rem, 4vw, 4rem);
+	align-items: stretch;
+}
+
+.toaew-hcs--media-left .toaew-hcs__media {
+	order: -1;
+}
+
+.toaew-hcs__media {
+	position: relative;
+	flex: 0 0 var(--toaew-hcs-img-w, 42%);
+	align-self: center;
+	height: var(--toaew-hcs-img-h, 420px);
+	overflow: hidden;
+	border-radius: 16px;
+}
+
+.toaew-hcs__img {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	opacity: 0;
+	transition: opacity var(--toaew-hcs-ms) var(--toaew-hcs-ease, ease);
+}
+
+.toaew-hcs__img.is-on {
+	opacity: 1;
+}
+
+/* Swapped title / text fade while they change. */
+.toaew-hcs .toaew-hcs__title,
+.toaew-hcs .toaew-hcs__text {
+	transition: opacity 0.16s ease;
+}
+
+.toaew-hcs .is-swapping {
+	opacity: 0;
+}
+
+@media (max-width: 767px) {
+	.toaew-hcs.has-media .toaew-hcs__content {
+		flex-direction: column;
+	}
+
+	.toaew-hcs__media {
+		flex: none;
+		align-self: stretch;
+		width: 100%;
+		height: var(--toaew-hcs-img-h, 260px);
+	}
+}
+
+.toaew-hcs__eyebrow {
+	font-size: 0.8rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	line-height: 1.3;
+	opacity: 0.75;
+	text-transform: uppercase;
+}
+
+.toaew-hcs .toaew-hcs__title {
+	margin: 0;
+	color: inherit;
+	font-size: clamp(2.25rem, 6vw, 4.75rem);
+	font-weight: 700;
+	line-height: 1.05;
+}
+
+.toaew-hcs .toaew-hcs__text {
+	width: 100%;
+	color: inherit;
+	font-size: clamp(1rem, 1.6vw, 1.25rem);
+	line-height: 1.55;
+}
+
+.toaew-hcs__text > :first-child {
+	margin-top: 0;
+}
+
+.toaew-hcs__text > :last-child {
+	margin-bottom: 0;
+}
+
+/* ---- Buttons --------------------------------------------------------------- */
+.toaew-hcs__buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	justify-content: var(--toaew-hcs-ai, center);
+	align-items: var(--toaew-hcs-ai, center);
+	margin-top: 0.75rem;
+}
+
+.toaew-hcs .toaew-hcs__btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+	margin: 0;
+	padding: 0.85em 1.75em;
+	border: 2px solid currentColor;
+	border-radius: 999px;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.toaew-hcs__icon {
+	display: inline-flex;
+}
+
+.toaew-hcs__icon svg {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
+
+/* The fill is the section's text colour, the label its background colour. */
+.toaew-hcs--hover-lift .toaew-hcs__btn:hover,
+.toaew-hcs--hover-lift .toaew-hcs__btn.is-active {
+	transform: translateY(-3px);
+}
+
+.toaew-hcs--hover-grow .toaew-hcs__btn:hover,
+.toaew-hcs--hover-grow .toaew-hcs__btn.is-active {
+	transform: scale(1.06);
+}
+
+.toaew-hcs .toaew-hcs__btn:hover,
+.toaew-hcs .toaew-hcs__btn:focus-visible,
+.toaew-hcs .toaew-hcs__btn.is-active,
+.toaew-hcs--btn-filled .toaew-hcs__btn {
+	border-color: var(--toaew-hcs-now-fg, var(--toaew-hcs-fg));
+	background: var(--toaew-hcs-now-fg, var(--toaew-hcs-fg));
+	color: var(--toaew-hcs-now-bg, var(--toaew-hcs-bg));
+}
+
+/* Each button shows the colours it will bring. */
+.toaew-hcs.toaew-hcs--btn-own .toaew-hcs__btn {
+	border-color: var(--toaew-hcs-item-bg, currentColor);
+	background: var(--toaew-hcs-item-bg, transparent);
+	color: var(--toaew-hcs-item-fg, inherit);
+}
+
+/* Active: the section has its colour now, so the outline keeps it visible. */
+.toaew-hcs.toaew-hcs--btn-own .toaew-hcs__btn.is-active {
+	border-color: var(--toaew-hcs-item-fg, currentColor);
+}
+
+.toaew-hcs--btn-link .toaew-hcs__btn,
+.toaew-hcs--btn-link .toaew-hcs__btn:hover,
+.toaew-hcs--btn-link .toaew-hcs__btn:focus-visible,
+.toaew-hcs--btn-link .toaew-hcs__btn.is-active {
+	padding: 0.25em 0;
+	border: 0;
+	border-bottom: 2px solid currentColor;
+	border-radius: 0;
+	background: none;
+	color: inherit;
+}
+
+.toaew-hcs .toaew-hcs__btn:focus-visible {
+	outline: 3px solid currentColor;
+	outline-offset: 3px;
+}
+
+/* ---- A parent container or the page takes the colours ---------------------- */
+.toaew-hcs-host,
+.toaew-hcs-host :is(.elementor-heading-title, .elementor-widget-text-editor, .elementor-icon, .elementor-icon-list-text) {
+	transition: background-color var(--toaew-hcs-host-ms, 500ms) ease, color var(--toaew-hcs-host-ms, 500ms) ease;
+}
+
+.toaew-hcs-host.is-themed {
+	background-color: var(--toaew-hcs-host-bg) !important;
+	background-image: none !important;
+	color: var(--toaew-hcs-host-fg) !important;
+}
+
+.toaew-hcs-host.is-themed :is(.elementor-heading-title, .elementor-widget-text-editor, .elementor-icon, .elementor-icon-list-text) {
+	color: var(--toaew-hcs-host-fg) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.toaew-hcs,
+	.toaew-hcs__layer,
+	.toaew-hcs .toaew-hcs__btn,
+	.toaew-hcs-host,
+	.toaew-hcs-host :is(.elementor-heading-title, .elementor-widget-text-editor, .elementor-icon, .elementor-icon-list-text) {
+		transition: none !important;
+	}
+}
