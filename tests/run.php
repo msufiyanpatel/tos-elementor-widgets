@@ -674,6 +674,40 @@ check( 'hover opts: images', 2 === substr_count( $hcs_opt, 'toaew-hcs__img' ) &&
 check( 'hover opts: button classes reach the markup', false !== strpos( $hcs_opt, 'toaew-hcs--btn-own' ) && false !== strpos( $hcs_opt, 'toaew-hcs--hover-lift' ) && false !== strpos( $hcs_opt, 'toaew-hcs--buttons-above' ) );
 check( 'hover opts: start button clamped', false !== strpos( render_widget( 'TOAEW_Widget_Hover_Color_Section', array( 'start_button' => 99, 'buttons' => array( array( '_id' => 'a', 'label' => 'A' ) ) ) ), '&quot;start&quot;:0' ) );
 
+// Food Menu.
+$fm_rows = array(
+	array( '_id' => 'c1', 'row_type' => 'category', 'cat_name' => 'Breakfast', 'cat_id' => '#break fast"><x' ),
+	array( '_id' => 'd1', 'row_type' => 'item', 'name' => 'Omelette <b>', 'price' => '9.50', 'old_price' => '11', 'desc' => 'Eggs', 'tags' => 'Spicy, , New', 'variants' => "Small | 5\nLarge | 8\nPlain", 'featured' => 'yes', 'featured_label' => 'Top', 'item_id' => 'om let', 'item_class' => 'mine"><x' ),
+	array( '_id' => 'd2', 'row_type' => 'item', 'name' => 'Tea', 'sold_out' => 'yes' ),
+	array( '_id' => 'c2', 'row_type' => 'category', 'cat_name' => 'Empty' ),
+	array( '_id' => 'c3', 'row_type' => 'category', 'cat_name' => 'Drinks' ),
+	array( '_id' => 'd3', 'row_type' => 'item', 'name' => 'Juice', 'price' => '4', 'link' => array( 'url' => 'https://example.test/j' ) ),
+);
+check( 'food menu: rows grouped under categories', array( 2, 0, 1 ) === array_map( function ( $g ) { return count( $g['items'] ); }, TOAEW_Widget_Food_Menu::toaew_group( $fm_rows ) ) );
+check( 'food menu: dishes before any category get their own group', null === TOAEW_Widget_Food_Menu::toaew_group( array( array( 'row_type' => 'item', 'name' => 'A' ) ) )[0]['cat'] );
+check( 'food menu: sizes parsed', array( array( 'Small', '5' ), array( 'Large', '8' ), array( 'Plain', '' ) ) === TOAEW_Widget_Food_Menu::toaew_variants( "Small | 5\n\nLarge|8\nPlain" ) );
+$html = render_widget( 'TOAEW_Widget_Food_Menu', array( 'menu' => $fm_rows, 'price_prefix' => '$', 'show_all' => 'yes', 'start' => 0, 'tab_counts' => 'yes' ) );
+check( 'food menu: tabs with "All" active first', 4 === substr_count( $html, 'role="tab"' ) && 1 === preg_match( '/class="toaew-menu__tab is-active" data-key="all"/', $html ) && false !== strpos( $html, 'is-all' ) );
+check( 'food menu: no panel hidden when "All" is first', false === strpos( $html, ' hidden>' ) && false === strpos( $html, ' hidden ' ) );
+check( 'food menu: category ID cleaned', false !== strpos( $html, 'id="breakfastx"' ) );
+check( 'food menu: prices with prefix, old price crossed', false !== strpos( $html, '<del class="toaew-menu__old">$11</del>' ) && false !== strpos( $html, '$9.50' ) && false !== strpos( $html, '$8</span>' ) );
+check( 'food menu: name escaped, tags trimmed', false !== strpos( $html, 'Omelette &lt;b&gt;' ) && 2 === substr_count( $html, 'toaew-menu__tag"' ) );
+check( 'food menu: highlight, sold out, dish ID and classes', false !== strpos( $html, 'is-featured' ) && false !== strpos( $html, 'is-sold-out' ) && false !== strpos( $html, 'id="omlet"' ) && false !== strpos( $html, 'elementor-repeater-item-d1 is-featured minex"' ) && false === strpos( $html, '"><x' ) );
+check( 'food menu: empty category text', false !== strpos( $html, 'Coming soon.' ) );
+check( 'food menu: dish counts', false !== strpos( $html, 'toaew-menu__count">3<' ) && false !== strpos( $html, 'toaew-menu__count">2<' ) );
+check( 'food menu: linked dish', false !== strpos( $html, 'href="https://example.test/j"' ) );
+$html = render_widget( 'TOAEW_Widget_Food_Menu', array( 'menu' => $fm_rows, 'start' => 3 ) );
+check( 'food menu: chosen tab open, others hidden', 1 === preg_match( '/data-index="2" role="tabpanel"[^>]*>/', $html ) && 2 === substr_count( $html, ' hidden>' ) );
+$html = render_widget( 'TOAEW_Widget_Food_Menu', array( 'menu' => $fm_rows, 'layout' => 'accordion', 'start' => 1 ) );
+check( 'food menu: accordion buttons, first open, rest closed', 3 === substr_count( $html, 'toaew-menu__acc' ) && 1 === substr_count( $html, 'aria-expanded="true"' ) && 2 === substr_count( $html, ' inert>' ) && false === strpos( $html, 'role="tab"' ) );
+$html = render_widget( 'TOAEW_Widget_Food_Menu', array( 'menu' => $fm_rows, 'layout' => 'stacked', 'mobile_tabs' => 'dropdown', 'sticky' => 'yes' ) );
+check( 'food menu: jump links, dropdown, sticky', false !== strpos( $html, 'href="#breakfastx"' ) && false !== strpos( $html, 'toaew-menu__select' ) && false !== strpos( $html, 'toaew-menu--sticky' ) && false === strpos( $html, ' hidden' ) );
+$html = render_widget( 'TOAEW_Widget_Food_Menu', array( 'menu' => $fm_rows, 'design' => 'evil"', 'scheme' => 'x"', 'tab_style' => 'y"', 'search' => 'yes' ) );
+check( 'food menu: choices whitelisted, search box', false !== strpos( $html, 'toaew-menu--d-classic toaew-menu--s-global toaew-menu--t-boxes' ) && false === strpos( $html, 'evil' ) && false !== strpos( $html, 'type="search"' ) );
+$fm = new TOAEW_Widget_Food_Menu( array( 'id' => 'fm001', 'settings' => array( 'name_color' => '#123456' ) ) );
+check( 'food menu: colour controls set properties (scheme and globals stay below them)', false !== strpos( $fm->get_css(), '.elementor-element-fm001 .toaew-menu{--toaew-menu-name: #123456;}' ) );
+check( 'food menu: default render (demo menu)', false !== strpos( render_widget( 'TOAEW_Widget_Food_Menu' ), 'Explore Our Menu' ) );
+
 $html = render_widget( 'TOAEW_Widget_Stacking_Cards', array( 'card_colors' => 'all' ) );
 check( 'stacking: "same colours for all cards" mode', false !== strpos( $html, 'toaew-sc toaew-sc--uniform' ) );
 check( 'stacking: default keeps per-card colours', false === strpos( render_widget( 'TOAEW_Widget_Stacking_Cards' ), 'toaew-sc--uniform' ) );

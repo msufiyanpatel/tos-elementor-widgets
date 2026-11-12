@@ -1,0 +1,885 @@
+/**
+ * TOS Food Menu — scoped under .toaew-menu / --toaew-menu-*.
+ *
+ * Colours are custom properties. The default scheme reads Elementor's Global
+ * Colors and Global Fonts (--e-global-*); a scheme class swaps the values;
+ * colour controls set the same properties at a higher specificity, so they
+ * win over both.
+ *
+ * Element rules use "html body .x" (0,1,2): enough to beat Site Settings
+ * rules such as ".elementor-kit-5 h4" or "button" (0,1,1), and still lower
+ * than the widget's own controls ("{{WRAPPER}} .x", 0,2,0).
+ */
+
+/* ---- Colour schemes ----------------------------------------------------------- */
+.toaew-menu {
+	--toaew-menu-bg: transparent;
+	--toaew-menu-surface: #ffffff;
+	--toaew-menu-heading: var(--e-global-color-primary, #391f12);
+	--toaew-menu-intro: var(--e-global-color-text, #75665b);
+	--toaew-menu-name: var(--e-global-color-primary, #391f12);
+	--toaew-menu-price: var(--e-global-color-accent, #a75c34);
+	--toaew-menu-desc: var(--e-global-color-text, #75665b);
+	--toaew-menu-line: color-mix(in srgb, var(--toaew-menu-desc) 26%, transparent);
+	--toaew-menu-tab-border: var(--toaew-menu-line);
+
+	--toaew-menu-cols: 2;
+	--toaew-menu-tab-gap: 10px;
+	--toaew-menu-nav-space: 32px;
+	--toaew-menu-tab-bw: 1px;
+	--toaew-menu-tab-radius: 0px;
+	--toaew-menu-tab-pad: 11px 20px;
+	--toaew-menu-img: 72px;
+	--toaew-menu-img-radius: 8px;
+	--toaew-menu-card-radius: 14px;
+
+	position: relative;
+	padding: var(--toaew-menu-pad, 0);
+	background-color: var(--toaew-menu-bg);
+	color: var(--toaew-menu-desc);
+}
+
+.toaew-menu--s-warm {
+	--toaew-menu-bg: #f5efe6;
+	--toaew-menu-surface: #f5efe6;
+	--toaew-menu-heading: #391f12;
+	--toaew-menu-intro: #75665b;
+	--toaew-menu-name: #391f12;
+	--toaew-menu-price: #a75c34;
+	--toaew-menu-desc: #75665b;
+	--toaew-menu-line: #dccfc1;
+	--toaew-menu-tab-border: #d5c3b1;
+	--toaew-menu-pad: 50px 32px;
+}
+
+.toaew-menu--s-light {
+	--toaew-menu-bg: #ffffff;
+	--toaew-menu-surface: #ffffff;
+	--toaew-menu-heading: #111111;
+	--toaew-menu-intro: #6b7280;
+	--toaew-menu-name: #111111;
+	--toaew-menu-price: #111111;
+	--toaew-menu-desc: #6b7280;
+	--toaew-menu-line: #e5e7eb;
+	--toaew-menu-tab-border: #e5e7eb;
+	--toaew-menu-pad: 50px 32px;
+}
+
+.toaew-menu--s-dark {
+	--toaew-menu-bg: #14110f;
+	--toaew-menu-surface: #14110f;
+	--toaew-menu-heading: #f3ede4;
+	--toaew-menu-intro: #a89f95;
+	--toaew-menu-name: #f3ede4;
+	--toaew-menu-price: #e0a458;
+	--toaew-menu-desc: #a89f95;
+	--toaew-menu-line: rgba(243, 237, 228, 0.14);
+	--toaew-menu-tab-border: rgba(243, 237, 228, 0.22);
+	--toaew-menu-tab-active-bg: #e0a458;
+	--toaew-menu-pad: 50px 32px;
+}
+
+.toaew-menu--s-elegant {
+	--toaew-menu-bg: #0f1a2a;
+	--toaew-menu-surface: #0f1a2a;
+	--toaew-menu-heading: #f5e9d3;
+	--toaew-menu-intro: #9aa7b8;
+	--toaew-menu-name: #f5e9d3;
+	--toaew-menu-price: #c9a96e;
+	--toaew-menu-desc: #9aa7b8;
+	--toaew-menu-line: rgba(201, 169, 110, 0.25);
+	--toaew-menu-tab-border: rgba(201, 169, 110, 0.4);
+	--toaew-menu-tab-active-bg: #c9a96e;
+	--toaew-menu-pad: 50px 32px;
+}
+
+.toaew-menu--s-fresh {
+	--toaew-menu-bg: #f3f8f2;
+	--toaew-menu-surface: #f3f8f2;
+	--toaew-menu-heading: #1f3b2c;
+	--toaew-menu-intro: #5b6b60;
+	--toaew-menu-name: #1f3b2c;
+	--toaew-menu-price: #2f855a;
+	--toaew-menu-desc: #5b6b60;
+	--toaew-menu-line: #d5e3d6;
+	--toaew-menu-tab-border: #c6d9c8;
+	--toaew-menu-pad: 50px 32px;
+}
+
+.toaew-menu *,
+.toaew-menu *::before,
+.toaew-menu *::after {
+	box-sizing: border-box;
+}
+
+.toaew-menu__inner {
+	max-width: var(--toaew-menu-max, none);
+	margin-inline: auto;
+}
+
+/* ---- Heading -------------------------------------------------------------------- */
+.toaew-menu__header {
+	margin-bottom: 30px;
+}
+
+html body .toaew-menu__heading {
+	margin: 0 0 12px;
+	color: var(--toaew-menu-heading);
+	font-family: var(--e-global-typography-primary-font-family, inherit);
+	font-size: clamp(2.25rem, 4vw, 3rem);
+	font-weight: var(--e-global-typography-primary-font-weight, 600);
+	line-height: 1.1;
+}
+
+html body .toaew-menu__intro {
+	color: var(--toaew-menu-intro);
+	font-family: var(--e-global-typography-text-font-family, inherit);
+	font-size: 1rem;
+	line-height: 1.7;
+}
+
+.toaew-menu__intro > :first-child {
+	margin-top: 0;
+}
+
+.toaew-menu__intro > :last-child {
+	margin-bottom: 0;
+}
+
+/* ---- Search ------------------------------------------------------------------------ */
+.toaew-menu__tools {
+	margin-bottom: 20px;
+}
+
+html body .toaew-menu__search {
+	width: 100%;
+	max-width: 380px;
+	margin: 0;
+	padding: 12px 16px;
+	border: 1px solid var(--toaew-menu-tab-border);
+	border-radius: var(--toaew-menu-tab-radius);
+	background: transparent;
+	color: var(--toaew-menu-name);
+	font: inherit;
+	font-size: 0.95rem;
+	box-shadow: none;
+}
+
+html body .toaew-menu__search:focus {
+	border-color: var(--toaew-menu-name);
+	outline: none;
+}
+
+/* ---- Tabs / jump links ---------------------------------------------------------- */
+.toaew-menu__nav-wrap {
+	margin-bottom: var(--toaew-menu-nav-space);
+}
+
+.toaew-menu__nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--toaew-menu-tab-gap);
+	justify-content: var(--toaew-menu-tab-justify, flex-start);
+}
+
+html body .toaew-menu__tab {
+	display: inline-flex;
+	flex-grow: var(--toaew-menu-tab-grow, 0);
+	align-items: center;
+	justify-content: center;
+	gap: 0.5em;
+	margin: 0;
+	padding: var(--toaew-menu-tab-pad);
+	border: var(--toaew-menu-tab-bw) solid var(--toaew-menu-tab-border);
+	border-radius: var(--toaew-menu-tab-radius);
+	background: var(--toaew-menu-tab-bg, transparent);
+	box-shadow: none;
+	color: var(--toaew-menu-tab-color, var(--toaew-menu-name));
+	font-family: var(--e-global-typography-accent-font-family, inherit);
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: normal;
+	line-height: 1.2;
+	text-decoration: none;
+	text-transform: none;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+html body .toaew-menu__tab:hover,
+html body .toaew-menu__tab:focus {
+	border-color: var(--toaew-menu-tab-hover-border, var(--toaew-menu-tab-active-border, var(--toaew-menu-name)));
+	background: var(--toaew-menu-tab-hover-bg, var(--toaew-menu-tab-active-bg, var(--toaew-menu-name)));
+	color: var(--toaew-menu-tab-hover-color, var(--toaew-menu-tab-active-color, var(--toaew-menu-surface)));
+	text-decoration: none;
+}
+
+html body .toaew-menu__tab.is-active {
+	border-color: var(--toaew-menu-tab-active-border, var(--toaew-menu-tab-active-bg, var(--toaew-menu-name)));
+	background: var(--toaew-menu-tab-active-bg, var(--toaew-menu-name));
+	color: var(--toaew-menu-tab-active-color, var(--toaew-menu-surface));
+}
+
+/* :focus above keeps Site Settings button styles off; the ring is for keyboards. */
+html body .toaew-menu__tab:focus:not(:focus-visible):not(.is-active):not(:hover) {
+	border-color: var(--toaew-menu-tab-border);
+	background: var(--toaew-menu-tab-bg, transparent);
+	color: var(--toaew-menu-tab-color, var(--toaew-menu-name));
+}
+
+html body .toaew-menu__tab:focus-visible {
+	outline: 2px solid var(--toaew-menu-price);
+	outline-offset: 2px;
+}
+
+.toaew-menu__tab-icon {
+	display: inline-flex;
+}
+
+.toaew-menu__tab-icon svg {
+	width: 1.1em;
+	height: 1.1em;
+	fill: currentColor;
+}
+
+.toaew-menu__count {
+	min-width: 1.6em;
+	padding: 0.1em 0.45em;
+	border-radius: 999px;
+	background: color-mix(in srgb, currentColor 14%, transparent);
+	font-size: 0.8em;
+	line-height: 1.4;
+	text-align: center;
+}
+
+/* Tab styles: shape only; colours come from the properties above. */
+.toaew-menu--t-pills {
+	--toaew-menu-tab-radius: 999px;
+}
+
+.toaew-menu--t-soft {
+	--toaew-menu-tab-radius: 10px;
+	--toaew-menu-tab-bw: 0px;
+	--toaew-menu-tab-bg: color-mix(in srgb, var(--toaew-menu-name) 7%, transparent);
+}
+
+html body .toaew-menu--t-underline .toaew-menu__nav {
+	gap: var(--toaew-menu-tab-gap, 28px);
+	border-bottom: 1px solid var(--toaew-menu-line);
+}
+
+.toaew-menu--t-underline {
+	--toaew-menu-tab-gap: 28px;
+	--toaew-menu-tab-pad: 10px 2px;
+}
+
+html body .toaew-menu--t-underline .toaew-menu__tab,
+html body .toaew-menu--t-text .toaew-menu__tab {
+	margin-bottom: -1px;
+	border-width: 0 0 2px;
+	border-color: transparent;
+	border-radius: 0;
+	background: transparent;
+	color: var(--toaew-menu-tab-color, var(--toaew-menu-desc));
+}
+
+html body .toaew-menu--t-underline .toaew-menu__tab:hover,
+html body .toaew-menu--t-underline .toaew-menu__tab:focus-visible,
+html body .toaew-menu--t-underline .toaew-menu__tab.is-active,
+html body .toaew-menu--t-text .toaew-menu__tab:hover,
+html body .toaew-menu--t-text .toaew-menu__tab:focus-visible,
+html body .toaew-menu--t-text .toaew-menu__tab.is-active {
+	background: transparent;
+	color: var(--toaew-menu-tab-active-color, var(--toaew-menu-name));
+}
+
+html body .toaew-menu--t-underline .toaew-menu__tab:focus:not(:focus-visible):not(.is-active):not(:hover),
+html body .toaew-menu--t-text .toaew-menu__tab:focus:not(:focus-visible):not(.is-active):not(:hover) {
+	border-color: transparent;
+	background: transparent;
+	color: var(--toaew-menu-tab-color, var(--toaew-menu-desc));
+}
+
+html body .toaew-menu--t-underline .toaew-menu__tab.is-active {
+	border-color: var(--toaew-menu-tab-active-border, var(--toaew-menu-price));
+}
+
+html body .toaew-menu--t-text .toaew-menu__tab.is-active {
+	color: var(--toaew-menu-tab-active-color, var(--toaew-menu-price));
+}
+
+.toaew-menu--t-text {
+	--toaew-menu-tab-pad: 6px 4px;
+	--toaew-menu-tab-gap: 22px;
+}
+
+html body .toaew-menu--t-text .toaew-menu__nav {
+	border: 0;
+}
+
+/* Phone dropdown, hidden unless that option is on (see the phone rules). */
+html body .toaew-menu__select {
+	display: none;
+	width: 100%;
+	margin: 0;
+	padding: 12px 40px 12px 16px;
+	border: 1px solid var(--toaew-menu-tab-border);
+	border-radius: var(--toaew-menu-tab-radius);
+	background: var(--toaew-menu-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center / 16px;
+	color: var(--toaew-menu-name);
+	font: inherit;
+	font-weight: 600;
+	appearance: none;
+}
+
+/* Sticky tabs. */
+.toaew-menu--sticky .toaew-menu__nav-wrap {
+	position: sticky;
+	top: var(--toaew-menu-sticky-top, 0px);
+	z-index: 5;
+	margin-inline: -8px;
+	padding: 10px 8px;
+	background: var(--toaew-menu-nav-bg, var(--toaew-menu-surface));
+}
+
+/* A link to a category or dish lands below a sticky header and the tabs. */
+.toaew-menu__cat,
+.toaew-menu__item {
+	scroll-margin-top: calc(var(--toaew-menu-sticky-top, 0px) + 16px);
+}
+
+.toaew-menu--sticky .toaew-menu__cat,
+.toaew-menu--sticky .toaew-menu__item {
+	scroll-margin-top: calc(var(--toaew-menu-sticky-top, 0px) + 90px);
+}
+
+/* ---- Categories ------------------------------------------------------------------- */
+.toaew-menu__cat[hidden] {
+	display: none;
+}
+
+.toaew-menu--l-stacked .toaew-menu__cat + .toaew-menu__cat,
+.toaew-menu--l-tabs.is-all .toaew-menu__cat + .toaew-menu__cat {
+	margin-top: var(--toaew-menu-cat-space, 48px);
+}
+
+.toaew-menu__cat-head {
+	margin-bottom: 8px;
+}
+
+/* Tabs already name the category: its heading shows in "All", or by choice. */
+.toaew-menu--l-tabs:not(.toaew-menu--heads):not(.is-all) .toaew-menu__cat[role="tabpanel"] .toaew-menu__cat-head {
+	display: none;
+}
+
+html body .toaew-menu__cat-title {
+	margin: 0;
+	color: var(--toaew-menu-cat, var(--toaew-menu-name));
+	font-family: var(--e-global-typography-primary-font-family, inherit);
+	font-size: clamp(1.6rem, 3vw, 2.1rem);
+	font-weight: var(--e-global-typography-primary-font-weight, 600);
+	line-height: 1.2;
+}
+
+.toaew-menu__cat-name {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45em;
+}
+
+.toaew-menu__cat-icon {
+	display: inline-flex;
+	color: var(--toaew-menu-price);
+}
+
+.toaew-menu__cat-icon svg {
+	width: 0.9em;
+	height: 0.9em;
+	fill: currentColor;
+}
+
+html body .toaew-menu__cat-desc {
+	margin: 6px 0 0;
+	color: var(--toaew-menu-cat-desc, var(--toaew-menu-desc));
+	font-family: var(--e-global-typography-text-font-family, inherit);
+	font-size: 0.95rem;
+	line-height: 1.6;
+}
+
+/* Accordion. */
+.toaew-menu--l-accordion .toaew-menu__cat {
+	border-bottom: 1px solid var(--toaew-menu-line);
+}
+
+.toaew-menu--l-accordion .toaew-menu__cat-head {
+	margin: 0;
+}
+
+html body .toaew-menu__acc,
+html body .toaew-menu__acc:hover,
+html body .toaew-menu__acc:focus {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	width: 100%;
+	margin: 0;
+	padding: 20px 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	letter-spacing: inherit;
+	text-align: left;
+	text-transform: inherit;
+	cursor: pointer;
+}
+
+html body .toaew-menu__acc:focus-visible {
+	outline: 2px solid var(--toaew-menu-price);
+	outline-offset: 2px;
+}
+
+.toaew-menu__chevron {
+	flex: none;
+	width: 0.8em;
+	height: 0.8em;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	transition: transform 0.3s ease;
+}
+
+.toaew-menu__cat.is-open .toaew-menu__chevron {
+	transform: rotate(180deg);
+}
+
+.toaew-menu--l-accordion .toaew-menu__cat-desc {
+	margin: -10px 0 16px;
+}
+
+.toaew-menu--l-accordion .toaew-menu__body {
+	display: grid;
+	grid-template-rows: 0fr;
+	transition: grid-template-rows 0.35s ease;
+}
+
+.toaew-menu--l-accordion .toaew-menu__cat.is-open .toaew-menu__body {
+	grid-template-rows: 1fr;
+}
+
+.toaew-menu--l-accordion .toaew-menu__collapse {
+	min-height: 0;
+	overflow: hidden;
+}
+
+.toaew-menu--l-accordion .toaew-menu__items {
+	padding-bottom: 20px;
+}
+
+/* ---- Dishes --------------------------------------------------------------------------- */
+.toaew-menu__items {
+	display: grid;
+	grid-template-columns: repeat(var(--toaew-menu-cols), minmax(0, 1fr));
+	column-gap: var(--toaew-menu-col-gap, 48px);
+	row-gap: var(--toaew-menu-row-gap, 0px);
+}
+
+.toaew-menu__item {
+	position: relative;
+	display: flex;
+	gap: 16px;
+	align-items: flex-start;
+	min-width: 0;
+	padding: var(--toaew-menu-item-pad, 20px 0);
+	border-bottom: var(--toaew-menu-line-w, 1px) var(--toaew-menu-line-style, solid) var(--toaew-menu-line);
+}
+
+.toaew-menu__item[hidden] {
+	display: none;
+}
+
+.toaew-menu__item.is-featured {
+	background-color: var(--toaew-menu-feat-item-bg, transparent);
+}
+
+.toaew-menu__item.is-sold-out .toaew-menu__media,
+.toaew-menu__item.is-sold-out .toaew-menu__top,
+.toaew-menu__item.is-sold-out .toaew-menu__desc {
+	opacity: 0.5;
+}
+
+.toaew-menu__media {
+	flex: 0 0 var(--toaew-menu-img);
+	width: var(--toaew-menu-img);
+	aspect-ratio: 1;
+	overflow: hidden;
+	border-radius: var(--toaew-menu-img-radius);
+}
+
+.toaew-menu__img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+}
+
+.toaew-menu__main {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.toaew-menu__top {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+html body .toaew-menu__name {
+	min-width: 0;
+	margin: 0;
+	color: var(--toaew-menu-name);
+	font-family: var(--e-global-typography-primary-font-family, inherit);
+	font-size: 1.5rem;
+	font-weight: var(--e-global-typography-primary-font-weight, 600);
+	line-height: 1.2;
+}
+
+html body .toaew-menu__link,
+html body .toaew-menu__link:hover,
+html body .toaew-menu__link:focus {
+	color: inherit;
+	text-decoration: none;
+}
+
+html body .toaew-menu__link:hover {
+	color: var(--toaew-menu-name-hover, var(--toaew-menu-price));
+}
+
+.toaew-menu__leader {
+	display: none;
+	flex: 1 1 24px;
+	min-width: 24px;
+	border-bottom: 2px var(--toaew-menu-leader-style, dotted) var(--toaew-menu-leader, var(--toaew-menu-line));
+	transform: translateY(-0.3em);
+}
+
+html body .toaew-menu__price {
+	flex-shrink: 0;
+	color: var(--toaew-menu-price);
+	font-family: var(--e-global-typography-accent-font-family, inherit);
+	font-size: 0.95rem;
+	font-weight: 600;
+	line-height: 1.3;
+	white-space: nowrap;
+}
+
+.toaew-menu__old {
+	margin-right: 0.4em;
+	color: var(--toaew-menu-old, var(--toaew-menu-desc));
+	font-weight: 400;
+	opacity: 0.8;
+}
+
+html body .toaew-menu__desc {
+	margin: 7px 0 0;
+	color: var(--toaew-menu-desc);
+	font-family: var(--e-global-typography-text-font-family, inherit);
+	font-size: 0.875rem;
+	line-height: 1.6;
+}
+
+html body .toaew-menu__variants {
+	display: grid;
+	gap: 4px;
+	margin: 10px 0 0;
+	padding: 0;
+	color: var(--toaew-menu-desc);
+	font-family: var(--e-global-typography-text-font-family, inherit);
+	font-size: 0.875rem;
+	list-style: none;
+}
+
+.toaew-menu__variants li {
+	display: flex;
+	justify-content: space-between;
+	gap: 12px;
+	max-width: 280px;
+	margin: 0;
+}
+
+.toaew-menu__variant-price {
+	color: var(--toaew-menu-price);
+	font-weight: 600;
+}
+
+/* Tags. */
+html body .toaew-menu__tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 10px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+html body .toaew-menu__tag {
+	margin: 0;
+	padding: 0.25em 0.75em;
+	border: 1px solid transparent;
+	border-radius: 999px;
+	background: var(--toaew-menu-tag-bg, color-mix(in srgb, var(--toaew-menu-price) 13%, transparent));
+	color: var(--toaew-menu-tag-color, var(--toaew-menu-price));
+	font-size: 0.72rem;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	line-height: 1.3;
+}
+
+html body .toaew-menu--tags-outline .toaew-menu__tag {
+	border-color: var(--toaew-menu-tag-color, var(--toaew-menu-price));
+	background: var(--toaew-menu-tag-bg, transparent);
+}
+
+html body .toaew-menu--tags-solid .toaew-menu__tag {
+	background: var(--toaew-menu-tag-bg, var(--toaew-menu-price));
+	color: var(--toaew-menu-tag-color, var(--toaew-menu-surface));
+}
+
+html body .toaew-menu--tags-text .toaew-menu__tag {
+	padding: 0;
+	background: var(--toaew-menu-tag-bg, transparent);
+	text-transform: uppercase;
+}
+
+html body .toaew-menu--tags-text .toaew-menu__tag + .toaew-menu__tag::before {
+	content: "·";
+	margin-right: 6px;
+}
+
+/* Highlight and sold out labels. */
+.toaew-menu__badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-bottom: 8px;
+}
+
+.toaew-menu__badge {
+	padding: 0.25em 0.7em;
+	border-radius: 999px;
+	font-size: 0.68rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	line-height: 1.3;
+	text-transform: uppercase;
+}
+
+.toaew-menu__badge--feat {
+	background: var(--toaew-menu-feat-bg, var(--toaew-menu-price));
+	color: var(--toaew-menu-feat-color, var(--toaew-menu-surface));
+}
+
+.toaew-menu__badge--sold {
+	border: 1px solid currentColor;
+	color: var(--toaew-menu-sold, var(--toaew-menu-desc));
+}
+
+html body .toaew-menu__empty {
+	grid-column: 1 / -1;
+	margin: 16px 0;
+	color: var(--toaew-menu-desc);
+	font-size: 0.875rem;
+}
+
+/* Price below the name. */
+.toaew-menu--price-below .toaew-menu__top {
+	flex-direction: column;
+	gap: 4px;
+}
+
+/* ---- Dish designs ------------------------------------------------------------------ */
+.toaew-menu--d-leader {
+	--toaew-menu-line-w: 0px;
+	--toaew-menu-item-pad: 12px 0;
+}
+
+.toaew-menu--d-leader .toaew-menu__leader {
+	display: block;
+}
+
+.toaew-menu--d-leader .toaew-menu__top {
+	flex-direction: row;
+	justify-content: flex-start;
+}
+
+html body .toaew-menu--d-leader .toaew-menu__name {
+	flex: 0 1 auto;
+}
+
+.toaew-menu--d-cards {
+	--toaew-menu-line-w: 0px;
+	--toaew-menu-item-pad: 0;
+	--toaew-menu-col-gap: 24px;
+	--toaew-menu-row-gap: 24px;
+}
+
+.toaew-menu--d-cards .toaew-menu__item {
+	flex-direction: column;
+	gap: 0;
+	overflow: hidden;
+	border-radius: var(--toaew-menu-card-radius);
+	background: var(--toaew-menu-card-bg, color-mix(in srgb, var(--toaew-menu-name) 5%, var(--toaew-menu-surface)));
+}
+
+.toaew-menu--d-cards .toaew-menu__media {
+	flex: none;
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	border-radius: 0;
+}
+
+.toaew-menu--d-cards .toaew-menu__main {
+	width: 100%;
+	padding: 18px 20px 20px;
+}
+
+.toaew-menu--d-thumb {
+	--toaew-menu-img: 84px;
+	--toaew-menu-img-radius: 50%;
+}
+
+.toaew-menu--d-thumb .toaew-menu__item {
+	align-items: center;
+}
+
+.toaew-menu--d-centered .toaew-menu__item {
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+}
+
+.toaew-menu--d-centered {
+	--toaew-menu-img: 96px;
+	--toaew-menu-img-radius: 50%;
+}
+
+.toaew-menu--d-centered .toaew-menu__top {
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+}
+
+.toaew-menu--d-centered .toaew-menu__tags,
+.toaew-menu--d-centered .toaew-menu__badges {
+	justify-content: center;
+}
+
+.toaew-menu--d-centered .toaew-menu__variants li {
+	margin-inline: auto;
+}
+
+html body .toaew-menu--d-badge .toaew-menu__price {
+	padding: 0.3em 0.85em;
+	border-radius: 999px;
+	background: var(--toaew-menu-price);
+	color: var(--toaew-menu-surface);
+}
+
+html body .toaew-menu--d-badge .toaew-menu__old {
+	color: inherit;
+}
+
+/* ---- Dishes appear --------------------------------------------------------------- */
+.toaew-menu--a-slide .toaew-menu__cat.is-entering .toaew-menu__item {
+	animation: toaew-menu-slide 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+	animation-delay: calc(min(var(--i, 0), 12) * 45ms);
+}
+
+.toaew-menu--a-fade .toaew-menu__cat.is-entering .toaew-menu__items {
+	animation: toaew-menu-fade 0.35s ease both;
+}
+
+@keyframes toaew-menu-slide {
+	from {
+		opacity: 0;
+		transform: translateY(14px);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes toaew-menu-fade {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+/* ---- Phones -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+	.toaew-menu {
+		--toaew-menu-cols: 1;
+	}
+
+	.toaew-menu--s-warm,
+	.toaew-menu--s-light,
+	.toaew-menu--s-dark,
+	.toaew-menu--s-elegant,
+	.toaew-menu--s-fresh {
+		--toaew-menu-pad: 40px 20px;
+	}
+
+	html body .toaew-menu__name {
+		font-size: 1.35rem;
+	}
+
+	.toaew-menu--m-scroll .toaew-menu__nav {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		padding-bottom: 6px;
+		scrollbar-width: none;
+	}
+
+	.toaew-menu--m-scroll .toaew-menu__nav::-webkit-scrollbar {
+		display: none;
+	}
+
+	.toaew-menu--m-scroll .toaew-menu__tab {
+		flex-shrink: 0;
+	}
+
+	.toaew-menu--m-dropdown .toaew-menu__nav {
+		display: none;
+	}
+
+	html body .toaew-menu--m-dropdown .toaew-menu__select {
+		display: block;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.toaew-menu__cat.is-entering .toaew-menu__item,
+	.toaew-menu__cat.is-entering .toaew-menu__items {
+		animation: none !important;
+	}
+
+	.toaew-menu--l-accordion .toaew-menu__body,
+	.toaew-menu__chevron,
+	html body .toaew-menu__tab {
+		transition: none;
+	}
+}

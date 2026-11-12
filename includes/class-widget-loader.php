@@ -78,6 +78,8 @@ class TOAEW_Widget_Loader {
 		// 0.9.8.
 		'class-color-pop.php',
 		'class-hover-color-section.php',
+		// 0.9.9.
+		'class-food-menu.php',
 	);
 
 	/**

@@ -4,11 +4,11 @@ Tags: elementor, widgets, page builder, pricing table, tabs
 Requires at least: 6.3
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 0.9.8
+Stable tag: 0.9.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A collection of 49 advanced, style-scoped Elementor widgets by TechOven: dynamic post grids and filters, scroll-driven storytelling, mega menu, charts, comparison sliders, hotspots, animated backgrounds, pricing, marquees and more.
+A collection of 50 advanced, style-scoped Elementor widgets by TechOven: dynamic post grids and filters, scroll-driven storytelling, mega menu, charts, comparison sliders, hotspots, animated backgrounds, pricing, marquees and more.
 
 == Description ==
 
@@ -120,6 +120,8 @@ Numbered journey steps with icons plus a row of value highlights.
 
 **49. TOS Hover Color Section** — hovering, tapping or tabbing to a button changes the background and text colours of the section, a parent container or the whole page, with a fade, a wipe or colour growing out of the button.
 
+**50. TOS Food Menu** — restaurant and café menus: categories with dishes (price, old price, description, image, tags, sizes, chef's pick, sold out). Tabs, one long list with jump links, or accordion; 6 dish designs, 5 tab styles, colour schemes that follow your Global Colors and Fonts, search, sticky tabs, phone dropdown, links that open a category (#breakfast).
+
 Infinite Canvas, Testimonial Wall and Scroll Timeline can also take their items from posts (Content Source → Posts): featured image, title, excerpt, terms and custom fields (ACF, JetEngine, Meta Box) are mapped automatically.
 
 = More style options on every widget =
@@ -217,6 +219,9 @@ The plugin clears Elementor's generated CSS automatically after each update. If 
 * No dedicated unit/integration test suite ships with the plugin.
 
 == Changelog ==
+
+= 0.9.9 =
+* New widget: Food Menu. Categories and dishes with prices, images, tags, sizes, highlight and sold out; tabs, list with jump links or accordion; 6 dish designs, 5 tab styles, colour schemes based on your Global Colors and Fonts; search, sticky tabs, phone dropdown.
 
 = 0.9.8 =
 * 2 new widgets: Color Pop Sections (a dot or shape grows into the next section on scroll, tap or hover) and Hover Color Section (buttons change the section's background and text colours).

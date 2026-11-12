@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: TOS Design for Elementor 0.9.8\n"
+"Project-Id-Version: TOS Design for Elementor 0.9.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 17:31+0500\n"
+"POT-Creation-Date: 2026-11-12 13:21+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -67,6 +67,7 @@ msgstr ""
 #: widgets/class-animated-button-two.php:511
 #: widgets/class-animated-button-two.php:647
 #: widgets/class-animated-button-two.php:770 widgets/class-button-pro.php:434
+#: widgets/class-food-menu.php:1106
 #: widgets/class-pricing-comparison-table.php:2103
 #: widgets/class-review-carousel.php:1201
 msgid "Normal"
@@ -144,7 +145,7 @@ msgstr ""
 #: includes/trait-style-kit.php:51 widgets/class-bento-grid.php:162
 #: widgets/class-case-study-showcase.php:147 widgets/class-color-pop.php:253
 #: widgets/class-color-pop.php:1322 widgets/class-feature-explorer.php:124
-#: widgets/class-feature-glow-icon.php:123
+#: widgets/class-feature-glow-icon.php:123 widgets/class-food-menu.php:280
 #: widgets/class-horizontal-scroll-gallery.php:193
 #: widgets/class-hover-color-section.php:120
 #: widgets/class-hover-color-section.php:729
@@ -406,11 +407,12 @@ msgstr ""
 msgid "— None —"
 msgstr ""
 
-#: includes/class-query.php:75
+#: includes/class-query.php:75 widgets/class-food-menu.php:85
 msgid "Categories"
 msgstr ""
 
-#: includes/class-query.php:76
+#: includes/class-query.php:76 widgets/class-food-menu.php:86
+#: widgets/class-food-menu.php:290
 msgid "Tags"
 msgstr ""
 
@@ -644,27 +646,31 @@ msgid "Featured Image"
 msgstr ""
 
 #: includes/class-query.php:358 widgets/class-before-after.php:119
-#: widgets/class-physics-playground.php:685
+#: widgets/class-food-menu.php:1282 widgets/class-physics-playground.php:685
 msgid "Image Size"
 msgstr ""
 
-#: includes/class-query.php:362 widgets/class-infinite-canvas.php:182
+#: includes/class-query.php:362 widgets/class-food-menu.php:812
+#: widgets/class-infinite-canvas.php:182
 #: widgets/class-interactive-globe.php:287
 #: widgets/class-interactive-globe.php:522
 msgid "Medium"
 msgstr ""
 
 #: includes/class-query.php:363 widgets/class-before-after.php:123
+#: widgets/class-food-menu.php:813
 msgid "Medium large"
 msgstr ""
 
 #: includes/class-query.php:364 widgets/class-before-after.php:124
+#: widgets/class-food-menu.php:814
 #: widgets/class-horizontal-scroll-gallery.php:256
 #: widgets/class-infinite-canvas.php:183 widgets/class-scroll-gallery.php:295
 msgid "Large"
 msgstr ""
 
 #: includes/class-query.php:365 widgets/class-before-after.php:125
+#: widgets/class-food-menu.php:815
 msgid "Full"
 msgstr ""
 
@@ -969,7 +975,7 @@ msgstr ""
 #: widgets/class-button-pro.php:132 widgets/class-button-pro.php:444
 #: widgets/class-button-pro.php:458 widgets/class-color-pop.php:243
 #: widgets/class-color-pop.php:1305 widgets/class-color-pop.php:1321
-#: widgets/class-hover-color-section.php:110
+#: widgets/class-food-menu.php:1112 widgets/class-hover-color-section.php:110
 #: widgets/class-hover-color-section.php:727
 #: widgets/class-image-hotspots.php:180 widgets/class-image-sequence.php:279
 #: widgets/class-infinite-canvas.php:557
@@ -1001,7 +1007,7 @@ msgstr ""
 #: widgets/class-button-pro.php:167 widgets/class-feature-explorer.php:93
 #: widgets/class-feature-glow-icon.php:120
 #: widgets/class-feature-glow-icon.php:145
-#: widgets/class-feature-glow-icon.php:318
+#: widgets/class-feature-glow-icon.php:318 widgets/class-food-menu.php:212
 #: widgets/class-hover-color-section.php:161
 #: widgets/class-image-hotspots.php:148 widgets/class-image-hotspots.php:156
 #: widgets/class-journey-insights.php:125
@@ -1068,6 +1074,7 @@ msgstr ""
 #: includes/trait-style-kit.php:544 widgets/class-animated-button-one.php:439
 #: widgets/class-bento-grid.php:791 widgets/class-button-pro.php:466
 #: widgets/class-color-pop.php:1209 widgets/class-feature-glow-icon.php:263
+#: widgets/class-food-menu.php:1122 widgets/class-food-menu.php:1227
 #: widgets/class-horizontal-scroll-gallery.php:356
 #: widgets/class-hover-color-section.php:540
 #: widgets/class-interactive-globe.php:1126
@@ -1100,9 +1107,10 @@ msgstr ""
 #: includes/trait-style-kit.php:213 includes/trait-style-kit.php:357
 #: includes/trait-style-kit.php:427 includes/trait-style-kit.php:493
 #: includes/trait-style-kit.php:546 widgets/class-button-pro.php:485
-#: widgets/class-interactive-globe.php:1135 widgets/class-magazine-hero.php:223
-#: widgets/class-posts-filter.php:301 widgets/class-reading-toc.php:403
-#: widgets/class-smart-header.php:1117 widgets/class-smart-header.php:1142
+#: widgets/class-food-menu.php:1135 widgets/class-interactive-globe.php:1135
+#: widgets/class-magazine-hero.php:223 widgets/class-posts-filter.php:301
+#: widgets/class-reading-toc.php:403 widgets/class-smart-header.php:1117
+#: widgets/class-smart-header.php:1142
 msgid "Corner Radius"
 msgstr ""
 
@@ -1120,7 +1128,7 @@ msgstr ""
 #: widgets/class-animated-button-two.php:526
 #: widgets/class-animated-button-two.php:662
 #: widgets/class-animated-button-two.php:785 widgets/class-button-pro.php:447
-#: widgets/class-infinite-canvas.php:759
+#: widgets/class-food-menu.php:1107 widgets/class-infinite-canvas.php:759
 #: widgets/class-pricing-comparison-table.php:2133
 #: widgets/class-review-carousel.php:1206
 #: widgets/class-testimonial-wall.php:1033
@@ -1134,6 +1142,7 @@ msgid "Border Colour"
 msgstr ""
 
 #: includes/trait-style-kit.php:265 includes/trait-style-kit.php:582
+#: widgets/class-food-menu.php:1108
 msgid "Active"
 msgstr ""
 
@@ -1155,7 +1164,7 @@ msgstr ""
 #: widgets/class-animated-gradient.php:284 widgets/class-bento-grid.php:614
 #: widgets/class-button-pro.php:198 widgets/class-feature-glow-icon.php:326
 #: widgets/class-feature-glow-icon.php:554
-#: widgets/class-feature-glow-icon.php:636
+#: widgets/class-feature-glow-icon.php:636 widgets/class-food-menu.php:1081
 #: widgets/class-hover-color-section.php:494
 #: widgets/class-pricing-comparison-table.php:274
 #: widgets/class-pricing-comparison-table.php:1223
@@ -1179,8 +1188,8 @@ msgstr ""
 #: widgets/class-feature-glow-icon.php:287
 #: widgets/class-feature-glow-icon.php:330
 #: widgets/class-feature-glow-icon.php:558
-#: widgets/class-feature-glow-icon.php:640
-#: widgets/class-hover-color-section.php:498
+#: widgets/class-feature-glow-icon.php:640 widgets/class-food-menu.php:995
+#: widgets/class-food-menu.php:1085 widgets/class-hover-color-section.php:498
 #: widgets/class-hover-color-section.php:646
 #: widgets/class-image-hotspots.php:225 widgets/class-infinite-canvas.php:455
 #: widgets/class-interactive-globe.php:659
@@ -1214,8 +1223,8 @@ msgstr ""
 #: widgets/class-feature-glow-icon.php:291
 #: widgets/class-feature-glow-icon.php:334
 #: widgets/class-feature-glow-icon.php:562
-#: widgets/class-feature-glow-icon.php:644
-#: widgets/class-hover-color-section.php:481
+#: widgets/class-feature-glow-icon.php:644 widgets/class-food-menu.php:999
+#: widgets/class-food-menu.php:1086 widgets/class-hover-color-section.php:481
 #: widgets/class-hover-color-section.php:502
 #: widgets/class-hover-color-section.php:647
 #: widgets/class-image-sequence.php:316 widgets/class-interactive-globe.php:663
@@ -1250,8 +1259,8 @@ msgstr ""
 #: widgets/class-feature-glow-icon.php:295
 #: widgets/class-feature-glow-icon.php:338
 #: widgets/class-feature-glow-icon.php:566
-#: widgets/class-feature-glow-icon.php:648
-#: widgets/class-hover-color-section.php:506
+#: widgets/class-feature-glow-icon.php:648 widgets/class-food-menu.php:1003
+#: widgets/class-food-menu.php:1087 widgets/class-hover-color-section.php:506
 #: widgets/class-hover-color-section.php:648
 #: widgets/class-image-hotspots.php:226 widgets/class-infinite-canvas.php:456
 #: widgets/class-interactive-globe.php:667
@@ -1284,6 +1293,7 @@ msgstr ""
 #: widgets/class-animated-button-two.php:502 widgets/class-before-after.php:330
 #: widgets/class-bento-grid.php:286 widgets/class-bento-grid.php:769
 #: widgets/class-button-pro.php:438 widgets/class-case-study-showcase.php:478
+#: widgets/class-food-menu.php:1113
 #: widgets/class-horizontal-scroll-gallery.php:368
 #: widgets/class-image-hotspots.php:335 widgets/class-image-hotspots.php:364
 #: widgets/class-interactive-globe.php:869
@@ -1489,7 +1499,7 @@ msgstr ""
 
 #: widgets/class-animated-button-one.php:185
 #: widgets/class-animated-button-two.php:179 widgets/class-button-pro.php:156
-#: widgets/class-feature-explorer.php:143
+#: widgets/class-feature-explorer.php:143 widgets/class-food-menu.php:347
 #: widgets/class-hover-color-section.php:152
 #: widgets/class-image-hotspots.php:208 widgets/class-infinite-canvas.php:191
 #: widgets/class-interactive-globe.php:263 widgets/class-logo-marquee.php:101
@@ -1590,7 +1600,8 @@ msgstr ""
 
 #: widgets/class-animated-button-one.php:368
 #: widgets/class-animated-button-two.php:280 widgets/class-before-after.php:332
-#: widgets/class-button-pro.php:431 widgets/class-interactive-globe.php:1087
+#: widgets/class-button-pro.php:431 widgets/class-food-menu.php:1102
+#: widgets/class-interactive-globe.php:1087
 #: widgets/class-mask-zoom-hero.php:732 widgets/class-mega-menu.php:458
 #: widgets/class-physics-playground.php:587 widgets/class-posts-filter.php:285
 #: widgets/class-process-flow.php:636 widgets/class-process-flow.php:1010
@@ -1697,21 +1708,23 @@ msgid "Border Type"
 msgstr ""
 
 #: widgets/class-animated-button-one.php:667
-#: widgets/class-animated-button-two.php:617
-#: widgets/class-physics-playground.php:633
+#: widgets/class-animated-button-two.php:617 widgets/class-food-menu.php:784
+#: widgets/class-food-menu.php:1256 widgets/class-physics-playground.php:633
 #: widgets/class-pricing-comparison-table.php:1493
 #: widgets/class-smart-header.php:629
 msgid "Solid"
 msgstr ""
 
 #: widgets/class-animated-button-one.php:668
-#: widgets/class-animated-button-two.php:618
+#: widgets/class-animated-button-two.php:618 widgets/class-food-menu.php:783
+#: widgets/class-food-menu.php:1257
 #: widgets/class-pricing-comparison-table.php:1494
 msgid "Dashed"
 msgstr ""
 
 #: widgets/class-animated-button-one.php:669
-#: widgets/class-animated-button-two.php:619
+#: widgets/class-animated-button-two.php:619 widgets/class-food-menu.php:782
+#: widgets/class-food-menu.php:1258
 msgid "Dotted"
 msgstr ""
 
@@ -1722,6 +1735,7 @@ msgstr ""
 
 #: widgets/class-animated-button-one.php:678
 #: widgets/class-animated-button-two.php:628 widgets/class-button-pro.php:497
+#: widgets/class-food-menu.php:1148
 #: widgets/class-pricing-comparison-table.php:2166
 #: widgets/class-testimonial-marquee.php:570 widgets/class-text-ticker.php:338
 msgid "Border Width"
@@ -2170,7 +2184,8 @@ msgstr ""
 #: widgets/class-case-study-showcase.php:141
 #: widgets/class-case-study-showcase.php:181
 #: widgets/class-feature-glow-icon.php:157
-#: widgets/class-feature-glow-icon.php:546 widgets/class-image-sequence.php:268
+#: widgets/class-feature-glow-icon.php:546 widgets/class-food-menu.php:101
+#: widgets/class-food-menu.php:108 widgets/class-image-sequence.php:268
 #: widgets/class-infinite-canvas.php:536
 #: widgets/class-interactive-globe.php:603 widgets/class-mask-zoom-hero.php:354
 #: widgets/class-physics-playground.php:127
@@ -2193,7 +2208,7 @@ msgstr ""
 
 #: widgets/class-animated-gradient.php:245
 #: widgets/class-case-study-showcase.php:192
-#: widgets/class-feature-glow-icon.php:168
+#: widgets/class-feature-glow-icon.php:168 widgets/class-food-menu.php:119
 #: widgets/class-pricing-comparison-table.php:251
 #: widgets/class-process-zigzag.php:348
 msgid "Heading HTML Tag"
@@ -2231,7 +2246,7 @@ msgid "Eyebrow Typography"
 msgstr ""
 
 #: widgets/class-animated-gradient.php:336
-#: widgets/class-case-study-showcase.php:525
+#: widgets/class-case-study-showcase.php:525 widgets/class-food-menu.php:1014
 #: widgets/class-infinite-canvas.php:865
 #: widgets/class-interactive-globe.php:1000
 #: widgets/class-mask-zoom-hero.php:657
@@ -2508,7 +2523,7 @@ msgid "Added to this card for your own CSS. Separate several with spaces."
 msgstr ""
 
 #: widgets/class-bento-grid.php:235 widgets/class-color-pop.php:1137
-#: widgets/class-feature-glow-icon.php:198
+#: widgets/class-feature-glow-icon.php:198 widgets/class-food-menu.php:464
 #: widgets/class-hover-color-section.php:452
 #: widgets/class-journey-insights.php:471 widgets/class-magazine-hero.php:95
 #: widgets/class-magazine-hero.php:104 widgets/class-pinned-split.php:189
@@ -2544,7 +2559,7 @@ msgid "Accent (filled)"
 msgstr ""
 
 #: widgets/class-bento-grid.php:275 widgets/class-bento-grid.php:481
-#: widgets/class-interactive-globe.php:785
+#: widgets/class-food-menu.php:904 widgets/class-interactive-globe.php:785
 msgid "Dark"
 msgstr ""
 
@@ -2750,10 +2765,10 @@ msgstr ""
 msgid "Tall cards rhythm"
 msgstr ""
 
-#: widgets/class-bento-grid.php:511 widgets/class-posts-grid.php:124
-#: widgets/class-process-flow.php:421 widgets/class-review-showcase.php:267
-#: widgets/class-spotlight-cards.php:160 widgets/class-stats-counter.php:236
-#: widgets/class-testimonial-boxes.php:258
+#: widgets/class-bento-grid.php:511 widgets/class-food-menu.php:700
+#: widgets/class-posts-grid.php:124 widgets/class-process-flow.php:421
+#: widgets/class-review-showcase.php:267 widgets/class-spotlight-cards.php:160
+#: widgets/class-stats-counter.php:236 widgets/class-testimonial-boxes.php:258
 #: widgets/class-testimonial-wall.php:425
 msgid "Columns"
 msgstr ""
@@ -3256,7 +3271,7 @@ msgstr ""
 msgid "TOS Case Study Slider"
 msgstr ""
 
-#: widgets/class-case-study-showcase.php:138
+#: widgets/class-case-study-showcase.php:138 widgets/class-food-menu.php:1057
 #: widgets/class-scrollable-tabs.php:301 widgets/class-scrollable-tabs.php:358
 #: widgets/class-vertical-image-tabs.php:137
 #: widgets/class-vertical-image-tabs.php:198
@@ -3277,7 +3292,7 @@ msgstr ""
 #: widgets/class-case-study-showcase.php:142
 #: widgets/class-case-study-showcase.php:339
 #: widgets/class-feature-explorer.php:114
-#: widgets/class-feature-glow-icon.php:122
+#: widgets/class-feature-glow-icon.php:122 widgets/class-food-menu.php:269
 #: widgets/class-journey-insights.php:289
 #: widgets/class-journey-insights.php:419
 #: widgets/class-pricing-comparison-table.php:262
@@ -3463,11 +3478,11 @@ msgstr ""
 msgid "Wrapper"
 msgstr ""
 
-#: widgets/class-case-study-showcase.php:488
+#: widgets/class-case-study-showcase.php:488 widgets/class-food-menu.php:918
 msgid "Section Padding"
 msgstr ""
 
-#: widgets/class-case-study-showcase.php:533
+#: widgets/class-case-study-showcase.php:533 widgets/class-food-menu.php:1013
 #: widgets/class-interactive-globe.php:993
 #: widgets/class-physics-playground.php:547
 #: widgets/class-pricing-comparison-table.php:1368
@@ -3498,13 +3513,13 @@ msgid ""
 "the column."
 msgstr ""
 
-#: widgets/class-case-study-showcase.php:668
+#: widgets/class-case-study-showcase.php:668 widgets/class-food-menu.php:1209
 #: widgets/class-pricing-comparison-table.php:1386
 #: widgets/class-stats-counter.php:304
 msgid "Description Color"
 msgstr ""
 
-#: widgets/class-case-study-showcase.php:679
+#: widgets/class-case-study-showcase.php:679 widgets/class-food-menu.php:1210
 #: widgets/class-journey-insights.php:659
 #: widgets/class-journey-insights.php:729
 #: widgets/class-pricing-comparison-table.php:1378
@@ -3970,7 +3985,7 @@ msgid ""
 "= none."
 msgstr ""
 
-#: widgets/class-color-pop.php:716
+#: widgets/class-color-pop.php:716 widgets/class-food-menu.php:599
 msgid "Space For A Sticky Header"
 msgstr ""
 
@@ -4216,8 +4231,8 @@ msgstr ""
 msgid "Section Height"
 msgstr ""
 
-#: widgets/class-color-pop.php:1193 widgets/class-hover-color-section.php:524
-#: widgets/class-smart-header.php:303
+#: widgets/class-color-pop.php:1193 widgets/class-food-menu.php:931
+#: widgets/class-hover-color-section.php:524 widgets/class-smart-header.php:303
 msgid "Content Width"
 msgstr ""
 
@@ -4449,6 +4464,757 @@ msgstr ""
 
 #: widgets/class-feature-glow-icon.php:454
 msgid "Secondary Color"
+msgstr ""
+
+#: widgets/class-food-menu.php:45
+msgid "TOS Food Menu"
+msgstr ""
+
+#: widgets/class-food-menu.php:83 widgets/class-food-menu.php:676
+#: widgets/class-food-menu.php:1198
+msgid "Dishes"
+msgstr ""
+
+#: widgets/class-food-menu.php:84
+msgid "Dish Images"
+msgstr ""
+
+#: widgets/class-food-menu.php:87 widgets/class-food-menu.php:613
+msgid "Search Box"
+msgstr ""
+
+#: widgets/class-food-menu.php:111
+msgid "Explore Our Menu"
+msgstr ""
+
+#: widgets/class-food-menu.php:129
+msgid "Intro Text"
+msgstr ""
+
+#: widgets/class-food-menu.php:131
+msgid "Fresh, seasonal dishes prepared with care and served with a smile."
+msgstr ""
+
+#: widgets/class-food-menu.php:148 widgets/class-mega-menu.php:182
+#: widgets/class-mega-menu.php:418 widgets/class-smart-header.php:420
+#: widgets/class-smart-header.php:435 widgets/class-smart-header.php:787
+#: widgets/class-smart-header.php:1748
+msgid "Menu"
+msgstr ""
+
+#: widgets/class-food-menu.php:156
+msgid ""
+"Add a Category row, then the dishes that belong to it below. Drag rows to "
+"reorder."
+msgstr ""
+
+#: widgets/class-food-menu.php:168
+#: widgets/class-pricing-comparison-table.php:823
+msgid "Row Type"
+msgstr ""
+
+#: widgets/class-food-menu.php:174 widgets/class-food-menu.php:192
+#: widgets/class-infinite-canvas.php:168
+msgid "Category"
+msgstr ""
+
+#: widgets/class-food-menu.php:178
+msgid "Dish"
+msgstr ""
+
+#: widgets/class-food-menu.php:189
+msgid "Category Name"
+msgstr ""
+
+#: widgets/class-food-menu.php:201
+msgid "Category Description"
+msgstr ""
+
+#: widgets/class-food-menu.php:223
+msgid "Category ID"
+msgstr ""
+
+#: widgets/class-food-menu.php:224
+msgid ""
+"Link to this category from anywhere, e.g. a header link to #breakfast opens "
+"it. Letters, numbers, - and _ only."
+msgstr ""
+
+#: widgets/class-food-menu.php:235
+msgid "Dish Name"
+msgstr ""
+
+#: widgets/class-food-menu.php:238
+msgid "Dish name"
+msgstr ""
+
+#: widgets/class-food-menu.php:247
+#: widgets/class-pricing-comparison-table.php:683
+msgid "Price"
+msgstr ""
+
+#: widgets/class-food-menu.php:248
+msgid "Optional. Write it as you want it shown, e.g. 12.50 or $12.50."
+msgstr ""
+
+#: widgets/class-food-menu.php:258
+msgid "Old Price"
+msgstr ""
+
+#: widgets/class-food-menu.php:259
+msgid "Optional. Shown crossed out before the price."
+msgstr ""
+
+#: widgets/class-food-menu.php:291
+msgid "Separate with commas, e.g. Spicy, Vegetarian, New."
+msgstr ""
+
+#: widgets/class-food-menu.php:302
+msgid "Sizes / Options"
+msgstr ""
+
+#: widgets/class-food-menu.php:303
+msgid "One per line: name | price. For example: Small | 5.00"
+msgstr ""
+
+#: widgets/class-food-menu.php:313
+msgid "Highlight This Dish"
+msgstr ""
+
+#: widgets/class-food-menu.php:324
+msgid "Highlight Label"
+msgstr ""
+
+#: widgets/class-food-menu.php:326 widgets/class-food-menu.php:429
+msgid "Chef's pick"
+msgstr ""
+
+#: widgets/class-food-menu.php:337
+msgid "Sold Out"
+msgstr ""
+
+#: widgets/class-food-menu.php:357
+msgid "Dish ID"
+msgstr ""
+
+#: widgets/class-food-menu.php:368
+msgid "Dish CSS Classes"
+msgstr ""
+
+#: widgets/class-food-menu.php:378
+msgid "Dish Background"
+msgstr ""
+
+#: widgets/class-food-menu.php:390
+msgid "Categories & Dishes"
+msgstr ""
+
+#: widgets/class-food-menu.php:427
+msgid "Breakfast"
+msgstr ""
+
+#: widgets/class-food-menu.php:428
+msgid "Tomato Omelette"
+msgstr ""
+
+#: widgets/class-food-menu.php:428
+msgid "Three eggs folded with fresh tomatoes, herbs and warm bread."
+msgstr ""
+
+#: widgets/class-food-menu.php:428
+msgid "Vegetarian"
+msgstr ""
+
+#: widgets/class-food-menu.php:429
+msgid "Morning Platter"
+msgstr ""
+
+#: widgets/class-food-menu.php:429
+msgid "Eggs, cheese, honey, jam, salad, fresh bread and tea."
+msgstr ""
+
+#: widgets/class-food-menu.php:430
+msgid "Stuffed Flatbread"
+msgstr ""
+
+#: widgets/class-food-menu.php:430
+msgid "With potato or leek filling."
+msgstr ""
+
+#: widgets/class-food-menu.php:431
+msgid "Yogurt & Fruit"
+msgstr ""
+
+#: widgets/class-food-menu.php:432
+msgid "Main Dishes"
+msgstr ""
+
+#: widgets/class-food-menu.php:433
+msgid "Spiced Rice & Lamb"
+msgstr ""
+
+#: widgets/class-food-menu.php:433
+msgid "Slow-cooked lamb on fragrant rice with carrots and raisins."
+msgstr ""
+
+#: widgets/class-food-menu.php:434
+msgid "Steamed Dumplings"
+msgstr ""
+
+#: widgets/class-food-menu.php:434
+msgid "Filled with spiced beef, topped with yogurt and lentils."
+msgstr ""
+
+#: widgets/class-food-menu.php:434
+msgid "Popular"
+msgstr ""
+
+#: widgets/class-food-menu.php:435
+msgid "Grilled Kebab"
+msgstr ""
+
+#: widgets/class-food-menu.php:435
+msgid "Served with salad, chutney and bread."
+msgstr ""
+
+#: widgets/class-food-menu.php:435
+msgid "Spicy"
+msgstr ""
+
+#: widgets/class-food-menu.php:436
+msgid "Chicken Karahi"
+msgstr ""
+
+#: widgets/class-food-menu.php:437
+msgid "Drinks"
+msgstr ""
+
+#: widgets/class-food-menu.php:438
+msgid "Green Tea"
+msgstr ""
+
+#: widgets/class-food-menu.php:438
+msgid "With cardamom."
+msgstr ""
+
+#: widgets/class-food-menu.php:439
+msgid "Milk Tea"
+msgstr ""
+
+#: widgets/class-food-menu.php:440
+msgid "Pomegranate Mocktail"
+msgstr ""
+
+#: widgets/class-food-menu.php:441
+msgid "Fresh Lemonade"
+msgstr ""
+
+#: widgets/class-food-menu.php:442
+msgid "Sweets"
+msgstr ""
+
+#: widgets/class-food-menu.php:443
+msgid "Ice Cream"
+msgstr ""
+
+#: widgets/class-food-menu.php:443
+msgid "Rose water and pistachio."
+msgstr ""
+
+#: widgets/class-food-menu.php:444
+msgid "Jalebi"
+msgstr ""
+
+#: widgets/class-food-menu.php:457
+msgid "Layout & Navigation"
+msgstr ""
+
+#: widgets/class-food-menu.php:468
+msgid "Tabs (one category at a time)"
+msgstr ""
+
+#: widgets/class-food-menu.php:469
+msgid "All categories, with jump links"
+msgstr ""
+
+#: widgets/class-food-menu.php:470
+msgid "Accordion (open / close categories)"
+msgstr ""
+
+#: widgets/class-food-menu.php:478
+msgid "Add An \"All\" Tab"
+msgstr ""
+
+#: widgets/class-food-menu.php:488
+msgid "\"All\" Tab Text"
+msgstr ""
+
+#: widgets/class-food-menu.php:490 widgets/class-food-menu.php:1507
+#: widgets/class-posts-filter.php:123 widgets/class-posts-filter.php:428
+#: widgets/class-posts-filter.php:439
+msgid "All"
+msgstr ""
+
+#: widgets/class-food-menu.php:501
+msgid "Open First"
+msgstr ""
+
+#: widgets/class-food-menu.php:502
+msgid ""
+"Category number shown first (1 = the first). 0 = the \"All\" tab, or all "
+"closed in the accordion."
+msgstr ""
+
+#: widgets/class-food-menu.php:514
+msgid "Several Open At Once"
+msgstr ""
+
+#: widgets/class-food-menu.php:524
+msgid "Show Jump Links"
+msgstr ""
+
+#: widgets/class-food-menu.php:535
+msgid "Show Category Name & Description Above Dishes"
+msgstr ""
+
+#: widgets/class-food-menu.php:545
+msgid "Category Name HTML Tag"
+msgstr ""
+
+#: widgets/class-food-menu.php:555
+msgid "Show Category Icons In Tabs"
+msgstr ""
+
+#: widgets/class-food-menu.php:566
+msgid "Show Number Of Dishes In Tabs"
+msgstr ""
+
+#: widgets/class-food-menu.php:575
+msgid "Tabs On Phones"
+msgstr ""
+
+#: widgets/class-food-menu.php:579
+msgid "One row, swipe sideways"
+msgstr ""
+
+#: widgets/class-food-menu.php:580
+msgid "Wrap onto several rows"
+msgstr ""
+
+#: widgets/class-food-menu.php:581
+msgid "Dropdown list"
+msgstr ""
+
+#: widgets/class-food-menu.php:589
+msgid "Sticky Tabs"
+msgstr ""
+
+#: widgets/class-food-menu.php:590
+msgid ""
+"The tabs stay at the top of the screen while visitors scroll through a long "
+"menu."
+msgstr ""
+
+#: widgets/class-food-menu.php:600
+msgid "Your header's height. Also used when a link jumps to a category."
+msgstr ""
+
+#: widgets/class-food-menu.php:623 widgets/class-smart-header.php:677
+msgid "Search Placeholder"
+msgstr ""
+
+#: widgets/class-food-menu.php:625
+msgid "Search the menu…"
+msgstr ""
+
+#: widgets/class-food-menu.php:633
+msgid "No Results Text"
+msgstr ""
+
+#: widgets/class-food-menu.php:635
+msgid "No dishes match your search."
+msgstr ""
+
+#: widgets/class-food-menu.php:643
+msgid "Empty Category Text"
+msgstr ""
+
+#: widgets/class-food-menu.php:645
+msgid "Coming soon."
+msgstr ""
+
+#: widgets/class-food-menu.php:652
+msgid "Dishes Appear"
+msgstr ""
+
+#: widgets/class-food-menu.php:656
+msgid "Fade in, one after another"
+msgstr ""
+
+#: widgets/class-food-menu.php:657
+msgid "Fade in together"
+msgstr ""
+
+#: widgets/class-food-menu.php:658
+msgid "No animation"
+msgstr ""
+
+#: widgets/class-food-menu.php:683
+msgid "Dish Design"
+msgstr ""
+
+#: widgets/class-food-menu.php:687
+msgid "Classic (name and price, line below)"
+msgstr ""
+
+#: widgets/class-food-menu.php:688
+msgid "Dotted line to the price"
+msgstr ""
+
+#: widgets/class-food-menu.php:689
+msgid "Cards (image on top)"
+msgstr ""
+
+#: widgets/class-food-menu.php:690
+msgid "List with round photos"
+msgstr ""
+
+#: widgets/class-food-menu.php:691
+msgid "Centered"
+msgstr ""
+
+#: widgets/class-food-menu.php:692
+msgid "Price in a badge"
+msgstr ""
+
+#: widgets/class-food-menu.php:720
+msgid "Space Between Columns"
+msgstr ""
+
+#: widgets/class-food-menu.php:733 widgets/class-logo-marquee.php:271
+msgid "Space Between Rows"
+msgstr ""
+
+#: widgets/class-food-menu.php:746
+msgid "Price Position"
+msgstr ""
+
+#: widgets/class-food-menu.php:750
+msgid "Same line as the name, at the end"
+msgstr ""
+
+#: widgets/class-food-menu.php:751
+msgid "Below the name"
+msgstr ""
+
+#: widgets/class-food-menu.php:760
+msgid "Before Every Price"
+msgstr ""
+
+#: widgets/class-food-menu.php:761
+msgid "e.g. $ or €. Leave empty if you type it in each price."
+msgstr ""
+
+#: widgets/class-food-menu.php:769
+msgid "After Every Price"
+msgstr ""
+
+#: widgets/class-food-menu.php:770
+msgid "e.g. \" kr\" or \" AED\"."
+msgstr ""
+
+#: widgets/class-food-menu.php:778
+msgid "Line To The Price"
+msgstr ""
+
+#: widgets/class-food-menu.php:796
+msgid "Show Images"
+msgstr ""
+
+#: widgets/class-food-menu.php:807
+msgid "Image Resolution"
+msgstr ""
+
+#: widgets/class-food-menu.php:811
+msgid "Thumbnail"
+msgstr ""
+
+#: widgets/class-food-menu.php:824
+msgid "Show Descriptions"
+msgstr ""
+
+#: widgets/class-food-menu.php:834
+msgid "Show Tags"
+msgstr ""
+
+#: widgets/class-food-menu.php:844
+msgid "Tag Style"
+msgstr ""
+
+#: widgets/class-food-menu.php:848
+msgid "Soft pill"
+msgstr ""
+
+#: widgets/class-food-menu.php:849
+msgid "Outline pill"
+msgstr ""
+
+#: widgets/class-food-menu.php:850
+msgid "Solid pill"
+msgstr ""
+
+#: widgets/class-food-menu.php:851
+msgid "Small text"
+msgstr ""
+
+#: widgets/class-food-menu.php:860 widgets/class-food-menu.php:1324
+msgid "Sold Out Label"
+msgstr ""
+
+#: widgets/class-food-menu.php:862
+msgid "Sold out"
+msgstr ""
+
+#: widgets/class-food-menu.php:869
+msgid "Dish Name HTML Tag"
+msgstr ""
+
+#: widgets/class-food-menu.php:888
+msgid "Colors & Section"
+msgstr ""
+
+#: widgets/class-food-menu.php:896
+msgid "Color Scheme"
+msgstr ""
+
+#: widgets/class-food-menu.php:897
+msgid ""
+"Site colours uses your Global Colors (Primary for names, Text for "
+"descriptions, Accent for prices). Any colour set below wins over the scheme."
+msgstr ""
+
+#: widgets/class-food-menu.php:901
+msgid "Site colours (Global Colors)"
+msgstr ""
+
+#: widgets/class-food-menu.php:902
+msgid "Warm cream"
+msgstr ""
+
+#: widgets/class-food-menu.php:903
+msgid "Clean white"
+msgstr ""
+
+#: widgets/class-food-menu.php:905
+msgid "Navy & gold"
+msgstr ""
+
+#: widgets/class-food-menu.php:906
+msgid "Fresh green"
+msgstr ""
+
+#: widgets/class-food-menu.php:911 widgets/class-scroll-video.php:565
+msgid "Section Background"
+msgstr ""
+
+#: widgets/class-food-menu.php:912
+msgid "Text On Dark Fills"
+msgstr ""
+
+#: widgets/class-food-menu.php:913
+msgid "Lines"
+msgstr ""
+
+#: widgets/class-food-menu.php:947
+msgid "Section Corner Radius"
+msgstr ""
+
+#: widgets/class-food-menu.php:960
+msgid "Space Between Categories"
+msgstr ""
+
+#: widgets/class-food-menu.php:983
+msgid "Heading & Categories"
+msgstr ""
+
+#: widgets/class-food-menu.php:991
+msgid "Heading Alignment"
+msgstr ""
+
+#: widgets/class-food-menu.php:1015
+msgid "Intro Color"
+msgstr ""
+
+#: widgets/class-food-menu.php:1016
+msgid "Intro Typography"
+msgstr ""
+
+#: widgets/class-food-menu.php:1021
+msgid "Space Below Heading Area"
+msgstr ""
+
+#: widgets/class-food-menu.php:1034
+msgid "Category Names"
+msgstr ""
+
+#: widgets/class-food-menu.php:1040
+msgid "Category Name Color"
+msgstr ""
+
+#: widgets/class-food-menu.php:1041
+msgid "Category Name Typography"
+msgstr ""
+
+#: widgets/class-food-menu.php:1042
+msgid "Category Description Color"
+msgstr ""
+
+#: widgets/class-food-menu.php:1043
+msgid "Category Description Typography"
+msgstr ""
+
+#: widgets/class-food-menu.php:1065
+msgid "Tab Style"
+msgstr ""
+
+#: widgets/class-food-menu.php:1069 widgets/class-testimonial-boxes.php:177
+msgid "Boxes"
+msgstr ""
+
+#: widgets/class-food-menu.php:1070
+msgid "Pills"
+msgstr ""
+
+#: widgets/class-food-menu.php:1071
+msgid "Soft tiles"
+msgstr ""
+
+#: widgets/class-food-menu.php:1072
+msgid "Underline"
+msgstr ""
+
+#: widgets/class-food-menu.php:1073
+msgid "Text only"
+msgstr ""
+
+#: widgets/class-food-menu.php:1088
+msgid "Fill the width"
+msgstr ""
+
+#: widgets/class-food-menu.php:1114
+msgid "Border / Underline"
+msgstr ""
+
+#: widgets/class-food-menu.php:1161
+msgid "Space Between Tabs"
+msgstr ""
+
+#: widgets/class-food-menu.php:1174
+msgid "Space Below Tabs"
+msgstr ""
+
+#: widgets/class-food-menu.php:1184
+msgid "Sticky Tabs Background"
+msgstr ""
+
+#: widgets/class-food-menu.php:1203 widgets/class-review-carousel.php:1059
+#: widgets/class-review-showcase.php:775
+#: widgets/class-testimonial-marquee.php:658
+#: widgets/class-testimonial-wall.php:896
+msgid "Name Color"
+msgstr ""
+
+#: widgets/class-food-menu.php:1204
+msgid "Name Color On Hover (linked dishes)"
+msgstr ""
+
+#: widgets/class-food-menu.php:1205 widgets/class-review-carousel.php:1068
+#: widgets/class-review-showcase.php:785
+#: widgets/class-testimonial-marquee.php:669
+#: widgets/class-testimonial-wall.php:904
+msgid "Name Typography"
+msgstr ""
+
+#: widgets/class-food-menu.php:1206
+#: widgets/class-pricing-comparison-table.php:1667
+msgid "Price Color"
+msgstr ""
+
+#: widgets/class-food-menu.php:1207
+msgid "Old Price Color"
+msgstr ""
+
+#: widgets/class-food-menu.php:1208
+#: widgets/class-pricing-comparison-table.php:1659
+msgid "Price Typography"
+msgstr ""
+
+#: widgets/class-food-menu.php:1211
+msgid "Dotted Line Color"
+msgstr ""
+
+#: widgets/class-food-menu.php:1216
+msgid "Dish Box"
+msgstr ""
+
+#: widgets/class-food-menu.php:1222
+msgid "Card Background (Cards design)"
+msgstr ""
+
+#: widgets/class-food-menu.php:1239
+msgid "Line Below Each Dish"
+msgstr ""
+
+#: widgets/class-food-menu.php:1252 widgets/class-process-zigzag.php:775
+msgid "Line Style"
+msgstr ""
+
+#: widgets/class-food-menu.php:1269
+msgid "Card Corner Radius"
+msgstr ""
+
+#: widgets/class-food-menu.php:1283
+msgid "Width of side images. Cards use the full width."
+msgstr ""
+
+#: widgets/class-food-menu.php:1296
+msgid "Image Corner Radius"
+msgstr ""
+
+#: widgets/class-food-menu.php:1312
+msgid "Tags, Highlight & Sold Out"
+msgstr ""
+
+#: widgets/class-food-menu.php:1318
+msgid "Tag Background"
+msgstr ""
+
+#: widgets/class-food-menu.php:1319
+msgid "Tag Text"
+msgstr ""
+
+#: widgets/class-food-menu.php:1320
+msgid "Tag Typography"
+msgstr ""
+
+#: widgets/class-food-menu.php:1321
+msgid "Highlight Label Background"
+msgstr ""
+
+#: widgets/class-food-menu.php:1322
+msgid "Highlight Label Text"
+msgstr ""
+
+#: widgets/class-food-menu.php:1323
+msgid "Highlighted Dish Background"
+msgstr ""
+
+#: widgets/class-food-menu.php:1453
+msgid "Search the menu"
+msgstr ""
+
+#: widgets/class-food-menu.php:1538
+msgid "Choose a category"
 msgstr ""
 
 #: widgets/class-horizontal-scroll-gallery.php:76
@@ -5272,10 +6038,6 @@ msgstr ""
 
 #: widgets/class-infinite-canvas.php:160
 msgid "Project title"
-msgstr ""
-
-#: widgets/class-infinite-canvas.php:168
-msgid "Category"
 msgstr ""
 
 #: widgets/class-infinite-canvas.php:177
@@ -6224,10 +6986,6 @@ msgstr ""
 msgid "Resting Opacity"
 msgstr ""
 
-#: widgets/class-logo-marquee.php:271
-msgid "Space Between Rows"
-msgstr ""
-
 #: widgets/class-logo-marquee.php:287
 msgid "Logo Boxes"
 msgstr ""
@@ -6566,12 +7324,6 @@ msgstr ""
 
 #: widgets/class-mega-menu.php:174
 msgid "WordPress menu (Appearance → Menus)"
-msgstr ""
-
-#: widgets/class-mega-menu.php:182 widgets/class-mega-menu.php:418
-#: widgets/class-smart-header.php:420 widgets/class-smart-header.php:435
-#: widgets/class-smart-header.php:787 widgets/class-smart-header.php:1748
-msgid "Menu"
 msgstr ""
 
 #: widgets/class-mega-menu.php:194
@@ -7298,11 +8050,6 @@ msgstr ""
 msgid "\"All\" Text"
 msgstr ""
 
-#: widgets/class-posts-filter.php:123 widgets/class-posts-filter.php:428
-#: widgets/class-posts-filter.php:439
-msgid "All"
-msgstr ""
-
 #: widgets/class-posts-filter.php:130
 msgid "Allow Several"
 msgstr ""
@@ -7707,10 +8454,6 @@ msgstr ""
 msgid "Currency Symbol"
 msgstr ""
 
-#: widgets/class-pricing-comparison-table.php:683
-msgid "Price"
-msgstr ""
-
 #: widgets/class-pricing-comparison-table.php:693
 msgid "Billing Period"
 msgstr ""
@@ -7759,10 +8502,6 @@ msgstr ""
 
 #: widgets/class-pricing-comparison-table.php:813
 msgid "Feature Rows & Headings"
-msgstr ""
-
-#: widgets/class-pricing-comparison-table.php:823
-msgid "Row Type"
 msgstr ""
 
 #: widgets/class-pricing-comparison-table.php:827
@@ -8041,14 +8780,6 @@ msgstr ""
 
 #: widgets/class-pricing-comparison-table.php:1649
 msgid "Plan Title Color"
-msgstr ""
-
-#: widgets/class-pricing-comparison-table.php:1659
-msgid "Price Typography"
-msgstr ""
-
-#: widgets/class-pricing-comparison-table.php:1667
-msgid "Price Color"
 msgstr ""
 
 #: widgets/class-pricing-comparison-table.php:1677
@@ -8745,10 +9476,6 @@ msgstr ""
 msgid "Blob Blur"
 msgstr ""
 
-#: widgets/class-process-zigzag.php:775
-msgid "Line Style"
-msgstr ""
-
 #: widgets/class-process-zigzag.php:779
 msgid "Rounded elbow (card to card)"
 msgstr ""
@@ -9393,18 +10120,6 @@ msgstr ""
 #: widgets/class-review-carousel.php:1046 widgets/class-review-showcase.php:920
 #: widgets/class-stats-counter.php:306
 msgid "Divider Color"
-msgstr ""
-
-#: widgets/class-review-carousel.php:1059 widgets/class-review-showcase.php:775
-#: widgets/class-testimonial-marquee.php:658
-#: widgets/class-testimonial-wall.php:896
-msgid "Name Color"
-msgstr ""
-
-#: widgets/class-review-carousel.php:1068 widgets/class-review-showcase.php:785
-#: widgets/class-testimonial-marquee.php:669
-#: widgets/class-testimonial-wall.php:904
-msgid "Name Typography"
 msgstr ""
 
 #: widgets/class-review-carousel.php:1073 widgets/class-review-showcase.php:790
@@ -10069,10 +10784,6 @@ msgstr ""
 msgid "Section & Video"
 msgstr ""
 
-#: widgets/class-scroll-video.php:565
-msgid "Section Background"
-msgstr ""
-
 #: widgets/class-scroll-video.php:574
 msgid "Video Shade"
 msgstr ""
@@ -10513,10 +11224,6 @@ msgstr ""
 
 #: widgets/class-smart-header.php:669
 msgid "Bar under the header"
-msgstr ""
-
-#: widgets/class-smart-header.php:677
-msgid "Search Placeholder"
 msgstr ""
 
 #: widgets/class-smart-header.php:686
@@ -11186,10 +11893,6 @@ msgstr ""
 #: widgets/class-testimonial-boxes.php:696
 #: widgets/class-testimonial-wall.php:735
 msgid "Role"
-msgstr ""
-
-#: widgets/class-testimonial-boxes.php:177
-msgid "Boxes"
 msgstr ""
 
 #: widgets/class-testimonial-boxes.php:199
