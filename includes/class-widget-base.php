@@ -80,6 +80,26 @@ abstract class TOAEW_Widget_Base extends \Elementor\Widget_Base {
 	}
 
 	/**
+	 * A setting whose control was renamed: the value saved under the old name
+	 * still counts until the page is saved with the new one.
+	 *
+	 * Used where an old name clashed with one Elementor or Elementor Pro uses
+	 * on every widget ("animation", "sticky"), which broke the live page.
+	 *
+	 * @param array  $settings Settings for display.
+	 * @param string $name     Current control name.
+	 * @param string $old      Old control name.
+	 * @return mixed
+	 */
+	protected function toaew_renamed_setting( array $settings, $name, $old ) {
+		$raw = $this->get_data( 'settings' );
+		if ( is_array( $raw ) && ! array_key_exists( $name, $raw ) && isset( $raw[ $old ] ) && is_scalar( $raw[ $old ] ) ) {
+			return $raw[ $old ];
+		}
+		return $settings[ $name ] ?? null;
+	}
+
+	/**
 	 * Register the shared frontend runtime.
 	 *
 	 * @return void

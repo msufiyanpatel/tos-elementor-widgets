@@ -700,7 +700,7 @@ $html = render_widget( 'TOAEW_Widget_Food_Menu', array( 'menu' => $fm_rows, 'sta
 check( 'food menu: chosen tab open, others hidden', 1 === preg_match( '/data-index="2" role="tabpanel"[^>]*>/', $html ) && 2 === substr_count( $html, ' hidden>' ) );
 $html = render_widget( 'TOAEW_Widget_Food_Menu', array( 'menu' => $fm_rows, 'layout' => 'accordion', 'start' => 1 ) );
 check( 'food menu: accordion buttons, first open, rest closed', 3 === substr_count( $html, 'toaew-menu__acc' ) && 1 === substr_count( $html, 'aria-expanded="true"' ) && 2 === substr_count( $html, ' inert>' ) && false === strpos( $html, 'role="tab"' ) );
-$html = render_widget( 'TOAEW_Widget_Food_Menu', array( 'menu' => $fm_rows, 'layout' => 'stacked', 'mobile_tabs' => 'dropdown', 'sticky' => 'yes' ) );
+$html = render_widget( 'TOAEW_Widget_Food_Menu', array( 'menu' => $fm_rows, 'layout' => 'stacked', 'mobile_tabs' => 'dropdown', 'tabs_sticky' => 'yes' ) );
 check( 'food menu: jump links, dropdown, sticky', false !== strpos( $html, 'href="#breakfastx"' ) && false !== strpos( $html, 'toaew-menu__select' ) && false !== strpos( $html, 'toaew-menu--sticky' ) && false === strpos( $html, ' hidden' ) );
 $html = render_widget( 'TOAEW_Widget_Food_Menu', array( 'menu' => $fm_rows, 'design' => 'evil"', 'scheme' => 'x"', 'tab_style' => 'y"', 'search' => 'yes' ) );
 check( 'food menu: choices whitelisted, search box', false !== strpos( $html, 'toaew-menu--d-classic toaew-menu--s-global toaew-menu--t-boxes' ) && false === strpos( $html, 'evil' ) && false !== strpos( $html, 'type="search"' ) );
@@ -771,6 +771,72 @@ if ( '' !== $node ) {
 }
 
 // ---------------------------------------------------------------------
+// 0.9.10: Milestone Timeline.
+$mt_rows = array(
+	array( '_id' => 'm1', 'date' => '2021', 'text' => 'Plan <strong>made</strong> <img src=x onerror=alert(1)>' ),
+	array( '_id' => 'm2', 'date' => 'April 2023 <script>', 'title' => 'Second', 'item_id' => 'step"2', 'item_class' => 'mine"><x', 'link' => array( 'url' => 'https://example.test/m' ) ),
+	array( '_id' => 'm3', 'date' => '2027', 'state' => 'current', 'badge' => 'Next' ),
+	array( '_id' => 'm4', 'date' => '2030' ),
+);
+$html = render_widget( 'TOAEW_Widget_Milestone_Timeline', array( 'items' => $mt_rows ) );
+check( 'timeline: ordered list, one item each', 1 === substr_count( $html, '<ol class="toaew-mt__list"' ) && 4 === substr_count( $html, 'class="toaew-mt__item ' ) );
+check( 'timeline: one current, before done, after upcoming', false !== strpos( $html, 'repeater-item-m1 is-done' ) && false !== strpos( $html, 'repeater-item-m2 is-done' ) && false !== strpos( $html, 'repeater-item-m3 is-current' ) && false !== strpos( $html, 'repeater-item-m4 is-upcoming' ) && 1 === substr_count( $html, 'aria-current="step"' ) );
+check( 'timeline: badge, data-state for the script', false !== strpos( $html, 'toaew-mt__badge">Next<' ) && false !== strpos( $html, 'data-state="current"' ) && false !== strpos( $html, 'data-own-badge' ) );
+check( 'timeline: text keeps bold, drops unsafe tags; date escaped', false !== strpos( $html, '<strong>made</strong>' ) && false === strpos( $html, '<img' ) && false !== strpos( $html, 'April 2023 &lt;script&gt;' ) );
+check( 'timeline: ID and classes cleaned, title linked', false !== strpos( $html, 'id="step2"' ) && false !== strpos( $html, 'repeater-item-m2 is-done minex"' ) && false !== strpos( $html, 'href="https://example.test/m"' ) );
+check( 'timeline: defaults (horizontal, ring, line past the end, phones vertical, draw)', false !== strpos( $html, 'toaew-mt toaew-mt--l-horizontal toaew-mt--m-ring toaew-mt--bleed-end toaew-mt--done-same toaew-mt--a-draw toaew-mt--stack-mobile' ) && false !== strpos( $html, '--toaew-mt-count:4' ) );
+check( 'timeline: arrows ready (hidden until it scrolls)', false !== strpos( $html, 'class="toaew-mt__arrows" hidden' ) );
+$html = render_widget( 'TOAEW_Widget_Milestone_Timeline', array( 'items' => $mt_rows, 'layout' => 'evil"', 'marker' => 'x"', 'bleed' => 'y"', 'reveal' => 'z"' ) );
+check( 'timeline: choices whitelisted', false !== strpos( $html, 'toaew-mt--l-horizontal toaew-mt--m-ring toaew-mt--bleed-end' ) && false !== strpos( $html, 'toaew-mt--a-draw' ) && false === strpos( $html, 'evil' ) );
+$html = render_widget( 'TOAEW_Widget_Milestone_Timeline', array( 'items' => $mt_rows, 'layout' => 'vertical', 'marker' => 'number', 'cards' => 'yes', 'progress' => 'yes' ) );
+check( 'timeline: vertical, numbers, cards, progress; no arrows', false !== strpos( $html, 'toaew-mt--l-vertical toaew-mt--m-number' ) && false !== strpos( $html, 'toaew-mt__num">3<' ) && false !== strpos( $html, 'toaew-mt--cards' ) && false !== strpos( $html, 'toaew-mt--progress' ) && false === strpos( $html, 'toaew-mt__arrows' ) && false === strpos( $html, 'stack-' ) );
+check( 'timeline: alternate stacks on phones by default', false !== strpos( render_widget( 'TOAEW_Widget_Milestone_Timeline', array( 'items' => $mt_rows, 'layout' => 'alternate' ) ), 'toaew-mt--stack-mobile' ) );
+// Status from dates.
+$dated = array(
+	array( 'when' => '2020-05-01' ),
+	array( 'when' => '2026-11-16 00:00' ),
+	array( 'state' => 'current' ),
+	array( 'when' => '2026-11-17' ),
+	array( 'when' => '2027-04-01' ),
+);
+list( $st, $cur ) = TOAEW_Widget_Milestone_Timeline::toaew_states( $dated, true, '2026-11-17' );
+check( 'timeline: dates: past done, today current, later upcoming', array( 'done', 'done', 'current', 'upcoming', 'upcoming' ) === $st && 2 === $cur );
+list( $st ) = TOAEW_Widget_Milestone_Timeline::toaew_states( array( array( 'when' => '2020-01-01' ), array( 'when' => '2029-01-01' ), array( 'when' => '2030-01-01' ) ), true, '2026-11-17' );
+check( 'timeline: dates: first future one is current', array( 'done', 'current', 'upcoming' ) === $st );
+list( $st, $cur ) = TOAEW_Widget_Milestone_Timeline::toaew_states( array( array(), array( 'state' => 'done' ), array() ), false, '2026-11-17' );
+check( 'timeline: no current: only marked states', array( '', 'done', '' ) === $st && -1 === $cur );
+list( $st ) = TOAEW_Widget_Milestone_Timeline::toaew_states( array( array( 'when' => '2020-01-01' ) ), false, '2026-11-17' );
+check( 'timeline: dates ignored unless switched on', array( '' ) === $st );
+check( 'timeline: date value parsing', '2027-04-01' === TOAEW_Widget_Milestone_Timeline::toaew_day( '2027-04-01 10:00' ) && '' === TOAEW_Widget_Milestone_Timeline::toaew_day( 'April' ) && '' === TOAEW_Widget_Milestone_Timeline::toaew_day( array() ) );
+$html = render_widget( 'TOAEW_Widget_Milestone_Timeline', array( 'items' => array( array( 'date' => 'A', 'when' => '2001-01-01' ), array( 'date' => 'B', 'when' => '2999-01-01' ) ), 'by_date' => 'yes', 'auto_badge' => 'Next' ) );
+check( 'timeline: automatic badge on the current one, dates for the script', false !== strpos( $html, 'toaew-mt__badge is-auto">Next<' ) && false !== strpos( $html, 'data-when="2999-01-01"' ) && false !== strpos( $html, '&quot;byDate&quot;:true' ) );
+check( 'timeline: no milestones, no output', '' === trim( render_widget( 'TOAEW_Widget_Milestone_Timeline', array( 'items' => array() ) ) ) );
+check( 'timeline: default render (demo)', 5 === substr_count( render_widget( 'TOAEW_Widget_Milestone_Timeline' ), 'class="toaew-mt__item ' ) );
+$mt = new TOAEW_Widget_Milestone_Timeline( array( 'id' => 'mt001', 'settings' => array( 'marker_color' => '#123456' ) ) );
+check( 'timeline: colour controls set properties', false !== strpos( $mt->get_css(), '.elementor-element-mt001 .toaew-mt{--toaew-mt-marker: #123456;}' ) );
+
+// 0.9.10: control names Elementor or Elementor Pro use on every widget.
+// "animation" hid the Food Menu on the live page (elementor-invisible, never
+// revealed); "sticky" is Pro's Motion Effects control and overrode ours.
+$reserved = array( 'animation', 'animation_duration', 'sticky', 'sticky_on', 'sticky_offset', 'sticky_effects_offset', 'sticky_parent', 'custom_css', 'hide_desktop', 'hide_tablet', 'hide_mobile', 'hide_laptop', 'hide_widescreen', 'hide_tablet_extra', 'hide_mobile_extra', 'e_display_conditions' );
+$clash    = array();
+foreach ( glob( TOAEW_PLUGIN_DIR . 'widgets/*.php' ) as $file ) {
+	$src = file_get_contents( $file );
+	// Widget controls only: repeater fields ($repeater->add_control) have their own names.
+	if ( preg_match_all( '/\$this->(?:add_control|add_responsive_control|toaew_select|toaew_switch|toaew_color)\(\s*\'([a-z_]+)\'/', $src, $m ) ) {
+		foreach ( array_intersect( $m[1], $reserved ) as $name ) {
+			$clash[] = basename( $file ) . ':' . $name;
+		}
+	}
+}
+check( 'no widget control uses a name Elementor / Pro reserve (' . implode( ', ', $clash ) . ')', ! $clash );
+$html = render_widget( 'TOAEW_Widget_Food_Menu', array( 'menu' => $fm_rows, 'animation' => 'fade', 'sticky' => 'yes' ) );
+check( 'food menu: values saved under the old names still work', false !== strpos( $html, 'toaew-menu--a-fade' ) && false !== strpos( $html, 'toaew-menu--sticky' ) );
+$html = render_widget( 'TOAEW_Widget_Food_Menu', array( 'menu' => $fm_rows, 'animation' => 'fade', 'dish_animation' => 'none' ) );
+check( 'food menu: the new name wins once saved', false !== strpos( $html, 'toaew-menu--a-none' ) );
+check( 'smart header: old sticky value still works', false !== strpos( render_widget( 'TOAEW_Widget_Smart_Header', array( 'sticky' => 'always' ) ), 'is-sticky-always' ) );
+check( 'toc: old "sticky off" still off', false === strpos( render_widget( 'TOAEW_Widget_Reading_TOC', array( 'sticky' => '' ) ), 'is-sticky' ) );
+
 echo "\n$pass passed, " . count( $fail ) . " failed\n";
 foreach ( $fail as $f ) {
 	echo "  FAIL: $f\n";

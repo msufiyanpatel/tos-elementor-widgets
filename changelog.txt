@@ -1,5 +1,31 @@
 == Changelog ==
 
+= 0.9.10 (2026-11-17) =
+
+* New widget, TOS Milestone Timeline: dated milestones on a line (date,
+  optional title, text, badge such as "Next", marker). Layouts: horizontal,
+  zigzag (above and below the line), vertical, and alternating sides; the
+  horizontal ones turn vertical on phones (or tablets), or scroll sideways
+  with arrows, mouse drag and arrow keys when there are more milestones than
+  fit, starting at the current one. Status per milestone (done / current /
+  coming up) set by hand or from each milestone's date; the date check runs
+  again in the browser, so cached pages stay right. The line can run past the
+  first or last marker and colour up to the current one; seven marker styles,
+  a tick on done milestones, glow and pulse on the current one, text in
+  cards, and a line that draws in on scroll. Colours and fonts follow the
+  Global Colors and Global Fonts until a control overrides them.
+* Fix: TOS Food Menu showed in the editor but not on the live site. Its
+  "Dishes Appear" control was named "animation", a name Elementor reads as an
+  entrance animation: it hid the widget (elementor-invisible) and nothing ever
+  revealed it. Renamed to "dish_animation".
+* Fix: controls named "sticky" in Food Menu, Reading Progress + TOC and Smart
+  Header clashed with Elementor Pro's Sticky (Motion Effects) control, which
+  replaced their defaults and was handed values it does not know. Renamed to
+  "tabs_sticky", "toc_sticky" and "sticky_mode". Values saved under the old
+  names keep working until the page is saved again.
+* Tests: no widget control may use a name Elementor or Elementor Pro use on
+  every widget.
+
 = 0.9.9 (2026-11-12) =
 
 * New widget, TOS Food Menu: categories and dishes (price, old price,

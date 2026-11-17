@@ -18,7 +18,7 @@ class Controls_Manager {
 	const TAB_STYLE   = 'style';
 	public static function __callStatic( $n, $a ) { return $n; }
 	const TEXT = 'text'; const TEXTAREA = 'textarea'; const SELECT = 'select'; const URL = 'url';
-	const ICONS = 'icons'; const SWITCHER = 'switcher'; const SLIDER = 'slider'; const DIMENSIONS = 'dimensions';
+	const ICONS = 'icons'; const DATE_TIME = 'date_time'; const SWITCHER = 'switcher'; const SLIDER = 'slider'; const DIMENSIONS = 'dimensions';
 	const CHOOSE = 'choose'; const COLOR = 'color'; const HEADING = 'heading'; const RAW_HTML = 'raw_html';
 	const NUMBER = 'number'; const REPEATER = 'repeater'; const MEDIA = 'media'; const WYSIWYG = 'wysiwyg';
 	const SELECT2 = 'select2'; const HIDDEN = 'hidden'; const DIVIDER = 'divider'; const GALLERY = 'gallery'; const POPOVER_TOGGLE = 'popover_toggle';
@@ -67,6 +67,8 @@ abstract class Widget_Base extends Controls_Stack_Stub {
 		$this->settings_override = $data['settings'] ?? array();
 	}
 	public function get_id() { return $this->id; }
+	/** Saved data only (no defaults), like Elementor's get_data(). */
+	public function get_data( $k = null ) { $d = array( 'settings' => $this->settings_override ); return $k ? ( $d[ $k ] ?? null ) : $d; }
 	public function get_id_int() { return hexdec( $this->id ); }
 	protected function defaults() {
 		$out = array();

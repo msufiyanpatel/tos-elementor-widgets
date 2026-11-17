@@ -210,8 +210,9 @@ class TOAEW_Widget_Reading_Toc extends TOAEW_Widget_Base {
 			)
 		);
 
+		// Not "sticky": Elementor Pro gives every widget a control by that name.
 		$this->add_control(
-			'sticky',
+			'toc_sticky',
 			array(
 				'label'        => esc_html__( 'Sticky', 'techoven-aew' ),
 				'description'  => esc_html__( 'Put the widget in a sidebar column; it follows while the article scrolls.', 'techoven-aew' ),
@@ -233,7 +234,7 @@ class TOAEW_Widget_Reading_Toc extends TOAEW_Widget_Base {
 				'selectors'  => array( '{{WRAPPER}} .toaew-toc' => '--toc-top: {{SIZE}}{{UNIT}};' ),
 				'condition'  => array(
 					'show_toc' => 'yes',
-					'sticky'   => 'yes',
+					'toc_sticky' => 'yes',
 				),
 			)
 		);
@@ -483,7 +484,7 @@ class TOAEW_Widget_Reading_Toc extends TOAEW_Widget_Base {
 			'toaew-toc--m-' . $mobile,
 			'toaew-toc--pill-' . $side,
 		);
-		if ( $toc && 'yes' === ( $s['sticky'] ?? 'yes' ) ) {
+		if ( $toc && 'yes' === ( $this->toaew_renamed_setting( $s, 'toc_sticky', 'sticky' ) ?? 'yes' ) ) {
 			$classes[] = 'is-sticky';
 		}
 		if ( ! $toc ) {

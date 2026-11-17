@@ -80,6 +80,8 @@ class TOAEW_Widget_Loader {
 		'class-hover-color-section.php',
 		// 0.9.9.
 		'class-food-menu.php',
+		// 0.9.10.
+		'class-milestone-timeline.php',
 	);
 
 	/**

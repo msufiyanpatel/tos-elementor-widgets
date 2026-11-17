@@ -1,0 +1,990 @@
+/**
+ * TOS Milestone Timeline — scoped under .toaew-mt / --toaew-mt-*.
+ *
+ * Colours read Elementor's Global Colors and Global Fonts (--e-global-*) until
+ * a control sets the custom property on the widget. Colours derived from
+ * another one (badge text, glow, done line) are mixed where they are used, so
+ * a milestone's own colour carries through to them.
+ *
+ * Element rules use "html body .x" (0,1,2): above Site Settings rules such as
+ * ".elementor-kit-5 h3" (0,1,1), below the widget's controls (0,2,0).
+ *
+ * The line is drawn in pieces: each milestone draws the piece from its marker
+ * to the next one, so the piece after a done milestone can take the progress
+ * colour, and the pieces can draw in one after another.
+ */
+
+.toaew-mt {
+	--toaew-mt-accent: var(--e-global-color-accent, #2f9e57);
+	--toaew-mt-size: 22px;
+	--toaew-mt-bw: 3px;
+	--toaew-mt-current-scale: 1;
+	--toaew-mt-halo-size: 8px;
+	--toaew-mt-icon: 12px;
+	--toaew-mt-lw: 2px;
+	--toaew-mt-ls: solid;
+	--toaew-mt-line-gap: 0px;
+	--toaew-mt-gap: 48px;
+	--toaew-mt-date-space: 28px;
+	--toaew-mt-text-space: 36px;
+	--toaew-mt-title-space: 8px;
+	--toaew-mt-cols: 5;
+	--toaew-mt-at: 0;
+	--toaew-mt-text-align: start;
+	--toaew-mt-justify: start;
+	--toaew-mt-upcoming: 1;
+	--toaew-mt-badge-radius: 999px;
+	--toaew-mt-card-radius: 12px;
+	--toaew-mt-text-width: 100%;
+	/* Room the marker column takes (the current marker can be bigger). */
+	--toaew-mt-rail: calc(var(--toaew-mt-size) * max(1, var(--toaew-mt-current-scale)));
+
+	position: relative;
+	color: var(--toaew-mt-text, var(--e-global-color-text, #55625a));
+}
+
+.toaew-mt__viewport {
+	position: relative;
+	/* Room for the glow of the first and last markers, which would be cut off. */
+	margin-inline: calc(-1 * (var(--toaew-mt-halo-size) + 6px));
+	padding: calc(var(--toaew-mt-halo-size) + 6px);
+	padding-block: 6px;
+	scroll-padding-inline: calc(var(--toaew-mt-halo-size) + 6px);
+}
+
+.toaew-mt__list {
+	position: relative;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+html body .toaew-mt__item {
+	position: relative;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.toaew-mt__item::marker {
+	content: none;
+}
+
+/* ---- Text ------------------------------------------------------------------- */
+.toaew-mt__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: var(--toaew-mt-justify);
+	gap: 6px 12px;
+	min-width: 0;
+}
+
+html body .toaew-mt__date {
+	margin: 0;
+	color: var(--toaew-mt-date, var(--e-global-color-primary, #10301e));
+	font-family: var(--e-global-typography-primary-font-family, inherit);
+	font-size: 1.5rem;
+	font-weight: var(--e-global-typography-primary-font-weight, 700);
+	line-height: 1.25;
+	text-align: var(--toaew-mt-text-align);
+	overflow-wrap: anywhere;
+}
+
+.toaew-mt .is-current .toaew-mt__date {
+	color: var(--toaew-mt-current-date, var(--toaew-mt-date, var(--e-global-color-primary, #10301e)));
+}
+
+html body .toaew-mt__title {
+	margin: 0 0 var(--toaew-mt-title-space);
+	color: var(--toaew-mt-title, var(--toaew-mt-date, var(--e-global-color-primary, #10301e)));
+	font-family: var(--e-global-typography-secondary-font-family, var(--e-global-typography-primary-font-family, inherit));
+	font-size: 1.125rem;
+	font-weight: var(--e-global-typography-secondary-font-weight, 600);
+	line-height: 1.35;
+}
+
+html body .toaew-mt__link {
+	color: inherit;
+	text-decoration: none;
+	transition: color 0.2s ease;
+}
+
+html body .toaew-mt__link:hover,
+html body .toaew-mt__link:focus-visible {
+	color: var(--toaew-mt-date-hover, var(--toaew-mt-accent));
+}
+
+.toaew-mt__content {
+	display: contents;
+}
+
+.toaew-mt__body {
+	min-width: 0;
+	text-align: var(--toaew-mt-text-align);
+}
+
+.toaew-mt__text {
+	max-width: var(--toaew-mt-text-width);
+	color: var(--toaew-mt-text, var(--e-global-color-text, #55625a));
+	font-family: var(--e-global-typography-text-font-family, inherit);
+	font-size: 1.0625rem;
+	font-weight: var(--e-global-typography-text-font-weight, 400);
+	line-height: 1.65;
+	overflow-wrap: anywhere;
+}
+
+.toaew-mt--l-horizontal .toaew-mt__text,
+.toaew-mt--l-zigzag .toaew-mt__text {
+	margin-inline: calc(var(--toaew-mt-at) * (100% - var(--toaew-mt-text-width)));
+}
+
+.toaew-mt__text a {
+	color: var(--toaew-mt-accent);
+}
+
+.toaew-mt .is-upcoming .toaew-mt__head,
+.toaew-mt .is-upcoming .toaew-mt__body {
+	opacity: var(--toaew-mt-upcoming);
+}
+
+html body .toaew-mt__badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 4px 11px;
+	border-radius: var(--toaew-mt-badge-radius);
+	background-color: var(--toaew-mt-badge-bg, var(--toaew-mt-accent));
+	color: var(--toaew-mt-badge-color, color-mix(in srgb, var(--toaew-mt-badge-bg, var(--toaew-mt-accent)) 28%, #000));
+	font-family: var(--e-global-typography-accent-font-family, inherit);
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	line-height: 1.3;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+/* ---- Markers ------------------------------------------------------------------ */
+.toaew-mt__rail {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: var(--toaew-mt-justify);
+	min-height: var(--toaew-mt-rail);
+}
+
+.toaew-mt__marker {
+	position: relative;
+	z-index: 1;
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: var(--toaew-mt-size);
+	height: var(--toaew-mt-size);
+	border: var(--toaew-mt-bw) solid var(--toaew-mt-marker, var(--toaew-mt-accent));
+	border-radius: 50%;
+	background-color: var(--toaew-mt-marker-fill, transparent);
+	color: var(--toaew-mt-mark-text, #fff);
+	transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, scale 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.toaew-mt--m-dot .toaew-mt__marker,
+.toaew-mt--m-number .toaew-mt__marker,
+.toaew-mt--m-icon .toaew-mt__marker {
+	border-width: 0;
+	background-color: var(--toaew-mt-marker, var(--toaew-mt-accent));
+}
+
+.toaew-mt--m-target .toaew-mt__marker {
+	background-image: radial-gradient(circle, var(--toaew-mt-marker, var(--toaew-mt-accent)) 0 32%, transparent 36%);
+}
+
+.toaew-mt--m-square .toaew-mt__marker {
+	border-radius: 3px;
+}
+
+.toaew-mt--m-diamond .toaew-mt__marker {
+	border-radius: 2px;
+	transform: rotate(45deg) scale(0.86);
+}
+
+.toaew-mt__num {
+	font-size: var(--toaew-mt-icon);
+	font-weight: 700;
+	line-height: 1;
+}
+
+.toaew-mt__icon {
+	display: inline-flex;
+	font-size: var(--toaew-mt-icon);
+	line-height: 1;
+}
+
+.toaew-mt__icon svg {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+}
+
+.toaew-mt__tick {
+	display: none;
+	width: 70%;
+	height: 70%;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 3;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+.toaew-mt--done-filled .is-done .toaew-mt__marker,
+.toaew-mt--done-check .is-done .toaew-mt__marker {
+	border-color: var(--toaew-mt-done, var(--toaew-mt-marker, var(--toaew-mt-accent)));
+	background-color: var(--toaew-mt-done, var(--toaew-mt-marker, var(--toaew-mt-accent)));
+	background-image: none;
+}
+
+.toaew-mt--done-check .is-done .toaew-mt__tick {
+	display: block;
+}
+
+.toaew-mt--done-check .is-done .toaew-mt__num,
+.toaew-mt--done-check .is-done .toaew-mt__icon {
+	display: none;
+}
+
+.toaew-mt .is-current .toaew-mt__marker {
+	border-color: var(--toaew-mt-current, var(--toaew-mt-accent));
+	background-color: var(--toaew-mt-current, var(--toaew-mt-accent));
+	background-image: none;
+	box-shadow: 0 0 0 var(--toaew-mt-halo-size) var(--toaew-mt-halo, color-mix(in srgb, var(--toaew-mt-current, var(--toaew-mt-accent)) 26%, transparent));
+	transform: scale(var(--toaew-mt-current-scale));
+}
+
+.toaew-mt--m-diamond .is-current .toaew-mt__marker {
+	transform: rotate(45deg) scale(calc(0.86 * var(--toaew-mt-current-scale)));
+}
+
+.toaew-mt--pulse .is-current .toaew-mt__marker::after {
+	position: absolute;
+	inset: calc(-1 * var(--toaew-mt-bw));
+	border-radius: inherit;
+	box-shadow: 0 0 0 2px var(--toaew-mt-current, var(--toaew-mt-accent));
+	content: "";
+	animation: toaew-mt-pulse 2s ease-out infinite;
+	pointer-events: none;
+}
+
+@keyframes toaew-mt-pulse {
+	from {
+		opacity: 0.7;
+		transform: scale(1);
+	}
+	to {
+		opacity: 0;
+		transform: scale(2.4);
+	}
+}
+
+/* ---- Line pieces ---------------------------------------------------------------- */
+.toaew-mt__rail::before,
+.toaew-mt__rail::after {
+	position: absolute;
+	z-index: 0;
+	box-sizing: border-box;
+	border: 0 var(--toaew-mt-ls) var(--toaew-mt-line, color-mix(in srgb, var(--toaew-mt-text, var(--e-global-color-text, #55625a)) 22%, transparent));
+	content: "";
+	pointer-events: none;
+	transition: scale 0.5s ease;
+}
+
+/* The piece after a done milestone leads up to the current one. */
+.toaew-mt--progress .is-done > .toaew-mt__rail::before {
+	border-color: var(--toaew-mt-line-done, var(--toaew-mt-marker, var(--toaew-mt-accent)));
+}
+
+/* ---- Horizontal ------------------------------------------------------------------ */
+.toaew-mt--l-horizontal .toaew-mt__viewport,
+.toaew-mt--l-zigzag .toaew-mt__viewport {
+	overflow-x: auto;
+	overflow-y: hidden;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+}
+
+.toaew-mt--l-horizontal .toaew-mt__viewport::-webkit-scrollbar,
+.toaew-mt--l-zigzag .toaew-mt__viewport::-webkit-scrollbar {
+	display: none;
+}
+
+.toaew-mt__viewport.is-dragging {
+	cursor: grabbing;
+	scroll-snap-type: none;
+	user-select: none;
+}
+
+.toaew-mt__viewport:focus-visible {
+	outline: 2px solid var(--toaew-mt-accent);
+	outline-offset: 2px;
+}
+
+.toaew-mt--l-horizontal .toaew-mt__list,
+.toaew-mt--l-zigzag .toaew-mt__list {
+	--toaew-mt-n: min(var(--toaew-mt-count), var(--toaew-mt-cols));
+	display: grid;
+	grid-auto-columns: calc((100% - (var(--toaew-mt-n) - 1) * var(--toaew-mt-gap)) / var(--toaew-mt-n));
+	grid-auto-flow: column;
+	grid-template-rows: auto auto auto;
+	column-gap: var(--toaew-mt-gap);
+}
+
+/* Every milestone shares the list's rows, so all markers sit on one line. */
+.toaew-mt--l-horizontal .toaew-mt__item,
+.toaew-mt--l-zigzag .toaew-mt__item {
+	display: grid;
+	grid-row: span 3;
+	grid-template-rows: subgrid;
+	scroll-snap-align: start;
+}
+
+@supports not (grid-template-rows: subgrid) {
+	.toaew-mt--l-horizontal .toaew-mt__item,
+	.toaew-mt--l-zigzag .toaew-mt__item {
+		grid-template-rows: auto auto 1fr;
+	}
+}
+
+.toaew-mt--l-horizontal .toaew-mt__head {
+	grid-row: 1;
+	align-self: end;
+	padding-bottom: var(--toaew-mt-date-space);
+}
+
+.toaew-mt--l-horizontal .toaew-mt__rail {
+	grid-row: 2;
+}
+
+.toaew-mt--l-horizontal .toaew-mt__body {
+	grid-row: 3;
+	margin-top: var(--toaew-mt-text-space);
+}
+
+.toaew-mt--l-horizontal.toaew-mt--date-below .toaew-mt__rail {
+	grid-row: 1;
+}
+
+.toaew-mt--l-horizontal.toaew-mt--date-below .toaew-mt__head {
+	grid-row: 2;
+	align-self: start;
+	padding-top: var(--toaew-mt-text-space);
+	padding-bottom: 0;
+}
+
+.toaew-mt--l-horizontal.toaew-mt--date-below .toaew-mt__body {
+	margin-top: var(--toaew-mt-title-space);
+}
+
+/* Zigzag: odd milestones above the line, even ones below, each kept together. */
+.toaew-mt--l-zigzag .toaew-mt__content {
+	display: block;
+	min-width: 0;
+}
+
+.toaew-mt--l-zigzag .toaew-mt__rail {
+	grid-row: 2;
+}
+
+.toaew-mt--l-zigzag .toaew-mt__item:nth-child(odd) .toaew-mt__content {
+	grid-row: 1;
+	align-self: end;
+	padding-bottom: var(--toaew-mt-date-space);
+}
+
+.toaew-mt--l-zigzag .toaew-mt__item:nth-child(even) .toaew-mt__content {
+	grid-row: 3;
+	align-self: start;
+	padding-top: var(--toaew-mt-date-space);
+}
+
+.toaew-mt--l-zigzag .toaew-mt__body {
+	margin-top: var(--toaew-mt-title-space);
+}
+
+/*
+ * Line piece from this marker to the next one. --toaew-mt-at is where the
+ * marker sits across the milestone (0 = start, 0.5 = centre); 100% is the
+ * milestone's width.
+ */
+.toaew-mt--l-horizontal .toaew-mt__rail::before,
+.toaew-mt--l-zigzag .toaew-mt__rail::before {
+	top: calc(50% - var(--toaew-mt-lw) / 2);
+	inset-inline-start: calc(var(--toaew-mt-at) * (100% - var(--toaew-mt-size)) + var(--toaew-mt-size) + var(--toaew-mt-line-gap));
+	inset-inline-end: calc(-1 * var(--toaew-mt-gap) - var(--toaew-mt-at) * (100% - var(--toaew-mt-size)) + var(--toaew-mt-line-gap));
+	border-top-width: var(--toaew-mt-lw);
+	transform-origin: left center;
+}
+
+/* Piece before the first marker. */
+.toaew-mt--l-horizontal .toaew-mt__rail::after,
+.toaew-mt--l-zigzag .toaew-mt__rail::after {
+	display: none;
+	top: calc(50% - var(--toaew-mt-lw) / 2);
+	inset-inline-start: 0;
+	inset-inline-end: calc(100% - var(--toaew-mt-at) * (100% - var(--toaew-mt-size)) + var(--toaew-mt-line-gap));
+	border-top-width: var(--toaew-mt-lw);
+	transform-origin: left center;
+}
+
+.toaew-mt--l-horizontal .toaew-mt__item:last-child .toaew-mt__rail::before,
+.toaew-mt--l-zigzag .toaew-mt__item:last-child .toaew-mt__rail::before {
+	inset-inline-end: 0;
+}
+
+:is(.toaew-mt--bleed-start, .toaew-mt--bleed-both):is(.toaew-mt--l-horizontal, .toaew-mt--l-zigzag) .toaew-mt__item:first-child .toaew-mt__rail::after {
+	display: block;
+}
+
+[dir="rtl"] .toaew-mt__rail::before,
+[dir="rtl"] .toaew-mt__rail::after {
+	transform-origin: right center;
+}
+
+.toaew-mt--bleed-none .toaew-mt__item:last-child .toaew-mt__rail::before,
+.toaew-mt--bleed-start .toaew-mt__item:last-child .toaew-mt__rail::before {
+	display: none;
+}
+
+/* ---- Arrows ------------------------------------------------------------------------ */
+.toaew-mt__arrows {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	margin-bottom: 18px;
+}
+
+.toaew-mt__arrows[hidden] {
+	display: none;
+}
+
+html body .toaew-mt__arrow {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 42px;
+	height: 42px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background-color: var(--toaew-mt-arrow-bg, color-mix(in srgb, var(--toaew-mt-text, var(--e-global-color-text, #55625a)) 10%, transparent));
+	color: var(--toaew-mt-arrow-color, var(--toaew-mt-date, var(--e-global-color-primary, #10301e)));
+	cursor: pointer;
+	transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+html body .toaew-mt__arrow:hover,
+html body .toaew-mt__arrow:focus-visible {
+	background-color: var(--toaew-mt-arrow-color, var(--toaew-mt-date, var(--e-global-color-primary, #10301e)));
+	color: var(--toaew-mt-arrow-bg-hover, #fff);
+}
+
+html body .toaew-mt__arrow:disabled {
+	opacity: 0.35;
+	cursor: default;
+	background-color: var(--toaew-mt-arrow-bg, color-mix(in srgb, var(--toaew-mt-text, var(--e-global-color-text, #55625a)) 10%, transparent));
+	color: var(--toaew-mt-arrow-color, var(--toaew-mt-date, var(--e-global-color-primary, #10301e)));
+}
+
+.toaew-mt__arrow svg {
+	width: 20px;
+	height: 20px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+[dir="rtl"] .toaew-mt__arrow svg {
+	transform: scaleX(-1);
+}
+
+/* ---- Cards --------------------------------------------------------------------------- */
+html body .toaew-mt--cards .toaew-mt__body {
+	padding: 18px 20px;
+	border: 1px solid var(--toaew-mt-card-border, transparent);
+	border-radius: var(--toaew-mt-card-radius);
+	background-color: var(--toaew-mt-card-bg, color-mix(in srgb, var(--toaew-mt-text, var(--e-global-color-text, #55625a)) 7%, transparent));
+}
+
+html body .toaew-mt--cards .is-current .toaew-mt__body {
+	border-color: var(--toaew-mt-card-current, var(--toaew-mt-current, var(--toaew-mt-accent)));
+}
+
+.toaew-mt--cards .toaew-mt__text {
+	max-width: none;
+}
+
+/* ---- Vertical (also horizontal layouts once they stack) ----------------------------- */
+.toaew-mt.toaew-mt--l-vertical .toaew-mt__viewport,
+.toaew-mt.toaew-mt--l-alternate .toaew-mt__viewport {
+	overflow: visible;
+	margin-inline: 0;
+	padding: 0;
+}
+
+.toaew-mt.toaew-mt--l-vertical .toaew-mt__arrows,
+.toaew-mt.toaew-mt--l-alternate .toaew-mt__arrows {
+	display: none;
+}
+
+.toaew-mt.toaew-mt--l-vertical .toaew-mt__list,
+.toaew-mt.toaew-mt--l-alternate .toaew-mt__list {
+	display: grid;
+	grid-auto-flow: row;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: none;
+	row-gap: var(--toaew-mt-vgap, var(--toaew-mt-gap));
+}
+
+.toaew-mt.toaew-mt--l-vertical .toaew-mt__item,
+.toaew-mt.toaew-mt--l-alternate .toaew-mt__item {
+	display: grid;
+	grid-row: auto;
+	grid-template-columns: var(--toaew-mt-rail) minmax(0, 1fr);
+	grid-template-rows: auto 1fr;
+	grid-template-areas: "rail head" "rail body";
+	column-gap: var(--toaew-mt-date-space);
+	align-items: start;
+}
+
+.toaew-mt.toaew-mt--l-vertical .toaew-mt__content,
+.toaew-mt.toaew-mt--l-alternate .toaew-mt__content {
+	display: contents;
+	padding: 0;
+}
+
+.toaew-mt.toaew-mt--l-vertical .toaew-mt__head,
+.toaew-mt.toaew-mt--l-alternate .toaew-mt__head {
+	grid-area: head;
+	align-self: start;
+	justify-content: start;
+	min-height: var(--toaew-mt-rail);
+	padding: 0;
+}
+
+.toaew-mt.toaew-mt--l-vertical .toaew-mt__head .toaew-mt__date,
+.toaew-mt.toaew-mt--l-alternate .toaew-mt__head .toaew-mt__date {
+	text-align: start;
+}
+
+.toaew-mt.toaew-mt--l-vertical .toaew-mt__body,
+.toaew-mt.toaew-mt--l-alternate .toaew-mt__body {
+	grid-area: body;
+	align-self: start;
+	margin: var(--toaew-mt-title-space) 0 0;
+	text-align: start;
+}
+
+.toaew-mt.toaew-mt--l-vertical .toaew-mt__text,
+.toaew-mt.toaew-mt--l-alternate .toaew-mt__text {
+	margin-inline: 0;
+}
+
+.toaew-mt.toaew-mt--l-vertical .toaew-mt__rail,
+.toaew-mt.toaew-mt--l-alternate .toaew-mt__rail {
+	grid-area: rail;
+	align-self: stretch;
+	align-items: flex-start;
+	justify-content: center;
+	padding-top: calc((var(--toaew-mt-rail) - var(--toaew-mt-size)) / 2);
+}
+
+.toaew-mt.toaew-mt--l-vertical .toaew-mt__rail::before,
+.toaew-mt.toaew-mt--l-alternate .toaew-mt__rail::before {
+	top: calc((var(--toaew-mt-rail) + var(--toaew-mt-size)) / 2 + var(--toaew-mt-line-gap));
+	bottom: calc(-1 * var(--toaew-mt-vgap, var(--toaew-mt-gap)) - (var(--toaew-mt-rail) - var(--toaew-mt-size)) / 2 + var(--toaew-mt-line-gap));
+	inset-inline: calc(50% - var(--toaew-mt-lw) / 2) auto;
+	border-top-width: 0;
+	border-inline-start-width: var(--toaew-mt-lw);
+	transform-origin: center top;
+}
+
+.toaew-mt.toaew-mt--l-vertical .toaew-mt__rail::after,
+.toaew-mt.toaew-mt--l-alternate .toaew-mt__rail::after {
+	display: none;
+	top: calc(-1 * var(--toaew-mt-vgap, var(--toaew-mt-gap)) / 2);
+	bottom: auto;
+	height: calc(var(--toaew-mt-vgap, var(--toaew-mt-gap)) / 2 + (var(--toaew-mt-rail) - var(--toaew-mt-size)) / 2 - var(--toaew-mt-line-gap));
+	inset-inline: calc(50% - var(--toaew-mt-lw) / 2) auto;
+	border-top-width: 0;
+	border-inline-start-width: var(--toaew-mt-lw);
+	transform-origin: center top;
+}
+
+.toaew-mt.toaew-mt--l-vertical .toaew-mt__item:last-child .toaew-mt__rail::before,
+.toaew-mt.toaew-mt--l-alternate .toaew-mt__item:last-child .toaew-mt__rail::before {
+	bottom: 0;
+}
+
+.toaew-mt.toaew-mt--l-vertical.toaew-mt--bleed-start .toaew-mt__item:first-child .toaew-mt__rail::after,
+.toaew-mt.toaew-mt--l-alternate.toaew-mt--bleed-start .toaew-mt__item:first-child .toaew-mt__rail::after,
+.toaew-mt.toaew-mt--l-vertical.toaew-mt--bleed-both .toaew-mt__item:first-child .toaew-mt__rail::after,
+.toaew-mt.toaew-mt--l-alternate.toaew-mt--bleed-both .toaew-mt__item:first-child .toaew-mt__rail::after {
+	display: block;
+}
+
+.toaew-mt.toaew-mt--l-vertical.toaew-mt--bleed-none .toaew-mt__item:last-child .toaew-mt__rail::before,
+.toaew-mt.toaew-mt--l-alternate.toaew-mt--bleed-none .toaew-mt__item:last-child .toaew-mt__rail::before,
+.toaew-mt.toaew-mt--l-vertical.toaew-mt--bleed-start .toaew-mt__item:last-child .toaew-mt__rail::before,
+.toaew-mt.toaew-mt--l-alternate.toaew-mt--bleed-start .toaew-mt__item:last-child .toaew-mt__rail::before {
+	display: none;
+}
+
+/* ---- Vertical, left and right of the line --------------------------------------- */
+.toaew-mt.toaew-mt--l-alternate:not(.toaew-mt--stack-mobile) .toaew-mt__item {
+	grid-template-columns: minmax(0, 1fr) var(--toaew-mt-rail) minmax(0, 1fr);
+	grid-template-areas: "head rail ." "body rail .";
+}
+
+.toaew-mt.toaew-mt--l-alternate:not(.toaew-mt--stack-mobile) .toaew-mt__item:nth-child(even) {
+	grid-template-areas: ". rail head" ". rail body";
+}
+
+.toaew-mt.toaew-mt--l-alternate:not(.toaew-mt--stack-mobile) .toaew-mt__item:nth-child(odd) .toaew-mt__head {
+	justify-content: end;
+}
+
+.toaew-mt.toaew-mt--l-alternate:not(.toaew-mt--stack-mobile) .toaew-mt__item:nth-child(odd) .toaew-mt__date,
+.toaew-mt.toaew-mt--l-alternate:not(.toaew-mt--stack-mobile) .toaew-mt__item:nth-child(odd) .toaew-mt__body {
+	text-align: end;
+}
+
+.toaew-mt.toaew-mt--l-alternate:not(.toaew-mt--stack-mobile) .toaew-mt__item:nth-child(odd) .toaew-mt__text {
+	margin-inline-start: auto;
+}
+
+/* One side on phones: both sides from tablets up. */
+@media (min-width: 768px) {
+	.toaew-mt.toaew-mt--l-alternate.toaew-mt--stack-mobile .toaew-mt__item {
+		grid-template-columns: minmax(0, 1fr) var(--toaew-mt-rail) minmax(0, 1fr);
+		grid-template-areas: "head rail ." "body rail .";
+	}
+
+	.toaew-mt.toaew-mt--l-alternate.toaew-mt--stack-mobile .toaew-mt__item:nth-child(even) {
+		grid-template-areas: ". rail head" ". rail body";
+	}
+
+	.toaew-mt.toaew-mt--l-alternate.toaew-mt--stack-mobile .toaew-mt__item:nth-child(odd) .toaew-mt__head {
+		justify-content: end;
+	}
+
+	.toaew-mt.toaew-mt--l-alternate.toaew-mt--stack-mobile .toaew-mt__item:nth-child(odd) .toaew-mt__date,
+	.toaew-mt.toaew-mt--l-alternate.toaew-mt--stack-mobile .toaew-mt__item:nth-child(odd) .toaew-mt__body {
+		text-align: end;
+	}
+
+	.toaew-mt.toaew-mt--l-alternate.toaew-mt--stack-mobile .toaew-mt__item:nth-child(odd) .toaew-mt__text {
+		margin-inline-start: auto;
+	}
+}
+
+@media (max-width: 1024px) {
+	.toaew-mt.toaew-mt--stack-tablet .toaew-mt__viewport {
+		overflow: visible;
+		margin-inline: 0;
+		padding: 0;
+	}
+
+	.toaew-mt.toaew-mt--stack-tablet .toaew-mt__arrows {
+		display: none;
+	}
+
+	.toaew-mt.toaew-mt--stack-tablet .toaew-mt__list {
+		display: grid;
+		grid-auto-flow: row;
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: none;
+		row-gap: var(--toaew-mt-vgap, var(--toaew-mt-gap));
+	}
+
+	.toaew-mt.toaew-mt--stack-tablet .toaew-mt__item {
+		display: grid;
+		grid-row: auto;
+		grid-template-columns: var(--toaew-mt-rail) minmax(0, 1fr);
+		grid-template-rows: auto 1fr;
+		grid-template-areas: "rail head" "rail body";
+		column-gap: var(--toaew-mt-date-space);
+		align-items: start;
+	}
+
+	.toaew-mt.toaew-mt--stack-tablet .toaew-mt__content {
+		display: contents;
+		padding: 0;
+	}
+
+	.toaew-mt.toaew-mt--stack-tablet .toaew-mt__head {
+		grid-area: head;
+		align-self: start;
+		justify-content: start;
+		min-height: var(--toaew-mt-rail);
+		padding: 0;
+	}
+
+	.toaew-mt.toaew-mt--stack-tablet .toaew-mt__head .toaew-mt__date {
+		text-align: start;
+	}
+
+	.toaew-mt.toaew-mt--stack-tablet .toaew-mt__body {
+		grid-area: body;
+		align-self: start;
+		margin: var(--toaew-mt-title-space) 0 0;
+		text-align: start;
+	}
+
+	.toaew-mt.toaew-mt--stack-tablet .toaew-mt__text {
+		margin-inline: 0;
+	}
+
+	.toaew-mt.toaew-mt--stack-tablet .toaew-mt__rail {
+		grid-area: rail;
+		align-self: stretch;
+		align-items: flex-start;
+		justify-content: center;
+		padding-top: calc((var(--toaew-mt-rail) - var(--toaew-mt-size)) / 2);
+	}
+
+	.toaew-mt.toaew-mt--stack-tablet .toaew-mt__rail::before {
+		top: calc((var(--toaew-mt-rail) + var(--toaew-mt-size)) / 2 + var(--toaew-mt-line-gap));
+		bottom: calc(-1 * var(--toaew-mt-vgap, var(--toaew-mt-gap)) - (var(--toaew-mt-rail) - var(--toaew-mt-size)) / 2 + var(--toaew-mt-line-gap));
+		inset-inline: calc(50% - var(--toaew-mt-lw) / 2) auto;
+		border-top-width: 0;
+		border-inline-start-width: var(--toaew-mt-lw);
+		transform-origin: center top;
+	}
+
+	.toaew-mt.toaew-mt--stack-tablet .toaew-mt__rail::after {
+		display: none;
+		top: calc(-1 * var(--toaew-mt-vgap, var(--toaew-mt-gap)) / 2);
+		bottom: auto;
+		height: calc(var(--toaew-mt-vgap, var(--toaew-mt-gap)) / 2 + (var(--toaew-mt-rail) - var(--toaew-mt-size)) / 2 - var(--toaew-mt-line-gap));
+		inset-inline: calc(50% - var(--toaew-mt-lw) / 2) auto;
+		border-top-width: 0;
+		border-inline-start-width: var(--toaew-mt-lw);
+		transform-origin: center top;
+	}
+
+	.toaew-mt.toaew-mt--stack-tablet .toaew-mt__item:last-child .toaew-mt__rail::before {
+		bottom: 0;
+	}
+
+	.toaew-mt.toaew-mt--stack-tablet.toaew-mt--bleed-start .toaew-mt__item:first-child .toaew-mt__rail::after,
+	.toaew-mt.toaew-mt--stack-tablet.toaew-mt--bleed-both .toaew-mt__item:first-child .toaew-mt__rail::after {
+		display: block;
+	}
+
+	.toaew-mt.toaew-mt--stack-tablet.toaew-mt--bleed-none .toaew-mt__item:last-child .toaew-mt__rail::before,
+	.toaew-mt.toaew-mt--stack-tablet.toaew-mt--bleed-start .toaew-mt__item:last-child .toaew-mt__rail::before {
+		display: none;
+	}
+}
+
+@media (max-width: 767px) {
+	.toaew-mt.toaew-mt--stack-tablet .toaew-mt__viewport,
+	.toaew-mt.toaew-mt--stack-mobile .toaew-mt__viewport {
+		overflow: visible;
+		margin-inline: 0;
+		padding: 0;
+	}
+
+	.toaew-mt.toaew-mt--stack-tablet .toaew-mt__arrows,
+	.toaew-mt.toaew-mt--stack-mobile .toaew-mt__arrows {
+		display: none;
+	}
+
+	.toaew-mt.toaew-mt--stack-tablet .toaew-mt__list,
+	.toaew-mt.toaew-mt--stack-mobile .toaew-mt__list {
+		display: grid;
+		grid-auto-flow: row;
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: none;
+		row-gap: var(--toaew-mt-vgap, var(--toaew-mt-gap));
+	}
+
+	.toaew-mt.toaew-mt--stack-tablet .toaew-mt__item,
+	.toaew-mt.toaew-mt--stack-mobile .toaew-mt__item {
+		display: grid;
+		grid-row: auto;
+		grid-template-columns: var(--toaew-mt-rail) minmax(0, 1fr);
+		grid-template-rows: auto 1fr;
+		grid-template-areas: "rail head" "rail body";
+		column-gap: var(--toaew-mt-date-space);
+		align-items: start;
+	}
+
+	.toaew-mt.toaew-mt--stack-tablet .toaew-mt__content,
+	.toaew-mt.toaew-mt--stack-mobile .toaew-mt__content {
+		display: contents;
+		padding: 0;
+	}
+
+	.toaew-mt.toaew-mt--stack-tablet .toaew-mt__head,
+	.toaew-mt.toaew-mt--stack-mobile .toaew-mt__head {
+		grid-area: head;
+		align-self: start;
+		justify-content: start;
+		min-height: var(--toaew-mt-rail);
+		padding: 0;
+	}
+
+	.toaew-mt.toaew-mt--stack-tablet .toaew-mt__head .toaew-mt__date,
+	.toaew-mt.toaew-mt--stack-mobile .toaew-mt__head .toaew-mt__date {
+		text-align: start;
+	}
+
+	.toaew-mt.toaew-mt--stack-tablet .toaew-mt__body,
+	.toaew-mt.toaew-mt--stack-mobile .toaew-mt__body {
+		grid-area: body;
+		align-self: start;
+		margin: var(--toaew-mt-title-space) 0 0;
+		text-align: start;
+	}
+
+	.toaew-mt.toaew-mt--stack-tablet .toaew-mt__text,
+	.toaew-mt.toaew-mt--stack-mobile .toaew-mt__text {
+		margin-inline: 0;
+	}
+
+	.toaew-mt.toaew-mt--stack-tablet .toaew-mt__rail,
+	.toaew-mt.toaew-mt--stack-mobile .toaew-mt__rail {
+		grid-area: rail;
+		align-self: stretch;
+		align-items: flex-start;
+		justify-content: center;
+		padding-top: calc((var(--toaew-mt-rail) - var(--toaew-mt-size)) / 2);
+	}
+
+	.toaew-mt.toaew-mt--stack-tablet .toaew-mt__rail::before,
+	.toaew-mt.toaew-mt--stack-mobile .toaew-mt__rail::before {
+		top: calc((var(--toaew-mt-rail) + var(--toaew-mt-size)) / 2 + var(--toaew-mt-line-gap));
+		bottom: calc(-1 * var(--toaew-mt-vgap, var(--toaew-mt-gap)) - (var(--toaew-mt-rail) - var(--toaew-mt-size)) / 2 + var(--toaew-mt-line-gap));
+		inset-inline: calc(50% - var(--toaew-mt-lw) / 2) auto;
+		border-top-width: 0;
+		border-inline-start-width: var(--toaew-mt-lw);
+		transform-origin: center top;
+	}
+
+	.toaew-mt.toaew-mt--stack-tablet .toaew-mt__rail::after,
+	.toaew-mt.toaew-mt--stack-mobile .toaew-mt__rail::after {
+		display: none;
+		top: calc(-1 * var(--toaew-mt-vgap, var(--toaew-mt-gap)) / 2);
+		bottom: auto;
+		height: calc(var(--toaew-mt-vgap, var(--toaew-mt-gap)) / 2 + (var(--toaew-mt-rail) - var(--toaew-mt-size)) / 2 - var(--toaew-mt-line-gap));
+		inset-inline: calc(50% - var(--toaew-mt-lw) / 2) auto;
+		border-top-width: 0;
+		border-inline-start-width: var(--toaew-mt-lw);
+		transform-origin: center top;
+	}
+
+	.toaew-mt.toaew-mt--stack-tablet .toaew-mt__item:last-child .toaew-mt__rail::before,
+	.toaew-mt.toaew-mt--stack-mobile .toaew-mt__item:last-child .toaew-mt__rail::before {
+		bottom: 0;
+	}
+
+	.toaew-mt.toaew-mt--stack-tablet.toaew-mt--bleed-start .toaew-mt__item:first-child .toaew-mt__rail::after,
+	.toaew-mt.toaew-mt--stack-mobile.toaew-mt--bleed-start .toaew-mt__item:first-child .toaew-mt__rail::after,
+	.toaew-mt.toaew-mt--stack-tablet.toaew-mt--bleed-both .toaew-mt__item:first-child .toaew-mt__rail::after,
+	.toaew-mt.toaew-mt--stack-mobile.toaew-mt--bleed-both .toaew-mt__item:first-child .toaew-mt__rail::after {
+		display: block;
+	}
+
+	.toaew-mt.toaew-mt--stack-tablet.toaew-mt--bleed-none .toaew-mt__item:last-child .toaew-mt__rail::before,
+	.toaew-mt.toaew-mt--stack-mobile.toaew-mt--bleed-none .toaew-mt__item:last-child .toaew-mt__rail::before,
+	.toaew-mt.toaew-mt--stack-tablet.toaew-mt--bleed-start .toaew-mt__item:last-child .toaew-mt__rail::before,
+	.toaew-mt.toaew-mt--stack-mobile.toaew-mt--bleed-start .toaew-mt__item:last-child .toaew-mt__rail::before {
+		display: none;
+	}
+}
+
+/* ---- Entrance (only once the script has armed it: no script, no hiding) ----------- */
+.toaew-mt.is-armed.toaew-mt--a-rise .toaew-mt__item {
+	opacity: 0;
+	transform: translateY(18px);
+}
+
+.toaew-mt.is-in.toaew-mt--a-rise .toaew-mt__item {
+	opacity: 1;
+	transform: none;
+	transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+	transition-delay: calc(min(var(--i, 0), 12) * 90ms);
+}
+
+.toaew-mt.is-armed.toaew-mt--a-draw .toaew-mt__rail::before,
+.toaew-mt.is-armed.toaew-mt--a-draw .toaew-mt__rail::after {
+	scale: 0 1;
+}
+
+.toaew-mt.is-armed.toaew-mt--a-draw.toaew-mt--l-vertical .toaew-mt__rail::before,
+.toaew-mt.is-armed.toaew-mt--a-draw.toaew-mt--l-vertical .toaew-mt__rail::after,
+.toaew-mt.is-armed.toaew-mt--a-draw.toaew-mt--l-alternate .toaew-mt__rail::before,
+.toaew-mt.is-armed.toaew-mt--a-draw.toaew-mt--l-alternate .toaew-mt__rail::after,
+.toaew-mt.is-armed.toaew-mt--a-draw.is-stacked .toaew-mt__rail::before,
+.toaew-mt.is-armed.toaew-mt--a-draw.is-stacked .toaew-mt__rail::after {
+	scale: 1 0;
+}
+
+.toaew-mt.is-armed.toaew-mt--a-draw .toaew-mt__marker {
+	scale: 0;
+}
+
+.toaew-mt.is-armed.toaew-mt--a-draw .toaew-mt__head,
+.toaew-mt.is-armed.toaew-mt--a-draw .toaew-mt__body {
+	opacity: 0;
+	translate: 0 10px;
+}
+
+.toaew-mt.is-in.toaew-mt--a-draw .toaew-mt__rail::before,
+.toaew-mt.is-in.toaew-mt--a-draw .toaew-mt__rail::after {
+	scale: 1;
+	transition: scale 0.32s linear;
+	transition-delay: calc(min(var(--i, 0), 12) * 320ms + 160ms);
+}
+
+.toaew-mt.is-in.toaew-mt--a-draw .toaew-mt__item:first-child .toaew-mt__rail::after {
+	transition-delay: 0s;
+}
+
+.toaew-mt.is-in.toaew-mt--a-draw .toaew-mt__marker {
+	scale: 1;
+	transition-delay: calc(min(var(--i, 0), 12) * 320ms);
+}
+
+.toaew-mt.is-in.toaew-mt--a-draw .toaew-mt__head,
+.toaew-mt.is-in.toaew-mt--a-draw .toaew-mt__body {
+	opacity: var(--toaew-mt-shown, 1);
+	translate: none;
+	transition: opacity 0.5s ease, translate 0.5s ease;
+	transition-delay: calc(min(var(--i, 0), 12) * 320ms + 80ms);
+}
+
+.toaew-mt.is-in.toaew-mt--a-draw .is-upcoming .toaew-mt__head,
+.toaew-mt.is-in.toaew-mt--a-draw .is-upcoming .toaew-mt__body {
+	opacity: var(--toaew-mt-upcoming);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.toaew-mt__marker,
+	.toaew-mt__rail::before,
+	.toaew-mt__rail::after {
+		transition: none !important;
+	}
+
+	.toaew-mt--pulse .is-current .toaew-mt__marker::after {
+		animation: none;
+		display: none;
+	}
+}

@@ -4,11 +4,11 @@ Tags: elementor, widgets, page builder, pricing table, tabs
 Requires at least: 6.3
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 0.9.9
+Stable tag: 0.9.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A collection of 50 advanced, style-scoped Elementor widgets by TechOven: dynamic post grids and filters, scroll-driven storytelling, mega menu, charts, comparison sliders, hotspots, animated backgrounds, pricing, marquees and more.
+A collection of 51 advanced, style-scoped Elementor widgets by TechOven: dynamic post grids and filters, scroll-driven storytelling, mega menu, charts, comparison sliders, hotspots, animated backgrounds, pricing, marquees and more.
 
 == Description ==
 
@@ -122,6 +122,8 @@ Numbered journey steps with icons plus a row of value highlights.
 
 **50. TOS Food Menu** — restaurant and café menus: categories with dishes (price, old price, description, image, tags, sizes, chef's pick, sold out). Tabs, one long list with jump links, or accordion; 6 dish designs, 5 tab styles, colour schemes that follow your Global Colors and Fonts, search, sticky tabs, phone dropdown, links that open a category (#breakfast).
 
+**51. TOS Milestone Timeline** — dated milestones on a line: date with an optional badge ("Next"), marker, text. Horizontal (scrolls sideways with arrows when there are more than fit), zigzag, vertical or alternating; turns vertical on phones. Ring, dot, number, icon, square or diamond markers; the current milestone is highlighted and can be picked from the dates automatically (stays right on cached pages); the line can colour up to it. Follows your Global Colors and Fonts.
+
 Infinite Canvas, Testimonial Wall and Scroll Timeline can also take their items from posts (Content Source → Posts): featured image, title, excerpt, terms and custom fields (ACF, JetEngine, Meta Box) are mapped automatically.
 
 = More style options on every widget =
@@ -219,6 +221,11 @@ The plugin clears Elementor's generated CSS automatically after each update. If 
 * No dedicated unit/integration test suite ships with the plugin.
 
 == Changelog ==
+
+= 0.9.10 =
+* New widget: Milestone Timeline. Dates on a line with badges and a highlighted current milestone (set by hand or from the dates); horizontal, zigzag, vertical or alternating; sideways scrolling with arrows; follows your Global Colors and Fonts.
+* Fix: Food Menu was invisible on the live site (shown only in the editor). Its "Dishes Appear" setting used a name Elementor reads as an entrance animation.
+* Fix: with Elementor Pro, the Sticky settings of Food Menu, Reading Progress + TOC and Smart Header clashed with Pro's own Sticky setting. Settings you saved before are kept.
 
 = 0.9.9 =
 * New widget: Food Menu. Categories and dishes with prices, images, tags, sizes, highlight and sold out; tabs, list with jump links or accordion; 6 dish designs, 5 tab styles, colour schemes based on your Global Colors and Fonts; search, sticky tabs, phone dropdown.

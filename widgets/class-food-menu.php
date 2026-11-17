@@ -583,8 +583,9 @@ class TOAEW_Widget_Food_Menu extends TOAEW_Widget_Base {
 			)
 		);
 
+		// Not "sticky": Elementor Pro gives every widget a control by that name.
 		$this->add_control(
-			'sticky',
+			'tabs_sticky',
 			array(
 				'label'        => esc_html__( 'Sticky Tabs', 'techoven-aew' ),
 				'description'  => esc_html__( 'The tabs stay at the top of the screen while visitors scroll through a long menu.', 'techoven-aew' ),
@@ -646,8 +647,10 @@ class TOAEW_Widget_Food_Menu extends TOAEW_Widget_Base {
 			)
 		);
 
+		// Not "animation": Elementor reads a setting by that name as an entrance
+		// animation and hides the widget on the live page until it plays.
 		$this->add_control(
-			'animation',
+			'dish_animation',
 			array(
 				'label'     => esc_html__( 'Dishes Appear', 'techoven-aew' ),
 				'type'      => \Elementor\Controls_Manager::SELECT,
@@ -1407,11 +1410,11 @@ class TOAEW_Widget_Food_Menu extends TOAEW_Widget_Base {
 			'toaew-menu--s-' . toaew_css_choice( $settings['scheme'] ?? 'global', array( 'global', 'warm', 'light', 'dark', 'elegant', 'fresh' ), 'global' ),
 			'toaew-menu--t-' . toaew_css_choice( $settings['tab_style'] ?? 'boxes', array( 'boxes', 'pills', 'soft', 'underline', 'text' ), 'boxes' ),
 			'toaew-menu--m-' . toaew_css_choice( $settings['mobile_tabs'] ?? 'scroll', array( 'scroll', 'wrap', 'dropdown' ), 'scroll' ),
-			'toaew-menu--a-' . toaew_css_choice( $settings['animation'] ?? 'slide', array( 'slide', 'fade', 'none' ), 'slide' ),
+			'toaew-menu--a-' . toaew_css_choice( (string) $this->toaew_renamed_setting( $settings, 'dish_animation', 'animation' ), array( 'slide', 'fade', 'none' ), 'slide' ),
 			'toaew-menu--tags-' . toaew_css_choice( $settings['tag_style'] ?? 'soft', array( 'soft', 'outline', 'solid', 'text' ), 'soft' ),
 			'toaew-menu--price-' . toaew_css_choice( $settings['price_place'] ?? 'end', array( 'end', 'below' ), 'end' ),
 		);
-		if ( 'yes' === ( $settings['sticky'] ?? '' ) && $navs ) {
+		if ( 'yes' === $this->toaew_renamed_setting( $settings, 'tabs_sticky', 'sticky' ) && $navs ) {
 			$classes[] = 'toaew-menu--sticky';
 		}
 		if ( 'tabs' === $layout && 'yes' === ( $settings['cat_heads'] ?? '' ) ) {

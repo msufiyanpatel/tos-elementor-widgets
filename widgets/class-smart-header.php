@@ -835,8 +835,9 @@ class TOAEW_Widget_Smart_Header extends TOAEW_Widget_Base {
 	private function toaew_content_sticky() {
 		$this->start_controls_section( 'section_sticky', array( 'label' => esc_html__( 'Sticky & Scroll', 'techoven-aew' ) ) );
 
+		// Not "sticky": Elementor Pro gives every widget a control by that name.
 		$this->toaew_select(
-			'sticky',
+			'sticky_mode',
 			esc_html__( 'Sticky', 'techoven-aew' ),
 			array(
 				'none'   => esc_html__( 'Not sticky (scrolls away)', 'techoven-aew' ),
@@ -846,8 +847,8 @@ class TOAEW_Widget_Smart_Header extends TOAEW_Widget_Base {
 			),
 			'up'
 		);
-		$this->toaew_switch( 'sticky_tablet', esc_html__( 'Sticky On Tablet', 'techoven-aew' ), 'yes', array( 'condition' => array( 'sticky!' => 'none' ) ) );
-		$this->toaew_switch( 'sticky_mobile', esc_html__( 'Sticky On Mobile', 'techoven-aew' ), 'yes', array( 'condition' => array( 'sticky!' => 'none' ) ) );
+		$this->toaew_switch( 'sticky_tablet', esc_html__( 'Sticky On Tablet', 'techoven-aew' ), 'yes', array( 'condition' => array( 'sticky_mode!' => 'none' ) ) );
+		$this->toaew_switch( 'sticky_mobile', esc_html__( 'Sticky On Mobile', 'techoven-aew' ), 'yes', array( 'condition' => array( 'sticky_mode!' => 'none' ) ) );
 		$this->add_control(
 			'offset',
 			array(
@@ -1653,7 +1654,7 @@ class TOAEW_Widget_Smart_Header extends TOAEW_Widget_Base {
 		$burger  = $this->toaew_any( $devices, 'burger' );
 		$split   = $this->toaew_any( $devices, 'menul' );
 		$arrows  = 'yes' === ( $s['show_arrows'] ?? 'yes' );
-		$sticky  = toaew_css_choice( $s['sticky'] ?? 'up', array( 'none', 'always', 'up', 'after' ), 'up' );
+		$sticky  = toaew_css_choice( (string) ( $this->toaew_renamed_setting( $s, 'sticky_mode', 'sticky' ) ?? 'up' ), array( 'none', 'always', 'up', 'after' ), 'up' );
 		$drawer  = toaew_css_choice( $s['drawer_type'] ?? 'right', array( 'right', 'left', 'full', 'dropdown' ), 'right' );
 		$search  = 'yes' === ( $s['search'] ?? 'yes' );
 		$s_style = toaew_css_choice( $s['search_style'] ?? 'overlay', array( 'overlay', 'dropdown' ), 'overlay' );
