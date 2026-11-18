@@ -812,6 +812,12 @@ $html = render_widget( 'TOAEW_Widget_Milestone_Timeline', array( 'items' => arra
 check( 'timeline: automatic badge on the current one, dates for the script', false !== strpos( $html, 'toaew-mt__badge is-auto">Next<' ) && false !== strpos( $html, 'data-when="2999-01-01"' ) && false !== strpos( $html, '&quot;byDate&quot;:true' ) );
 check( 'timeline: no milestones, no output', '' === trim( render_widget( 'TOAEW_Widget_Milestone_Timeline', array( 'items' => array() ) ) ) );
 check( 'timeline: default render (demo)', 5 === substr_count( render_widget( 'TOAEW_Widget_Milestone_Timeline' ), 'class="toaew-mt__item ' ) );
+// Steps look: numbers in rings, an icon beside each heading, own marker text.
+$html = render_widget( 'TOAEW_Widget_Milestone_Timeline', array( 'layout' => 'vertical', 'marker' => 'number', 'mark_look' => 'outline', 'items' => array( array( 'date' => 'Tell us about your bid', 'head_icon' => array( 'value' => 'fas fa-clipboard', 'library' => 'fa-solid' ) ), array( 'date' => 'Upload', 'marker_text' => 'B<i>' ) ) ) );
+check( 'timeline steps: numbers in rings, heading icon in a box', false !== strpos( $html, 'toaew-mt--mark-outline' ) && false !== strpos( $html, 'toaew-mt--hicon-box' ) && false !== strpos( $html, '<span class="toaew-mt__hicon" aria-hidden="true"><i class="fas fa-clipboard"' ) );
+check( 'timeline steps: number, or own marker text (escaped)', false !== strpos( $html, 'toaew-mt__num">1<' ) && false !== strpos( $html, 'toaew-mt__num">B&lt;i&gt;<' ) );
+check( 'timeline steps: no icon, no icon box', 1 === substr_count( $html, 'toaew-mt__hicon"' ) );
+check( 'timeline: ring look only for number / icon markers', false === strpos( render_widget( 'TOAEW_Widget_Milestone_Timeline', array( 'marker' => 'ring', 'mark_look' => 'outline' ) ), 'mark-outline' ) );
 $mt = new TOAEW_Widget_Milestone_Timeline( array( 'id' => 'mt001', 'settings' => array( 'marker_color' => '#123456' ) ) );
 check( 'timeline: colour controls set properties', false !== strpos( $mt->get_css(), '.elementor-element-mt001 .toaew-mt{--toaew-mt-marker: #123456;}' ) );
 

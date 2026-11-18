@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: TOS Design for Elementor 0.9.10\n"
+"Project-Id-Version: TOS Design for Elementor 0.9.11\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-17 20:56+0500\n"
+"POT-Creation-Date: 2026-11-18 20:19+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -500,7 +500,7 @@ msgid "Order By"
 msgstr ""
 
 #: includes/class-query.php:218 includes/class-query.php:424
-#: widgets/class-magazine-hero.php:173 widgets/class-milestone-timeline.php:378
+#: widgets/class-magazine-hero.php:173 widgets/class-milestone-timeline.php:399
 #: widgets/class-scroll-timeline.php:405 widgets/class-scroll-timeline.php:434
 msgid "Date"
 msgstr ""
@@ -982,8 +982,8 @@ msgstr ""
 #: widgets/class-interactive-globe.php:870 widgets/class-magazine-hero.php:210
 #: widgets/class-mask-zoom-hero.php:108 widgets/class-mask-zoom-hero.php:120
 #: widgets/class-mask-zoom-hero.php:375
-#: widgets/class-milestone-timeline.php:162
-#: widgets/class-milestone-timeline.php:577
+#: widgets/class-milestone-timeline.php:173
+#: widgets/class-milestone-timeline.php:601
 #: widgets/class-physics-playground.php:163 widgets/class-posts-filter.php:286
 #: widgets/class-process-flow.php:325 widgets/class-process-flow.php:393
 #: widgets/class-process-zigzag.php:520 widgets/class-review-carousel.php:981
@@ -1015,7 +1015,7 @@ msgstr ""
 #: widgets/class-journey-insights.php:125
 #: widgets/class-journey-insights.php:308
 #: widgets/class-journey-insights.php:429
-#: widgets/class-milestone-timeline.php:612
+#: widgets/class-milestone-timeline.php:636
 #: widgets/class-physics-playground.php:155
 #: widgets/class-physics-playground.php:193 widgets/class-process-flow.php:276
 #: widgets/class-process-flow.php:301 widgets/class-process-flow.php:382
@@ -1169,7 +1169,7 @@ msgstr ""
 #: widgets/class-feature-glow-icon.php:554
 #: widgets/class-feature-glow-icon.php:636 widgets/class-food-menu.php:1084
 #: widgets/class-hover-color-section.php:494
-#: widgets/class-milestone-timeline.php:392
+#: widgets/class-milestone-timeline.php:413
 #: widgets/class-pricing-comparison-table.php:274
 #: widgets/class-pricing-comparison-table.php:1223
 #: widgets/class-pricing-toggle.php:164 widgets/class-scroll-text-fill.php:307
@@ -1234,7 +1234,7 @@ msgstr ""
 #: widgets/class-image-sequence.php:316 widgets/class-interactive-globe.php:663
 #: widgets/class-interactive-globe.php:914 widgets/class-mask-zoom-hero.php:330
 #: widgets/class-mask-zoom-hero.php:410 widgets/class-mega-menu.php:434
-#: widgets/class-milestone-timeline.php:400
+#: widgets/class-milestone-timeline.php:421
 #: widgets/class-physics-playground.php:565
 #: widgets/class-pricing-comparison-table.php:283
 #: widgets/class-pricing-comparison-table.php:1231
@@ -1427,7 +1427,7 @@ msgstr ""
 msgid "Size"
 msgstr ""
 
-#: includes/trait-style-kit.php:492
+#: includes/trait-style-kit.php:492 widgets/class-milestone-timeline.php:927
 msgid "Box Size"
 msgstr ""
 
@@ -1565,7 +1565,7 @@ msgstr ""
 #: widgets/class-infinite-canvas.php:276 widgets/class-infinite-canvas.php:766
 #: widgets/class-interactive-globe.php:368 widgets/class-logo-marquee.php:190
 #: widgets/class-mask-zoom-hero.php:148
-#: widgets/class-milestone-timeline.php:452 widgets/class-posts-grid.php:230
+#: widgets/class-milestone-timeline.php:473 widgets/class-posts-grid.php:230
 #: widgets/class-posts-grid.php:254 widgets/class-process-flow.php:282
 #: widgets/class-process-flow.php:385 widgets/class-reading-toc.php:269
 #: widgets/class-review-carousel.php:378 widgets/class-review-carousel.php:932
@@ -1715,7 +1715,7 @@ msgstr ""
 
 #: widgets/class-animated-button-one.php:667
 #: widgets/class-animated-button-two.php:617 widgets/class-food-menu.php:787
-#: widgets/class-food-menu.php:1259 widgets/class-milestone-timeline.php:691
+#: widgets/class-food-menu.php:1259 widgets/class-milestone-timeline.php:729
 #: widgets/class-physics-playground.php:633
 #: widgets/class-pricing-comparison-table.php:1493
 #: widgets/class-smart-header.php:629
@@ -1724,14 +1724,14 @@ msgstr ""
 
 #: widgets/class-animated-button-one.php:668
 #: widgets/class-animated-button-two.php:618 widgets/class-food-menu.php:786
-#: widgets/class-food-menu.php:1260 widgets/class-milestone-timeline.php:692
+#: widgets/class-food-menu.php:1260 widgets/class-milestone-timeline.php:730
 #: widgets/class-pricing-comparison-table.php:1494
 msgid "Dashed"
 msgstr ""
 
 #: widgets/class-animated-button-one.php:669
 #: widgets/class-animated-button-two.php:619 widgets/class-food-menu.php:785
-#: widgets/class-food-menu.php:1261 widgets/class-milestone-timeline.php:693
+#: widgets/class-food-menu.php:1261 widgets/class-milestone-timeline.php:731
 msgid "Dotted"
 msgstr ""
 
@@ -1786,6 +1786,7 @@ msgstr ""
 #: widgets/class-animated-button-one.php:805
 #: widgets/class-animated-button-two.php:752 widgets/class-button-pro.php:509
 #: widgets/class-interactive-globe.php:1070
+#: widgets/class-milestone-timeline.php:914
 #: widgets/class-physics-playground.php:720 widgets/class-process-flow.php:879
 #: widgets/class-scrollable-tabs.php:624 widgets/class-smart-header.php:1164
 msgid "Icon Size"
@@ -2271,7 +2272,7 @@ msgstr ""
 #: widgets/class-interactive-globe.php:969
 #: widgets/class-interactive-globe.php:1122
 #: widgets/class-mask-zoom-hero.php:574 widgets/class-mask-zoom-hero.php:658
-#: widgets/class-milestone-timeline.php:747 widgets/class-process-flow.php:943
+#: widgets/class-milestone-timeline.php:785 widgets/class-process-flow.php:943
 #: widgets/class-scroll-video.php:694 widgets/class-spotlight-cards.php:263
 msgid "Text Typography"
 msgstr ""
@@ -2533,8 +2534,8 @@ msgstr ""
 #: widgets/class-feature-glow-icon.php:198 widgets/class-food-menu.php:464
 #: widgets/class-hover-color-section.php:452
 #: widgets/class-journey-insights.php:471 widgets/class-magazine-hero.php:95
-#: widgets/class-magazine-hero.php:104 widgets/class-milestone-timeline.php:312
-#: widgets/class-milestone-timeline.php:319 widgets/class-pinned-split.php:189
+#: widgets/class-magazine-hero.php:104 widgets/class-milestone-timeline.php:333
+#: widgets/class-milestone-timeline.php:340 widgets/class-pinned-split.php:189
 #: widgets/class-posts-filter.php:210 widgets/class-posts-grid.php:103
 #: widgets/class-posts-grid.php:108 widgets/class-process-zigzag.php:384
 #: widgets/class-review-showcase.php:358 widgets/class-scroll-timeline.php:184
@@ -2689,7 +2690,7 @@ msgstr ""
 #: widgets/class-bento-grid.php:440 widgets/class-color-pop.php:614
 #: widgets/class-hover-color-section.php:100
 #: widgets/class-journey-insights.php:162
-#: widgets/class-milestone-timeline.php:283 widgets/class-pinned-split.php:177
+#: widgets/class-milestone-timeline.php:304 widgets/class-pinned-split.php:177
 #: widgets/class-process-flow.php:226 widgets/class-review-showcase.php:157
 #: widgets/class-scroll-timeline.php:174 widgets/class-spotlight-cards.php:150
 #: widgets/class-stacking-cards.php:373
@@ -2881,7 +2882,7 @@ msgstr ""
 
 #: widgets/class-bento-grid.php:741 widgets/class-color-pop.php:1256
 #: widgets/class-hover-color-section.php:603
-#: widgets/class-milestone-timeline.php:521
+#: widgets/class-milestone-timeline.php:542
 msgid "Filled"
 msgstr ""
 
@@ -2919,7 +2920,7 @@ msgstr ""
 #: widgets/class-interactive-globe.php:1113
 #: widgets/class-journey-insights.php:650
 #: widgets/class-journey-insights.php:720
-#: widgets/class-milestone-timeline.php:746 widgets/class-posts-grid.php:368
+#: widgets/class-milestone-timeline.php:784 widgets/class-posts-grid.php:368
 #: widgets/class-process-flow.php:578 widgets/class-process-flow.php:918
 #: widgets/class-review-showcase.php:583 widgets/class-scrollable-tabs.php:458
 #: widgets/class-spotlight-cards.php:262
@@ -2931,7 +2932,7 @@ msgid "Badge, Eyebrow & Button"
 msgstr ""
 
 #: widgets/class-bento-grid.php:811 widgets/class-mega-menu.php:503
-#: widgets/class-milestone-timeline.php:579
+#: widgets/class-milestone-timeline.php:603
 #: widgets/class-pricing-comparison-table.php:1780
 #: widgets/class-pricing-toggle.php:201 widgets/class-smart-header.php:1093
 #: widgets/class-stacking-cards.php:882
@@ -2939,14 +2940,14 @@ msgid "Badge Background"
 msgstr ""
 
 #: widgets/class-bento-grid.php:812 widgets/class-mega-menu.php:504
-#: widgets/class-milestone-timeline.php:580
+#: widgets/class-milestone-timeline.php:604
 #: widgets/class-pricing-comparison-table.php:733
 #: widgets/class-pricing-toggle.php:202 widgets/class-smart-header.php:1094
 #: widgets/class-stacking-cards.php:883
 msgid "Badge Text"
 msgstr ""
 
-#: widgets/class-bento-grid.php:816 widgets/class-milestone-timeline.php:748
+#: widgets/class-bento-grid.php:816 widgets/class-milestone-timeline.php:786
 #: widgets/class-posts-grid.php:393
 #: widgets/class-pricing-comparison-table.php:1772
 #: widgets/class-pricing-toggle.php:219
@@ -2974,7 +2975,7 @@ msgstr ""
 
 #: widgets/class-bento-grid.php:829 widgets/class-magazine-hero.php:214
 #: widgets/class-magazine-hero.php:242 widgets/class-mega-menu.php:225
-#: widgets/class-milestone-timeline.php:190 widgets/class-posts-grid.php:86
+#: widgets/class-milestone-timeline.php:201 widgets/class-posts-grid.php:86
 #: widgets/class-pricing-comparison-table.php:1762
 #: widgets/class-pricing-toggle.php:229 widgets/class-stacking-cards.php:129
 #: widgets/class-stacking-cards.php:898
@@ -3277,7 +3278,7 @@ msgstr ""
 msgid "Glass Tint"
 msgstr ""
 
-#: widgets/class-button-pro.php:611 widgets/class-milestone-timeline.php:660
+#: widgets/class-button-pro.php:611 widgets/class-milestone-timeline.php:698
 #: widgets/class-spotlight-cards.php:206
 msgid "Glow Size"
 msgstr ""
@@ -3592,7 +3593,7 @@ msgstr ""
 msgid "Bar"
 msgstr ""
 
-#: widgets/class-chart.php:101 widgets/class-milestone-timeline.php:566
+#: widgets/class-chart.php:101 widgets/class-milestone-timeline.php:587
 msgid "Line"
 msgstr ""
 
@@ -3719,7 +3720,7 @@ msgstr ""
 msgid "Circle (dot)"
 msgstr ""
 
-#: widgets/class-color-pop.php:72 widgets/class-milestone-timeline.php:613
+#: widgets/class-color-pop.php:72 widgets/class-milestone-timeline.php:637
 #: widgets/class-testimonial-marquee.php:625
 msgid "Square"
 msgstr ""
@@ -3728,7 +3729,7 @@ msgstr ""
 msgid "Rounded square"
 msgstr ""
 
-#: widgets/class-color-pop.php:74 widgets/class-milestone-timeline.php:614
+#: widgets/class-color-pop.php:74 widgets/class-milestone-timeline.php:638
 msgid "Diamond"
 msgstr ""
 
@@ -5181,12 +5182,12 @@ msgstr ""
 msgid "Line Below Each Dish"
 msgstr ""
 
-#: widgets/class-food-menu.php:1255 widgets/class-milestone-timeline.php:687
+#: widgets/class-food-menu.php:1255 widgets/class-milestone-timeline.php:725
 #: widgets/class-process-zigzag.php:775
 msgid "Line Style"
 msgstr ""
 
-#: widgets/class-food-menu.php:1272 widgets/class-milestone-timeline.php:891
+#: widgets/class-food-menu.php:1272 widgets/class-milestone-timeline.php:1009
 msgid "Card Corner Radius"
 msgstr ""
 
@@ -5697,12 +5698,12 @@ msgid "Vertical Position (%)"
 msgstr ""
 
 #: widgets/class-image-hotspots.php:141
-#: widgets/class-milestone-timeline.php:604 widgets/class-text-effects.php:304
+#: widgets/class-milestone-timeline.php:628 widgets/class-text-effects.php:304
 msgid "Marker"
 msgstr ""
 
 #: widgets/class-image-hotspots.php:146 widgets/class-journey-insights.php:299
-#: widgets/class-milestone-timeline.php:611
+#: widgets/class-milestone-timeline.php:635
 #: widgets/class-process-zigzag.php:142 widgets/class-process-zigzag.php:207
 #: widgets/class-process-zigzag.php:453 widgets/class-stats-counter.php:105
 #: widgets/class-stats-counter.php:333
@@ -5710,7 +5711,7 @@ msgid "Number"
 msgstr ""
 
 #: widgets/class-image-hotspots.php:147
-#: widgets/class-milestone-timeline.php:609 widgets/class-reading-toc.php:182
+#: widgets/class-milestone-timeline.php:633 widgets/class-reading-toc.php:182
 msgid "Dot"
 msgstr ""
 
@@ -5778,7 +5779,7 @@ msgstr ""
 #: widgets/class-image-hotspots.php:316 widgets/class-image-hotspots.php:378
 #: widgets/class-interactive-globe.php:130
 #: widgets/class-interactive-globe.php:826
-#: widgets/class-milestone-timeline.php:568
+#: widgets/class-milestone-timeline.php:589
 #: widgets/class-scroll-timeline.php:438
 msgid "Markers"
 msgstr ""
@@ -5825,13 +5826,13 @@ msgid "Previous"
 msgstr ""
 
 #: widgets/class-image-hotspots.php:450
-#: widgets/class-milestone-timeline.php:179
+#: widgets/class-milestone-timeline.php:190
 msgid "Done"
 msgstr ""
 
 #: widgets/class-image-hotspots.php:450
-#: widgets/class-milestone-timeline.php:118
-#: widgets/class-milestone-timeline.php:498 widgets/class-posts-grid.php:550
+#: widgets/class-milestone-timeline.php:119
+#: widgets/class-milestone-timeline.php:519 widgets/class-posts-grid.php:550
 msgid "Next"
 msgstr ""
 
@@ -6444,7 +6445,7 @@ msgid "Learn more"
 msgstr ""
 
 #: widgets/class-interactive-globe.php:282
-#: widgets/class-milestone-timeline.php:622
+#: widgets/class-milestone-timeline.php:660
 #: widgets/class-scroll-timeline.php:282
 msgid "Marker Size"
 msgstr ""
@@ -7097,7 +7098,7 @@ msgstr ""
 msgid "Story Text Area"
 msgstr ""
 
-#: widgets/class-magazine-hero.php:243 widgets/class-milestone-timeline.php:576
+#: widgets/class-magazine-hero.php:243 widgets/class-milestone-timeline.php:600
 msgid "Titles"
 msgstr ""
 
@@ -7578,7 +7579,7 @@ msgstr ""
 msgid "Sub-link Description"
 msgstr ""
 
-#: widgets/class-mega-menu.php:598 widgets/class-milestone-timeline.php:85
+#: widgets/class-mega-menu.php:598 widgets/class-milestone-timeline.php:86
 msgid "Badges"
 msgstr ""
 
@@ -7604,438 +7605,490 @@ msgstr ""
 msgid "TOS Milestone Timeline"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:83
-#: widgets/class-milestone-timeline.php:132
-#: widgets/class-milestone-timeline.php:262
+#: widgets/class-milestone-timeline.php:84
+#: widgets/class-milestone-timeline.php:133
+#: widgets/class-milestone-timeline.php:283
 #: widgets/class-scroll-timeline.php:84 widgets/class-scroll-timeline.php:145
 msgid "Milestones"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:84
+#: widgets/class-milestone-timeline.php:85
 msgid "Text Areas"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:86 widgets/class-posts-grid.php:189
+#: widgets/class-milestone-timeline.php:87 widgets/class-posts-grid.php:189
 #: widgets/class-review-carousel.php:576
 msgid "Arrows"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:99
+#: widgets/class-milestone-timeline.php:100
 msgid "2021"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:100
+#: widgets/class-milestone-timeline.php:101
 msgid "We open our first studio and welcome our first clients."
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:103
+#: widgets/class-milestone-timeline.php:104
 msgid "April 2023"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:104
+#: widgets/class-milestone-timeline.php:105
 msgid "The team grows to twenty people and moves to a bigger space."
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:107
+#: widgets/class-milestone-timeline.php:108
 msgid "April 2024"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:108
+#: widgets/class-milestone-timeline.php:109
 msgid "We launch our online service, so customers can book from anywhere."
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:111
+#: widgets/class-milestone-timeline.php:112
 msgid "February 2025"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:112
+#: widgets/class-milestone-timeline.php:113
 msgid "A second location opens, with longer opening hours."
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:115
+#: widgets/class-milestone-timeline.php:116
 msgid "1 April 2027"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:116
+#: widgets/class-milestone-timeline.php:117
 msgid "Our next chapter: new services, new partners and a brand new home."
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:141
-#: widgets/class-scroll-timeline.php:95
-msgid "Date / Label"
-msgstr ""
-
 #: widgets/class-milestone-timeline.php:142
-msgid "Shown as written: \"2021\", \"April 2023\", \"Phase 1\"…"
+msgid "Date / Heading"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:152
-msgid "Title (optional)"
+#: widgets/class-milestone-timeline.php:143
+msgid "Shown as written: \"2021\", \"April 2023\", \"Upload your plan\"…"
+msgstr ""
+
+#: widgets/class-milestone-timeline.php:153
+msgid "Icon Beside The Heading"
 msgstr ""
 
 #: widgets/class-milestone-timeline.php:163
-msgid "Bold, italic and links allowed."
-msgstr ""
-
-#: widgets/class-milestone-timeline.php:173
-#: widgets/class-milestone-timeline.php:479
-msgid "Status"
+msgid "Title (optional)"
 msgstr ""
 
 #: widgets/class-milestone-timeline.php:174
+msgid "Bold, italic and links allowed."
+msgstr ""
+
+#: widgets/class-milestone-timeline.php:184
+#: widgets/class-milestone-timeline.php:500
+msgid "Status"
+msgstr ""
+
+#: widgets/class-milestone-timeline.php:185
 msgid ""
 "Mark one milestone as current: the ones before it count as done, the ones "
 "after as coming up."
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:178
+#: widgets/class-milestone-timeline.php:189
 #: widgets/class-testimonial-wall.php:221
 msgid "Automatic"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:180
+#: widgets/class-milestone-timeline.php:191
 msgid "Current / next"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:181
+#: widgets/class-milestone-timeline.php:192
 msgid "Coming up"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:191
+#: widgets/class-milestone-timeline.php:202
 msgid "A small label beside the date, such as \"Next\" or \"New\"."
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:200
+#: widgets/class-milestone-timeline.php:211
 msgid "Exact Date (for the automatic status)"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:201
+#: widgets/class-milestone-timeline.php:212
 msgid "Only used when \"Status From Dates\" is on."
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:211
+#: widgets/class-milestone-timeline.php:222
 #: widgets/class-scroll-timeline.php:126
 msgid "Marker Icon"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:212
+#: widgets/class-milestone-timeline.php:223
 msgid "Shown when the marker style is \"Icon\"."
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:223
+#: widgets/class-milestone-timeline.php:234
+msgid "Marker Text"
+msgstr ""
+
+#: widgets/class-milestone-timeline.php:235
+msgid ""
+"Instead of the number, when the marker style is \"Number\": \"A\", \"Q1\", "
+"\"★\"…"
+msgstr ""
+
+#: widgets/class-milestone-timeline.php:244
 msgid "Link (on the date and title)"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:232
+#: widgets/class-milestone-timeline.php:253
 msgid "Colour Of This Milestone"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:243
+#: widgets/class-milestone-timeline.php:264
 msgid "Milestone ID"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:253
+#: widgets/class-milestone-timeline.php:274
 msgid "Milestone CSS Classes"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:273
+#: widgets/class-milestone-timeline.php:294
 msgid "Date HTML Tag"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:293
+#: widgets/class-milestone-timeline.php:314
 msgid "Name For Screen Readers"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:295
+#: widgets/class-milestone-timeline.php:316
 msgid "Timeline"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:323
+#: widgets/class-milestone-timeline.php:344
 msgid "Horizontal"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:324
+#: widgets/class-milestone-timeline.php:345
 msgid "Horizontal, above and below the line"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:325
+#: widgets/class-milestone-timeline.php:346
 msgid "Vertical"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:326
+#: widgets/class-milestone-timeline.php:347
 msgid "Vertical, left and right of the line"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:334
+#: widgets/class-milestone-timeline.php:355
 msgid "Turn Vertical On"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:338 widgets/class-reading-toc.php:337
+#: widgets/class-milestone-timeline.php:359 widgets/class-reading-toc.php:337
 msgid "Phones"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:339
+#: widgets/class-milestone-timeline.php:360
 msgid "Tablets and phones"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:340
+#: widgets/class-milestone-timeline.php:361
 msgid "Never (scroll sideways)"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:349
+#: widgets/class-milestone-timeline.php:370
 msgid "One Side On Phones"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:360
+#: widgets/class-milestone-timeline.php:381
 msgid "Milestones In View"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:361
+#: widgets/class-milestone-timeline.php:382
 msgid "More milestones than this scroll sideways."
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:382
+#: widgets/class-milestone-timeline.php:403
 msgid "Above the line, text below"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:383
+#: widgets/class-milestone-timeline.php:404
 msgid "Below the line, with the text"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:396
+#: widgets/class-milestone-timeline.php:417
 msgid "Start"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:419
+#: widgets/class-milestone-timeline.php:440
 msgid "Line Runs Past"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:423
+#: widgets/class-milestone-timeline.php:444
 msgid "Nothing: first to last marker"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:424
+#: widgets/class-milestone-timeline.php:445
 msgid "The last marker"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:425
+#: widgets/class-milestone-timeline.php:446
 msgid "The first marker"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:426
+#: widgets/class-milestone-timeline.php:447
 msgid "Both ends"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:435
+#: widgets/class-milestone-timeline.php:456
 msgid "Arrows When It Scrolls"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:446
+#: widgets/class-milestone-timeline.php:467
 msgid "Entrance"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:450
+#: widgets/class-milestone-timeline.php:471
 msgid "Line draws, milestones follow"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:451
+#: widgets/class-milestone-timeline.php:472
 msgid "Milestones rise in, one by one"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:461
+#: widgets/class-milestone-timeline.php:482
 msgid "Pulse On The Current Marker"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:486
+#: widgets/class-milestone-timeline.php:507
 msgid "Status From Dates"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:487
+#: widgets/class-milestone-timeline.php:508
 msgid ""
 "Uses each milestone's Exact Date: earlier ones are done, the first one from "
 "today is current, and it gets the badge below. Updates by itself as time "
 "passes, even on cached pages."
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:496
+#: widgets/class-milestone-timeline.php:517
 msgid "Badge On The Current One"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:506
+#: widgets/class-milestone-timeline.php:527
 msgid "Colour The Line Up To The Current One"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:516
-#: widgets/class-milestone-timeline.php:572
+#: widgets/class-milestone-timeline.php:537
+#: widgets/class-milestone-timeline.php:593
 msgid "Done Markers"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:520
+#: widgets/class-milestone-timeline.php:541
 msgid "Like the others"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:522
+#: widgets/class-milestone-timeline.php:543
 msgid "Filled with a tick"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:530
+#: widgets/class-milestone-timeline.php:551
 msgid "Fade Milestones Coming Up"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:552
+#: widgets/class-milestone-timeline.php:573
 msgid "Colours"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:561
+#: widgets/class-milestone-timeline.php:582
 msgid ""
 "Left empty, colours come from your Global Colors: dates use Primary, text "
 "uses Text, markers and badges use Accent."
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:567
+#: widgets/class-milestone-timeline.php:588
 msgid "Line Up To The Current One"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:569
+#: widgets/class-milestone-timeline.php:590
 msgid "Inside Of Markers"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:570
+#: widgets/class-milestone-timeline.php:591
 msgid "Current Marker"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:571
+#: widgets/class-milestone-timeline.php:592
 msgid "Glow Around The Current Marker"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:573
-msgid "Numbers / Icons In Markers"
+#: widgets/class-milestone-timeline.php:594
+msgid "Numbers / Icons In Filled Markers"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:574
-msgid "Dates"
-msgstr ""
-
-#: widgets/class-milestone-timeline.php:575
-msgid "Linked Dates On Hover"
-msgstr ""
-
-#: widgets/class-milestone-timeline.php:578
-msgid "Date Of The Current One"
-msgstr ""
-
-#: widgets/class-milestone-timeline.php:581
-msgid "Arrow Background"
-msgstr ""
-
-#: widgets/class-milestone-timeline.php:582
-msgid "Arrow"
+#: widgets/class-milestone-timeline.php:595
+msgid "Numbers / Icons In Ring Markers"
 msgstr ""
 
 #: widgets/class-milestone-timeline.php:596
+#: widgets/class-milestone-timeline.php:896
+msgid "Heading Icons"
+msgstr ""
+
+#: widgets/class-milestone-timeline.php:597
+msgid "Heading Icon Box"
+msgstr ""
+
+#: widgets/class-milestone-timeline.php:598
+msgid "Dates"
+msgstr ""
+
+#: widgets/class-milestone-timeline.php:599
+msgid "Linked Dates On Hover"
+msgstr ""
+
+#: widgets/class-milestone-timeline.php:602
+msgid "Date Of The Current One"
+msgstr ""
+
+#: widgets/class-milestone-timeline.php:605
+msgid "Arrow Background"
+msgstr ""
+
+#: widgets/class-milestone-timeline.php:606
+msgid "Arrow"
+msgstr ""
+
+#: widgets/class-milestone-timeline.php:620
 msgid "Markers & Line"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:608
+#: widgets/class-milestone-timeline.php:632
 msgid "Ring"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:610
+#: widgets/class-milestone-timeline.php:634
 msgid "Ring with a dot"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:635
-msgid "Marker Border"
+#: widgets/class-milestone-timeline.php:646
+msgid "Number / Icon Marker"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:648
-msgid "Current Marker Size (x)"
+#: widgets/class-milestone-timeline.php:650
+msgid "Filled circle"
+msgstr ""
+
+#: widgets/class-milestone-timeline.php:651
+msgid "In a ring"
 msgstr ""
 
 #: widgets/class-milestone-timeline.php:673
+msgid "Marker Border"
+msgstr ""
+
+#: widgets/class-milestone-timeline.php:686
+msgid "Current Marker Size (x)"
+msgstr ""
+
+#: widgets/class-milestone-timeline.php:711
 msgid "Icon / Number Size"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:705 widgets/class-smart-header.php:1167
+#: widgets/class-milestone-timeline.php:743 widgets/class-smart-header.php:1167
 msgid "Line Thickness"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:718
+#: widgets/class-milestone-timeline.php:756
 msgid "Space Between Line And Markers"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:740
+#: widgets/class-milestone-timeline.php:778
 msgid "Text & Spacing"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:745
+#: widgets/class-milestone-timeline.php:783
 msgid "Date Typography"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:749
+#: widgets/class-milestone-timeline.php:787
 msgid "Number Typography (Number markers)"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:754
+#: widgets/class-milestone-timeline.php:792
 msgid "Space Between Milestones"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:768
+#: widgets/class-milestone-timeline.php:806
 msgid "Space Between Date And Line"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:781
+#: widgets/class-milestone-timeline.php:819
 msgid "Space Between Line And Text"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:794
+#: widgets/class-milestone-timeline.php:832
 msgid "Space Below Titles"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:807
+#: widgets/class-milestone-timeline.php:845
 msgid "Text Width"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:823
+#: widgets/class-milestone-timeline.php:861
 #: widgets/class-pricing-comparison-table.php:1811
 msgid "Badge Padding"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:836
+#: widgets/class-milestone-timeline.php:874
 msgid "Badge Corner Radius"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:858
+#: widgets/class-milestone-timeline.php:904
+msgid "Icon In A Box"
+msgstr ""
+
+#: widgets/class-milestone-timeline.php:941
+msgid "Box Corner Radius"
+msgstr ""
+
+#: widgets/class-milestone-timeline.php:959
+msgid ""
+"Pick each icon under Milestones → Icon Beside The Heading. Colours are under "
+"Style → Colours."
+msgstr ""
+
+#: widgets/class-milestone-timeline.php:976
 msgid "Text In Cards"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:866
+#: widgets/class-milestone-timeline.php:984
 msgid "Put The Text In Cards"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:872
+#: widgets/class-milestone-timeline.php:990
 #: widgets/class-process-zigzag.php:598 widgets/class-spotlight-cards.php:230
 #: widgets/class-stacking-cards.php:318
 msgid "Card Background"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:873
+#: widgets/class-milestone-timeline.php:991
 msgid "Card Border"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:874
+#: widgets/class-milestone-timeline.php:992
 msgid "Current Card Border"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:879
+#: widgets/class-milestone-timeline.php:997
 msgid "Card Padding"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:1033
+#: widgets/class-milestone-timeline.php:1157
 msgid "Earlier milestones"
 msgstr ""
 
-#: widgets/class-milestone-timeline.php:1034
+#: widgets/class-milestone-timeline.php:1158
 msgid "Later milestones"
 msgstr ""
 
@@ -10930,6 +10983,10 @@ msgstr ""
 
 #: widgets/class-scroll-timeline.php:54
 msgid "TOS Scroll Timeline"
+msgstr ""
+
+#: widgets/class-scroll-timeline.php:95
+msgid "Date / Label"
 msgstr ""
 
 #: widgets/class-scroll-timeline.php:108

@@ -1,5 +1,15 @@
 == Changelog ==
 
+= 0.9.11 (2026-11-18) =
+
+* TOS Milestone Timeline, for numbered "how it works" steps too:
+  - Number and icon markers can sit in a ring (outlined, number in the
+    marker colour) instead of a filled circle.
+  - Each milestone can have an icon beside its heading, in a tinted box or
+    on its own, with its own size, box size, radius and colours.
+  - Marker Text per milestone replaces the number ("A", "Q1"…).
+  - The "Date / Label" field is now "Date / Heading".
+
 = 0.9.10 (2026-11-17) =
 
 * New widget, TOS Milestone Timeline: dated milestones on a line (date,

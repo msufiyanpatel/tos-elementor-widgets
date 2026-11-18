@@ -61,7 +61,7 @@ class TOAEW_Widget_Milestone_Timeline extends TOAEW_Widget_Base {
 	 * @return string[]
 	 */
 	public function get_keywords() {
-		return array( 'timeline', 'milestone', 'history', 'roadmap', 'dates', 'steps', 'progress', 'events', 'techoven', 'tos' );
+		return array( 'timeline', 'milestone', 'history', 'roadmap', 'dates', 'steps', 'process', 'how it works', 'progress', 'events', 'techoven', 'tos' );
 	}
 
 	/**
@@ -76,6 +76,7 @@ class TOAEW_Widget_Milestone_Timeline extends TOAEW_Widget_Base {
 		$this->toaew_controls_style_colors();
 		$this->toaew_controls_style_markers();
 		$this->toaew_controls_style_text();
+		$this->toaew_controls_style_head_icons();
 		$this->toaew_controls_style_cards();
 
 		$this->toaew_kit(
@@ -138,11 +139,21 @@ class TOAEW_Widget_Milestone_Timeline extends TOAEW_Widget_Base {
 		$repeater->add_control(
 			'date',
 			array(
-				'label'       => esc_html__( 'Date / Label', 'techoven-aew' ),
-				'description' => esc_html__( 'Shown as written: "2021", "April 2023", "Phase 1"…', 'techoven-aew' ),
+				'label'       => esc_html__( 'Date / Heading', 'techoven-aew' ),
+				'description' => esc_html__( 'Shown as written: "2021", "April 2023", "Upload your plan"…', 'techoven-aew' ),
 				'type'        => \Elementor\Controls_Manager::TEXT,
 				'label_block' => true,
 				'dynamic'     => array( 'active' => true ),
+			)
+		);
+
+		$repeater->add_control(
+			'head_icon',
+			array(
+				'label'       => esc_html__( 'Icon Beside The Heading', 'techoven-aew' ),
+				'type'        => \Elementor\Controls_Manager::ICONS,
+				'skin'        => 'inline',
+				'label_block' => false,
 			)
 		);
 
@@ -214,6 +225,16 @@ class TOAEW_Widget_Milestone_Timeline extends TOAEW_Widget_Base {
 				'skin'        => 'inline',
 				'label_block' => false,
 				'separator'   => 'before',
+			)
+		);
+
+		$repeater->add_control(
+			'marker_text',
+			array(
+				'label'       => esc_html__( 'Marker Text', 'techoven-aew' ),
+				'description' => esc_html__( 'Instead of the number, when the marker style is "Number": "A", "Q1", "★"…', 'techoven-aew' ),
+				'type'        => \Elementor\Controls_Manager::TEXT,
+				'ai'          => array( 'active' => false ),
 			)
 		);
 
@@ -570,7 +591,10 @@ class TOAEW_Widget_Milestone_Timeline extends TOAEW_Widget_Base {
 		$this->toaew_color( 'current_color', esc_html__( 'Current Marker', 'techoven-aew' ), '--toaew-mt-current', '{{WRAPPER}} .toaew-mt' );
 		$this->toaew_color( 'halo_color', esc_html__( 'Glow Around The Current Marker', 'techoven-aew' ), '--toaew-mt-halo', '{{WRAPPER}} .toaew-mt' );
 		$this->toaew_color( 'done_color', esc_html__( 'Done Markers', 'techoven-aew' ), '--toaew-mt-done', '{{WRAPPER}} .toaew-mt' );
-		$this->toaew_color( 'mark_text', esc_html__( 'Numbers / Icons In Markers', 'techoven-aew' ), '--toaew-mt-mark-text', '{{WRAPPER}} .toaew-mt' );
+		$this->toaew_color( 'mark_text', esc_html__( 'Numbers / Icons In Filled Markers', 'techoven-aew' ), '--toaew-mt-mark-text', '{{WRAPPER}} .toaew-mt' );
+		$this->toaew_color( 'mark_ring_text', esc_html__( 'Numbers / Icons In Ring Markers', 'techoven-aew' ), '--toaew-mt-mark-ring-text', '{{WRAPPER}} .toaew-mt' );
+		$this->toaew_color( 'hicon_color', esc_html__( 'Heading Icons', 'techoven-aew' ), '--toaew-mt-hicon-color', '{{WRAPPER}} .toaew-mt' );
+		$this->toaew_color( 'hicon_bg', esc_html__( 'Heading Icon Box', 'techoven-aew' ), '--toaew-mt-hicon-bg', '{{WRAPPER}} .toaew-mt' );
 		$this->toaew_color( 'date_color', esc_html__( 'Dates', 'techoven-aew' ), '--toaew-mt-date', '{{WRAPPER}} .toaew-mt' );
 		$this->toaew_color( 'date_hover', esc_html__( 'Linked Dates On Hover', 'techoven-aew' ), '--toaew-mt-date-hover', '{{WRAPPER}} .toaew-mt' );
 		$this->toaew_color( 'title_color', esc_html__( 'Titles', 'techoven-aew' ), '--toaew-mt-title', '{{WRAPPER}} .toaew-mt' );
@@ -613,6 +637,20 @@ class TOAEW_Widget_Milestone_Timeline extends TOAEW_Widget_Base {
 					'square'  => esc_html__( 'Square', 'techoven-aew' ),
 					'diamond' => esc_html__( 'Diamond', 'techoven-aew' ),
 				),
+			)
+		);
+
+		$this->add_control(
+			'mark_look',
+			array(
+				'label'     => esc_html__( 'Number / Icon Marker', 'techoven-aew' ),
+				'type'      => \Elementor\Controls_Manager::SELECT,
+				'default'   => 'filled',
+				'options'   => array(
+					'filled'  => esc_html__( 'Filled circle', 'techoven-aew' ),
+					'outline' => esc_html__( 'In a ring', 'techoven-aew' ),
+				),
+				'condition' => array( 'marker' => array( 'number', 'icon' ) ),
 			)
 		);
 
@@ -847,6 +885,86 @@ class TOAEW_Widget_Milestone_Timeline extends TOAEW_Widget_Base {
 	}
 
 	/**
+	 * Style: icons beside the headings.
+	 *
+	 * @return void
+	 */
+	private function toaew_controls_style_head_icons() {
+		$this->start_controls_section(
+			'section_style_head_icons',
+			array(
+				'label' => esc_html__( 'Heading Icons', 'techoven-aew' ),
+				'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+			)
+		);
+
+		$this->add_control(
+			'hicon_box',
+			array(
+				'label'        => esc_html__( 'Icon In A Box', 'techoven-aew' ),
+				'type'         => \Elementor\Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => 'yes',
+			)
+		);
+
+		$this->add_responsive_control(
+			'hicon_size',
+			array(
+				'label'      => esc_html__( 'Icon Size', 'techoven-aew' ),
+				'type'       => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => array( 'px' ),
+				'range'      => array( 'px' => array( 'min' => 8, 'max' => 60 ) ),
+				'selectors'  => array(
+					'{{WRAPPER}} .toaew-mt' => '--toaew-mt-hicon: {{SIZE}}px;',
+				),
+			)
+		);
+
+		$this->add_responsive_control(
+			'hicon_box_size',
+			array(
+				'label'      => esc_html__( 'Box Size', 'techoven-aew' ),
+				'type'       => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => array( 'px' ),
+				'range'      => array( 'px' => array( 'min' => 16, 'max' => 100 ) ),
+				'selectors'  => array(
+					'{{WRAPPER}} .toaew-mt' => '--toaew-mt-hicon-box: {{SIZE}}px;',
+				),
+				'condition'  => array( 'hicon_box' => 'yes' ),
+			)
+		);
+
+		$this->add_responsive_control(
+			'hicon_radius',
+			array(
+				'label'      => esc_html__( 'Box Corner Radius', 'techoven-aew' ),
+				'type'       => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => array( 'px', '%' ),
+				'range'      => array(
+					'px' => array( 'min' => 0, 'max' => 50 ),
+					'%'  => array( 'min' => 0, 'max' => 50 ),
+				),
+				'selectors'  => array(
+					'{{WRAPPER}} .toaew-mt' => '--toaew-mt-hicon-radius: {{SIZE}}{{UNIT}};',
+				),
+				'condition'  => array( 'hicon_box' => 'yes' ),
+			)
+		);
+
+		$this->add_control(
+			'hicon_note',
+			array(
+				'type'            => \Elementor\Controls_Manager::RAW_HTML,
+				'raw'             => esc_html__( 'Pick each icon under Milestones → Icon Beside The Heading. Colours are under Style → Colours.', 'techoven-aew' ),
+				'content_classes' => 'elementor-descriptor',
+			)
+		);
+
+		$this->end_controls_section();
+	}
+
+	/**
 	 * Style: cards.
 	 *
 	 * @return void
@@ -1018,6 +1136,12 @@ class TOAEW_Widget_Milestone_Timeline extends TOAEW_Widget_Base {
 		if ( 'yes' === ( $settings['cards'] ?? '' ) ) {
 			$classes[] = 'toaew-mt--cards';
 		}
+		if ( in_array( $marker, array( 'number', 'icon' ), true ) && 'outline' === ( $settings['mark_look'] ?? 'filled' ) ) {
+			$classes[] = 'toaew-mt--mark-outline';
+		}
+		if ( 'yes' === ( $settings['hicon_box'] ?? 'yes' ) ) {
+			$classes[] = 'toaew-mt--hicon-box';
+		}
 
 		$data  = array(
 			'byDate' => $by_date,
@@ -1065,6 +1189,7 @@ class TOAEW_Widget_Milestone_Timeline extends TOAEW_Widget_Base {
 		$text    = trim( (string) ( $item['text'] ?? '' ) );
 		$badge   = trim( (string) ( $item['badge'] ?? '' ) );
 		$when    = self::toaew_day( $item['when'] ?? '' );
+		$mark_text = trim( (string) ( $item['marker_text'] ?? '' ) );
 		$id      = preg_replace( '/[^A-Za-z0-9_-]/', '', (string) ( $item['item_id'] ?? '' ) );
 		$classes = 'toaew-mt__item elementor-repeater-item-' . sanitize_html_class( (string) ( $item['_id'] ?? $index ) ) . ( '' !== $state ? ' is-' . $state : '' );
 		$extra   = toaew_sanitize_class_list( (string) ( $item['item_class'] ?? '' ) );
@@ -1091,6 +1216,9 @@ class TOAEW_Widget_Milestone_Timeline extends TOAEW_Widget_Base {
 		<li<?php echo $attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?>>
 			<div class="toaew-mt__content">
 				<div class="toaew-mt__head">
+					<?php if ( ! empty( $item['head_icon']['value'] ) ) : ?>
+						<span class="toaew-mt__hicon" aria-hidden="true"><?php \Elementor\Icons_Manager::render_icon( $item['head_icon'], array( 'aria-hidden' => 'true' ) ); ?></span>
+					<?php endif; ?>
 					<?php if ( '' !== $date ) : ?>
 						<<?php echo esc_attr( $d_tag ); ?> class="toaew-mt__date">
 							<?php if ( $linked && '' === $title ) : ?>
@@ -1124,7 +1252,7 @@ class TOAEW_Widget_Milestone_Timeline extends TOAEW_Widget_Base {
 			<div class="toaew-mt__rail" aria-hidden="true">
 				<span class="toaew-mt__marker">
 					<?php if ( 'number' === $marker ) : ?>
-						<span class="toaew-mt__num"><?php echo (int) $index + 1; ?></span>
+						<span class="toaew-mt__num"><?php echo '' !== $mark_text ? esc_html( $mark_text ) : (int) $index + 1; ?></span>
 					<?php elseif ( 'icon' === $marker && ! empty( $item['icon']['value'] ) ) : ?>
 						<span class="toaew-mt__icon"><?php \Elementor\Icons_Manager::render_icon( $item['icon'], array( 'aria-hidden' => 'true' ) ); ?></span>
 					<?php endif; ?>
