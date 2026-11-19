@@ -4,7 +4,7 @@ Tags: elementor, widgets, page builder, pricing table, tabs
 Requires at least: 6.3
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 0.9.11
+Stable tag: 0.9.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -221,6 +221,10 @@ The plugin clears Elementor's generated CSS automatically after each update. If 
 * No dedicated unit/integration test suite ships with the plugin.
 
 == Changelog ==
+
+= 0.9.12 =
+* Fix: icons picked inside list items (Milestone Timeline steps, Food Menu categories and other widgets) could be missing on the live site, because their icon font was not loaded.
+* Milestone Timeline: with no Date / Heading, the Title shows beside the heading icon as the heading.
 
 = 0.9.11 =
 * Milestone Timeline: numbers (or icons) in a ring, an icon in a box beside each heading, and your own marker text ("A", "Q1") — for numbered "how it works" steps.

@@ -818,6 +818,22 @@ check( 'timeline steps: numbers in rings, heading icon in a box', false !== strp
 check( 'timeline steps: number, or own marker text (escaped)', false !== strpos( $html, 'toaew-mt__num">1<' ) && false !== strpos( $html, 'toaew-mt__num">B&lt;i&gt;<' ) );
 check( 'timeline steps: no icon, no icon box', 1 === substr_count( $html, 'toaew-mt__hicon"' ) );
 check( 'timeline: ring look only for number / icon markers', false === strpos( render_widget( 'TOAEW_Widget_Milestone_Timeline', array( 'marker' => 'ring', 'mark_look' => 'outline' ) ), 'mark-outline' ) );
+// 0.9.12: title beside the heading icon when there is no date.
+$html = render_widget( 'TOAEW_Widget_Milestone_Timeline', array( 'items' => array( array( 'title' => 'Upload your plan', 'text' => 'Upload it.', 'head_icon' => array( 'value' => 'fas fa-upload', 'library' => 'fa-solid' ) ), array( 'date' => '2021', 'title' => 'Below' ) ) ) );
+check( 'timeline: no date, title goes up beside the icon', 1 === preg_match( '/toaew-mt__hicon".*?<\/span>\s*<h4 class="toaew-mt__title toaew-mt__title--head">\s*Upload your plan/s', $html ) && 1 === substr_count( $html, 'Upload your plan' ) );
+check( 'timeline: with a date, the title stays below', 1 === preg_match( '/<div class="toaew-mt__body">\s*<h4 class="toaew-mt__title">\s*Below/', $html ) );
+// 0.9.12: icon fonts for icons inside repeater rows.
+$mt_icons = new TOAEW_Widget_Milestone_Timeline( array( 'settings' => array( 'items' => array( array( 'head_icon' => array( 'value' => 'fas fa-upload', 'library' => 'fa-solid' ) ), array( 'icon' => array( 'value' => 'fab fa-x', 'library' => 'fa-brands' ) ), array( 'head_icon' => array( 'value' => array( 'url' => 'a.svg' ), 'library' => 'svg' ) ), array( 'head_icon' => array( 'value' => '', 'library' => 'fa-regular' ) ) ) ) ) );
+$deps = $mt_icons->get_style_depends();
+check( 'icons in repeater rows load their icon font', in_array( 'elementor-icons-fa-solid', $deps, true ) && in_array( 'elementor-icons-fa-brands', $deps, true ) && 'toaew-milestone-timeline' === $deps[0] );
+check( 'icon fonts: uploaded SVGs and empty icons need none', ! in_array( 'elementor-icons-fa-regular', $deps, true ) && 3 === count( $deps ) );
+\Elementor\Icons_Manager::$inline = true;
+$deps = $mt_icons->get_style_depends();
+check( 'icon fonts: none for Font Awesome with inline SVG icons', array( 'toaew-milestone-timeline' ) === $deps );
+$fm_icons = new TOAEW_Widget_Food_Menu( array( 'settings' => array( 'menu' => array( array( 'row_type' => 'category', 'cat_icon' => array( 'value' => 'my-icon', 'library' => 'my-set' ) ) ) ) ) );
+check( 'icon fonts: custom icon sets still load with inline SVG on (other widgets too)', in_array( 'elementor-icons-my-set', $fm_icons->get_style_depends(), true ) );
+\Elementor\Icons_Manager::$inline = false;
+check( 'icon fonts: nothing extra without icons', array( 'toaew-milestone-timeline' ) === ( new TOAEW_Widget_Milestone_Timeline() )->get_style_depends() );
 $mt = new TOAEW_Widget_Milestone_Timeline( array( 'id' => 'mt001', 'settings' => array( 'marker_color' => '#123456' ) ) );
 check( 'timeline: colour controls set properties', false !== strpos( $mt->get_css(), '.elementor-element-mt001 .toaew-mt{--toaew-mt-marker: #123456;}' ) );
 

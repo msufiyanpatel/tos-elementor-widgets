@@ -163,7 +163,66 @@ abstract class TOAEW_Widget_Base extends \Elementor\Widget_Base {
 	 * @return string[]
 	 */
 	public function get_style_depends() {
-		return array( 'toaew-' . $this->toaew_slug );
+		return array_merge( array( 'toaew-' . $this->toaew_slug ), $this->toaew_icon_font_handles() );
+	}
+
+	/**
+	 * Stylesheets of the icon libraries this widget's icons come from.
+	 *
+	 * Elementor loads an icon font (Font Awesome, custom icon sets) on the
+	 * live page only for icons it finds in style controls; icons picked inside
+	 * repeater rows are missed, so they showed as nothing or as boxes unless
+	 * something else on the page used the same library. With "Inline Font
+	 * Icons" on, Font Awesome icons are inline SVG and need no stylesheet.
+	 *
+	 * @return string[]
+	 */
+	protected function toaew_icon_font_handles() {
+		if ( ! class_exists( '\Elementor\Icons_Manager' ) || ! method_exists( '\Elementor\Icons_Manager', 'get_icon_manager_tabs' ) ) {
+			return array();
+		}
+
+		// Saved values only: cheap, and no icon a visitor can see is a default.
+		$raw  = method_exists( $this, 'get_data' ) ? $this->get_data( 'settings' ) : array();
+		$libs = array();
+		self::toaew_icon_libraries( $raw, $libs );
+		if ( ! $libs ) {
+			return array();
+		}
+
+		$inline  = method_exists( '\Elementor\Icons_Manager', 'is_font_icon_inline_svg' ) && \Elementor\Icons_Manager::is_font_icon_inline_svg();
+		$tabs    = \Elementor\Icons_Manager::get_icon_manager_tabs();
+		$handles = array();
+		foreach ( array_keys( $libs ) as $lib ) {
+			if ( empty( $tabs[ $lib ]['name'] ) || ( $inline && ( 0 === strpos( $lib, 'fa-' ) || 'eicons' === $lib ) ) ) {
+				continue;
+			}
+			$handles[] = 'elementor-icons-' . $tabs[ $lib ]['name'];
+		}
+
+		return $handles;
+	}
+
+	/**
+	 * Collect icon libraries from settings (icon controls, also inside
+	 * repeater rows).
+	 *
+	 * @param mixed $value Settings or part of them.
+	 * @param array $libs  Libraries found, as keys.
+	 * @param int   $depth Nesting depth.
+	 * @return void
+	 */
+	public static function toaew_icon_libraries( $value, array &$libs, $depth = 0 ) {
+		if ( ! is_array( $value ) || $depth > 4 ) {
+			return;
+		}
+		if ( isset( $value['library'], $value['value'] ) && is_string( $value['library'] ) && '' !== $value['library'] && 'svg' !== $value['library'] && ! empty( $value['value'] ) ) {
+			$libs[ $value['library'] ] = true;
+			return;
+		}
+		foreach ( $value as $part ) {
+			self::toaew_icon_libraries( $part, $libs, $depth + 1 );
+		}
 	}
 
 	/**

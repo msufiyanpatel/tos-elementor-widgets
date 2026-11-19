@@ -1,5 +1,18 @@
 == Changelog ==
 
+= 0.9.12 (2026-11-19) =
+
+* Fix: icons chosen inside repeater rows (Milestone Timeline heading and
+  marker icons, Food Menu category icons, and every other widget with icons
+  in its items) showed as nothing or boxes on the live site. Elementor loads
+  an icon font only for icons it finds in style controls, so each widget now
+  lists the icon fonts of its own icons in its style dependencies. Nothing
+  extra loads for Font Awesome when Elementor's "Inline Font Icons" is on;
+  custom icon sets still load.
+* TOS Milestone Timeline: a milestone with no Date / Heading shows its Title
+  beside the heading icon, as the heading (it used to sit below, with the
+  text).
+
 = 0.9.11 (2026-11-18) =
 
 * TOS Milestone Timeline, for numbered "how it works" steps too:

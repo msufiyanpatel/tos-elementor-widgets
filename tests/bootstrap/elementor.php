@@ -31,6 +31,16 @@ class Group_Control_Text_Shadow { public static function get_type() { return 'te
 class Group_Control_Css_Filter { public static function get_type() { return 'css-filter'; } }
 class Utils { public static function get_placeholder_image_src() { return 'placeholder.png'; } }
 class Icons_Manager {
+	public static $inline = false;
+	public static function is_font_icon_inline_svg() { return self::$inline; }
+	public static function get_icon_manager_tabs() {
+		return array(
+			'fa-solid'   => array( 'name' => 'fa-solid' ),
+			'fa-regular' => array( 'name' => 'fa-regular' ),
+			'fa-brands'  => array( 'name' => 'fa-brands' ),
+			'my-set'     => array( 'name' => 'my-set' ),
+		);
+	}
 	public static function render_icon( $icon, $attrs = array() ) {
 		echo '<i class="' . htmlspecialchars( $icon['value'] ?? '' ) . '" aria-hidden="true"></i>';
 		return true;

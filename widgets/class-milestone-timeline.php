@@ -1172,6 +1172,27 @@ class TOAEW_Widget_Milestone_Timeline extends TOAEW_Widget_Base {
 	}
 
 	/**
+	 * A milestone's title, linked when the milestone has a link.
+	 *
+	 * @param string $title Title.
+	 * @param string $tag   HTML tag.
+	 * @param string $link  Render attribute key of the link, or ''.
+	 * @param string $extra Extra classes (with a leading space).
+	 * @return void
+	 */
+	private function toaew_title( $title, $tag, $link, $extra ) {
+		?>
+		<<?php echo esc_attr( $tag ); ?> class="toaew-mt__title<?php echo esc_attr( $extra ); ?>">
+			<?php if ( '' !== $link ) : ?>
+				<a <?php $this->print_render_attribute_string( $link ); ?>><?php echo esc_html( $title ); ?></a>
+			<?php else : ?>
+				<?php echo esc_html( $title ); ?>
+			<?php endif; ?>
+		</<?php echo esc_attr( $tag ); ?>>
+		<?php
+	}
+
+	/**
 	 * One milestone.
 	 *
 	 * @param array  $item   Milestone.
@@ -1196,6 +1217,9 @@ class TOAEW_Widget_Milestone_Timeline extends TOAEW_Widget_Base {
 		$classes .= '' !== $extra ? ' ' . $extra : '';
 		$link    = 'mt_link_' . $index;
 		$linked  = ! empty( $item['link']['url'] );
+
+		// No date: the title goes up beside the heading icon, as the heading.
+		$title_up = '' === $date && '' !== $title;
 
 		// The date's own badge wins; the automatic one goes on the current milestone.
 		$auto_on = '' === $badge && '' !== $auto && 'current' === $state;
@@ -1228,20 +1252,17 @@ class TOAEW_Widget_Milestone_Timeline extends TOAEW_Widget_Base {
 							<?php endif; ?>
 						</<?php echo esc_attr( $d_tag ); ?>>
 					<?php endif; ?>
+					<?php if ( $title_up ) : ?>
+						<?php $this->toaew_title( $title, $t_tag, $linked ? $link : '', ' toaew-mt__title--head' ); ?>
+					<?php endif; ?>
 					<?php if ( '' !== $badge || $auto_on ) : ?>
 						<span class="toaew-mt__badge<?php echo $auto_on ? ' is-auto' : ''; ?>"><?php echo esc_html( '' !== $badge ? $badge : $auto ); ?></span>
 					<?php endif; ?>
 				</div>
-				<?php if ( '' !== $title || '' !== $text ) : ?>
+				<?php if ( ( '' !== $title && ! $title_up ) || '' !== $text ) : ?>
 					<div class="toaew-mt__body">
-						<?php if ( '' !== $title ) : ?>
-							<<?php echo esc_attr( $t_tag ); ?> class="toaew-mt__title">
-								<?php if ( $linked ) : ?>
-									<a <?php $this->print_render_attribute_string( $link ); ?>><?php echo esc_html( $title ); ?></a>
-								<?php else : ?>
-									<?php echo esc_html( $title ); ?>
-								<?php endif; ?>
-							</<?php echo esc_attr( $t_tag ); ?>>
+						<?php if ( '' !== $title && ! $title_up ) : ?>
+							<?php $this->toaew_title( $title, $t_tag, $linked ? $link : '', '' ); ?>
 						<?php endif; ?>
 						<?php if ( '' !== $text ) : ?>
 							<div class="toaew-mt__text"><?php echo wp_kses( nl2br( $text, false ), toaew_inline_kses() ); ?></div>
