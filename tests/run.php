@@ -834,6 +834,26 @@ $fm_icons = new TOAEW_Widget_Food_Menu( array( 'settings' => array( 'menu' => ar
 check( 'icon fonts: custom icon sets still load with inline SVG on (other widgets too)', in_array( 'elementor-icons-my-set', $fm_icons->get_style_depends(), true ) );
 \Elementor\Icons_Manager::$inline = false;
 check( 'icon fonts: nothing extra without icons', array( 'toaew-milestone-timeline' ) === ( new TOAEW_Widget_Milestone_Timeline() )->get_style_depends() );
+// 0.9.13: Elementor's blank "type instance" of each widget (editor panel,
+// asset lists) has no data; asking it for saved settings was a fatal error.
+$type_ok = true;
+foreach ( TOAEW_Widget_Loader::toaew_widget_files() as $toaew_file ) {
+	$toaew_class = TOAEW_Widget_Loader::toaew_class_from_file( $toaew_file );
+	if ( ! class_exists( $toaew_class ) ) {
+		continue;
+	}
+	try {
+		$toaew_w = new $toaew_class();
+		$toaew_w->get_style_depends();
+		if ( method_exists( $toaew_w, 'get_script_depends' ) ) {
+			$toaew_w->get_script_depends();
+		}
+	} catch ( \Throwable $error ) {
+		$type_ok = false;
+		check( 'type instance of ' . $toaew_class . ': ' . $error->getMessage(), false );
+	}
+}
+check( 'every widget: style and script lists work on Elementor\'s blank widget (no 500)', $type_ok );
 $mt = new TOAEW_Widget_Milestone_Timeline( array( 'id' => 'mt001', 'settings' => array( 'marker_color' => '#123456' ) ) );
 check( 'timeline: colour controls set properties', false !== strpos( $mt->get_css(), '.elementor-element-mt001 .toaew-mt{--toaew-mt-marker: #123456;}' ) );
 

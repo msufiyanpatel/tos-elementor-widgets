@@ -1,5 +1,16 @@
 == Changelog ==
 
+= 0.9.13 (2026-11-19) =
+
+* Fix: 500 error when activating the plugin or saving in Elementor (0.9.12).
+  The icon-font check read a widget's saved settings with get_data() also on
+  the blank copy of each widget Elementor builds for the editor panel and
+  asset lists; its data is null, which is a fatal TypeError. Saved settings
+  are now read only from widgets on a page, never on the blank copy, and the
+  check can no longer stop a page from loading.
+* Tests: every widget's blank copy is asked for its style and script lists,
+  with the test Elementor failing the way the real one does.
+
 = 0.9.12 (2026-11-19) =
 
 * Fix: icons chosen inside repeater rows (Milestone Timeline heading and

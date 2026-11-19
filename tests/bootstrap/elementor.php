@@ -75,10 +75,20 @@ abstract class Widget_Base extends Controls_Stack_Stub {
 		$this->id = isset( $data['id'] ) ? (string) $data['id'] : dechex( random_int( 0x100000, 0xffffff ) );
 		$this->register_controls();
 		$this->settings_override = $data['settings'] ?? array();
+		$this->type_instance     = empty( $data );
 	}
+	private $type_instance = false;
+	public function is_type_instance() { return $this->type_instance; }
 	public function get_id() { return $this->id; }
 	/** Saved data only (no defaults), like Elementor's get_data(). */
-	public function get_data( $k = null ) { $d = array( 'settings' => $this->settings_override ); return $k ? ( $d[ $k ] ?? null ) : $d; }
+	public function get_data( $k = null ) {
+		if ( $this->type_instance ) {
+			// Elementor: $data is null, sanitize_settings( null ) throws a TypeError.
+			throw new \TypeError( 'sanitize_settings(): Argument #1 ($settings) must be of type array, null given' );
+		}
+		$d = array( 'settings' => $this->settings_override );
+		return $k ? ( $d[ $k ] ?? null ) : $d;
+	}
 	public function get_id_int() { return hexdec( $this->id ); }
 	protected function defaults() {
 		$out = array();

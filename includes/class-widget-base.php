@@ -92,11 +92,33 @@ abstract class TOAEW_Widget_Base extends \Elementor\Widget_Base {
 	 * @return mixed
 	 */
 	protected function toaew_renamed_setting( array $settings, $name, $old ) {
-		$raw = $this->get_data( 'settings' );
+		$raw = $this->toaew_saved_settings();
 		if ( is_array( $raw ) && ! array_key_exists( $name, $raw ) && isset( $raw[ $old ] ) && is_scalar( $raw[ $old ] ) ) {
 			return $raw[ $old ];
 		}
 		return $settings[ $name ] ?? null;
+	}
+
+	/**
+	 * The settings saved on this widget (no defaults), or an empty array.
+	 *
+	 * Elementor also builds a blank copy of every widget (a "type instance")
+	 * for the editor panel and asset lists. Its data is null, and get_data()
+	 * on it is a fatal error (500 on activation or when saving), so it is
+	 * never asked.
+	 *
+	 * @return array
+	 */
+	protected function toaew_saved_settings() {
+		if ( method_exists( $this, 'is_type_instance' ) && $this->is_type_instance() ) {
+			return array();
+		}
+		try {
+			$raw = $this->get_data( 'settings' );
+		} catch ( \Throwable $error ) {
+			return array();
+		}
+		return is_array( $raw ) ? $raw : array();
 	}
 
 	/**
@@ -183,15 +205,20 @@ abstract class TOAEW_Widget_Base extends \Elementor\Widget_Base {
 		}
 
 		// Saved values only: cheap, and no icon a visitor can see is a default.
-		$raw  = method_exists( $this, 'get_data' ) ? $this->get_data( 'settings' ) : array();
 		$libs = array();
-		self::toaew_icon_libraries( $raw, $libs );
+		self::toaew_icon_libraries( $this->toaew_saved_settings(), $libs );
 		if ( ! $libs ) {
 			return array();
 		}
 
-		$inline  = method_exists( '\Elementor\Icons_Manager', 'is_font_icon_inline_svg' ) && \Elementor\Icons_Manager::is_font_icon_inline_svg();
-		$tabs    = \Elementor\Icons_Manager::get_icon_manager_tabs();
+		// A helper for loading fonts must never break the page.
+		try {
+			$inline = method_exists( '\Elementor\Icons_Manager', 'is_font_icon_inline_svg' ) && \Elementor\Icons_Manager::is_font_icon_inline_svg();
+			$tabs   = \Elementor\Icons_Manager::get_icon_manager_tabs();
+		} catch ( \Throwable $error ) {
+			return array();
+		}
+		$tabs    = is_array( $tabs ) ? $tabs : array();
 		$handles = array();
 		foreach ( array_keys( $libs ) as $lib ) {
 			if ( empty( $tabs[ $lib ]['name'] ) || ( $inline && ( 0 === strpos( $lib, 'fa-' ) || 'eicons' === $lib ) ) ) {
